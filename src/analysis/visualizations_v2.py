@@ -279,7 +279,7 @@ def _confidence_ellipse(x: np.ndarray, y: np.ndarray, ax: plt.Axes,
 def _calibration_map() -> Optional[tuple[float, float]]:
     """Return (intercept, slope) of the fitted ECBSS-to-Hedges'-g calibration."""
     path = (ROOT / "src/review_stages/18_meta_analytic_calibration/outputs"
-            / "08_calibration_results.json")
+            / "10_calibration_results.json")
     if not path.exists():
         return None
     try:
@@ -762,25 +762,6 @@ def fig3_ecbss_heatmap(
     cbar = fig.colorbar(im, cax=ax_cbar, orientation="horizontal")
     cbar.set_label("Mean ECBSS  (Emotion-Conditioned Bias Shift Score)", fontsize=7.2)
     cbar.ax.tick_params(labelsize=6.5)
-
-    # Secondary scale: the same colour axis expressed in calibrated Hedges' g,
-    # so the rubric units can be read directly as standardised effect sizes.
-    cal = _calibration_map()
-    if cal is not None:
-        a, b = cal
-        ax_cal = ax_cbar.twiny()
-        ax_cal.set_xlim(ax_cbar.get_xlim())
-        g_lo, g_hi = a + b * (-vmax) / 1000.0, a + b * vmax / 1000.0
-        step = 0.1 if (g_hi - g_lo) < 0.9 else (0.2 if (g_hi - g_lo) < 2.2 else 0.5)
-        ticks_g = np.arange(np.ceil(g_lo / step) * step, g_hi + 1e-9, step)
-        ticks_e = [(g - a) / b * 1000.0 for g in ticks_g]
-        ax_cal.set_xticks(ticks_e)
-        ax_cal.set_xticklabels([f"{g:+.1f}" for g in ticks_g], fontsize=6.5)
-        ax_cal.set_xlabel("Calibrated Hedges' $g$ (meta-analytic metric)", fontsize=7.2, labelpad=3)
-        ax_cal.xaxis.set_label_position("top")
-        ax_cal.tick_params(axis="x", which="both", length=2.2, pad=1.5)
-        for sp in ("left", "right", "bottom"):
-            ax_cal.spines[sp].set_visible(False)
 
     # Ensure dendrograms align flush with heatmap edges
     ax_dend_top.set_xlim(-3.8, n_cols * 10)
@@ -1902,206 +1883,123 @@ def figS1_full_ecbss_clustermap(
 
 # ── S3: UMAP 5-panel dimensional scoring ────────────────────────────────────
 
-def figS2_umap_dimensional_scoring(
+def figS2_emotion_space_projections(
     emotion_df: pd.DataFrame,
     umap_coords: np.ndarray,
     cluster_labels: pd.Series,
+    pca_results: dict,
 ) -> None:
+    """Two views of the same affective-component space, stacked.
+
+    Panel A: the UMAP embedding coloured by each of the five components in turn,
+    which shows that the components occupy non-redundant regions of the manifold.
+    Panel B: the PCA biplot of the standardised component matrix, which gives the
+    same space a linear, interpretable set of axes with loading directions.
     """
-    Fig S2: 5-panel UMAP grid, one per dimension (V, A, C, U, S).
-    Consistent layout, colorbar per panel, cluster outlines for context.
-    """
+    from sklearn.preprocessing import StandardScaler
+
     dims = ["V", "A", "C", "U", "S"]
     dim_full = ["Valence", "Arousal", "Control", "Uncertainty", "Social"]
     emotions = emotion_df.index.tolist()
     coords = umap_coords
 
-    fig = plt.figure(figsize=(20, 5.5))
-    _maybe_figtext(fig, 0.015, 0.995, "Figure S3", fontsize=10, fontweight="bold",
-             ha="left", va="top", fontstyle="italic")
-    _maybe_figtext(fig, 0.015, 0.968,
-             "UMAP Projections Colored by Each Affective Dimension",
-             fontsize=10, fontweight="bold", ha="left", va="top")
+    fig = plt.figure(figsize=(13.6, 14.6))
+    outer = gridspec.GridSpec(2, 1, figure=fig, height_ratios=[1.0, 2.05],
+                              left=0.055, right=0.965, top=0.955, bottom=0.045,
+                              hspace=0.20)
 
-    gs = gridspec.GridSpec(1, 5, figure=fig,
-                           left=0.03, right=0.99,
-                           top=0.88, bottom=0.12,
-                           wspace=0.06)
-
+    # ── Panel A: UMAP coloured by each affective component ──────────────────
+    gsA = gridspec.GridSpecFromSubplotSpec(1, 5, subplot_spec=outer[0], wspace=0.08)
+    axA0 = None
     for di, (dim, full) in enumerate(zip(dims, dim_full)):
-        ax = fig.add_subplot(gs[di])
+        ax = fig.add_subplot(gsA[di])
+        if di == 0:
+            axA0 = ax
         vals = emotion_df[dim].values
         norm = TwoSlopeNorm(vmin=-1000, vcenter=0, vmax=1000)
-        sc = ax.scatter(coords[:, 0], coords[:, 1],
-                        c=vals, cmap=ECBSS_CMAP, norm=norm,
-                        s=14, alpha=0.75, linewidths=0, rasterized=True)
-        # Cluster outlines
+        sc = ax.scatter(coords[:, 0], coords[:, 1], c=vals, cmap=ECBSS_CMAP, norm=norm,
+                        s=11, alpha=0.78, linewidths=0, rasterized=True)
         for cid in sorted(cluster_labels.unique()):
             mask = cluster_labels.values == cid
-            cx = coords[mask, 0]
-            cy = coords[mask, 1]
+            cx, cy = coords[mask, 0], coords[mask, 1]
             if len(cx) >= 4:
                 try:
                     pts = np.column_stack([cx, cy])
                     hull = ConvexHull(pts)
-                    hull_pts = np.append(hull.vertices, hull.vertices[0])
-                    ax.plot(pts[hull_pts, 0], pts[hull_pts, 1],
+                    hp = np.append(hull.vertices, hull.vertices[0])
+                    ax.plot(pts[hp, 0], pts[hp, 1],
                             color=CLUSTER_COLORS[cid % len(CLUSTER_COLORS)],
                             linewidth=0.6, alpha=0.45)
-                except Exception:
+                except Exception:  # noqa: BLE001 - degenerate hulls are skipped
                     pass
-
-        # Annotate top-10 and bottom-10 by this dimension
-        sorted_by_dim = np.argsort(vals)
-        annot_idx = np.concatenate([sorted_by_dim[:10], sorted_by_dim[-10:]])
-        for ei in annot_idx:
-            emo = emotions[ei]
-            is_top = ei in sorted_by_dim[-10:]
+        srt = np.argsort(vals)
+        for ei in np.concatenate([srt[:8], srt[-8:]]):
+            is_top = ei in srt[-8:]
             color = "#8b0000" if is_top else "#00008b"
-            ax.annotate(emo,
-                        xy=(coords[ei, 0], coords[ei, 1]),
+            ax.annotate(emotions[ei], xy=(coords[ei, 0], coords[ei, 1]),
                         xytext=(3, 2), textcoords="offset points",
-                        fontsize=5.0, fontstyle="italic",
-                        color=color,
-                        arrowprops=dict(arrowstyle="-",
-                                        color=color,
-                                        linewidth=0.35,
-                                        alpha=0.6))
-
+                        fontsize=4.6, fontstyle="italic", color=color,
+                        arrowprops=dict(arrowstyle="-", color=color, linewidth=0.32, alpha=0.6))
         cbar = plt.colorbar(sc, ax=ax, orientation="horizontal",
-                             fraction=0.07, pad=0.08, shrink=0.9,
-                             aspect=18)
-        cbar.set_label(f"{dim} score", fontsize=7)
-        cbar.ax.tick_params(labelsize=6)
-
-        ax.set_title(f"{dim}  {full}", loc="left", fontsize=8.5, fontweight="bold")
-        ax.set_xlabel("UMAP-1", fontsize=7.5)
+                            fraction=0.065, pad=0.075, shrink=0.92, aspect=18)
+        cbar.set_label(f"{dim} score", fontsize=6.6)
+        cbar.ax.tick_params(labelsize=5.8)
+        ax.set_title(f"{dim}  {full}", loc="left", fontsize=8.0, fontweight="bold")
+        ax.set_xlabel("UMAP-1", fontsize=7.0)
         if di == 0:
-            ax.set_ylabel("UMAP-2", fontsize=7.5)
+            ax.set_ylabel("UMAP-2", fontsize=7.0)
         else:
             ax.set_yticklabels([])
-        ax.tick_params(labelsize=7)
+        ax.tick_params(labelsize=6.2)
         _despine(ax)
+    _panel_label(axA0, "A", x=-0.24, y=1.16)
 
-    _maybe_figtext(fig, 0.015, 0.025,
-             r"$\it{Note.}$ " +
-             "Five-panel UMAP layout showing the same spatial embedding colored by each affective dimension. "
-             "Cluster convex hull outlines are overlaid as thin colored borders for spatial reference. "
-             "Blue = low/negative dimension score; red = high/positive. "
-             f"N = {len(emotions)} emotions.",
-             fontsize=7.5, ha="left", va="bottom")
-
-    _save(fig, "figS2_umap_dimensional_scoring")
-
-
-# ── S4: PCA Biplot ───────────────────────────────────────────────────────────
-
-def figS3_pca_biplot(
-    emotion_df: pd.DataFrame,
-    pca_results: dict,
-) -> None:
-    """
-    Fig S3: PCA biplot with loading arrows, emotions colored by cluster,
-    variance explained on axes, top-loaded emotions labeled.
-    """
-    from sklearn.preprocessing import StandardScaler
-
-    dims = ["V", "A", "C", "U", "S"]
-    X = emotion_df[dims].values
-    scaler = StandardScaler()
-    X_sc = scaler.fit_transform(X)
-
-    # Use provided PCA or compute
+    # ── Panel B: PCA biplot of the standardised component matrix ────────────
+    X_sc = StandardScaler().fit_transform(emotion_df[dims].values)
     if pca_results and "components" in pca_results:
         components = np.array(pca_results["components"])[:2]
         explained_var = pca_results.get("explained_variance_ratio", [0.4, 0.25])
         scores = X_sc @ components.T
     else:
-        # Manual PCA via SVD
-        U, s, Vt = np.linalg.svd(X_sc, full_matrices=False)
-        explained_var = (s ** 2) / (s ** 2).sum()
+        _U, s_, Vt = np.linalg.svd(X_sc, full_matrices=False)
+        explained_var = (s_ ** 2) / (s_ ** 2).sum()
         components = Vt[:2]
         scores = X_sc @ Vt[:2].T
 
-    fig, ax = plt.subplots(figsize=(10, 8))
-    _maybe_figtext(fig, 0.015, 0.988, "Figure S4", fontsize=10, fontweight="bold",
-             ha="left", va="top", fontstyle="italic")
-    _maybe_figtext(fig, 0.015, 0.972,
-             "PCA Biplot: Affective Dimension Loadings and Emotion Positions",
-             fontsize=10, fontweight="bold", ha="left", va="top")
-    ax.set_position([0.10, 0.10, 0.82, 0.82])
-
-    emotions_list = emotion_df.index.tolist()
-
-    # Scatter emotions by cluster
-    for cid in sorted(set(range(6))):
-        try:
-            mask = np.array([True] * len(emotions_list))
-        except Exception:
-            mask = np.ones(len(emotions_list), dtype=bool)
-        color = CLUSTER_COLORS[cid % len(CLUSTER_COLORS)]
-
-    # Scatter all emotions (grey), overlay cluster colors
-    ax.scatter(scores[:, 0], scores[:, 1],
-               c="#cccccc", s=20, alpha=0.5, linewidths=0, rasterized=True)
-
-    # Color scale ← can pass cluster_labels as optional but not in signature
-    # Use valence as fallback coloring
+    axB = fig.add_subplot(outer[1])
+    _panel_label(axB, "B", x=-0.055, y=1.045)
     vals_v = emotion_df["V"].values
-    norm_v = TwoSlopeNorm(vmin=-1000, vcenter=0, vmax=1000)
-    sc = ax.scatter(scores[:, 0], scores[:, 1],
-                    c=vals_v, cmap=ECBSS_CMAP, norm=norm_v,
-                    s=22, alpha=0.72, linewidths=0, rasterized=True)
-    plt.colorbar(sc, ax=ax, fraction=0.025, pad=0.02,
-                 label="Valence score", shrink=0.7)
+    scb = axB.scatter(scores[:, 0], scores[:, 1], c=vals_v, cmap=ECBSS_CMAP,
+                      norm=TwoSlopeNorm(vmin=-1000, vcenter=0, vmax=1000),
+                      s=20, alpha=0.72, linewidths=0, rasterized=True)
+    cb = plt.colorbar(scb, ax=axB, fraction=0.022, pad=0.015, shrink=0.62)
+    cb.set_label("Valence score", fontsize=7.5)
+    cb.ax.tick_params(labelsize=6.5)
 
-    # Loading arrows - use data range to compute appropriate scale
     data_range = max(np.abs(scores[:, 0]).max(), np.abs(scores[:, 1]).max())
-    scale = 0.70 * data_range  # keep arrows within 70% of data range
+    scale = 0.70 * data_range
     for di, dim in enumerate(dims):
-        lx = components[0, di] * scale
-        ly = components[1, di] * scale
-        ax.annotate("", xy=(lx, ly), xytext=(0, 0),
-                    arrowprops=dict(arrowstyle="-|>",
-                                   color=DIM_COLORS[dim],
-                                   lw=1.8, mutation_scale=14))
-        # Place label slightly beyond arrow, but clip to plot bounds
-        label_x = lx * 1.15
-        label_y = ly * 1.15
-        ax.text(label_x, label_y, DIM_LABELS[dim],
-                fontsize=8.5, fontweight="bold",
-                color=DIM_COLORS[dim], ha="center", va="center",
-                clip_on=False)
+        lx, ly = components[0, di] * scale, components[1, di] * scale
+        axB.annotate("", xy=(lx, ly), xytext=(0, 0),
+                     arrowprops=dict(arrowstyle="-|>", color=DIM_COLORS[dim],
+                                     lw=1.8, mutation_scale=14))
+        axB.text(lx * 1.14, ly * 1.14, DIM_LABELS[dim], fontsize=8.5, fontweight="bold",
+                 color=DIM_COLORS[dim], ha="center", va="center", clip_on=False)
+    for ei, emo in enumerate(emotions):
+        axB.text(scores[ei, 0] + 0.01, scores[ei, 1] + 0.01, emo, fontsize=3.9,
+                 alpha=0.72, color="#333333", fontstyle="italic", ha="left", va="bottom")
+    axB.set_xlim(scores[:, 0].min() * 1.22, scores[:, 0].max() * 1.22)
+    axB.set_ylim(scores[:, 1].min() * 1.22, scores[:, 1].max() * 1.22)
+    axB.axhline(0, color="#aaaaaa", linewidth=0.7, linestyle="--")
+    axB.axvline(0, color="#aaaaaa", linewidth=0.7, linestyle="--")
+    axB.set_xlabel(f"PC1  ({explained_var[0]*100:.1f}% variance)", fontsize=8.5)
+    axB.set_ylabel(f"PC2  ({explained_var[1]*100:.1f}% variance)", fontsize=8.5)
+    axB.set_title("Principal components of the affective-component space "
+                  "(arrows = component loadings)", loc="left", fontsize=8.5)
+    axB.tick_params(labelsize=7)
+    _despine(axB)
 
-    # Expand plot limits to accommodate all labels
-    ax.set_xlim(scores[:, 0].min() * 1.25, scores[:, 0].max() * 1.25)
-    ax.set_ylim(scores[:, 1].min() * 1.25, scores[:, 1].max() * 1.25)
-
-    # Label ALL emotions with small offset annotations
-    dx, dy = 0.01, 0.01
-    for ei, emo in enumerate(emotions_list):
-        ax.text(scores[ei, 0] + dx, scores[ei, 1] + dy, emo,
-                fontsize=3.5, alpha=0.7, color="#333333",
-                fontstyle="italic", ha="left", va="bottom")
-
-    ax.axhline(0, color="#aaaaaa", linewidth=0.7, linestyle="--")
-    ax.axvline(0, color="#aaaaaa", linewidth=0.7, linestyle="--")
-    ax.set_xlabel(f"PC1  ({explained_var[0]*100:.1f}% variance)", fontsize=9)
-    ax.set_ylabel(f"PC2  ({explained_var[1]*100:.1f}% variance)", fontsize=9)
-    ax.set_title("PCA of Emotion Space  (arrows = dimension loadings)",
-                 loc="left", fontsize=9)
-    _despine(ax)
-
-    _maybe_figtext(fig, 0.015, 0.025,
-             r"$\it{Note.}$ " +
-             "PCA biplot of the emotion space using the five affective dimensions as variables. "
-             "Points = individual emotions colored by Valence score. "
-             "Arrows show the loading direction of each dimension onto the first two principal components. "
-             "Top-variance emotions on PC1 are labeled. "
-             f"PC1 + PC2 explain {(explained_var[0]+explained_var[1])*100:.1f}% of total variance.",
-             fontsize=7.5, ha="left", va="bottom")
-
-    _save(fig, "figS3_pca_biplot")
+    _save(fig, "figS2_emotion_space_projections")
 
 
 # ── S5: Cluster Validation ───────────────────────────────────────────────────
@@ -3273,15 +3171,15 @@ def figS9_combined(
 
     gs_outer = gridspec.GridSpec(
         3, 1, figure=fig,
-        height_ratios=[nrows_radar * 0.85, 1.4, 1.0],
-        hspace=0.52,
+        height_ratios=[nrows_radar * 0.62, 1.4, 1.0],
+        hspace=0.34,
         left=0.06, right=0.98, top=0.97, bottom=0.04,
     )
 
     # ── Panel A: Radar grid ──────────────────────────────────────────────────
     gs_radars = gridspec.GridSpecFromSubplotSpec(
         nrows_radar, ncols_radar, subplot_spec=gs_outer[0],
-        hspace=0.80, wspace=0.60,
+        hspace=0.42, wspace=0.34,
     )
 
     N_dim = len(dims)
@@ -3461,8 +3359,6 @@ def figS9_combined(
                 loc="lower center", bbox_to_anchor=(0.5, -0.32), ncol=3,
                 fontsize=7.2, framealpha=0.92, edgecolor="#cccccc",
             )
-            ax_var.text(0, 0.42, f"Total SS = {ss_total:,.0f}\nN = {variance_results['total']['N']:,}",
-                        ha="left", va="bottom", fontsize=7.5, color="#444444")
             for spine in ax_var.spines.values():
                 spine.set_visible(False)
             ax_var.tick_params(axis="x", labelsize=7.5)
@@ -3530,8 +3426,6 @@ def figS9_variance_decomposition(variance_results: dict) -> None:
         loc="lower center", bbox_to_anchor=(0.5, -0.28), ncol=3,
         fontsize=7.6, framealpha=0.92, edgecolor="#cccccc",
     )
-    ax_share.text(0, 0.40, f"Total SS = {ss_total:,.0f}\nN = {variance_results['total']['N']:,}",
-                  ha="left", va="bottom", fontsize=8.0, color="#444444")
     for spine in ax_share.spines.values():
         spine.set_visible(False)
     ax_share.tick_params(axis="x", labelsize=8)
@@ -3860,8 +3754,7 @@ def run_all_figures(
     print("\n[Supplementary Figures]")
     figSPRISMA_review_flow()
     figS1_full_ecbss_clustermap(ecbss_df, cluster_labels)
-    figS2_umap_dimensional_scoring(emotion_df, umap_coords, cluster_labels)
-    figS3_pca_biplot(emotion_df, pca_results or {})
+    figS2_emotion_space_projections(emotion_df, umap_coords, cluster_labels, pca_results or {})
     figS4_cluster_validation(emotion_df)
     figS5_bias_similarity(ecbss_df)
 

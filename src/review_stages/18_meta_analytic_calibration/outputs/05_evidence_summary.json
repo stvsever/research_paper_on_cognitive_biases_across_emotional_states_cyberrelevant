@@ -1,0 +1,14 @@
+{
+  "n_packets": 5200,
+  "n_with_fulltext": 3711,
+  "n_with_any_parsed_statistic": 2565,
+  "n_with_effect_size_statistic": 2290,
+  "n_with_sample_size": 3710,
+  "median_parsed_statements": 0.0,
+  "codability_quantiles": {
+    "p10": 0.9052,
+    "p50": 5.6968000000000005,
+    "p90": 11.162400000000009
+  },
+  "n_codability_ge8": 1792
+}

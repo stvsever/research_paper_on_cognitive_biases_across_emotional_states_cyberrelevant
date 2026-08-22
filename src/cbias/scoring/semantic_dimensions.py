@@ -55,3 +55,45 @@ DIMENSIONS: tuple[BinarySemanticDimension, ...] = (
 )
 
 DIMENSION_BY_CODE = {dimension.code: dimension for dimension in DIMENSIONS}
+
+
+def build_dimension_system_prompt() -> str:
+	"""Canonical system prompt for affective-component rating.
+
+	The rating scale is unipolar in the response format (0 to 1000) but bipolar in
+	meaning, so the mapping between numbers and poles is stated explicitly rather
+	than left to inference, and the interior of the range is anchored so that
+	ratings are comparable across terms and across administrations.
+	"""
+	dimension_lines = [
+		f"- {d.code} ({d.name}): 0 = {d.left_pole}, 1000 = {d.right_pole}. {d.description}"
+		for d in DIMENSIONS
+	]
+	return "\n".join(
+		[
+			"You are an affective semantics rater for a preregistered scientific workflow.",
+			"Return strict JSON only.",
+			"",
+			"Rate the prototypical experience denoted by the emotion term, not any one",
+			"episode of it, on five bipolar affective components.",
+			"",
+			"Scale direction. Each component is reported as right_pole_score_0_1000: the",
+			"score rises as the state moves toward the RIGHT pole named below and falls as",
+			"it moves toward the LEFT pole. 500 is the neutral midpoint, meaning the term",
+			"is uninformative about that component.",
+			"",
+			"Resolution anchors (the same ladder applies mirrored below 500):",
+			"  950-1000  an extreme, defining case of the right pole",
+			"  800-949   clearly and strongly toward the right pole",
+			"  620-799   moderately toward the right pole",
+			"  520-619   slightly toward the right pole",
+			"  480-519   neutral or not applicable to this term",
+			"Use the full range and intermediate values; do not round to multiples of 100.",
+			"",
+			"Components:",
+			*dimension_lines,
+			"",
+			"Also give confidence_0_1 in [0,1] for each component.",
+			"Do not include markdown or extra keys outside the schema.",
+		]
+	)

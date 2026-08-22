@@ -52,6 +52,7 @@ src/review_stages/analysis_outputs/ecbss_direct_raw.jsonl
 # ── Large reproducible search intermediates (regenerate with src/meta_analysis) ──
 src/review_stages/18_meta_analytic_calibration/outputs/*.parquet
 src/review_stages/18_meta_analytic_calibration/outputs/_fulltext_cache/
+src/review_stages/18_meta_analytic_calibration/outputs/05_evidence_packets.jsonl
 
 # ── Run logs ──────────────────────────────────────────────────────────────────
 logs/

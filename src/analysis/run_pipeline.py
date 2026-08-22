@@ -172,7 +172,7 @@ def run_pipeline(force: bool = False, skip_figures: bool = False) -> None:
         import subprocess
 
         subprocess.run([sys.executable, str(ROOT / "src/analysis/generate_figures_v2.py")], check=True)
-        if (META_OUT / "08_calibration_results.json").exists():
+        if (META_OUT / "10_calibration_results.json").exists():
             from analysis.visualizations_meta import run_meta_figures
 
             run_meta_figures(include_reliability=(REL_OUT / "test_retest_metrics.json").exists())
@@ -184,8 +184,8 @@ def run_pipeline(force: bool = False, skip_figures: bool = False) -> None:
     import subprocess
 
     subprocess.run([sys.executable, str(ROOT / "src/analysis/generate_tables.py")], check=True)
-    if (META_OUT / "08_calibration_results.json").exists():
-        subprocess.run([sys.executable, str(ROOT / "src/meta_analysis/09_generate_tables.py")], check=True)
+    if (META_OUT / "10_calibration_results.json").exists():
+        subprocess.run([sys.executable, str(ROOT / "src/meta_analysis/11_generate_tables.py")], check=True)
 
     # ── 10. Results summary ─────────────────────────────────────────────────
     _banner(10, N, "Assembling results summary...")
@@ -226,8 +226,8 @@ def run_pipeline(force: bool = False, skip_figures: bool = False) -> None:
         "rq4_comparison": regression_results.get("rq4_comparison", {}),
         "elapsed_seconds": round(time.time() - t0, 1),
     }
-    for extra, key in [("07_meta_results.json", "meta_analysis"),
-                       ("08_calibration_results.json", "calibration")]:
+    for extra, key in [("08_meta_results.json", "meta_analysis"),
+                       ("10_calibration_results.json", "calibration")]:
         if (META_OUT / extra).exists():
             results[key] = json.loads((META_OUT / extra).read_text())
     rel = REL_OUT / "test_retest_metrics.json"

@@ -174,9 +174,12 @@ Stage 18 calibration and Stage 19 reliability analyses were added.
 ## Deviation 8: Meta-Analytic Benchmark (Stage 18, Not Preregistered)
 
 **Preregistered:** no external validation of the elicited matrix.
-**Implemented:** a nine-stage systematic search, hand extraction and random-effects meta-analysis
-producing 74 effect estimates from 63 primary studies, used both as a criterion for the elicited
-matrix and as the anchor calibrating the ECBSS rubric onto Hedges' *g*.
+**Implemented:** an eleven-stage systematic search, multi-source open-access full-text retrieval,
+hand extraction and random-effects meta-analysis producing 318 effect estimates from 303 primary
+studies, used both as a criterion for the elicited matrix and as the anchor calibrating the ECBSS
+rubric onto Hedges' *g*. The criterion is evaluated against two elicitation tracks: the frozen
+matrix (forced-operationalisation) and a per-contrast re-elicitation that preserves the resolution
+of each extracted study (resolution-preserved).
 
 **Justification:** the principal objection to the preregistered design is that elicited scores have
 no external referent. The benchmark supplies one. It is reported as an unregistered addition and its
@@ -184,7 +187,30 @@ own limitations (thin per-family coverage, high heterogeneity, funnel asymmetry)
 manuscript.
 
 **Directional risk:** NONE for the confirmatory hypotheses; the benchmark can only weaken, not
-strengthen, claims about the elicited matrix, and in fact does so at cell level.
+strengthen, claims about the elicited matrix, and in fact does so at the resolution the matrix is
+published at. Extraction was performed by a single coder, so the coding decisions are auditable
+(every record read in full is either in `data/extractions_curated.tsv` or in
+`data/extraction_rejected.txt` with a stated reason) but not independently replicated.
+
+---
+
+## Deviation 10: Anchored Rating Prompts (Not Preregistered)
+
+**Preregistered:** the rubric bounds only, without interior anchors.
+**Implemented:** each elicitation prompt now states the direction of its scale explicitly and
+supplies a resolution ladder for the interior of the range (for example, which band of ECBSS values
+corresponds to a typical significant laboratory effect), while explicitly instructing the model to
+use intermediate values rather than snapping to band midpoints.
+
+**Justification:** without interior anchors the mapping between rubric points and effect magnitudes
+was left entirely to the model, which is the same free parameter the calibration analysis then has
+to estimate. Anchoring standardises it across administrations and across the two elicitation tracks,
+which is a precondition for comparing them on the same units.
+
+**Directional risk:** LOW but not zero. Anchoring could in principle compress ratings toward the
+stated bands. The band structure is coarse relative to the observed spread, the instruction against
+rounding is explicit, and the full elicitation was re-run from scratch under the revised prompts, so
+every number reported in the manuscript comes from the anchored version rather than being a mixture.
 
 ---
 
@@ -198,7 +224,7 @@ agreement quantified at instrument, sub-domain and conclusion level.
 **Justification:** the ensemble was not executed (Deviation 2). A same-model re-administration
 measures a different quantity, namely generation stochasticity rather than cross-model consensus,
 and is reported as such. It bounds the resolution at which individual cells may be read
-(smallest detectable change = 417 rubric points) but does not substitute for cross-model validation,
+(smallest detectable change = 394 rubric points) but does not substitute for cross-model validation,
 which remains a stated future direction.
 
 **Directional risk:** NONE. This is an added constraint on interpretation.

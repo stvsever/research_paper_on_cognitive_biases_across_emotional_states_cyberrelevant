@@ -1,0 +1,13 @@
+{
+  "n_attempted": 5200,
+  "n_retrieved": 3711,
+  "retrieval_rate": 0.7136538461538462,
+  "by_route": {
+    "europepmc_xml": 2659,
+    "pmc_efetch": 485,
+    "unpaywall_pdf": 355,
+    "unpaywall_html": 212
+  },
+  "median_chars": 47890.0,
+  "elapsed_seconds": 2183.2
+}

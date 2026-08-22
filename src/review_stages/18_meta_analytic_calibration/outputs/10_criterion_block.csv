@@ -1,0 +1,102 @@
+level,emotion_block,family_key,family_label,ecbss,ecbss_sd,n_lexicon_members,g_obs,se_obs,var_obs,k,I2,n_studies
+block,anger,affective_evaluation_and_mood_congruent_judgment_biases,Affect & Mood,683.6363636363636,157.94130094897454,11,0.3497539324447987,0.574273704468758,0.3297902876442704,1,0.0,1
+block,anger,attention_salience_and_signal_detection_biases,Attention & Salience,369.09090909090907,334.5281616083927,11,0.30951149960228286,0.4981233308447311,0.24812685273184942,3,91.80198952872874,3
+block,anger,evidence_search_hypothesis_testing_and_belief_updating_biases,Evidence & Belief,443.6363636363636,158.88818252297602,11,0.13509939459578335,0.8054137573554532,0.6486913205374287,2,95.82419243565748,2
+block,anger,risk_probability_uncertainty_and_outcome_valuation_biases,Risk & Probability,444.54545454545456,139.0944741076105,11,-0.03024937105858951,0.4183298494194298,0.1749998629152828,3,84.20862450580499,3
+block,anger,social_influence_authority_affiliation_and_identity_biases,Social & Authority,170.9090909090909,292.5903123978832,11,0.2593601312551272,0.5597611412595732,0.3133325352642199,1,0.0,1
+block,anger,temporal_choice_default_action_and_commitment_biases,Temporal & Commitment,247.0909090909091,305.8318016640698,11,-0.8160283348091133,0.6024825899230729,0.36298527116041357,1,0.0,1
+block,anger,trust_source_credibility_and_truth_judgment_biases,Trust & Credibility,120.9090909090909,386.5347214793141,11,0.545691906005222,0.5847703904690082,0.34195640956927637,1,0.0,1
+block,boredom_fatigue,risk_probability_uncertainty_and_outcome_valuation_biases,Risk & Probability,-3.3333333333333335,249.93332444207329,6,0.11241035554387013,0.3236590793055649,0.10475519961692596,3,58.62973753668965,3
+block,boredom_fatigue,temporal_choice_default_action_and_commitment_biases,Temporal & Commitment,191.66666666666666,205.95306908775763,6,0.48536449379141305,0.3999308186885392,0.1599446597368852,2,0.0,2
+block,calm_relaxation,affective_evaluation_and_mood_congruent_judgment_biases,Affect & Mood,-35.714285714285715,247.84787961282103,7,1.7737142857142856,0.7356307974671609,0.5411526701821711,1,0.0,1
+block,calm_relaxation,attention_salience_and_signal_detection_biases,Attention & Salience,-197.14285714285714,50.568200058365306,7,-0.1182958532716151,0.5840320101670403,0.3410933888997539,1,0.0,1
+block,calm_relaxation,risk_probability_uncertainty_and_outcome_valuation_biases,Risk & Probability,-222.85714285714286,74.0977475398287,7,-0.195871212621981,0.6764284430207678,0.45755543852750014,2,78.53080356917962,2
+block,compassion,attention_salience_and_signal_detection_biases,Attention & Salience,-174.0,44.49719092257398,5,1.1495737762207403,0.6015292287357819,0.36183741302346456,1,0.0,1
+block,compassion,social_influence_authority_affiliation_and_identity_biases,Social & Authority,370.0,83.66600265340756,5,0.6247149721516081,0.39607305080731964,0.1568738615758176,2,0.0,2
+block,confusion,risk_probability_uncertainty_and_outcome_valuation_biases,Risk & Probability,135.55555555555554,213.5480690097145,9,0.5823376623376623,0.6066547621646854,0.368030000457091,1,0.0,1
+block,disgust,affective_evaluation_and_mood_congruent_judgment_biases,Affect & Mood,533.3333333333334,144.33756729740645,3,1.066829405231459,0.9222637929999812,0.8505705038787121,2,95.22259790657634,2
+block,disgust,attention_salience_and_signal_detection_biases,Attention & Salience,450.0,0.0,3,0.7203975517647043,0.5082123007626989,0.25827974264651593,2,87.44619766735266,2
+block,disgust,social_influence_authority_affiliation_and_identity_biases,Social & Authority,313.3333333333333,118.46237095944574,3,0.7225261860014572,0.4908880133302988,0.24097104163136762,3,92.61310243089078,3
+block,distrust,trust_source_credibility_and_truth_judgment_biases,Trust & Credibility,-207.14285714285714,395.2094080237415,7,0.922626531772688,0.6201934099044963,0.3846398656889667,1,0.0,1
+block,fear_anxiety,affective_evaluation_and_mood_congruent_judgment_biases,Affect & Mood,590.0,228.6482013924448,16,0.8160311831169962,0.4084121586923035,0.16680049136770733,2,0.0,2
+block,fear_anxiety,attention_salience_and_signal_detection_biases,Attention & Salience,559.375,189.92871469755875,16,0.6926006551831911,0.1196935756334695,0.014326552047925083,35,77.98650862657695,35
+block,fear_anxiety,evidence_search_hypothesis_testing_and_belief_updating_biases,Evidence & Belief,252.5,302.6218762746672,16,0.4965991036930398,0.2517571015782533,0.06338163819508297,7,83.94015334133489,7
+block,fear_anxiety,interface_choice_architecture_automation_and_warning_response_biases,Interface & Automation,384.375,258.66242479339746,16,0.15151585561970135,0.30336194048647686,0.09202846693572071,4,92.11259632222526,4
+block,fear_anxiety,memory_familiarity_and_source_monitoring_biases,Memory & Source,381.875,200.67282659426846,16,0.6433111341786575,0.2819209296317063,0.0794794105644055,5,51.80012246338621,5
+block,fear_anxiety,privacy_disclosure_and_self_presentation_biases,Privacy & Disclosure,12.5,320.1562118716424,16,-0.828403517379553,0.9115797551299605,0.8309776499627988,3,99.45917842726378,3
+block,fear_anxiety,risk_probability_uncertainty_and_outcome_valuation_biases,Risk & Probability,528.125,167.3008766663622,16,0.4616528728946826,0.20660930323579776,0.04268740418358183,17,96.62338511113195,17
+block,fear_anxiety,self_assessment_attribution_and_metacognitive_biases,Self-Assessment,-68.75,259.25212953159456,16,0.7429068457379399,0.4020291722509817,0.16162745534080955,5,95.76658439791277,5
+block,fear_anxiety,social_influence_authority_affiliation_and_identity_biases,Social & Authority,282.8125,251.13056862914956,16,0.3780589264064763,0.23550745238506524,0.055463760128903764,9,96.05068009835844,9
+block,fear_anxiety,temporal_choice_default_action_and_commitment_biases,Temporal & Commitment,324.375,259.17738455865833,16,0.3514798200924846,0.2840512976039043,0.0806851396704618,4,4.7441701819524225,4
+block,fear_anxiety,trust_source_credibility_and_truth_judgment_biases,Trust & Credibility,-6.25,260.68819177963036,16,0.43325667374410204,0.7952689273957461,0.6324526668811804,4,97.3431398298817,4
+block,frustration,temporal_choice_default_action_and_commitment_biases,Temporal & Commitment,356.0,179.38784797192923,5,0.2410620538274225,0.5616303882381081,0.315428692992488,1,0.0,1
+block,guilt,affective_evaluation_and_mood_congruent_judgment_biases,Affect & Mood,175.0,298.607881119482,4,1.3508714691107435,0.5733922612726479,0.3287786852873605,1,0.0,1
+block,guilt,interface_choice_architecture_automation_and_warning_response_biases,Interface & Automation,-175.0,55.67764362830022,4,0.9515027158864601,0.39165234302675217,0.15339155779834476,2,0.0,2
+block,guilt,risk_probability_uncertainty_and_outcome_valuation_biases,Risk & Probability,-25.0,262.99556396765837,4,0.2591881264863135,0.7718208844366179,0.5957074776525231,2,95.71427245919725,2
+block,guilt,temporal_choice_default_action_and_commitment_biases,Temporal & Commitment,17.5,263.7391387969054,4,-0.3731519693751174,0.6343163442988574,0.4023572246446666,1,0.0,1
+block,happiness,affective_evaluation_and_mood_congruent_judgment_biases,Affect & Mood,707.2727272727273,174.8765798551029,11,0.3079328331922166,0.5621493340006202,0.3160118737173408,1,0.0,1
+block,happiness,evidence_search_hypothesis_testing_and_belief_updating_biases,Evidence & Belief,234.54545454545453,164.94627224424542,11,0.4454457214734283,0.3958989678647679,0.15673599275638855,2,0.0,2
+block,happiness,memory_familiarity_and_source_monitoring_biases,Memory & Source,263.6363636363636,109.38672015128046,11,0.265256301053561,0.40600548253679103,0.1648404518499325,2,0.0,2
+block,happiness,risk_probability_uncertainty_and_outcome_valuation_biases,Risk & Probability,243.63636363636363,254.25470407733766,11,0.21355723551616052,0.3356057962778825,0.11263125049531157,3,34.42382449932896,3
+block,happiness,self_assessment_attribution_and_metacognitive_biases,Self-Assessment,310.0,225.8760722166029,11,0.36727272727272714,0.5820677354885448,0.3388028486967626,1,0.0,1
+block,happiness,social_influence_authority_affiliation_and_identity_biases,Social & Authority,317.27272727272725,138.57062524870912,11,0.5690658556016371,0.6696096234946582,0.448377047876658,2,96.81836956354829,2
+block,happiness,temporal_choice_default_action_and_commitment_biases,Temporal & Commitment,219.0909090909091,148.7584986113093,11,0.1192444831899933,0.5574946590877922,0.3108002949114136,1,0.0,1
+block,happiness,trust_source_credibility_and_truth_judgment_biases,Trust & Credibility,356.3636363636364,131.32194997583056,11,0.6876024343411936,0.6033117371505587,0.36398505218362487,1,0.0,1
+block,hope_optimism,evidence_search_hypothesis_testing_and_belief_updating_biases,Evidence & Belief,90.0,282.4889378365107,4,1.0918842373566255,0.46827284767204835,0.2192794598668894,3,94.37329672648144,3
+block,hope_optimism,self_assessment_attribution_and_metacognitive_biases,Self-Assessment,275.0,75.93857166596345,4,0.26540214292332875,0.40210750948088664,0.16169044918092135,2,0.0,2
+block,hope_optimism,social_influence_authority_affiliation_and_identity_biases,Social & Authority,232.5,88.8350531415762,4,0.3107909091909632,0.5615470692479082,0.31533511098091505,1,0.0,1
+block,hope_optimism,temporal_choice_default_action_and_commitment_biases,Temporal & Commitment,15.0,238.67690853257395,4,-0.8964916488940154,0.5641202436036087,0.31823164924339475,1,0.0,1
+block,loneliness,memory_familiarity_and_source_monitoring_biases,Memory & Source,182.5,186.3751976141522,8,0.543410303665499,0.5608403202094756,0.31454186477266716,1,0.0,1
+block,loneliness,privacy_disclosure_and_self_presentation_biases,Privacy & Disclosure,306.25,271.81598292121924,8,0.29398135566052686,0.39238096506833214,0.15396282174795567,2,0.0,2
+block,loneliness,social_influence_authority_affiliation_and_identity_biases,Social & Authority,265.0,377.51064318014363,8,-0.4989498777225512,0.5678858140684625,0.3224942978202004,1,0.0,1
+block,loneliness,temporal_choice_default_action_and_commitment_biases,Temporal & Commitment,287.5,74.40238091428449,8,1.1536849706234211,0.5536170658938784,0.3064918556489469,1,0.0,1
+block,love_affection,attention_salience_and_signal_detection_biases,Attention & Salience,80.0,282.35615806991,17,0.6245519027214427,0.5578469158732303,0.3111931815492749,1,0.0,1
+block,love_affection,trust_source_credibility_and_truth_judgment_biases,Trust & Credibility,401.47058823529414,174.21040355237787,17,0.3443715445114886,0.5572631597292848,0.31054222919146635,1,0.0,1
+block,nostalgia,affective_evaluation_and_mood_congruent_judgment_biases,Affect & Mood,408.3333333333333,189.1472089846072,6,0.4108006679545904,0.557443680534744,0.3107434569681218,1,0.0,1
+block,nostalgia,social_influence_authority_affiliation_and_identity_biases,Social & Authority,251.66666666666666,166.06223732886014,6,0.8187096620436526,0.5675855102011406,0.3221533113902891,1,0.0,1
+block,nostalgia,trust_source_credibility_and_truth_judgment_biases,Trust & Credibility,238.33333333333334,95.79491983746668,6,1.1124350383644008,0.5633023210130933,0.31730950485873805,1,0.0,1
+block,pride,affective_evaluation_and_mood_congruent_judgment_biases,Affect & Mood,337.5,209.66242709015208,4,0.4723120462394355,0.5517401903167681,0.3044172376107835,1,0.0,1
+block,relief,risk_probability_uncertainty_and_outcome_valuation_biases,Risk & Probability,-30.0,303.31501776206204,5,0.4276635514018692,0.5807438397478697,0.33726340740509936,1,0.0,1
+block,relief,social_influence_authority_affiliation_and_identity_biases,Social & Authority,250.0,70.71067811865476,5,0.9591786310795257,0.5964367393992053,0.35573678410515547,1,0.0,1
+block,sadness,affective_evaluation_and_mood_congruent_judgment_biases,Affect & Mood,603.8461538461538,133.01243435223526,13,0.5286826517929027,0.2621852057398062,0.06874108210882451,6,59.93870022950679,6
+block,sadness,attention_salience_and_signal_detection_biases,Attention & Salience,92.3076923076923,248.5006319963072,13,0.8144110345736686,0.28441984503039297,0.08089464824711276,7,80.10902409827574,7
+block,sadness,interface_choice_architecture_automation_and_warning_response_biases,Interface & Automation,52.30769230769231,196.72967265403588,13,0.2578057839592085,0.5539828911453006,0.30689704368170606,1,0.0,1
+block,sadness,memory_familiarity_and_source_monitoring_biases,Memory & Source,180.0,143.64307617610163,13,0.4620112071652829,0.3303246030257529,0.10911434336412122,3,0.0,3
+block,sadness,self_assessment_attribution_and_metacognitive_biases,Self-Assessment,-126.92307692307692,201.01345789874432,13,1.097443841982959,0.5606792041907354,0.3143611700119563,1,0.0,1
+block,sadness,social_influence_authority_affiliation_and_identity_biases,Social & Authority,54.61538461538461,222.69618259770363,13,0.4809940681465236,0.40848700726959036,0.16686163510806637,2,0.0,2
+block,shame_embarrass,privacy_disclosure_and_self_presentation_biases,Privacy & Disclosure,158.75,257.5398720864125,8,-0.06549511343292,0.6234977785944341,0.38874947991219405,3,99.1544247157709,3
+block,stress_tension,affective_evaluation_and_mood_congruent_judgment_biases,Affect & Mood,530.0,203.36455654106211,15,1.3291212192150406,0.476126644026211,0.22669658115166225,2,0.0,2
+block,stress_tension,attention_salience_and_signal_detection_biases,Attention & Salience,418.6666666666667,159.94939675975502,15,0.3626127199942777,0.25452814667330187,0.06478457744894588,8,80.42678294601187,8
+block,stress_tension,evidence_search_hypothesis_testing_and_belief_updating_biases,Evidence & Belief,347.3333333333333,127.52964174578995,15,0.14650258916388686,0.7170120565325653,0.5141062892130586,3,95.9323327708117,3
+block,stress_tension,memory_familiarity_and_source_monitoring_biases,Memory & Source,324.6666666666667,243.71724444137155,15,0.3206570633156134,0.554806934547012,0.30781073462145253,3,92.25535087611087,3
+block,stress_tension,privacy_disclosure_and_self_presentation_biases,Privacy & Disclosure,236.0,272.23414292007635,15,-0.6029902565435876,0.431181438739504,0.18591743311346864,3,93.87363030717498,3
+block,stress_tension,risk_probability_uncertainty_and_outcome_valuation_biases,Risk & Probability,340.0,128.4523257866513,15,0.1929960877761235,0.40164098432710565,0.16131548029124632,3,62.51572205761714,3
+block,stress_tension,self_assessment_attribution_and_metacognitive_biases,Self-Assessment,191.0,284.8069521623375,15,0.6700732779698031,0.39036523242464827,0.15238501468594967,4,87.03794841759367,4
+block,stress_tension,temporal_choice_default_action_and_commitment_biases,Temporal & Commitment,372.8,144.57978519044178,15,0.30216768568142155,0.21579248067713233,0.04656639471679053,7,23.64266899546733,7
+block,surprise,memory_familiarity_and_source_monitoring_biases,Memory & Source,196.66666666666666,86.178110136314,6,0.1752868900934421,0.5573779286782272,0.310670155377631,1,0.0,1
+block,trust_affiliative,affective_evaluation_and_mood_congruent_judgment_biases,Affect & Mood,250.0,177.95130420052186,4,1.4231260813679376,0.6126756177386612,0.37537141257145007,1,0.0,1
+block,unspecified_arousal,affective_evaluation_and_mood_congruent_judgment_biases,Affect & Mood,456.25,178.1602408748131,8,0.3474542505657668,0.6018237916717389,0.36219187622214866,1,0.0,1
+block,unspecified_arousal,attention_salience_and_signal_detection_biases,Attention & Salience,287.5,232.60942125619687,8,-0.19880225027963977,0.7785163886893115,0.6060877674578471,2,91.62338956661544,2
+block,unspecified_arousal,interface_choice_architecture_automation_and_warning_response_biases,Interface & Automation,275.0,90.07933011676826,8,0.04297379083373394,0.4214565431624122,0.17762561777441024,2,72.82742287421988,2
+block,unspecified_arousal,memory_familiarity_and_source_monitoring_biases,Memory & Source,237.5,130.79427685163773,8,0.48686919922630545,0.35651116218282136,0.12710020876094597,5,91.34858464252383,5
+block,unspecified_arousal,self_assessment_attribution_and_metacognitive_biases,Self-Assessment,307.5,109.11985546701781,8,-0.15682451665098807,1.1227085666402694,1.260474525607448,2,97.0453768924044,2
+block,unspecified_arousal,trust_source_credibility_and_truth_judgment_biases,Trust & Credibility,170.5,217.36539348689865,8,0.3134174455762774,0.5537776808985694,0.3066697198613978,1,0.0,1
+block,unspecified_negative,affective_evaluation_and_mood_congruent_judgment_biases,Affect & Mood,530.0,181.35294011647258,10,0.2854277503214601,0.3977523966324126,0.15820696902682804,2,0.0,2
+block,unspecified_negative,attention_salience_and_signal_detection_biases,Attention & Salience,323.0,89.20014947670585,10,0.5186537803415687,0.19725676242920098,0.038910230324050235,10,75.51868437936363,10
+block,unspecified_negative,evidence_search_hypothesis_testing_and_belief_updating_biases,Evidence & Belief,290.0,69.9205898780101,10,0.9160192317629037,0.5455412793320432,0.29761528745524235,3,98.53864646665176,3
+block,unspecified_negative,memory_familiarity_and_source_monitoring_biases,Memory & Source,256.0,105.95596569644707,10,-0.10616127304214003,0.3636036121806647,0.13220758679082723,7,95.93572460739014,7
+block,unspecified_negative,privacy_disclosure_and_self_presentation_biases,Privacy & Disclosure,196.0,200.17769883558736,10,0.4173411547148526,0.3204106340461406,0.10266297440984985,3,98.08036528094172,3
+block,unspecified_negative,risk_probability_uncertainty_and_outcome_valuation_biases,Risk & Probability,310.0,102.08928554075703,10,0.1993114354599448,0.2242942992763317,0.05030793268786065,10,98.41227503856874,10
+block,unspecified_negative,self_assessment_attribution_and_metacognitive_biases,Self-Assessment,-26.0,280.87957087216813,10,-0.0673459197979803,0.284338085905571,0.08084814709644388,8,97.62267138495014,8
+block,unspecified_negative,social_influence_authority_affiliation_and_identity_biases,Social & Authority,189.0,175.59106532572272,10,0.12862540939972766,0.40469879404021053,0.16378111389760072,2,47.09351038469998,2
+block,unspecified_negative,temporal_choice_default_action_and_commitment_biases,Temporal & Commitment,310.0,69.9205898780101,10,0.7632136928969108,0.5728845707350718,0.32819673138630745,1,0.0,1
+block,unspecified_negative,trust_source_credibility_and_truth_judgment_biases,Trust & Credibility,122.0,154.76146520084097,10,0.17270570112764602,0.3507554902027293,0.1230294139073569,3,80.49717755087966,3
+block,unspecified_positive,affective_evaluation_and_mood_congruent_judgment_biases,Affect & Mood,498.0,225.67429824614254,10,0.19988827054212235,0.25624998187690107,0.06566405321191211,5,48.59601058311182,5
+block,unspecified_positive,attention_salience_and_signal_detection_biases,Attention & Salience,-16.0,194.20493185178267,10,0.5242718446601942,0.6631911527480048,0.4398225050832274,1,0.0,1
+block,unspecified_positive,evidence_search_hypothesis_testing_and_belief_updating_biases,Evidence & Belief,43.0,239.95601448784086,10,0.40490112152928076,0.3967774931935331,0.1574323791049442,2,0.0,2
+block,unspecified_positive,memory_familiarity_and_source_monitoring_biases,Memory & Source,205.0,58.92556509887896,10,0.5726716613963027,0.3533210924353362,0.1248357943596994,5,86.70876246166658,5
+block,unspecified_positive,risk_probability_uncertainty_and_outcome_valuation_biases,Risk & Probability,139.0,231.7781506335554,10,0.6898565766821495,0.574055693652321,0.3295399394146475,1,0.0,1
+block,unspecified_positive,self_assessment_attribution_and_metacognitive_biases,Self-Assessment,122.0,225.03333086456325,10,0.4604357659133343,0.41986634733454514,0.1762877496240529,4,95.14737875554854,4
+block,unspecified_positive,social_influence_authority_affiliation_and_identity_biases,Social & Authority,188.0,150.98197096195148,10,0.27872590514027784,0.4014938255036871,0.16119729191758517,2,28.00859292632069,2
+block,unspecified_positive,temporal_choice_default_action_and_commitment_biases,Temporal & Commitment,179.0,169.40746408847778,10,0.18336751950874333,0.38794685659535266,0.15050276354221512,5,91.58198841068011,5
+block,unspecified_positive,trust_source_credibility_and_truth_judgment_biases,Trust & Credibility,270.2,114.23348409677826,10,0.7356389077839036,0.4013423724220336,0.1610756999013463,2,0.0,2

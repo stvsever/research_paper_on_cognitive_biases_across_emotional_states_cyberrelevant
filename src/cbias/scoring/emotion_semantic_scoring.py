@@ -17,7 +17,11 @@ from dotenv import load_dotenv
 
 from cbias.emotion.calibrate_dimensions import read_emotion_lexicon
 from cbias.scoring.openrouter_client import OpenRouterClient
-from cbias.scoring.semantic_dimensions import DIMENSIONS, BinarySemanticDimension
+from cbias.scoring.semantic_dimensions import (
+	DIMENSIONS,
+	BinarySemanticDimension,
+	build_dimension_system_prompt,
+)
 
 
 DEFAULT_OUTPUT_DIR = Path("src/review_stages/12_emotion_dimension_calibration/outputs")
@@ -211,23 +215,7 @@ def _request_with_retry(
 
 
 def _build_system_prompt() -> str:
-	dimension_lines = []
-	for dim in DIMENSIONS:
-		dimension_lines.append(
-			f"- {dim.code}: {dim.name} ({dim.left_pole} <-> {dim.right_pole}). {dim.description}"
-		)
-
-	return "\n".join(
-		[
-			"You are an affective semantics rater for preregistered scientific workflow.",
-			"Return strict JSON only.",
-			"Use high-resolution binary semantics for each dimension.",
-			"For each dimension, provide right_pole_score_0_1000 as integer in [0,1000], and confidence_0_1 in [0,1].",
-			"Dimension definitions:",
-			*dimension_lines,
-			"Do not include markdown or extra keys outside schema.",
-		]
-	)
+	return build_dimension_system_prompt()
 
 
 def _build_user_prompt(emotion: str) -> str:

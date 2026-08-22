@@ -9,6 +9,7 @@ Usage:  python3 src/meta_analysis/02_deduplicate_records.py
 
 from __future__ import annotations
 
+import hashlib
 import importlib.util
 import json
 from pathlib import Path
@@ -60,7 +61,11 @@ def main() -> None:
     )
     dedup = best.merge(prov, on="dedup_key", how="left")
     dedup = dedup.drop(columns=["query", "q_family", "q_emotion_group"], errors="ignore")
-    dedup["record_id"] = [f"R{i:05d}" for i in range(1, len(dedup) + 1)]
+    # Content-addressed ids: a work keeps the same record_id when the search is
+    # widened and new records enter, so the full-text cache and the curated
+    # extraction table stay valid across harvest generations.
+    dedup["record_id"] = ["R" + hashlib.sha1(k.encode()).hexdigest()[:9].upper()
+                          for k in dedup["dedup_key"]]
 
     dedup.to_parquet(lib.OUT / "02_records_dedup.parquet", index=False)
     summary = {

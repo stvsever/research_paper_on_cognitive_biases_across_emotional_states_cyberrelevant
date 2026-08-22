@@ -34,7 +34,7 @@ from dotenv import load_dotenv
 load_dotenv(ROOT / ".env")
 
 from cbias.scoring.openrouter_client import LEDGER, OpenRouterClient, resolve_model
-from cbias.scoring.semantic_dimensions import DIMENSIONS
+from cbias.scoring.semantic_dimensions import DIMENSIONS, build_dimension_system_prompt
 from analysis.data_loader import BIAS_FAMILY_DESCRIPTIONS, load_emotion_lexicon
 from analysis.bias_profiler import (
     SYSTEM_PROMPT as BIAS_SYSTEM_PROMPT,
@@ -53,21 +53,7 @@ MAX_WORKERS = int(os.getenv("OPENROUTER_MAX_WORKERS", "48"))
 # ── Emotion V-A-C-U-S prompts (mirrors cbias.scoring.emotion_semantic_scoring) ──
 
 def emotion_system_prompt() -> str:
-    lines = [
-        f"- {d.code}: {d.name} ({d.left_pole} <-> {d.right_pole}). {d.description}"
-        for d in DIMENSIONS
-    ]
-    return "\n".join(
-        [
-            "You are an affective semantics rater for preregistered scientific workflow.",
-            "Return strict JSON only.",
-            "Use high-resolution binary semantics for each dimension.",
-            "For each dimension, provide right_pole_score_0_1000 as integer in [0,1000], and confidence_0_1 in [0,1].",
-            "Dimension definitions:",
-            *lines,
-            "Do not include markdown or extra keys outside schema.",
-        ]
-    )
+    return build_dimension_system_prompt()
 
 
 def emotion_user_prompt(emotion: str) -> str:
@@ -96,8 +82,10 @@ def _run_parallel(
     worker: Callable[[Any], dict],
     label: str,
     max_workers: int = MAX_WORKERS,
+    report_every: int = 0,
 ) -> list[dict]:
     total = len(tasks)
+    step = report_every or max(1, min(200, total // 8))
     out: list[dict] = []
     errors = 0
     start = time.time()
@@ -107,7 +95,7 @@ def _run_parallel(
             r = fut.result()
             out.append(r)
             errors += r.get("status") != "ok"
-            if i % 200 == 0 or i == total:
+            if i % step == 0 or i == total:
                 el = time.time() - start
                 rate = i / max(el, 1e-9)
                 print(
@@ -118,7 +106,14 @@ def _run_parallel(
     return out
 
 
-def _client(timeout: int = 120) -> OpenRouterClient:
+def _client(timeout: int = 75) -> OpenRouterClient:
+    """Client for one elicitation stage.
+
+    The read timeout is deliberately short. A small fraction of requests are
+    accepted by the gateway and then never answered; at this call volume a long
+    timeout turns a handful of those into tens of minutes of wall clock, whereas
+    a short one lets the retry ladder recover them in seconds.
+    """
     return OpenRouterClient(
         api_key=os.environ.get("OPENROUTER_API_KEY", ""),
         model=resolve_model(),

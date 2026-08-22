@@ -1,53 +1,53 @@
 {
-  "pearson_r": 0.29823976419423154,
-  "pearson_p": 3.7716269102082085e-55,
-  "spearman_r": 0.3004782316581846,
-  "spearman_p": 5.414175323591972e-56,
+  "pearson_r": 0.26200188608433306,
+  "pearson_p": 1.6015472441381998e-42,
+  "spearman_r": 0.2479530460664807,
+  "spearman_p": 3.9761144929179456e-38,
   "n_pairs": 2629,
   "per_family": {
-    "interface_choice_architecture_automation_and_warning_response_biases": {
-      "pearson_r": 0.3409144454280399,
-      "p": 6.45986553252439e-08
-    },
-    "trust_source_credibility_and_truth_judgment_biases": {
-      "pearson_r": 0.3634019590298583,
-      "p": 7.136261900128477e-09
-    },
-    "self_assessment_attribution_and_metacognitive_biases": {
-      "pearson_r": -0.021139177991553473,
-      "p": 0.7450851474109275
-    },
-    "social_influence_authority_affiliation_and_identity_biases": {
-      "pearson_r": 0.2502128028363816,
-      "p": 9.218268411709263e-05
-    },
-    "risk_probability_uncertainty_and_outcome_valuation_biases": {
-      "pearson_r": 0.5501058667899992,
-      "p": 2.636117094140391e-20
-    },
     "memory_familiarity_and_source_monitoring_biases": {
-      "pearson_r": 0.4069207933746133,
-      "p": 6.021214972915434e-11
+      "pearson_r": 0.34567638967239656,
+      "p": 4.1098908084821694e-08
     },
     "attention_salience_and_signal_detection_biases": {
-      "pearson_r": 0.6864502023789175,
-      "p": 1.2138591364565637e-34
+      "pearson_r": 0.6705349535552518,
+      "p": 1.4265326849474412e-32
     },
-    "privacy_disclosure_and_self_presentation_biases": {
-      "pearson_r": 0.2606999671421664,
-      "p": 4.504184154946163e-05
+    "interface_choice_architecture_automation_and_warning_response_biases": {
+      "pearson_r": 0.4427067635749504,
+      "p": 6.829018960217364e-13
     },
-    "temporal_choice_default_action_and_commitment_biases": {
-      "pearson_r": 0.3960308570667459,
-      "p": 2.1252498111105973e-10
+    "social_influence_authority_affiliation_and_identity_biases": {
+      "pearson_r": 0.3668521424949557,
+      "p": 5.011703458858173e-09
     },
-    "evidence_search_hypothesis_testing_and_belief_updating_biases": {
-      "pearson_r": 0.474156458476901,
-      "p": 8.43421994479085e-15
+    "trust_source_credibility_and_truth_judgment_biases": {
+      "pearson_r": 0.256957067608963,
+      "p": 5.8364401392437245e-05
+    },
+    "risk_probability_uncertainty_and_outcome_valuation_biases": {
+      "pearson_r": 0.5496723622412776,
+      "p": 2.860676498395249e-20
     },
     "affective_evaluation_and_mood_congruent_judgment_biases": {
-      "pearson_r": 0.27333874471381653,
-      "p": 1.8236766099847104e-05
+      "pearson_r": 0.2614236172876108,
+      "p": 4.282159736824154e-05
+    },
+    "privacy_disclosure_and_self_presentation_biases": {
+      "pearson_r": 0.42864506872190766,
+      "p": 4.228366189124731e-12
+    },
+    "self_assessment_attribution_and_metacognitive_biases": {
+      "pearson_r": -0.22765042108270006,
+      "p": 0.0003887084095298903
+    },
+    "temporal_choice_default_action_and_commitment_biases": {
+      "pearson_r": 0.38007647513533294,
+      "p": 1.2435337886444057e-09
+    },
+    "evidence_search_hypothesis_testing_and_belief_updating_biases": {
+      "pearson_r": 0.3178785218520188,
+      "p": 5.185627601684591e-07
     }
   }
 }

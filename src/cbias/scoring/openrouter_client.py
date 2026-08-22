@@ -6,6 +6,7 @@ from dataclasses import dataclass, field
 import json
 import os
 import threading
+import time
 from typing import Any
 
 import requests
@@ -61,6 +62,7 @@ class OpenRouterClient:
 	x_title: str = "cbias-emotion-workflow"
 	disable_reasoning: bool = True
 	ledger: UsageLedger | None = None
+	wall_timeout_seconds: float | None = None
 	_session: requests.Session = field(init=False, repr=False)
 
 	def __post_init__(self) -> None:
@@ -72,6 +74,8 @@ class OpenRouterClient:
 		self._session.mount("http://", adapter)
 		if self.ledger is None:
 			self.ledger = LEDGER
+		if self.wall_timeout_seconds is None:
+			self.wall_timeout_seconds = 1.6 * self.timeout_seconds
 		self.model = self.model.strip().strip('"').strip("'")
 
 	def chat_json(self, system_prompt: str, user_prompt: str, temperature: float = 0.0) -> dict[str, Any]:
@@ -97,14 +101,32 @@ class OpenRouterClient:
 			# without entering any downstream analysis.
 			payload["reasoning"] = {"enabled": False}
 
+		# The gateway emits SSE keep-alive comment lines while a request is queued,
+		# even for non-streaming calls. Those bytes reset the socket read timeout, so
+		# a stalled request can hold a worker indefinitely under a plain `timeout=`.
+		# Reading the response as a stream under an explicit wall-clock deadline
+		# bounds every call and lets the caller's retry ladder recover it.
 		response = self._session.post(
 			OPENROUTER_CHAT_URL,
 			headers=headers,
 			json=payload,
 			timeout=self.timeout_seconds,
+			stream=True,
 		)
 		response.raise_for_status()
-		body = response.json()
+		deadline = time.monotonic() + float(self.wall_timeout_seconds)
+		buf = bytearray()
+		try:
+			for chunk in response.iter_content(chunk_size=16384):
+				if chunk:
+					buf.extend(chunk)
+				if time.monotonic() > deadline:
+					raise TimeoutError(
+						f"no complete response within {self.wall_timeout_seconds:.0f}s"
+					)
+		finally:
+			response.close()
+		body = _parse_gateway_body(bytes(buf))
 		if self.ledger is not None:
 			self.ledger.add(body.get("usage"))
 		choices = body.get("choices")
@@ -114,6 +136,25 @@ class OpenRouterClient:
 		if not content:
 			raise RuntimeError("OpenRouter returned empty content")
 		return _extract_json_object(content)
+
+
+def _parse_gateway_body(raw: bytes) -> dict[str, Any]:
+	"""Decode a completion response, discarding SSE keep-alive comment lines."""
+	text = raw.decode("utf-8", errors="replace")
+	try:
+		return json.loads(text)
+	except json.JSONDecodeError:
+		pass
+	kept = [ln for ln in text.splitlines() if not ln.lstrip().startswith(":")]
+	joined = "\n".join(kept).strip()
+	try:
+		return json.loads(joined)
+	except json.JSONDecodeError:
+		start = joined.find("{")
+		end = joined.rfind("}")
+		if start == -1 or end <= start:
+			raise RuntimeError(f"unparseable gateway response: {joined[:200]!r}")
+		return json.loads(joined[start : end + 1])
 
 
 def resolve_model(default: str = "deepseek/deepseek-v4-flash-0731") -> str:

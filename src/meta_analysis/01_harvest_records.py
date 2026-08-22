@@ -55,6 +55,10 @@ EMOTION_GROUPS: dict[str, list[str]] = {
     "confusion_uncertainty": ["uncertainty", "ambiguity", "confusion"],
     "vulnerability_insecurity": ["vulnerability", "insecurity", "perceived vulnerability"],
     "generic_mood_induction": ["mood induction", "emotion induction", "incidental emotion", "affective state"],
+    "regret_disappointment": ["regret", "disappointment", "counterfactual thinking", "anticipated regret"],
+    "craving_desire_anticipation": ["craving", "desire", "anticipation", "appetitive motivation"],
+    "moral_outrage_indignation": ["moral outrage", "moral emotion", "indignation", "righteous anger"],
+    "arousal_activation": ["emotional arousal", "physiological arousal", "affective arousal", "autonomic arousal"],
 }
 
 # Compact, high-precision bias phrase sets used for retrieval (screening later
@@ -94,6 +98,32 @@ BIAS_QUERY_TERMS: dict[str, list[str]] = {
         "affect heuristic", "mood-congruent judgment", "affect infusion",
         "affect-as-information", "hot-cold empathy gap", "misattribution of arousal"],
 }
+
+# Family-agnostic paradigm queries. The family x emotion grid retrieves work that
+# names a bias construct explicitly; these retrieve the classical emotion-to-judgment
+# paradigm literature, which often names the manipulation and the outcome instead.
+PARADIGM_QUERIES: list[tuple[str, str]] = [
+    ("paradigm", '("mood induction") AND (judgment OR judgement OR decision OR estimate OR risk)'),
+    ("paradigm", '("incidental emotion" OR "incidental affect") AND (judgment OR decision OR choice)'),
+    ("paradigm", '("integral affect" OR "anticipatory affect") AND (risk OR choice OR decision)'),
+    ("paradigm", '(anger OR fear OR sadness) AND ("risk perception" OR "risk estimates" OR "risk judgments")'),
+    ("paradigm", '("appraisal tendency" OR "appraisal-tendency framework") AND (judgment OR decision)'),
+    ("paradigm", '("affect-as-information" OR "feelings-as-information") AND (judgment OR evaluation)'),
+    ("paradigm", '("emotion regulation" OR reappraisal OR suppression) AND (decision making OR risk taking)'),
+    ("paradigm", '("acute stress" OR cortisol) AND ("decision making" OR "risk taking" OR "cognitive control")'),
+    ("paradigm", '("state anxiety") AND ("decision making" OR "information processing" OR "attention")'),
+    ("paradigm", '("positive affect" OR "negative affect") AND ("heuristic processing" OR "systematic processing")'),
+    ("paradigm", '("emotional state") AND ("cognitive bias" OR "judgment bias" OR "decision bias")'),
+    ("paradigm", '("affective forecasting" OR "hot-cold empathy gap") AND (decision OR choice OR prediction)'),
+    ("paradigm", '(happy OR sad) AND ("persuasion" OR "message processing" OR "argument quality")'),
+    ("paradigm", '("emotional arousal") AND (memory OR "eyewitness" OR "false memory" OR recognition)'),
+    ("paradigm", '("time pressure" OR "cognitive load") AND (heuristic OR bias OR "decision quality")'),
+    ("paradigm", '("mood congruent" OR "mood congruency") AND (judgment OR memory OR evaluation)'),
+    ("paradigm", '(disgust OR contempt) AND ("moral judgment" OR evaluation OR "willingness to pay")'),
+    ("paradigm", '(gratitude OR pride OR hope) AND ("decision making" OR "risk" OR "trust")'),
+    ("paradigm", '("social exclusion" OR ostracism) AND (conformity OR trust OR "risk taking" OR compliance)'),
+    ("paradigm", '(boredom OR "mental fatigue" OR "sleep deprivation") AND (vigilance OR "decision making" OR error)'),
+]
 
 CYBER_QUERIES: list[tuple[str, str]] = [
     ("cyber", '("phishing") AND (emotion OR affect OR mood OR anger OR fear OR stress)'),
@@ -293,9 +323,9 @@ def _crossref_row(w: dict, fam: str, emo: str, query: str) -> dict:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--per-query", type=int, default=100, help="OpenAlex records per query and sort order")
-    ap.add_argument("--epmc-per-query", type=int, default=300, help="Europe PMC records per query")
-    ap.add_argument("--crossref-per-query", type=int, default=60, help="Crossref records per query")
-    ap.add_argument("--workers", type=int, default=5)
+    ap.add_argument("--epmc-per-query", type=int, default=700, help="Europe PMC records per query")
+    ap.add_argument("--crossref-per-query", type=int, default=100, help="Crossref records per query")
+    ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--phase", choices=["all", "epmc_crossref", "openalex"], default="all",
                     help="Retrieval phase; OpenAlex runs sequentially under its own rate budget")
     args = ap.parse_args()
@@ -308,10 +338,12 @@ def main() -> None:
             grid.append((fam, emo, f"({epart}) AND ({bpart})"))
     for fam, q in CYBER_QUERIES:
         grid.append((fam, "cyber_context", q))
+    for fam, q in PARADIGM_QUERIES:
+        grid.append((fam, "paradigm", q))
 
     print(f"Query grid: {len(grid)} structured queries "
           f"({len(BIAS_QUERY_TERMS)} families x {len(EMOTION_GROUPS)} emotion groups "
-          f"+ {len(CYBER_QUERIES)} cyber-context queries)", flush=True)
+          f"+ {len(CYBER_QUERIES)} cyber-context + {len(PARADIGM_QUERIES)} paradigm queries)", flush=True)
 
     rows: list[dict] = []
     t0 = time.time()

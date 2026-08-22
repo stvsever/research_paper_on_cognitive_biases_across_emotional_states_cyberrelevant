@@ -1,0 +1,153 @@
+# Record ids read in full during extraction that carried no codable contrast.
+# One id per line; text after '#' is the reason.
+RA75B1D2C1  # stimulus valence manipulated, not the participant's affective state
+R84173E9C4  # emotion induction effect null with no reported direction
+REA962AB92  # affect is the outcome (pain -> guilt), not the predictor
+R288F71573  # only trial-level df statistics; conversion to a per-participant d not valid
+RA718B0FC0  # reported statistics are stimulus-rating manipulation checks only
+R2AB12750C  # preprint duplicate of RDEBA848EE
+R545578C55  # no statistic reported for the trust outcome
+R1BC8857E7  # bias is the predictor and sleep the outcome, not emotion -> bias
+R1806D55C4  # attentional bias is the predictor and mood recovery the outcome
+RD1CFD921B  # stimulus self-resemblance manipulated, not the participant's affective state
+R98F6991A1  # no statistic for the mood-induction effect on the memory bias
+R0D1217D54  # predictor is age group, not an affective state
+RCFB742422  # affect is the outcome of the inflammation manipulation
+R794AF5CE6  # sender emotional expression manipulated, not the perceiver's state
+RA0F1EE3B6  # no statistic reported for the depression-history effect on memory bias
+RC928E2B28  # anxiety predictor non-significant with no reported coefficient
+RB0B7740D3  # affective state and bias measured in different people
+RCD0F037FC  # the only effect size quoted is from a cited meta-analysis
+R4864C066C  # stimulus emotion manipulated, not the participant's affective state
+RA53B21894  # outcome is intersubject rating synchrony, not a bias measure
+R298B40165  # outcome is neural synchrony; no bias measure with a statistic
+R91009F717  # stimulus emotion manipulated, not the participant's affective state
+R4E449DE7B  # arousal manipulation failed; no usable contrast
+R0FC25EC8A  # stimulus emotion manipulated, not the participant's affective state
+R5C06B020F  # stimulus-database validation study, no bias outcome
+RE9099420E  # stimulus emotion manipulated, not the participant's affective state
+RB08DBD729  # threat bias reported without an affective-state contrast
+R7383FF0C2  # stereotype valence manipulated, not the participant's affective state
+R12E2E4971  # only mood-rating manipulation checks reported
+RB6DE6424E  # analysed sample size not recoverable from the report
+RA2F9FD2E1  # outcome is music reward ratings, not a bias measure
+R8208953BF  # craving predicts symptom severity, not a bias outcome
+R7875E7E73  # intervention trial with affect as the outcome
+R8425ACA7A  # reported effects are language effects, not mood effects
+RAC1CE1ED8  # group is a diagnostic category, not an affective state contrast
+R6B80DAECB  # discounting is the predictor and affect the outcome
+R7BE17B58D  # only stimulus-rating manipulation checks reported
+R104534E69  # stimulus-set validation study, no bias outcome
+R8D73D0386  # manipulated factor is sleep opportunity, not an affective state
+R0BF95D796  # group is a diagnostic category, not an affective-state contrast
+R7A043BD61  # stimulus emotion manipulated, not the participant's affective state
+R88602C2FB  # attentional bias is the predictor and attachment the outcome
+RAB0367085  # outcome is psychophysiology, not a bias measure
+R70243EA03  # brain-stimulation intervention trial, no affective-state contrast
+R4136BAAE5  # stimulus (mask) manipulated, not the perceiver's affective state
+R35C4A524C  # only arousal-rating manipulation checks reported
+R0099030DA  # statistic for the stress-by-domain contrast not located in the retrieved text
+RC9239C664  # outcome is a neural correlation, not a bias measure
+R7A67BEF8D  # stimulus timbre manipulated, not the listener's affective state
+RCEA1117DD  # brain-stimulation intervention, no affective-state contrast
+R9CD7C797F  # outcome is task performance, not a bias measure
+R54E83D31D  # affect is the outcome of the choice-set manipulation
+RF6FC71F74  # attentional bias is the predictor and social anxiety the outcome
+RE71CFFAAD  # diagnostic group contrast without an affective-state manipulation
+RB3E7BBB02  # conspiracy belief is the predictor and stress the outcome
+RF119A3F5D  # only emotion-rating manipulation checks reported
+R5D457702A  # affect is the outcome of the cue-valence manipulation
+RB6A612414  # age group is the moderator, not an affective-state contrast
+RB3CD87F78  # only stimulus-rating manipulation checks reported
+RD6DF3A6BA  # analysed sample size not recoverable from the retrieved text
+R87C959DFC  # correlations among stimulus ratings, no bias measure
+RBCAD204F4  # mood-induction validation study; social desirability predicts affect, not the reverse
+R040132027  # journal duplicate of R060DD4C9A
+R2B8DF4ADA  # stimulus-set validation study, no bias outcome
+R65196EF22  # only mood-rating manipulation checks reported
+R0E1E5DAF5  # outcome is pupil diameter, not a bias measure
+REDBE3F90F  # affect is the outcome of the scene manipulation
+RB132F1328  # mood-induction validation, affect is the outcome
+R3B93983AA  # journal duplicate of R21C56946A
+RA67ED4FD5  # exposure frequency manipulated, not an affective state
+RFA1ED6678  # stress-protocol validation, affect is the outcome
+R597101689  # predictor is smoking status, not an affective state
+RBB99E94BB  # distress is the outcome of misinformation exposure, not the predictor
+R24DDF76F2  # predictor is socioeconomic position, not an affective state
+RF206A27B3  # maternal depression and child bias measured in different people
+R02637F593  # outcome is cardiac habituation, not a bias measure
+R450991961  # only mood-rating manipulation checks reported
+RDF5290981  # perceived risk predicts distress; affect is the outcome
+R92180A9B2  # trust in science is an attitude, not an affective state
+R5121246E5  # no statistic located for the stress-by-memory contrast
+R0BF43AF42  # trust is the predictor and happiness the outcome
+R26619E9A3  # repetition frequency manipulated, no affective-state contrast
+R28876713A  # stimulus expression manipulated, not the perceiver's state
+RDE872FA2E  # affect is the outcome of the image manipulation
+R3AAAA04EB  # trust is an attitude predictor, not an affective state
+R99AE7ED7C  # attachment style is the predictor and loneliness the outcome
+RE15FF306E  # disclosure is the predictor and affect the outcome
+R697F3D8A0  # session number is the predictor, not an affective state
+R77AE6609A  # outcome is a neural correlate, not a bias measure
+R8EEC9E353  # mindfulness intervention trial with affect as the outcome
+RC6885CA3E  # analysed sample size not recoverable from the retrieved text
+R421AF361D  # attentional avoidance is the predictor and affect the outcome
+REBB03EEE8  # stimulus type manipulated, not the participant's affective state
+R7819B01E1  # message framing raises anxiety; anxiety is the outcome, not the predictor
+R5040439D5  # decision-aid manipulation with no affective-state contrast
+R2D0CD9F54  # interface manipulation with no affective-state contrast
+R87B0B49DB  # outcome is an event-related potential, not a bias measure
+RF9BE70B53  # light exposure manipulated, not an affective state
+R51E2C863B  # group is a behavioural-addiction category, not an affective-state contrast
+R407981169  # predictor is age group, not an affective state
+R69F033B1C  # only manipulation-check statistics reported for the awe prime
+R2BF6325B2  # only stress-rating manipulation checks reported
+R432A643C1  # residual symptoms are the predictor and affect the outcome
+RB82A18E31  # emotional reactivity is the outcome, not the predictor
+RA21632383  # pharmacological manipulation, affect is the outcome
+RA62E54BD7  # outcome is an event-related potential amplitude, not a bias measure
+RD7999968C  # predictor is victimization history, not an affective state
+RB060F79C6  # only mood-rating manipulation checks reported
+RA9C59DFA2  # no statistic reported for the affect effect on the bias measure
+R9B4E95844  # attentional bias is the predictor and resilience the outcome
+R24FEFB554  # bias-modification trial with affect as the outcome
+RB45570E83  # preprint duplicate of R24FEFB554
+RFF1BEE1C1  # risk perception is the predictor and emotion the outcome
+RE123E705D  # pharmacological manipulation, not an affective-state contrast
+RF4DA13B7E  # media-use cluster is the predictor and affect the outcome
+R151E8C065  # effect sizes quoted are from a cited meta-analysis
+RA3482AE6C  # gastric feeling is the outcome, not a bias measure
+RC9A0E0871  # attentional bias is the predictor and anxiety the outcome
+RA0980B726  # only stress-rating manipulation checks reported
+R2C2F99657  # diagnostic group contrast without an affective-state manipulation
+R7C258100D  # self-disclosure is the predictor and growth the outcome
+RE9BB27A1F  # self-disclosure predicts loneliness; affect is the outcome
+R4E9F930C2  # affect is the outcome of the robot manipulation
+R6F690E67A  # disclosure frequency is the predictor and closeness the outcome
+RFE934FA88  # disclosure is the predictor and empathy the outcome
+RA7066825B  # preprint duplicate of RFE934FA88
+R112AFFB14  # analysed sample size not recoverable from the retrieved text
+RDA033132B  # maternal disclosure and child anxiety measured in different people
+R6C994986F  # outcome is cardiac reactivity, not a bias measure
+R4807A2EBF  # only stimulus-rating manipulation checks reported
+R1FE7B5052  # predictor is reward sensitivity, not an affective state
+RABD33236A  # arousal is the outcome of the warning manipulation
+R5CE2405C5  # affect is the outcome of the stimulus manipulation
+R8A9A31F93  # predictors are demographic, not affective-state contrasts
+RFB0304B13  # no direct anxiety-to-bias coefficient reported
+RB77B4C644  # only mood-rating manipulation checks reported
+R268F5D732  # only stimulus-valence manipulation checks reported
+RA7B0BDA9C  # only stimulus-rating manipulation checks reported
+R7AF5006AB  # stimulus-matching checks only, no bias outcome
+RC62086E70  # choice deferral is the predictor and hopefulness the outcome
+RF2BFE3BFD  # stereotype endorsement is the predictor and distress the outcome
+RF49321946  # attractiveness is the predictor; no affect-to-bias coefficient reported
+R2FF646D7C  # lockdown exposure group is the predictor, not an affective state
+RE6A34FCD7  # no statistic located for the stress-by-framing contrast
+R673A262AB  # predictor is participant sex, not an affective state
+RF07973DFE  # message content manipulated with no affective-state contrast
+R65E843BBD  # bias-modification intervention trial with affect as the outcome
+R61AB2A8C1  # Mendelian randomisation on genetic liability, not an affective-state contrast
+R20B37A886  # only stimulus-rating manipulation checks reported
+R002EE9696  # only affect-rating manipulation checks reported
+R672D51708  # gaze disengagement is the predictor and later depression the outcome

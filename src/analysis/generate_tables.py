@@ -225,7 +225,6 @@ def main() -> None:
         vals = [f"{float(bias_profiles[fam].get(dim, 0)):+.0f}" for dim in DIMS]
         lines.append(f"{esc(SHORT[fam])} & " + " & ".join(vals) + r" \\")
     lines += [r"\bottomrule", r"\end{tabularx}"]
-    write_table("table4_bias_sensitivity.tex", "\n".join(lines))
     write_table("tableS9_bias_sensitivity.tex", "\n".join(lines))
 
     # Supplementary Table S4a / S4b: cluster x family matrix
@@ -237,9 +236,6 @@ def main() -> None:
     matrix_text_b = make_cluster_matrix(cluster_ecbss, second_half)
     write_table("tableS4a_cluster_ecbss.tex", matrix_text_a)
     write_table("tableS4b_cluster_ecbss.tex", matrix_text_b)
-    # Backward-compatible filenames used by older drafts
-    write_table("tableS1a_cluster_ecbss.tex", matrix_text_a)
-    write_table("tableS1b_cluster_ecbss.tex", matrix_text_b)
 
     # Supplementary Table S5: cluster profiles and exemplar emotions
     cluster_summary = (
@@ -314,15 +310,6 @@ def main() -> None:
                 f"{esc(str(row.emotion).title())} & "
                 f"{int(row.V):+d} & {int(row.A):+d} & {int(row.C):+d} & {int(row.U):+d} & {int(row.S):+d} \\\\"
             )
-    make_longtable(
-        name="tableS7_emotion_lexicon.tex",
-        caption="Emotion states included in the final lexicon and their assigned emotion cluster, with detailed V-A-C-U-S appraisal scores",
-        label="tab:s7-emotions",
-        colspec=r"@{}p{0.30\textwidth}rrrrr",
-        header=r"Emotion & V & A & C & U & S \\",
-        body_lines=body_lines,
-        n_cols=6,
-    )
     make_longtable(
         name="tableS8_emotion_lexicon.tex",
         caption="Emotion states in the final lexicon with affective component scores (V = Valence, A = Arousal, C = Control/Coping, U = Uncertainty, S = Social Orientation)",

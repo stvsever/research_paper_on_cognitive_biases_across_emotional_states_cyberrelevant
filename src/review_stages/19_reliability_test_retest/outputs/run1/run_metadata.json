@@ -7,13 +7,17 @@
   "n_families": 11,
   "n_ecbss_cells": 2629,
   "n_emotion_ok": 239,
-  "elapsed_seconds": 556.1,
+  "elapsed_seconds": 798.0,
   "usage": {
-    "calls": 2896,
-    "prompt_tokens": 1085179,
-    "completion_tokens": 307494,
-    "reasoning_tokens": 959,
-    "cost_usd": 0.179264
+    "calls": 2935,
+    "prompt_tokens": 1784161,
+    "completion_tokens": 319916,
+    "reasoning_tokens": 0,
+    "cost_usd": 0.20498
   },
-  "timestamp_utc": "2026-08-21T21:39:36Z"
+  "timestamp_utc": "2026-08-22T15:13:03Z",
+  "repaired": {
+    "n_emotion_ratings": 1,
+    "n_ecbss_cells": 2
+  }
 }

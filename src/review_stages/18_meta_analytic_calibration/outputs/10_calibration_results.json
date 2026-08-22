@@ -1,0 +1,424 @@
+{
+  "min_k_block": 1,
+  "min_k_coarse": 2,
+  "block": {
+    "n_cells": 101,
+    "intercept": 0.3655778922668145,
+    "slope_d_per_1000_ecbss": 0.2246076936003507,
+    "slope_se": 0.1798660755413723,
+    "slope_p": 0.2147015134673056,
+    "slope_ci": [
+      -0.13228562249018144,
+      0.5815010096908828
+    ],
+    "r2_weighted": 0.015507013697520167,
+    "pearson_r": 0.022241985819294548,
+    "pearson_p": 0.8252682845831097,
+    "pearson_perm_p": 0.8266,
+    "spearman_rho": 0.00895189449069952,
+    "spearman_p": 0.9292032108238366,
+    "kendall_tau": 0.006738012422223976,
+    "kendall_p": 0.9205295627986793,
+    "n_positive_cells": 87,
+    "n_negative_cells": 14,
+    "icc": {
+      "icc21": 0.004220959381445683,
+      "icc31": 0.004179699361011858,
+      "n": 101
+    },
+    "directional_concordance": 0.7821782178217822,
+    "directional_binom_p": 5.060673776801945e-09,
+    "directional_perm_p": 0.3008,
+    "n_directional_cells": 101,
+    "roc_auc_sign": 0.6621510673234812,
+    "majority_class_baseline": 0.8613861386138614,
+    "directional_p_vs_baseline": 0.9896448795641037,
+    "constant_predictor_mae": 0.33178911771383535,
+    "constant_predictor_rmse": 0.45667736747519416,
+    "moment_matching_intercept": -0.13871006987041806,
+    "moment_matching_slope": 2.3691753795925536,
+    "moment_matching_mae": 0.4946901002118654,
+    "mae_calibrated": 0.33663797926790834,
+    "rmse_calibrated": 0.45739905434400047,
+    "mae_uncalibrated": 0.38284788962440053,
+    "rmse_uncalibrated": 0.5234329519538641,
+    "mean_bias_uncalibrated": -0.18054249704059533,
+    "bland_altman": {
+      "mean_diff": 0.0042360704130568255,
+      "loa_low": -0.8966987971270485,
+      "loa_high": 0.9051709379531622
+    },
+    "isotonic_mae": 0.32254677370784546,
+    "observed_g_range": [
+      -0.8964916488940154,
+      1.7737142857142856
+    ],
+    "ecbss_range": [
+      -222.85714285714286,
+      707.2727272727273
+    ],
+    "total_k": 315,
+    "total_studies": 315,
+    "kfold_mae": 0.33657250637990527,
+    "kfold_rmse": 0.45993458531034476,
+    "leave_one_family_out_mae": 0.34300682152168144,
+    "leave_one_family_out_rmse": 0.46570355135982233
+  },
+  "cluster": {
+    "n_cells": 43,
+    "intercept": 0.3440815443770677,
+    "slope_d_per_1000_ecbss": 0.3107224640880075,
+    "slope_se": 0.23723160505178748,
+    "slope_p": 0.19756035356867432,
+    "slope_ci": [
+      -0.16837648179764453,
+      0.7898214099736596
+    ],
+    "r2_weighted": 0.04016190780294482,
+    "pearson_r": 0.008317524223736682,
+    "pearson_p": 0.9577834316534943,
+    "pearson_perm_p": 0.9608,
+    "spearman_rho": -0.018423437028088192,
+    "spearman_p": 0.9066536469413627,
+    "kendall_tau": 0.02990033222591362,
+    "kendall_p": 0.7775092753728947,
+    "n_positive_cells": 39,
+    "n_negative_cells": 4,
+    "icc": {
+      "icc21": 0.0027227061215536964,
+      "icc31": 0.002712133797420975,
+      "n": 43
+    },
+    "directional_concordance": 0.813953488372093,
+    "directional_binom_p": 2.0967078967260022e-05,
+    "directional_perm_p": 1.0,
+    "n_directional_cells": 43,
+    "roc_auc_sign": 0.46153846153846156,
+    "majority_class_baseline": 0.9069767441860465,
+    "directional_p_vs_baseline": 0.984103300227091,
+    "constant_predictor_mae": 0.2259549612172367,
+    "constant_predictor_rmse": 0.2870804012892903,
+    "moment_matching_intercept": 0.01183249689241811,
+    "moment_matching_slope": 1.8537537005543203,
+    "moment_matching_mae": 0.3314964077389325,
+    "mae_calibrated": 0.22777985878545906,
+    "rmse_calibrated": 0.2867945914578771,
+    "mae_uncalibrated": 0.2828022495028682,
+    "rmse_uncalibrated": 0.3618880733504424,
+    "mean_bias_uncalibrated": -0.1735412215114959,
+    "bland_altman": {
+      "mean_diff": 0.039984881444305585,
+      "loa_low": -0.5232300485418334,
+      "loa_high": 0.6031998114304445
+    },
+    "isotonic_mae": 0.20240394050855917,
+    "observed_g_range": [
+      -0.38496547022942756,
+      0.8388322475372323
+    ],
+    "ecbss_range": [
+      -164.0,
+      583.2352941176471
+    ],
+    "total_k": 309,
+    "total_studies": 309,
+    "kfold_mae": 0.23479762211078178,
+    "kfold_rmse": 0.28948572761434493,
+    "leave_one_family_out_mae": 0.2387583832891091,
+    "leave_one_family_out_rmse": 0.2979938394761195
+  },
+  "family": {
+    "n_cells": 11,
+    "intercept": 0.32399015645358475,
+    "slope_d_per_1000_ecbss": 0.508212485355668,
+    "slope_se": 0.5497540465069949,
+    "slope_p": 0.37937809549507717,
+    "slope_ci": [
+      -0.7354175687581559,
+      1.7518425394694919
+    ],
+    "r2_weighted": 0.08671926316978584,
+    "pearson_r": 0.18494894791414565,
+    "pearson_p": 0.5861486368944576,
+    "pearson_perm_p": 0.499,
+    "spearman_rho": 0.06363636363636364,
+    "spearman_p": 0.8525390725425217,
+    "kendall_tau": 0.05454545454545454,
+    "kendall_p": 0.8792698312489979,
+    "n_positive_cells": 10,
+    "n_negative_cells": 1,
+    "icc": {
+      "icc21": 0.0859398928007762,
+      "icc31": 0.08364968940552231,
+      "n": 11
+    },
+    "directional_concordance": 0.9090909090909091,
+    "directional_binom_p": 0.005859375,
+    "directional_perm_p": 1.0,
+    "n_directional_cells": 11,
+    "roc_auc_sign": NaN,
+    "majority_class_baseline": 0.9090909090909091,
+    "directional_p_vs_baseline": 0.7360371889109241,
+    "constant_predictor_mae": 0.15914333797705302,
+    "constant_predictor_rmse": 0.22009247310924498,
+    "moment_matching_intercept": -0.04840892327652163,
+    "moment_matching_slope": 2.1258122945089593,
+    "moment_matching_mae": 0.21447150562602424,
+    "mae_calibrated": 0.14299808409563178,
+    "rmse_calibrated": 0.21469329885025706,
+    "mae_uncalibrated": 0.24481014819386865,
+    "rmse_uncalibrated": 0.276784704744675,
+    "mean_bias_uncalibrated": -0.1730660614267094,
+    "bland_altman": {
+      "mean_diff": 0.05417738794761044,
+      "loa_low": -0.372876997517042,
+      "loa_high": 0.4812317734122629
+    },
+    "isotonic_mae": 0.13575027975586787,
+    "observed_g_range": [
+      -0.18424519688464772,
+      0.5995068509529557
+    ],
+    "ecbss_range": [
+      80.07112970711297,
+      478.765690376569
+    ],
+    "total_k": 315,
+    "total_studies": 308,
+    "kfold_mae": 0.1816866709062973,
+    "kfold_rmse": 0.23859223179350017,
+    "leave_one_family_out_mae": 0.1748516571033761,
+    "leave_one_family_out_rmse": 0.23786159491681222
+  },
+  "effect_forced": {
+    "n_cells": 315,
+    "intercept": 0.28594553020162095,
+    "slope_d_per_1000_ecbss": -0.2571444653607893,
+    "slope_se": 0.16765609111296223,
+    "slope_p": 0.12609846279027273,
+    "slope_ci": [
+      -0.5870198991309783,
+      0.0727309684093998
+    ],
+    "r2_weighted": 0.007459668278459675,
+    "pearson_r": 0.13463545291834733,
+    "pearson_p": 0.01680537795744237,
+    "pearson_perm_p": 0.0158,
+    "spearman_rho": 0.12481152714932393,
+    "spearman_p": 0.026756864047068635,
+    "kendall_tau": 0.08681280349042479,
+    "kendall_p": 0.023087327561846865,
+    "n_positive_cells": 265,
+    "n_negative_cells": 50,
+    "icc": {
+      "icc21": -0.019644497948622223,
+      "icc31": -0.02219618686213198,
+      "n": 315
+    },
+    "directional_concordance": 0.7936507936507936,
+    "directional_binom_p": 4.922852330757075e-27,
+    "directional_perm_p": 0.0568,
+    "n_directional_cells": 315,
+    "roc_auc_sign": 0.6340377358490565,
+    "majority_class_baseline": 0.8412698412698413,
+    "directional_p_vs_baseline": 0.9897798080396684,
+    "constant_predictor_mae": 0.48033619191169724,
+    "constant_predictor_rmse": 0.6400704854054823,
+    "moment_matching_intercept": -0.48258833232891374,
+    "moment_matching_slope": 3.0981807322582195,
+    "moment_matching_mae": 0.6166317511874336,
+    "mae_calibrated": 0.49206832118941635,
+    "rmse_calibrated": 0.6508386395653593,
+    "mae_uncalibrated": 0.46138936361291727,
+    "rmse_uncalibrated": 0.6235979203702914,
+    "mean_bias_uncalibrated": -0.13635134799789592,
+    "bland_altman": {
+      "mean_diff": -0.22124927353498977,
+      "loa_low": -1.4228312879318241,
+      "loa_high": 0.9803327408618445
+    },
+    "isotonic_mae": 0.45312061740778986,
+    "observed_g_range": [
+      -2.3782856564600077,
+      2.5625879188998035
+    ],
+    "ecbss_range": [
+      -222.85714285714286,
+      707.2727272727273
+    ],
+    "total_k": 315,
+    "total_studies": 303,
+    "kfold_mae": 0.4894082182245897,
+    "kfold_rmse": 0.6494989382365204,
+    "leave_one_family_out_mae": 0.49930304933995695,
+    "leave_one_family_out_rmse": 0.6534833604905318
+  },
+  "effect_resolution_preserved": {
+    "n_cells": 314,
+    "intercept": -0.030889060852922885,
+    "slope_d_per_1000_ecbss": 1.9983228896420078,
+    "slope_se": 0.2319261200115065,
+    "slope_p": 3.51204710248601e-16,
+    "slope_ci": [
+      1.5419858682546899,
+      2.4546599110293257
+    ],
+    "r2_weighted": 0.19220996449565553,
+    "pearson_r": 0.21450604040975252,
+    "pearson_p": 0.00012784176596305512,
+    "pearson_perm_p": 0.0002,
+    "spearman_rho": 0.16812086566271667,
+    "spearman_p": 0.0028032490633030094,
+    "kendall_tau": 0.11976776757922832,
+    "kendall_p": 0.0033207840280043447,
+    "n_positive_cells": 264,
+    "n_negative_cells": 50,
+    "icc": {
+      "icc21": 0.14293011415593823,
+      "icc31": 0.15037062309437285,
+      "n": 314
+    },
+    "directional_concordance": 0.8248407643312102,
+    "directional_binom_p": 4.190931101010759e-33,
+    "directional_perm_p": 0.0022,
+    "n_directional_cells": 314,
+    "roc_auc_sign": 0.7001136363636364,
+    "majority_class_baseline": 0.8407643312101911,
+    "directional_p_vs_baseline": 0.8032716561628013,
+    "constant_predictor_mae": 0.48036299365777496,
+    "constant_predictor_rmse": 0.640535239895201,
+    "moment_matching_intercept": -0.32316816321123937,
+    "moment_matching_slope": 4.883579296736591,
+    "moment_matching_mae": 0.5557627065330668,
+    "mae_calibrated": 0.464456406257579,
+    "rmse_calibrated": 0.6207850632368187,
+    "mae_uncalibrated": 0.5009321023872421,
+    "rmse_uncalibrated": 0.6514895113885738,
+    "mean_bias_uncalibrated": -0.2761645933532884,
+    "bland_altman": {
+      "mean_diff": -0.15298763323082143,
+      "loa_low": -1.3340813058642222,
+      "loa_high": 1.0281060394025792
+    },
+    "isotonic_mae": 0.45224475877845927,
+    "observed_g_range": [
+      -2.3782856564600077,
+      2.5625879188998035
+    ],
+    "ecbss_range": [
+      -400.0,
+      600.0
+    ],
+    "total_k": 314,
+    "total_studies": 302,
+    "kfold_mae": 0.4670944788214654,
+    "kfold_rmse": 0.6230716758957093,
+    "leave_one_family_out_mae": 0.46846174325630086,
+    "leave_one_family_out_rmse": 0.6222858563312148
+  },
+  "track_comparison": {
+    "n_paired": 314,
+    "mae_forced": 0.4918272201577815,
+    "mae_resolution_preserved": 0.464456406257579,
+    "mae_difference": 0.027370813900202517,
+    "wilcoxon_p": 0.00027071327073031144,
+    "paired_t": 2.0875290531232906,
+    "paired_t_p": 0.03764876250901084,
+    "between_track_r": 0.2907499367412363,
+    "between_track_p": 1.5602603502757668e-07
+  },
+  "primary_level_selection": {
+    "rule": "lowest leave-one-family-out MAE among forced-operationalisation criterion levels with >= 8 cells",
+    "candidates": {
+      "block": 0.343,
+      "cluster": 0.2388,
+      "family": 0.1749
+    },
+    "selected": "family"
+  },
+  "calibration_applied": {
+    "level": "family",
+    "track": "forced_operationalisation",
+    "intercept": 0.32399015645358475,
+    "slope_d_per_1000_ecbss": 0.508212485355668,
+    "interpretation": "a 1000-point ECBSS increment corresponds to 0.508 standardised mean-difference units; the neutral rubric anchor (ECBSS = 0) maps to g = 0.324",
+    "slope_significant": false,
+    "moment_matching_alternative": {
+      "intercept": -0.04840892327652163,
+      "slope_d_per_1000_ecbss": 2.1258122945089593,
+      "anchors": {
+        "ECBSS=-1000": -2.174,
+        "ECBSS=-500": -1.111,
+        "ECBSS=0": -0.048,
+        "ECBSS=500": 1.014,
+        "ECBSS=1000": 2.077
+      }
+    },
+    "anchors": {
+      "ECBSS=-1000": -0.184,
+      "ECBSS=-500": 0.07,
+      "ECBSS=-250": 0.197,
+      "ECBSS=0": 0.324,
+      "ECBSS=250": 0.451,
+      "ECBSS=500": 0.578,
+      "ECBSS=750": 0.705,
+      "ECBSS=1000": 0.832
+    },
+    "calibrated_matrix_describe": {
+      "count": 2629.0,
+      "mean": 0.4239680594922354,
+      "std": 0.14471327917769813,
+      "min": -0.006347959027599437,
+      "25%": 0.32399015645358475,
+      "50%": 0.45104327779250175,
+      "75%": 0.5018645263280685,
+      "max": 0.7559707690059025
+    },
+    "mixed_effects_in_d_units": {
+      "Intercept": {
+        "beta_ecbss": 115.06070235871096,
+        "beta_d": 0.05847528551248927,
+        "se_d": 0.015385188782611605
+      },
+      "V": {
+        "beta_ecbss": 84.15532968743568,
+        "beta_d": 0.04276878925637732,
+        "se_d": 0.00648883104953664
+      },
+      "A": {
+        "beta_ecbss": 288.71038837148126,
+        "beta_d": 0.14672622402227062,
+        "se_d": 0.006448115785034867
+      },
+      "C": {
+        "beta_ecbss": -206.0951129787121,
+        "beta_d": -0.10474010958656846,
+        "se_d": 0.010838307140646129
+      },
+      "U": {
+        "beta_ecbss": -137.53087617882338,
+        "beta_d": -0.06989490839598247,
+        "se_d": 0.008456311710681008
+      },
+      "S": {
+        "beta_ecbss": -12.815350610544051,
+        "beta_d": -0.00651292118448887,
+        "se_d": 0.006974319481095636
+      }
+    }
+  },
+  "aggregate_agreement": {
+    "pct_amplifying_llm": 74.93343476607075,
+    "pct_amplifying_empirical": 83.9622641509434,
+    "pct_amplifying_absolute_difference": 9.028829384872651,
+    "empirical_pooled_g": 0.41523570800431475,
+    "empirical_pooled_abs_g": 0.5731506911857709,
+    "calibrated_matrix_mean_g": 0.4239680594922354,
+    "family_rank_spearman": 0.06363636363636364,
+    "family_rank_p": 0.8525390725425217,
+    "n_families": 11,
+    "families_with_sign_disagreement": [
+      "Privacy & Disclosure"
+    ]
+  }
+}
