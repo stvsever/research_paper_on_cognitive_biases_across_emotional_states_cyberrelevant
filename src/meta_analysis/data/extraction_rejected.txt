@@ -151,3 +151,4 @@ R61AB2A8C1  # Mendelian randomisation on genetic liability, not an affective-sta
 R20B37A886  # only stimulus-rating manipulation checks reported
 R002EE9696  # only affect-rating manipulation checks reported
 R672D51708  # gaze disengagement is the predictor and later depression the outcome
+R83134AA2B  # hindsight-bias group difference non-significant with no reported direction; sign had been set to the hypothesised direction (second-pass audit)

@@ -12,13 +12,18 @@ Coding schema (tab-separated, one row per independent contrast)
 --------------------------------------------------------------
 record_id  doi  first_author  year  n_total  n1  n2  design  induction
 emotion_block  emotion_construct  comparison  bias_family  bias_construct
-outcome_direction  es_type  es_value  es_aux  sign_note  cyber_context  quality
+bias_pole  outcome_direction  es_type  es_value  es_aux  sign_note
+cyber_context  quality
 
 design            : between | within | correlational | quasi
 induction         : film|imagery|recall|music|vignette|task|stress_protocol|
                     social|feedback|natural|measured|scenario|mixed
-outcome_direction : +1 if the emotion condition increased bias-consistent
-                    responding relative to `comparison`, -1 if it decreased it
+bias_pole         : the direction on the outcome measure that counts as
+                    bias-consistent responding (the pole that +1 refers to);
+                    shared by the coder and the forecaster so that both use
+                    one sign convention
+outcome_direction : +1 if the emotion condition shifted responding toward
+                    `bias_pole` relative to `comparison`, -1 if away from it
 es_type           : d | g | r | eta2p | f | t_ind | t_paired | or | beta | smd_means
 es_value          : the reported statistic on its own scale
 es_aux            : degrees of freedom / second statistic where the conversion
@@ -49,7 +54,7 @@ from analysis.data_loader import get_family_short_labels  # noqa: E402
 REQUIRED = [
     "record_id", "doi", "first_author", "year", "n_total", "n1", "n2", "design", "induction",
     "emotion_block", "emotion_construct", "comparison", "bias_family", "bias_construct",
-    "outcome_direction", "es_type", "es_value", "es_aux", "sign_note", "cyber_context", "quality",
+    "bias_pole", "outcome_direction", "es_type", "es_value", "es_aux", "sign_note", "cyber_context", "quality",
 ]
 ES_TYPES = {"d", "g", "r", "eta2p", "f", "t_ind", "t_paired", "or", "beta", "smd_means"}
 DESIGNS = {"between", "within", "correlational", "quasi"}
@@ -82,6 +87,8 @@ def main() -> None:
             problems.append({"row": int(i), "issue": f"bad outcome_direction {r['outcome_direction']}"})
         if not np.isfinite(r["es_value"]):
             problems.append({"row": int(i), "issue": "missing es_value"})
+        if not str(r["bias_pole"]).strip():
+            problems.append({"row": int(i), "issue": "missing bias_pole"})
         if r["es_type"] == "f" and not np.isfinite(r["es_aux"]):
             problems.append({"row": int(i), "issue": "F reported without df2 in es_aux"})
 

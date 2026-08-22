@@ -36,7 +36,7 @@ Human susceptibility to cognitive biases in cybersecurity contexts is modulated 
 
 **2,629 Emotion-Conditioned Bias Shift Scores (ECBSS)** were elicited across 239 emotions and 11 bias families using *deepseek/deepseek-v4-flash-0731* at temperature 0. Emotions were characterised on five factor-analytically grounded affective components (Valence, Arousal, Control, Uncertainty, Social orientation; **V-A-C-U-S**). Mixed-effects regression identified **arousal** as the dominant amplifier (β = 288.7, *p* < .001) and **control/coping** as the strongest attenuator (β = −206.1, *p* < .001).
 
-A structured search of **183,519 records** produced **3,711 open-access full texts**, from which **318 effect estimates in 303 primary studies (245,556 participants)** were hand-coded across all 11 families. Random-effects pooling gave *g* = 0.42, 95% CI [0.35, 0.48], *I²* = 96.4%. Criterion validity depends sharply on the resolution at which the model is queried. Asked to predict each extracted contrast in the study's own terms (**resolution-preserved**), elicited scores track observed effects (*r* = .21, permutation *p* < .001; calibration slope *b* = 2.00, *p* < .001) and beat a constant predictor out of sample. Asked at the resolution of the published matrix, after study constructs are collapsed onto the frozen lexicon and taxonomy (**forced-operationalisation**), they do not (*r* = .13, slope *p* = .13, error worse than baseline). The signal is lost in the operationalisation layer, not in the model. Calibration nonetheless places the rubric on an interpretable metric (*g* = 0.32 + 0.51 × ECBSS/1000; matrix mean *g* = 0.42 against an empirical 0.42), and an independent re-administration gives ICC(2,1) = .753 for ECBSS and *r* = .991 for the model coefficients. The map is therefore a **calibrated, reliability-bounded prior** over the emotion-by-bias space, not a substitute for behavioural measurement.
+A structured search of **183,519 records** produced **3,711 open-access full texts**, from which **317 effect estimates in 302 primary studies (245,414 participants)** were hand-coded across all 11 families, each with an explicit bias-consistent pole. Random-effects pooling gave *g* = 0.42, 95% CI [0.35, 0.48], *I²* = 95.6%. Criterion validity depends on how the model is asked. Given each extracted contrast as a blinded forecasting problem in the criterion's own metric (**resolution-preserved**), the model's Hedges' *g* forecasts track observed effects (*r* = .35, ρ = .39, permutation *p* < .001; slope of observed on forecast *b* = 0.79 [0.61, 0.98]), carry magnitude information, and beat both a constant predictor (MAE 0.39 vs 0.46) and a family-mean predictor (0.46) out of sample without any calibration; the stated sign probability discriminates positive from negative effects (AUC = .82). The published matrix, queried at its own resolution after study constructs are collapsed onto the frozen lexicon and taxonomy (**forced-operationalisation**), does not (*r* = .13, slope *p* = .46, error no better than baseline). The loss is in the operationalisation layer and the arbitrary rubric, not in the model. Calibration places the rubric on an interpretable metric (*g* = 0.33 + 0.51 × ECBSS/1000; matrix mean *g* = 0.43 against an empirical 0.42), and an independent re-administration gives ICC(2,1) = .753 for ECBSS and *r* = .991 for the model coefficients. The map is therefore a **calibrated, reliability-bounded prior** over the emotion-by-bias space, and per-contrast forecasting in the criterion's metric is the form in which the elicitation validates.
 
 ## 🔑 Primary Results at a Glance
 
@@ -63,7 +63,7 @@ The two figures below capture the structure of the taxonomy and the core vulnera
 
 ![Meta-analytic benchmark and calibration of the elicited scale](paper/assets/figures/fig4_meta_calibration.png)
 
-*PRISMA-informed evidence flow from 183,519 retrieved records to the 303 studies contributing effects, with removals at each stage on the right (A); random-effects pooled Hedges' g per bias family over the raw effect distribution (B); elicited score against observed effect under both elicitation tracks (C); recovery accuracy of each track against a constant-predictor baseline (D); the fitted conversion from rubric points to Hedges' g for each track, with the distribution of the 2,629 elicited cells (E); affective-component coefficients from the empirical meta-regression beside the elicited model rescaled onto the same metric (F); and family marginals, empirical against calibrated elicited (G).*
+*Random-effects pooled Hedges' g per bias family over the raw effect distribution (A); predicted against observed effect for both elicitation tracks on one predicted-g axis, the forced track after the applied conversion and the resolution-preserved track as forecast (B); recovery error of each track against a constant and a family-mean predictor (C); the conversion applied to the published matrix, from rubric points to Hedges' g, with the distribution of the 2,629 cells (D); affective-component coefficients from the empirical meta-regression beside the elicited model rescaled onto the same metric (E); and family marginals, empirical against the calibrated matrix and the per-contrast forecasts (F). The PRISMA-informed evidence flow is a separate supplementary figure.*
 
 ---
 
@@ -79,16 +79,18 @@ The two figures below capture the structure of the taxonomy and the core vulnera
 
 **What the empirical benchmark shows**
 
-- **Resolution decides validity**: queried per contrast the elicitation tracks the empirical record (*r* = .21, *p* < .001); queried at matrix resolution it does not (*r* = .13, slope *p* = .13). The calibrated grand mean (*g* = 0.424) still falls inside the CI of the pooled empirical estimate (*g* = 0.42 [0.35, 0.48]).
-- **The rubric was never claiming large effects**: calibration maps the full ±1000 range onto *g* ≈ 0.01–0.46, so coefficients of several hundred rubric points correspond to modest standardized effects.
-- **Cell-level validity is absent**: calibration slope *p* = .49, ICC(2,1) = .018, sign agreement at the base rate, and calibrated MAE (0.209) indistinguishable from a constant predictor (0.205).
-- **The space is nearly unexplored**: only 48 of 2,629 emotion-by-family cells have any published estimate, and 20 have more than one.
+- **How the model is asked decides validity**: forecasting each contrast in Hedges' *g* with the sign convention stated tracks the empirical record (*r* = .35, *p* < .001; slope 0.79; MAE 0.39 vs 0.46 for a constant predictor); the published matrix queried at its own resolution does not (*r* = .13, slope *p* = .46). The calibrated grand mean (*g* = 0.43) still falls inside the CI of the pooled empirical estimate (*g* = 0.42 [0.35, 0.48]).
+- **Where the gain comes from**: three generation regimes on identical inputs show that the explicit pole and contrast resolution raise *r* from .13 to .27 on the original rubric, the criterion metric raises it to .35, and deliberation adds resolution (78 vs 34 distinct values) and lower error rather than ordering.
+- **The rubric was never claiming large effects**: calibration maps the full ±1000 range onto *g* = −0.18 to 0.84, so coefficients of several hundred rubric points correspond to modest standardized effects.
+- **Cell-level validity of the matrix is absent**: slope *p* = .46, ICC(2,1) = −.01, sign agreement below the base rate, and no gain over a constant or family-mean predictor.
+- **The space is nearly unexplored**: only 101 of 2,629 emotion-by-family cells have any published estimate, and 43 have more than one.
 
 **Instrument reliability (two independent administrations)**
 
 - ECBSS cells: ICC(2,1) = .776, MAD = 127 rubric points, 89.3% sign concordance, smallest detectable change 417 points (*g* = 0.094).
 - V-A-C-U-S ratings: ICC(2,1) = .915 (valence .987 → social orientation .712).
 - Conclusions are far more stable than cells: model coefficients *r* = .998 with all signs preserved; emotion partition adjusted Rand index .725 (88% of emotions retain membership).
+- Per-contrast forecast: ICC(2,1) = .79 across two administrations (median absolute difference 0.07 *g*, 96.5% sign concordance); the second administration reproduces the criterion validity on its own (*r* = .41), and the mean of both gives *r* = .40.
 
 ## 📄 Full Paper
 
@@ -251,7 +253,10 @@ python3 src/meta_analysis/05_build_evidence_packets.py
 python3 src/meta_analysis/06_validate_extractions.py
 python3 src/meta_analysis/07_harmonize_effect_sizes.py
 python3 src/meta_analysis/08_meta_models.py
-python3 src/meta_analysis/09_elicit_resolution_preserved.py --run r1
+python3 src/meta_analysis/09_elicit_resolution_preserved.py --mode deliberative --run r1
+python3 src/meta_analysis/09_elicit_resolution_preserved.py --mode direct --run r1
+python3 src/meta_analysis/09_elicit_resolution_preserved.py --mode rubric --run r1
+python3 src/meta_analysis/09_elicit_resolution_preserved.py --mode deliberative --run r2
 python3 src/meta_analysis/10_calibrate_ecbss.py
 python3 src/meta_analysis/11_generate_tables.py
 ```
@@ -280,11 +285,12 @@ Stage 18  Meta-analytic benchmark and effect-size calibration
    │   ├── 03 screen         weighted rule set + paradigm detector → 14,703
    │   ├── 04 full text      4 open-access routes → 3,711 of 5,200 bodies (71%)
    │   ├── 05 packets        structured statistic parsing + codability ranking
-   │   ├── 06 extraction     hand-coded contrasts → 318 effects from 303 studies
+   │   ├── 06 extraction     hand-coded contrasts → 317 effects from 302 studies, audited
    │   ├── 07 harmonise      all statistics → signed Hedges' g with variance
    │   ├── 08 meta-models    random effects, subgroups, publication bias, meta-regression
-   │   ├── 09 resolution     per-contrast elicitation, blind to identity and outcome
-   │   ├── 10 calibration    two-track validity, ECBSS → g map, calibrated matrix
+   │   ├── 09 forecasts      per-contrast Hedges' g forecasts, blind to identity and outcome,
+   │   │                     three generation regimes (rubric, direct, deliberative)
+   │   ├── 10 calibration    two-track validity on identical units, ECBSS → g map, calibrated matrix
    │   └── 11 tables
    │
 Stage 19  Test-retest reliability
@@ -312,10 +318,11 @@ Stage 19  Test-retest reliability
 | `src/review_stages/analysis_outputs/ecbss_direct.csv` | Elicited ECBSS matrix (239 × 11) |
 | `src/review_stages/analysis_outputs/regression_results.json` | Mixed-effects regression output |
 | `src/review_stages/analysis_outputs/results_for_paper.json` | Consolidated statistics for the manuscript |
-| `src/meta_analysis/data/extractions_curated.tsv` | Hand-coded meta-analytic extraction table (318 contrasts, 303 studies) |
+| `src/meta_analysis/data/extractions_curated.tsv` | Hand-coded meta-analytic extraction table (317 contrasts, 302 studies) with the explicit bias-consistent pole of every contrast |
+| `src/meta_analysis/data/extraction_changelog.md` | Second-pass audit: the new `bias_pole` field and the three corrected rows |
 | `src/meta_analysis/data/extraction_rejected.txt` | Records read in full but carrying no codable contrast, with reasons |
 | `src/review_stages/18_meta_analytic_calibration/outputs/08_meta_results.json` | Pooled effects, heterogeneity, publication bias, meta-regression |
-| `src/review_stages/18_meta_analytic_calibration/outputs/09_resolution_preserved.csv` | Per-contrast elicitation used by the resolution-preserved track |
+| `src/review_stages/18_meta_analytic_calibration/outputs/09_resolution_preserved_{rubric,direct,deliberative}_r1.csv` | Per-contrast forecasts of every generation regime; the deliberative forecast (also `09_resolution_preserved.csv`) is the primary track |
 | `src/review_stages/18_meta_analytic_calibration/outputs/10_calibration_results.json` | Calibration map and all criterion-validity metrics, both tracks |
 | `src/review_stages/18_meta_analytic_calibration/outputs/10_ecbss_calibrated_d.csv` | Full ECBSS matrix expressed in Hedges' *g* |
 | `src/review_stages/19_reliability_test_retest/outputs/test_retest_metrics.json` | Reliability at instrument, sub-domain and conclusion level |
@@ -331,10 +338,10 @@ The **Emotion-Conditioned Bias Shift Score (ECBSS)** quantifies how a specific e
 The rubric scale has no intrinsic meaning. Stage 18 calibrates it against pooled meta-analytic effect sizes:
 
 ```
-g = 0.324 + 0.508 × (ECBSS / 1000)
+g = 0.326 + 0.509 × (ECBSS / 1000)
 ```
 
-so the full ±1000 range corresponds to *g* ≈ −0.18 to 0.83. A calibrated matrix in Hedges' *g* is written to `10_ecbss_calibrated_d.csv`. **This map comes from the forced-operationalisation track and its slope is not statistically significant**, so it should be used for unit conversion and for reading magnitudes on a familiar scale, not as evidence that individual matrix cells predict empirical effects. The resolution-preserved track, which does achieve a significant slope (*b* = 2.00, *p* < .001), is reported alongside it. The full validity picture for both tracks is in `10_calibration_results.json`.
+so the full ±1000 range corresponds to *g* = −0.18 to 0.84. A calibrated matrix in Hedges' *g* is written to `10_ecbss_calibrated_d.csv`. **This map comes from the forced-operationalisation track and its slope is not statistically significant**, so it should be used for unit conversion and for reading magnitudes on a familiar scale, not as evidence that individual matrix cells predict empirical effects. The resolution-preserved track, a per-contrast Hedges' *g* forecast that is on scale (slope 0.79 [0.61, 0.98]) and beats both baselines without calibration, is reported alongside it. The full validity picture for every track and regime is in `10_calibration_results.json`.
 
 ### Resolution limits
 Test-retest analysis puts the smallest detectable change at 394 rubric points (*g* = 0.20). Differences smaller than that are not distinguishable from generation noise, so the matrix should be read at cluster and family level rather than cell by cell.

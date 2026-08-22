@@ -1,24 +1,24 @@
 {
-  "n_effects_raw": 318,
-  "n_effects_aggregated": 315,
-  "n_studies": 303,
+  "n_effects_raw": 317,
+  "n_effects_aggregated": 314,
+  "n_studies": 302,
   "n_winsorised": 0,
   "assumed_within_r": 0.5,
   "assumed_dependency_rho": 0.6,
   "g_describe": {
-    "count": 318.0,
-    "mean": 0.4279825038184361,
-    "std": 0.6044786005409012,
+    "count": 317.0,
+    "mean": 0.430254113858496,
+    "std": 0.6041921035505797,
     "min": -2.3782856564600077,
-    "25%": 0.19726187499257114,
-    "50%": 0.42928254751679645,
-    "75%": 0.7412883287783822,
+    "25%": 0.1974025974025974,
+    "50%": 0.4309015436317237,
+    "75%": 0.742422829737049,
     "max": 2.5625879188998035
   },
-  "pct_amplifying": 83.9622641509434,
-  "median_abs_g": 0.4995512381339098,
+  "pct_amplifying": 84.22712933753942,
+  "median_abs_g": 0.5001525985452683,
   "conversion_types": {
-    "eta2p": 76,
+    "eta2p": 75,
     "r": 66,
     "beta": 65,
     "d": 52,
@@ -27,6 +27,6 @@
     "t_ind": 14,
     "t_paired": 10
   },
-  "n_approximate_conversions": 167,
-  "median_n_per_effect": 104.5
+  "n_approximate_conversions": 166,
+  "median_n_per_effect": 104.0
 }

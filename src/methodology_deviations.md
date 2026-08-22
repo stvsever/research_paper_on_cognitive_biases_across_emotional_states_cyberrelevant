@@ -175,11 +175,16 @@ Stage 18 calibration and Stage 19 reliability analyses were added.
 
 **Preregistered:** no external validation of the elicited matrix.
 **Implemented:** an eleven-stage systematic search, multi-source open-access full-text retrieval,
-hand extraction and random-effects meta-analysis producing 318 effect estimates from 303 primary
-studies, used both as a criterion for the elicited matrix and as the anchor calibrating the ECBSS
-rubric onto Hedges' *g*. The criterion is evaluated against two elicitation tracks: the frozen
-matrix (forced-operationalisation) and a per-contrast re-elicitation that preserves the resolution
-of each extracted study (resolution-preserved).
+hand extraction and random-effects meta-analysis producing 317 effect estimates from 302 primary
+studies (after a second-pass audit that added an explicit bias-consistent pole to every contrast
+and removed one non-significant contrast whose sign had been set to the hypothesised direction),
+used both as a criterion for the elicited matrix and as the anchor calibrating the ECBSS rubric onto
+Hedges' *g*. The criterion is evaluated against two elicitation tracks: the frozen matrix
+(forced-operationalisation) and a blinded per-contrast forecast of the harmonised Hedges' *g* in
+the criterion's own metric (resolution-preserved), run in three generation regimes on identical
+inputs (the original rubric, a direct *g* forecast, and a deliberative *g* forecast designated in
+advance as primary) so that the contributions of resolution, metric and deliberation can be
+separated.
 
 **Justification:** the principal objection to the preregistered design is that elicited scores have
 no external referent. The benchmark supplies one. It is reported as an unregistered addition and its
@@ -188,7 +193,12 @@ manuscript.
 
 **Directional risk:** NONE for the confirmatory hypotheses; the benchmark can only weaken, not
 strengthen, claims about the elicited matrix, and in fact does so at the resolution the matrix is
-published at. Extraction was performed by a single coder, so the coding decisions are auditable
+published at. The per-contrast forecast is a separate elicitation and its validity (r = .35) is
+not a property of the published matrix; the manuscript reports it as such. Forecast prompts are
+blind to study identity and outcome, but the design description and the bias-consistent pole are
+written by the same coder who scored the criterion, so the two share one convention by
+construction; that is the intended control for sign ambiguity, not an information leak about
+the observed result. Extraction was performed by a single coder, so the coding decisions are auditable
 (every record read in full is either in `data/extractions_curated.tsv` or in
 `data/extraction_rejected.txt` with a stated reason) but not independently replicated.
 

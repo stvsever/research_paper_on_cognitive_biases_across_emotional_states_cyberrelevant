@@ -276,6 +276,28 @@ def _confidence_ellipse(x: np.ndarray, y: np.ndarray, ax: plt.Axes,
     return ax.add_patch(ellipse)
 
 
+def _core_hull(pts: np.ndarray, keep: float = 0.80, min_pts: int = 4) -> Optional[np.ndarray]:
+    """Closed outline of the densest `keep` fraction of a cluster in the embedding.
+
+    Points are ranked by distance to the cluster medoid in the 2-D projection and
+    the farthest (1 - keep) share is left out of the outline; every point keeps
+    its cluster colour in the scatter. Without the trim, a single emotion that
+    UMAP places inside another cluster's territory drags the polygon across the
+    map, which misrepresents where the cluster actually lives.
+    """
+    if len(pts) < min_pts:
+        return None
+    med = np.median(pts, axis=0)
+    dist = np.linalg.norm(pts - med, axis=1)
+    n_keep = max(min_pts, int(np.ceil(keep * len(pts))))
+    core = pts[np.argsort(dist)[:n_keep]]
+    try:
+        hull = ConvexHull(core)
+    except Exception:  # noqa: BLE001 - degenerate (collinear) cores are skipped
+        return None
+    return core[np.append(hull.vertices, hull.vertices[0])]
+
+
 def _calibration_map() -> Optional[tuple[float, float]]:
     """Return (intercept, slope) of the fitted ECBSS-to-Hedges'-g calibration."""
     path = (ROOT / "src/review_stages/18_meta_analytic_calibration/outputs"
@@ -480,8 +502,8 @@ def fig2_emotion_landscape(
     Panel A: UMAP colored by mean ECBSS (average across all 11 families).
              Annotates top-10 and bottom-10 emotions by mean ECBSS.
     Panel B: UMAP colored by Arousal. Annotates top-10 and bottom-10 by Arousal.
-    Panel C: UMAP colored by Control. Annotates top-10 and bottom-10 by Control.
-    Panel D: Cluster map with convex hulls + labeled centroids + legend.
+    Panel C: UMAP colored by Valence. Annotates top-10 and bottom-10 by Valence.
+    Panel D: Cluster map with core-hull outlines + labeled centroids + legend.
     """
     emotions = emotion_df.index.tolist()
     coords = umap_coords
@@ -529,7 +551,7 @@ def fig2_emotion_landscape(
     panel_specs = [
         ("A", "ECBSS_MEAN", "Mean ECBSS across all bias families", False),
         ("B", "A", "Arousal  (calm ← 0 → activated)", False),
-        ("C", "C", "Control  (uncontrolled ← 0 → controlled)", False),
+        ("C", "V", "Valence  (negative ← 0 → positive)", False),
         ("D", None, "Emotion Cluster Assignment", False),
     ]
 
@@ -591,18 +613,12 @@ def fig2_emotion_landscape(
                            linewidths=0, rasterized=True,
                            label=f"{CLUSTER_LABELS[cid]}  (n={n_in})")
 
-                # Convex hull outline
-                if len(cx) >= 4:
-                    try:
-                        pts = np.column_stack([cx, cy])
-                        hull = ConvexHull(pts)
-                        hull_pts = np.append(hull.vertices, hull.vertices[0])
-                        ax.fill(pts[hull_pts, 0], pts[hull_pts, 1],
-                                color=color, alpha=0.07, linewidth=0)
-                        ax.plot(pts[hull_pts, 0], pts[hull_pts, 1],
-                                color=color, linewidth=0.7, alpha=0.55)
-                    except Exception:
-                        pass
+                # Outline of the cluster core (densest 80% of members); outlying
+                # members keep their colour but do not stretch the polygon.
+                outline = _core_hull(np.column_stack([cx, cy]), keep=0.80)
+                if outline is not None:
+                    ax.fill(outline[:, 0], outline[:, 1], color=color, alpha=0.07, linewidth=0)
+                    ax.plot(outline[:, 0], outline[:, 1], color=color, linewidth=0.7, alpha=0.55)
 
                 # Centroid label
                 centroid = np.array([cx.mean(), cy.mean()])
@@ -631,7 +647,7 @@ def fig2_emotion_landscape(
           "Panel A colors by mean ECBSS across all 11 bias families; red labels = top-10 highest vulnerability, "
           "blue labels = bottom-10 lowest. "
           "Panels B–C color by standardized component score; top-10 and bottom-10 annotated. "
-          "Panel D shows K-means cluster assignment (k = 6) with convex hull borders; "
+          "Panel D shows K-means cluster assignment (k = 6) with core-hull borders; "
           "cluster centroids are labeled.",
           y=0.025)
 
@@ -1921,17 +1937,11 @@ def figS2_emotion_space_projections(
                         s=11, alpha=0.78, linewidths=0, rasterized=True)
         for cid in sorted(cluster_labels.unique()):
             mask = cluster_labels.values == cid
-            cx, cy = coords[mask, 0], coords[mask, 1]
-            if len(cx) >= 4:
-                try:
-                    pts = np.column_stack([cx, cy])
-                    hull = ConvexHull(pts)
-                    hp = np.append(hull.vertices, hull.vertices[0])
-                    ax.plot(pts[hp, 0], pts[hp, 1],
-                            color=CLUSTER_COLORS[cid % len(CLUSTER_COLORS)],
-                            linewidth=0.6, alpha=0.45)
-                except Exception:  # noqa: BLE001 - degenerate hulls are skipped
-                    pass
+            outline = _core_hull(coords[mask], keep=0.80)
+            if outline is not None:
+                ax.plot(outline[:, 0], outline[:, 1],
+                        color=CLUSTER_COLORS[cid % len(CLUSTER_COLORS)],
+                        linewidth=0.6, alpha=0.45)
         srt = np.argsort(vals)
         for ei in np.concatenate([srt[:8], srt[-8:]]):
             is_top = ei in srt[-8:]
@@ -3161,25 +3171,24 @@ def figS9_combined(
     dims = ["V", "A", "C", "U", "S"]
     dim_labels_radar = ["Valence", "Arousal", "Control", "Uncertainty", "Social"]
     n_fam = len(families)
-    ncols_radar = 4
+    ncols_radar = 6
     nrows_radar = int(np.ceil(n_fam / ncols_radar))
 
     # ── Overall figure ────────────────────────────────────────────────────────
-    fig = plt.figure(figsize=(20, 20))
-    plt.subplots_adjust(left=0.06, right=0.98, top=0.97, bottom=0.04,
-                        hspace=0.55, wspace=0.35)
-
+    # The radar block is kept tight: six small polar axes per row with minimal
+    # spacing, so the profiles read as one compact panel rather than a sparse grid.
+    fig = plt.figure(figsize=(18, 16.5))
     gs_outer = gridspec.GridSpec(
         3, 1, figure=fig,
-        height_ratios=[nrows_radar * 0.62, 1.4, 1.0],
-        hspace=0.34,
-        left=0.06, right=0.98, top=0.97, bottom=0.04,
+        height_ratios=[1.18, 1.45, 1.0],
+        hspace=0.24,
+        left=0.06, right=0.98, top=0.975, bottom=0.045,
     )
 
     # ── Panel A: Radar grid ──────────────────────────────────────────────────
     gs_radars = gridspec.GridSpecFromSubplotSpec(
         nrows_radar, ncols_radar, subplot_spec=gs_outer[0],
-        hspace=0.42, wspace=0.34,
+        hspace=0.72, wspace=0.12,
     )
 
     N_dim = len(dims)
@@ -3192,7 +3201,7 @@ def figS9_combined(
         ax = fig.add_subplot(gs_radars[row_i, col_i], polar=True)
 
         if fi == 0:
-            ax.text(-0.35, 1.35, "A", transform=ax.transAxes,
+            ax.text(-0.42, 1.30, "A", transform=ax.transAxes,
                     fontsize=14, fontweight="bold", va="top")
 
         profile = bias_profiles.get(family, {})
@@ -3218,18 +3227,19 @@ def figS9_combined(
         ax.plot(angles_closed, [0] * (N_dim + 1), color="#aaaaaa",
                 linewidth=0.6, linestyle="--")
 
-        ax.set_thetagrids(np.degrees(angles), dim_labels_radar, fontsize=5.0)
+        ax.set_thetagrids(np.degrees(angles), dim_labels_radar, fontsize=6.6)
         ax.set_ylim(-100, 100)
         ax.set_yticks([-75, -50, -25, 0, 25, 50, 75])
-        ax.set_yticklabels(["", "-50", "", "0", "", "50", ""], fontsize=4.5)
+        ax.set_yticklabels(["", "-50", "", "0", "", "50", ""], fontsize=5.4)
         ax.grid(True, alpha=0.25, linewidth=0.4)
         ax.spines["polar"].set_visible(False)
+        ax.tick_params(pad=1.5)
 
         short_title = FAMILY_SHORT[family]
         words = short_title.split()
         if len(words) > 2:
             short_title = " ".join(words[:2]) + "\n" + " ".join(words[2:])
-        ax.set_title(short_title, size=6.0, pad=10, loc="center",
+        ax.set_title(short_title, size=8.0, pad=8, loc="center",
                      fontweight="bold", color="#222222")
 
     # ── Panel B: Forest plot of per-family OLS betas ─────────────────────────

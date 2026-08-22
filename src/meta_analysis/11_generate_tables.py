@@ -2,6 +2,7 @@
 
 Writes into paper/assets/tables/:
   tableM1_meta_family.tex        pooled empirical effect per bias family (main body)
+  tableM2_track_validity.tex     criterion validity of the elicitation tracks (main body)
   tableS_meta_calibration.tex    calibration and recovery metrics by criterion level
   tableS_meta_studies.tex        full inventory of contributing studies (longtable)
   tableS_test_retest.tex         test-retest agreement by measurement sub-domain
@@ -67,6 +68,50 @@ def table_meta_family(meta: dict) -> None:
     (TABLES / "tableM1_meta_family.tex").write_text("\n".join(out) + "\n")
 
 
+def _r(x, nd=2) -> str:
+    return "n/a" if x is None or not np.isfinite(x) else f"{x:.{nd}f}"
+
+
+def table_track_validity(cal: dict) -> None:
+    """Both tracks and the three per-contrast regimes on the same effect-level units."""
+    cols = [("effect_forced", "Forced-op."), ("effect_rp_rubric", "Per contrast, rubric"),
+            ("effect_rp_direct", "Per contrast, $g$ direct"), ("effect_rp_deliberative", "Per contrast, $g$ deliberative")]
+    cols = [(k, lab) for k, lab in cols if k in cal]
+    rows = [
+        ("Independent effects", lambda s: f"{int(s['n_cells'])}"),
+        ("Pearson $r$ (permutation $p$)", lambda s: f"{s['pearson_r']:.2f} ({_p(s['pearson_perm_p'])})"),
+        ("Spearman $\\rho$", lambda s: _r(s["spearman_rho"])),
+        ("Disattenuated $r$", lambda s: _r(s.get("pearson_r_disattenuated"))),
+        ("Calibration slope [95\\% CI]", lambda s: f"{s['slope_d_per_1000_ecbss']:.2f} "
+                                                 f"[{s['slope_ci'][0]:.2f}, {s['slope_ci'][1]:.2f}]"),
+        ("Slope $p$", lambda s: _p(s["slope_p"])),
+        ("ICC(2,1), prediction as given", lambda s: _r(s["icc_raw"]["icc21"])),
+        ("ICC(2,1), after calibration", lambda s: _r(s["icc"]["icc21"])),
+        ("Sign agreement (base rate)", lambda s: f"{s['directional_concordance']*100:.0f}\\% "
+                                                f"({s['majority_class_baseline']*100:.0f}\\%)"),
+        ("Sign-recovery AUC", lambda s: _r(s.get("roc_auc_sign"))),
+        ("MAE, prediction as given", lambda s: _r(s["mae_uncalibrated"], 3)),
+        ("MAE, calibrated", lambda s: _r(s["mae_calibrated"], 3)),
+        ("MAE, leave-one-family-out", lambda s: _r(s["leave_one_family_out_mae"], 3)),
+        ("MAE, constant predictor", lambda s: _r(s["constant_predictor_mae"], 3)),
+        ("MAE, family-mean predictor", lambda s: _r(s.get("family_mean_loo_mae"), 3)),
+        ("Distinct predicted values", lambda s: f"{int(s['n_distinct_predictions'])}"),
+    ]
+    out = ["% Criterion validity of the elicitation tracks on identical effect-level units",
+           r"\begin{tabular}{@{}l" + "l" * len(cols) + "@{}}", r"\toprule",
+           "Metric & " + " & ".join(lab for _, lab in cols) + r" \\", r"\midrule"]
+    for name, fn in rows:
+        cells = []
+        for k, _ in cols:
+            try:
+                cells.append(fn(cal[k]))
+            except (KeyError, TypeError):
+                cells.append("n/a")
+        out.append(f"{name} & " + " & ".join(cells) + r" \\")
+    out += [r"\bottomrule", r"\end{tabular}"]
+    (TABLES / "tableM2_track_validity.tex").write_text("\n".join(out) + "\n")
+
+
 def table_calibration(cal: dict) -> None:
     levels = [("block", "Emotion block $\\times$ family"),
               ("cluster", "Emotion cluster $\\times$ family"),
@@ -81,7 +126,7 @@ def table_calibration(cal: dict) -> None:
         ("Directional concordance", lambda s: f"{s['directional_concordance']*100:.0f}\\%"),
         ("Sign-recovery AUC", lambda s: "n/a" if not np.isfinite(s.get('roc_auc_sign', np.nan))
                                         else f"{s['roc_auc_sign']:.2f}"),
-        ("Calibration slope ($g$ per 1000)", lambda s: f"{s['slope_d_per_1000_ecbss']:.3f}"),
+        ("Calibration slope ($g$ per 1000 points)", lambda s: f"{s['slope_d_per_1000_ecbss']:.3f}"),
         ("Calibration intercept", lambda s: f"{s['intercept']:+.3f}"),
         ("MAE, uncalibrated", lambda s: f"{s['mae_uncalibrated']:.3f}"),
         ("MAE, calibrated", lambda s: f"{s['mae_calibrated']:.3f}"),
@@ -140,7 +185,7 @@ def table_studies(agg: pd.DataFrame, raw: pd.DataFrame) -> None:
     _ = fam_abbr
 
 
-def table_test_retest(rel: dict) -> None:
+def table_test_retest(rel: dict, forecast_retest: dict | None = None) -> None:
     def block(title: str, items: dict) -> list[str]:
         out = [f"\\multicolumn{{8}}{{@{{}}l}}{{\\textit{{{title}}}}} \\\\"]
         for name, s in items.items():
@@ -171,6 +216,15 @@ def table_test_retest(rel: dict) -> None:
     names = {"V": "Valence", "A": "Arousal", "C": "Control", "U": "Uncertainty", "S": "Social orientation"}
     out += block("Affective-component sub-domains",
                  {names[k]: v for k, v in rel["vacus_by_component"].items()})
+    if forecast_retest:
+        f = forecast_retest
+        out.append(r"\midrule")
+        out.append(r"\multicolumn{8}{@{}l}{\textit{Per-contrast forecast (Hedges' $g$ units)}} \\")
+        out.append(
+            f"\\hspace{{1em}}Deliberative forecast & {int(f['n']):,} & {f['pearson_r']:.3f} & "
+            f"{f['spearman_rho']:.3f} & {f['icc21']:.3f} & {f['mean_abs_diff']:.3f} & "
+            f"{f['pct_within_0.20']:.1f}\\% & {f['sign_concordance']*100:.1f}\\% \\\\"
+        )
     out += [r"\bottomrule", r"\end{tabular}"]
     (TABLES / "tableS_test_retest.tex").write_text("\n".join(out) + "\n")
 
@@ -182,12 +236,13 @@ def main() -> None:
     raw = pd.read_csv(lib.OUT / "07_effects_harmonised.csv")
 
     table_meta_family(meta)
+    table_track_validity(cal)
     table_calibration(cal)
     table_studies(agg, raw)
 
     rel_path = REL / "test_retest_metrics.json"
     if rel_path.exists():
-        table_test_retest(json.loads(rel_path.read_text()))
+        table_test_retest(json.loads(rel_path.read_text()), cal.get("forecast_retest"))
         print("  wrote tableS_test_retest.tex")
     print(f"Tables written to {TABLES}")
 

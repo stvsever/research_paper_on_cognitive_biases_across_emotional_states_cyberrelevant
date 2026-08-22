@@ -1,0 +1,31 @@
+{
+  "mode": "rubric",
+  "run": "r1",
+  "model": "deepseek/deepseek-v4-flash-0731",
+  "temperature": 0.0,
+  "reasoning_enabled": false,
+  "n_contrasts": 317,
+  "n_ok": 317,
+  "value_column": "ecbss_rp",
+  "describe": {
+    "count": 317.0,
+    "mean": 163.72870662460568,
+    "std": 107.00284908027716,
+    "min": -250.0,
+    "25%": 120.0,
+    "50%": 180.0,
+    "75%": 180.0,
+    "max": 450.0
+  },
+  "pct_positive": 92.74447949526814,
+  "pct_on_round_values": 33.12302839116719,
+  "n_distinct_values": 25,
+  "elapsed_seconds": 258.8,
+  "usage": {
+    "calls": 317,
+    "prompt_tokens": 209021,
+    "completion_tokens": 27798,
+    "reasoning_tokens": 0,
+    "cost_usd": 0.023256
+  }
+}

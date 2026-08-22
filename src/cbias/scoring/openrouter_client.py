@@ -67,6 +67,7 @@ class OpenRouterClient:
 
 	def __post_init__(self) -> None:
 		self._session = requests.Session()
+		self._tls = threading.local()
 		# Match the connection pool to the scoring pool: the default urllib3 pool of 10
 		# throttles high-concurrency runs and leaves stragglers waiting on sockets.
 		adapter = requests.adapters.HTTPAdapter(pool_connections=32, pool_maxsize=128, max_retries=0)
@@ -77,6 +78,10 @@ class OpenRouterClient:
 		if self.wall_timeout_seconds is None:
 			self.wall_timeout_seconds = 1.6 * self.timeout_seconds
 		self.model = self.model.strip().strip('"').strip("'")
+
+	def last_usage(self) -> dict[str, Any]:
+		"""Usage block of the most recent completed call on the calling thread."""
+		return dict(getattr(self._tls, "last_usage", {}) or {})
 
 	def chat_json(self, system_prompt: str, user_prompt: str, temperature: float = 0.0) -> dict[str, Any]:
 		"""Request a JSON response object from the configured model."""
@@ -95,11 +100,12 @@ class OpenRouterClient:
 			"temperature": temperature,
 			"response_format": {"type": "json_object"},
 		}
-		if self.disable_reasoning:
-			# Suppress chain-of-thought token emission: the scoring protocol requires a
-			# single deterministic JSON verdict, and reasoning traces add latency/cost
-			# without entering any downstream analysis.
-			payload["reasoning"] = {"enabled": False}
+		# Reasoning is controlled explicitly in both directions. The matrix elicitation
+		# suppresses chain-of-thought emission so that each request returns a single
+		# deterministic JSON verdict; the deliberative forecast track (Stage 18.9)
+		# enables it so the estimate is conditioned on an explicit reasoning trace.
+		payload["reasoning"] = {"enabled": not self.disable_reasoning}
+		payload["usage"] = {"include": True}
 
 		# The gateway emits SSE keep-alive comment lines while a request is queued,
 		# even for non-streaming calls. Those bytes reset the socket read timeout, so
@@ -129,13 +135,19 @@ class OpenRouterClient:
 		body = _parse_gateway_body(bytes(buf))
 		if self.ledger is not None:
 			self.ledger.add(body.get("usage"))
+		# Per-call usage is kept thread-locally so a caller running many workers
+		# against one client can attribute tokens to the request it just made.
+		self._tls.last_usage = body.get("usage") or {}
 		choices = body.get("choices")
 		if not choices:
 			raise RuntimeError("OpenRouter returned no choices")
 		content = choices[0].get("message", {}).get("content", "")
 		if not content:
 			raise RuntimeError("OpenRouter returned empty content")
-		return _extract_json_object(content)
+		parsed = _extract_json_object(content)
+		if not isinstance(parsed, dict):
+			raise RuntimeError(f"OpenRouter returned a non-object JSON payload: {content[:120]!r}")
+		return parsed
 
 
 def _parse_gateway_body(raw: bytes) -> dict[str, Any]:

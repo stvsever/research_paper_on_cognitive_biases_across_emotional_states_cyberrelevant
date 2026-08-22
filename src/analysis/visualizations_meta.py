@@ -62,10 +62,6 @@ def _annot(ax, text, loc="upper left", fontsize=7.2, pad=0.35):
             bbox=dict(boxstyle=f"round,pad={pad}", fc="white", ec="#b0b0b0", lw=0.5, alpha=0.92))
 
 
-# ════════════════════════════════════════════════════════════════════════════
-# MAIN FIGURE: meta-analytic calibration
-# ════════════════════════════════════════════════════════════════════════════
-
 _ROUTE_LABEL = {
     "europepmc_xml": "Europe PMC",
     "pmc_efetch": "PMC",
@@ -75,349 +71,252 @@ _ROUTE_LABEL = {
 }
 
 
-def _prisma_flow(ax, flow: dict) -> None:
-    """PRISMA-informed evidence flow: retained stream left, exclusions right.
+# ════════════════════════════════════════════════════════════════════════════
+# MAIN FIGURE: meta-analytic benchmark and calibration (six panels)
+# ════════════════════════════════════════════════════════════════════════════
 
-    Uses the same visual grammar as the taxonomy-curation workflow figure, so the
-    two review processes reported in this paper read as one method.
-    """
-    ax.set_xlim(0, 1)
-    ax.set_ylim(0, 1)
-    ax.axis("off")
+TRACK_STYLE = {
+    "forced": {"color": "#4a6fa5", "marker": "o", "label": "Forced-operationalisation (matrix cell)"},
+    "rp": {"color": "#c9651f", "marker": "^", "label": "Resolution-preserved (per-contrast forecast)"},
+}
+EMP = "#2e7d5b"
+COHEN_BANDS = [(0.0, 0.2, "#fbfbfb", "negligible"), (0.2, 0.5, "#fdf1ee", "small"),
+               (0.5, 0.8, "#fbdfd7", "medium"), (0.8, 3.0, "#f7c6b8", "large")]
 
-    hv = flow["harvest"]
-    dd = flow["dedup"]
-    sc = flow["screen"]
-    ft = flow["fulltext"]
-    ev = flow["evidence"]
-    ex = flow["extract"]
-    hm = flow["harm"]
 
-    reasons = sorted(sc.get("exclusion_reason_counts", {}).items(), key=lambda kv: -kv[1])[:4]
-    reason_txt = "\n".join(
-        f"{k.replace('_', ' ').capitalize()}: n = {v:,}" for k, v in reasons)
-    src_txt = ", ".join(f"{k} {v:,}" for k, v in sorted(hv["by_source"].items(), key=lambda kv: -kv[1]))
-
-    rows = [
-        ("Identification", "Records identified",
-         f"{hv['n_queries']} structured Boolean queries\n{src_txt}\nRecords retrieved: n = {hv['n_raw_records']:,}",
-         "Removed before screening",
-         f"Duplicate records: n = {dd['n_duplicates_removed']:,}\n"
-         f"No abstract or title: n = {dd['n_dropped_no_abstract_or_title']:,}\n"
-         f"Unique records: n = {dd['n_unique_records']:,}"),
-        ("Screening", "Title and abstract screened",
-         f"n = {sc['n_screened']:,} records screened\n"
-         f"n = {sc['n_excluded_title_abstract']:,} excluded by the weighted rule set\n"
-         f"n = {sc['n_included_title_abstract']:,} retained",
-         "Excluded at title/abstract",
-         reason_txt),
-        ("Retrieval", "Reports sought for retrieval",
-         f"n = {ft['n_attempted']:,} prioritised for full-record work\n"
-         f"n = {ft['n_retrieved']:,} open-access full texts obtained "
-         f"({ft['retrieval_rate']*100:.0f}%)",
-         "Not retrieved",
-         f"No open-access copy: n = {ft['n_attempted'] - ft['n_retrieved']:,}\n"
-         f"Retrieved by best route:\n"
-         + ", ".join(f"{_ROUTE_LABEL.get(k, k)} {v:,}"
-                     for k, v in sorted(ft.get("by_route", {}).items(), key=lambda kv: -kv[1])[:4])),
-        ("Eligibility", "Full records assessed",
-         f"n = {ev['n_packets']:,} evidence packets assembled\n"
-         f"n = {ex.get('n_records_assessed_full', 0):,} read in full, in codability order\n"
-         f"each coded by hand from the packet",
-         "Excluded at full record",
-         f"Affect not the predictor, outcome\nnot a bias measure, or no\ncomputable statistic: "
-         f"n = {ex.get('n_records_excluded_full', 0):,}"),
-        ("Inclusion", "Studies contributing effects",
-         f"n = {ex['n_studies']:,} studies\n"
-         f"n = {hm['n_effects_raw']:,} coded contrasts, {hm['n_effects_aggregated']:,} independent\n"
-         f"N = {ex['total_participants']:,} participants",
-         "Coverage",
-         f"Bias families: {ex['families_covered']}/11\n"
-         f"Emotion blocks: {ex['emotion_blocks_covered']}\n"
-         f"Years {ex['year_range'][0]}-{ex['year_range'][1]}"),
-    ]
-
-    ys = np.linspace(0.900, 0.100, len(rows))
-    mh = 0.080
-    sh = 0.078
-    for i, ((stage, mt, mb, st, sb), y) in enumerate(zip(rows, ys)):
-        last = i == len(rows) - 1
-        ax.add_patch(FancyBboxPatch((0.012, y - mh), 0.062, 2 * mh,
-                                    boxstyle="round,pad=0.004,rounding_size=0.008",
-                                    fc="#e7d26d", ec="#c49900", lw=1.1, transform=ax.transAxes, zorder=2))
-        ax.text(0.043, y, stage, rotation=90, ha="center", va="center", fontsize=7.0,
-                fontweight="bold", color="#4a3d08", transform=ax.transAxes, zorder=3)
-
-        ax.add_patch(FancyBboxPatch((0.090, y - mh), 0.505, 2 * mh,
-                                    boxstyle="round,pad=0.005,rounding_size=0.010",
-                                    fc="#f7dbd4" if last else "#f2f2f2",
-                                    ec=AMP if last else "#8a8a8a",
-                                    lw=1.1, transform=ax.transAxes, zorder=2))
-        ax.text(0.343, y + mh * 0.60, mt, ha="center", va="center", fontsize=7.2,
-                fontweight="bold", color=INK, transform=ax.transAxes, zorder=3)
-        ax.text(0.343, y - mh * 0.20, mb, ha="center", va="center", fontsize=6.0,
-                color="#333", linespacing=1.30, transform=ax.transAxes, zorder=3)
-
-        ax.add_patch(FancyArrowPatch((0.597, y), (0.628, y), arrowstyle="-|>",
-                                     mutation_scale=8, lw=0.9, color="#777",
-                                     transform=ax.transAxes, zorder=4))
-        ax.add_patch(FancyBboxPatch((0.630, y - sh), 0.358, 2 * sh,
-                                    boxstyle="round,pad=0.005,rounding_size=0.010",
-                                    fc="#fdf5d9", ec="#bea84f", lw=1.1,
-                                    transform=ax.transAxes, zorder=2))
-        ax.text(0.809, y + sh * 0.66, st, ha="center", va="center", fontsize=6.6,
-                fontweight="bold", color=INK, transform=ax.transAxes, zorder=3)
-        ax.text(0.809, y - sh * 0.18, sb, ha="center", va="center", fontsize=5.7,
-                color="#333", linespacing=1.30, transform=ax.transAxes, zorder=3)
-
-        if not last:
-            ax.add_patch(FancyArrowPatch((0.343, y - mh - 0.004), (0.343, ys[i + 1] + mh + 0.004),
-                                         arrowstyle="-|>", mutation_scale=10, lw=1.1,
-                                         color="#666", transform=ax.transAxes, zorder=4))
+def _wls_line(x, y, w, ax, color, lw=2.0, zorder=5, pad=0.03, ls="-"):
+    """Inverse-variance-weighted line with a 95% band, returned for legends."""
+    import statsmodels.api as sm
+    fit = sm.WLS(y, sm.add_constant(x), weights=w).fit()
+    gx = np.linspace(x.min() - pad, x.max() + pad, 120)
+    gy = fit.params[0] + fit.params[1] * gx
+    resid = y - (fit.params[0] + fit.params[1] * x)
+    s_e = np.sqrt(np.sum(w * resid ** 2) / max(len(x) - 2, 1) / np.mean(w))
+    band = 1.96 * s_e * np.sqrt(1 / len(x) + (gx - x.mean()) ** 2 / max(np.sum((x - x.mean()) ** 2), 1e-9))
+    ax.fill_between(gx, gy - band, gy + band, color=color, alpha=0.12, lw=0, zorder=zorder - 4)
+    ax.plot(gx, gy, color=color, lw=lw, ls=ls, zorder=zorder)
+    return fit
 
 
 def fig4_meta_calibration() -> None:
     meta = _load(MA_OUT / "08_meta_results.json")
     cal = _load(MA_OUT / "10_calibration_results.json")
-    harvest_parts = [json.loads(f.read_text()) for f in sorted(MA_OUT.glob("01_harvest_summary*.json"))]
-    by_source: dict[str, int] = {}
-    for h in harvest_parts:
-        for k, v in h["by_source"].items():
-            by_source[k] = by_source.get(k, 0) + v
-    flow = {
-        "harvest": {"n_raw_records": sum(h["n_raw_records"] for h in harvest_parts),
-                    "n_queries": max(h["n_queries"] for h in harvest_parts),
-                    "by_source": by_source},
-        "dedup": _load(MA_OUT / "02_dedup_summary.json"),
-        "screen": _load(MA_OUT / "03_screening_summary.json"),
-        "fulltext": _load(MA_OUT / "04_fulltext_summary.json"),
-        "evidence": _load(MA_OUT / "05_evidence_summary.json"),
-        "extract": _load(MA_OUT / "06_extraction_summary.json"),
-        "harm": _load(MA_OUT / "07_harmonisation_summary.json"),
-    }
     agg = pd.read_csv(MA_OUT / "07_effects_aggregated.csv")
     eff = pd.read_csv(MA_OUT / "10_criterion_effect.csv")
-    cal_mat = pd.read_csv(MA_OUT / "10_ecbss_calibrated_d.csv", index_col="emotion")
     raw_mat = pd.read_csv(ROOT / "src/review_stages/analysis_outputs/ecbss_direct.csv", index_col="emotion")
+    a = cal["calibration_applied"]["intercept"]
+    b = cal["calibration_applied"]["slope_d_per_1000_ecbss"]
+    rp_key = "effect_resolution_preserved"
+    has_rp = rp_key in cal and "g_delib" in eff.columns
+    stF = cal["effect_forced"]
+    stR = cal.get(rp_key, {})
+    ov = meta["overall"]
 
-    fig = plt.figure(figsize=(10.4, 15.4))
-    gs = gridspec.GridSpec(4, 2, figure=fig, hspace=0.34, wspace=0.30,
-                           height_ratios=[1.34, 1.0, 1.0, 1.0],
-                           left=0.085, right=0.975, top=0.972, bottom=0.038)
+    fig = plt.figure(figsize=(10.4, 12.2))
+    gs = gridspec.GridSpec(3, 2, figure=fig, hspace=0.36, wspace=0.34,
+                           height_ratios=[1.08, 1.0, 1.0],
+                           left=0.10, right=0.975, top=0.965, bottom=0.045)
 
-    # ── A: PRISMA-informed evidence flow ────────────────────────────────────
-    axA = fig.add_subplot(gs[0, :])
-    _panel_label(axA, "A", x=-0.045, y=1.035)
-    axA.set_title("Evidence flow from structured search to contributing studies",
-                  fontsize=9, loc="left", pad=6)
-    _prisma_flow(axA, flow)
-
-    # ── B: forest plot with the raw effect distribution ─────────────────────
-    axB = fig.add_subplot(gs[1, 0])
-    _panel_label(axB, "B", x=-0.34, y=1.05)
-    axB.set_title("Pooled empirical effect by bias family", fontsize=9, loc="left", pad=6)
+    # ── A: forest plot over the raw effect distribution ─────────────────────
+    axA = fig.add_subplot(gs[0, 0])
+    _panel_label(axA, "A", x=-0.40, y=1.06)
+    axA.set_title("Pooled empirical effect by bias family", fontsize=9, loc="left", pad=6)
     fam = pd.DataFrame(meta["by_bias_family"]).T
     fam.index.name = "family"
     fam = fam.reset_index().sort_values("estimate")
     order = list(fam["family"])
     rng = np.random.default_rng(7)
+    wmax = 1.0 / np.sqrt(max(agg["var_g"].min(), 1e-4))
     for i, f in enumerate(order):
         raw = agg[agg["family_label"] == f]
         if len(raw):
-            jitter = rng.uniform(-0.21, 0.21, len(raw))
-            ss = 3.5 + 20.0 * (1.0 / np.sqrt(np.maximum(raw["var_g"].values, 1e-4))) / \
-                max(1.0 / np.sqrt(max(agg["var_g"].min(), 1e-4)), 1e-9)
-            axB.scatter(raw["g"], i + jitter, s=np.clip(ss, 3.0, 26.0), color="#9fb4c9",
-                        alpha=0.62, ec="none", zorder=2)
-            axB.plot([raw["g"].median()] * 2, [i - 0.30, i + 0.30], color="#4a4a4a",
-                     lw=1.0, ls=(0, (2.4, 1.6)), zorder=3)
+            jitter = rng.uniform(-0.22, 0.22, len(raw))
+            ss = 3.0 + 18.0 * (1.0 / np.sqrt(np.maximum(raw["var_g"].values, 1e-4))) / wmax
+            axA.scatter(raw["g"], i + jitter, s=np.clip(ss, 3.0, 22.0), color="#aab8c8",
+                        alpha=0.65, ec="none", zorder=2)
+            axA.plot([raw["g"].median()] * 2, [i - 0.32, i + 0.32], color="#4a4a4a",
+                     lw=1.0, ls=(0, (2.2, 1.5)), zorder=3)
     for i, r in enumerate(fam.itertuples()):
         col = AMP if r.estimate > 0 else ATT
-        axB.plot([r.ci_low, r.ci_high], [i, i], color=col, lw=1.5, solid_capstyle="round", zorder=4)
-        axB.plot([r.ci_low, r.ci_low], [i - .15, i + .15], color=col, lw=1.0, zorder=4)
-        axB.plot([r.ci_high, r.ci_high], [i - .15, i + .15], color=col, lw=1.0, zorder=4)
-        axB.scatter(r.estimate, i, s=22 + 5.5 * math.sqrt(max(r.k, 1)), color=col,
+        axA.plot([r.ci_low, r.ci_high], [i, i], color=col, lw=1.5, solid_capstyle="round", zorder=4)
+        for xv in (r.ci_low, r.ci_high):
+            axA.plot([xv, xv], [i - .16, i + .16], color=col, lw=1.0, zorder=4)
+        axA.scatter(r.estimate, i, s=20 + 5.0 * math.sqrt(max(r.k, 1)), color=col,
                     ec="white", lw=0.7, zorder=5)
-    ov = meta["overall"]
-    axB.add_patch(Polygon([[ov["ci_low"], -1.05], [ov["estimate"], -0.75],
-                           [ov["ci_high"], -1.05], [ov["estimate"], -1.35]],
+    axA.add_patch(Polygon([[ov["ci_low"], -1.05], [ov["estimate"], -0.72],
+                           [ov["ci_high"], -1.05], [ov["estimate"], -1.38]],
                           closed=True, fc="#2c3e50", ec="#2c3e50", lw=0.8, zorder=6))
-    axB.axvline(0, color=INK, lw=0.8, ls="--", zorder=1)
-    axB.set_yticks(list(np.arange(len(fam))) + [-1.05])
-    axB.set_yticklabels(order + ["Overall (RE)"], fontsize=7.0)
-    axB.get_yticklabels()[-1].set_fontweight("bold")
-    axB.set_ylim(-1.95, len(fam) - 0.25)
-    lo = min(agg["g"].min(), fam["ci_low"].min()) - 0.15
-    hi = max(agg["g"].max(), fam["ci_high"].max()) + 0.15
-    axB.set_xlim(lo, hi)
-    axB.set_xlabel("Hedges' $g$ (positive = amplifies bias)", fontsize=8)
+    axA.axvline(0, color=INK, lw=0.8, ls="--", zorder=1)
+    axA.set_yticks(list(np.arange(len(fam))) + [-1.05])
+    axA.set_yticklabels(order + ["Overall (RE)"], fontsize=7.0)
+    axA.get_yticklabels()[-1].set_fontweight("bold")
+    axA.set_ylim(-1.95, len(fam) - 0.25)
+    axA.set_xlim(min(agg["g"].min(), fam["ci_low"].min()) - 0.15,
+                 max(agg["g"].max(), fam["ci_high"].max()) + 0.15)
+    axA.set_xlabel("Hedges' $g$ (positive = amplifies bias-consistent responding)", fontsize=8)
     for i, r in enumerate(fam.itertuples()):
-        axB.text(1.005, i, f"k={int(r.k)}", transform=axB.get_yaxis_transform(),
+        axA.text(1.005, i, f"k={int(r.k)}", transform=axA.get_yaxis_transform(),
                  fontsize=5.7, va="center", ha="left", color="#666")
-    axB.text(1.005, -1.05, f"k={int(ov['k'])}", transform=axB.get_yaxis_transform(),
+    axA.text(1.005, -1.05, f"k={int(ov['k'])}", transform=axA.get_yaxis_transform(),
              fontsize=5.7, va="center", ha="left", color="#333", fontweight="bold")
-    _despine(axB)
-    axB.grid(axis="x", lw=0.4, color=GRID, zorder=0)
-    axB.legend(handles=[
-        Line2D([], [], marker="o", ls="none", color="#9fb4c9", ms=3.6, label="individual effect"),
-        Line2D([], [], color="#4a4a4a", lw=1.0, ls=(0, (2.4, 1.6)), label="family median"),
+    _despine(axA)
+    axA.grid(axis="x", lw=0.4, color=GRID, zorder=0)
+    axA.set_axisbelow(True)
+    axA.legend(handles=[
+        Line2D([], [], marker="o", ls="none", color="#aab8c8", ms=3.6, label="independent effect (area = precision)"),
+        Line2D([], [], color="#4a4a4a", lw=1.0, ls=(0, (2.2, 1.5)), label="family median"),
         Line2D([], [], color=AMP, marker="o", ls="-", ms=4.0, label="pooled RE mean, 95% CI"),
     ], fontsize=5.4, loc="lower right", frameon=True, borderpad=0.28, labelspacing=0.22,
         handlelength=1.5, framealpha=0.93)
-    _annot(axB, f"Overall $g$ = {ov['estimate']:.2f} [{ov['ci_low']:.2f}, {ov['ci_high']:.2f}]\n"
+    _annot(axA, f"overall $g$ = {ov['estimate']:.2f} [{ov['ci_low']:.2f}, {ov['ci_high']:.2f}]\n"
                 f"$I^2$ = {ov['I2']:.0f}%, $\\tau^2$ = {ov['tau2']:.3f}\n"
-                f"median $g$ = {agg['g'].median():.2f}, {(agg['g'] > 0).mean()*100:.0f}% amplifying",
-           loc="lower left", fontsize=6.2)
+                f"median $g$ = {agg['g'].median():.2f}; {(agg['g'] > 0).mean()*100:.0f}% amplifying",
+           loc="lower left", fontsize=6.0)
 
-    # ── C: two elicitation tracks against the same benchmark ────────────────
-    axC = fig.add_subplot(gs[1, 1])
-    _panel_label(axC, "C", x=-0.15, y=1.05)
-    axC.set_title("Elicited score against empirical effect, by elicitation track",
-                  fontsize=9, loc="left", pad=6)
-    tracks = [
-        ("ecbss_forced", "effect_forced", "Forced-operationalisation", "#5b7fa8", "o"),
-        ("ecbss_rp", "effect_resolution_preserved", "Resolution-preserved", "#c76a1f", "^"),
-    ]
+    # ── B: both tracks against the criterion on one predicted-g axis ────────
+    axB = fig.add_subplot(gs[0, 1])
+    _panel_label(axB, "B", x=-0.17, y=1.06)
+    axB.set_title("Predicted against observed effect, by elicitation track", fontsize=9, loc="left", pad=6)
     y = eff["g_obs"].values
-    handles = []
-    txt_lines = []
-    for xcol, key, label, col, mk in tracks:
-        if key not in cal or xcol not in eff:
-            continue
-        st = cal[key]
-        d = eff[np.isfinite(eff[xcol])]
-        xx = d[xcol].values / 1000.0
-        yy = d["g_obs"].values
-        w = 1.0 / np.maximum(d["var_obs"].values, 1e-6)
-        sz = 8 + 30 * (w - w.min()) / max(w.max() - w.min(), 1e-9)
-        axC.scatter(xx, yy, s=sz, color=col, alpha=0.55, ec="white", lw=0.35, marker=mk, zorder=3)
-        gx = np.linspace(xx.min() - 0.03, xx.max() + 0.03, 120)
-        gy = st["intercept"] + st["slope_d_per_1000_ecbss"] * gx
-        axC.plot(gx, gy, color=col, lw=2.0, zorder=5)
-        resid = yy - (st["intercept"] + st["slope_d_per_1000_ecbss"] * xx)
-        s_e = np.sqrt(np.sum(w * resid**2) / max(len(xx) - 2, 1) / np.mean(w))
-        band = 1.96 * s_e * np.sqrt(1 / len(xx) + (gx - xx.mean())**2 / max(np.sum((xx - xx.mean())**2), 1e-9))
-        axC.fill_between(gx, gy - band, gy + band, color=col, alpha=0.13, lw=0, zorder=1)
-        handles.append(Line2D([], [], color=col, marker=mk, ls="-", ms=4.6, lw=1.8, label=label))
-        txt_lines.append(f"{label[:9]}.: $r$ = {st['pearson_r']:.2f} ({_fmt_p(st['pearson_perm_p'])}), "
-                         f"$b$ = {st['slope_d_per_1000_ecbss']:.2f} ({_fmt_p(st['slope_p'])})")
-    axC.axhline(0, color="#999", lw=0.6, ls=":")
-    axC.axvline(0, color="#999", lw=0.6, ls=":")
-    axC.set_xlabel("Elicited ECBSS / 1000", fontsize=8)
-    axC.set_ylabel("Observed Hedges' $g$", fontsize=8)
-    _despine(axC)
-    axC.grid(lw=0.4, color=GRID, zorder=0)
-    axC.set_ylim(min(y) - 0.30, max(y) + 0.62)
-    axC.legend(handles=handles, fontsize=5.8, loc="lower right", frameon=True,
+    w = 1.0 / np.maximum(eff["var_obs"].values, 1e-6)
+    sz = 7 + 26 * (w - w.min()) / max(w.max() - w.min(), 1e-9)
+    xf = a + b * eff["ecbss_forced"].values / 1000.0
+    lo_all, hi_all = [xf.min()], [xf.max()]
+    handles, lines = [], []
+    stl = TRACK_STYLE["forced"]
+    axB.scatter(xf, y, s=sz, color=stl["color"], alpha=0.50, ec="white", lw=0.3, marker=stl["marker"], zorder=3)
+    _wls_line(xf, y, w, axB, stl["color"], lw=2.0)
+    handles.append(Line2D([], [], color=stl["color"], marker=stl["marker"], ls="-", ms=4.4, lw=1.8,
+                          label="forced-operationalisation (calibrated matrix cell)"))
+    lines.append(f"forced: $r$ = {stF['pearson_r']:.2f} ({_fmt_p(stF['pearson_perm_p'])}), "
+                 f"slope {_fmt_p(stF['slope_p']).replace('p', 'p')}")
+    if has_rp:
+        ok = np.isfinite(eff["g_delib"].values)
+        xr = eff["g_delib"].values[ok]
+        stl = TRACK_STYLE["rp"]
+        axB.scatter(xr, y[ok], s=sz[ok], color=stl["color"], alpha=0.55, ec="white", lw=0.3,
+                    marker=stl["marker"], zorder=4)
+        _wls_line(xr, y[ok], w[ok], axB, stl["color"], lw=2.0, zorder=6)
+        handles.append(Line2D([], [], color=stl["color"], marker=stl["marker"], ls="-", ms=4.6, lw=1.8,
+                              label="resolution-preserved (forecast of the contrast)"))
+        lines.append(f"resolution-preserved: $r$ = {stR['pearson_r']:.2f} ({_fmt_p(stR['pearson_perm_p'])}), "
+                     f"$b$ = {stR['slope_d_per_1000_ecbss']:.2f} [{stR['slope_ci'][0]:.2f}, {stR['slope_ci'][1]:.2f}]")
+        lo_all.append(xr.min()); hi_all.append(xr.max())
+    lo, hi = min(lo_all) - 0.1, max(hi_all) + 0.1
+    axB.plot([lo, hi], [lo, hi], color="#9a9a9a", lw=0.8, ls=":", zorder=2)
+    handles.append(Line2D([], [], color="#9a9a9a", lw=0.8, ls=":", label="identity (prediction = observation)"))
+    axB.axhline(0, color="#bbb", lw=0.5, ls="-", zorder=1)
+    axB.axvline(0, color="#bbb", lw=0.5, ls="-", zorder=1)
+    axB.set_xlim(lo, hi)
+    axB.set_ylim(y.min() - 0.25, y.max() + 0.75)
+    axB.set_xlabel("Predicted Hedges' $g$", fontsize=8)
+    axB.set_ylabel("Observed Hedges' $g$", fontsize=8)
+    _despine(axB)
+    axB.grid(lw=0.4, color=GRID, zorder=0)
+    axB.set_axisbelow(True)
+    axB.legend(handles=handles, fontsize=5.5, loc="lower right", frameon=True,
                borderpad=0.3, labelspacing=0.25, framealpha=0.93)
-    tc = cal.get("track_comparison", {})
-    extra = (f"\nMAE {tc['mae_forced']:.3f} vs {tc['mae_resolution_preserved']:.3f} "
-             f"({_fmt_p(tc.get('wilcoxon_p'))})" if tc.get("n_paired") else "")
-    _annot(axC, "\n".join(txt_lines) + f"\n{len(eff)} independent effects" + extra,
-           loc="upper left", fontsize=5.9)
+    _annot(axB, "\n".join(lines) + f"\n{len(eff)} independent effects", loc="upper left", fontsize=5.8)
 
-    # ── D: recovery accuracy of both tracks ─────────────────────────────────
-    axD = fig.add_subplot(gs[2, 0])
-    _panel_label(axD, "D", x=-0.16, y=1.05)
-    axD.set_title("Recovery accuracy against the empirical benchmark", fontsize=9, loc="left", pad=6)
-    labels = ["raw\nrubric", "calibrated", "5-fold\nCV", "leave-family-\nout CV"]
-    keys = ["mae_uncalibrated", "mae_calibrated", "kfold_mae", "leave_one_family_out_mae"]
+    # ── C: recovery accuracy of both tracks against two baselines ───────────
+    axC = fig.add_subplot(gs[1, 0])
+    _panel_label(axC, "C", x=-0.19, y=1.06)
+    axC.set_title("Recovery error against the empirical benchmark", fontsize=9, loc="left", pad=6)
+    labels = ["as predicted", "calibrated", "5-fold CV", "leave-family-\nout CV"]
     xpos = np.arange(len(labels))
     width = 0.36
-    base = cal["effect_forced"]["constant_predictor_mae"]
-    for j, (xcol, key, label, col, _mk) in enumerate(tracks):
-        if key not in cal:
-            continue
-        st = cal[key]
-        vals = [st.get(k, np.nan) for k in keys]
-        bars = axD.bar(xpos + (j - 0.5) * width, vals, width=width * 0.92, color=col,
-                       ec="white", lw=0.7, label=label, zorder=3)
-        for r, v in zip(bars, vals):
+    mae_forced_applied = float(np.mean(np.abs(xf - y)))
+    series = [("forced", [mae_forced_applied, stF["mae_calibrated"], stF["kfold_mae"], stF["leave_one_family_out_mae"]])]
+    if has_rp:
+        series.append(("rp", [stR["mae_uncalibrated"], stR["mae_calibrated"], stR["kfold_mae"],
+                              stR["leave_one_family_out_mae"]]))
+    for j, (key, vals) in enumerate(series):
+        stl = TRACK_STYLE[key]
+        bars = axC.bar(xpos + (j - 0.5 * (len(series) - 1)) * width, vals, width=width * 0.92,
+                       color=stl["color"], ec="white", lw=0.7, zorder=3)
+        for rct, v in zip(bars, vals):
             if np.isfinite(v):
-                axD.text(r.get_x() + r.get_width() / 2, v + 0.008, f"{v:.3f}", ha="center",
-                         va="bottom", fontsize=5.7, color=INK, rotation=90)
-    axD.axhline(base, color="#9a9a9a", lw=1.0, ls="--", zorder=2)
-    axD.text(len(labels) - 0.52, base, f" constant predictor {base:.3f}", fontsize=5.9,
-             color="#666", va="bottom", ha="right")
-    axD.set_xticks(xpos)
-    axD.set_xticklabels(labels, fontsize=6.6)
-    axD.set_ylabel("Mean absolute error in Hedges' $g$", fontsize=8)
-    allv = [cal[k].get(m, np.nan) for _, k, _, _, _ in tracks if k in cal for m in keys]
-    axD.set_ylim(0, np.nanmax(allv + [base]) * 1.34)
-    _despine(axD)
-    axD.grid(axis="y", lw=0.4, color=GRID, zorder=0)
-    axD.set_axisbelow(True)
-    axD.legend(fontsize=5.8, loc="upper left", frameon=True, borderpad=0.3, labelspacing=0.25)
-    stF = cal["effect_forced"]
-    _annot(axD,
-           f"sign agreement = {stF['directional_concordance']*100:.0f}% "
-           f"(base rate {stF['majority_class_baseline']*100:.0f}%, "
-           f"{_fmt_p(stF['directional_p_vs_baseline'])})\n"
-           f"ICC(2,1) = {stF['icc']['icc21']:.2f} forced, "
-           f"{cal['effect_resolution_preserved']['icc']['icc21']:.2f} resolution-preserved",
-           loc="upper right", fontsize=5.9)
+                axC.text(rct.get_x() + rct.get_width() / 2, v + 0.006, f"{v:.3f}", ha="center",
+                         va="bottom", fontsize=5.6, color=INK)
+    base_c = stF["constant_predictor_mae"]
+    base_f = stF.get("family_mean_loo_mae", np.nan)
+    axC.axhline(base_c, color="#7a7a7a", lw=1.0, ls="--", zorder=4)
+    if np.isfinite(base_f):
+        axC.axhline(base_f, color="#7a7a7a", lw=1.0, ls=":", zorder=4)
+    axC.set_xticks(xpos)
+    axC.set_xticklabels(labels, fontsize=6.6)
+    axC.set_ylabel("Mean absolute error (Hedges' $g$)", fontsize=8)
+    allv = [v for _, vals in series for v in vals if np.isfinite(v)] + [base_c]
+    axC.set_ylim(0, max(allv) * 1.32)
+    axC.set_xlim(-0.6, len(labels) - 0.35)
+    _despine(axC)
+    axC.grid(axis="y", lw=0.4, color=GRID, zorder=0)
+    axC.set_axisbelow(True)
+    legend_handles = [plt.Rectangle((0, 0), 1, 1, fc=TRACK_STYLE[k]["color"],
+                                    label=["forced-operationalisation", "resolution-preserved"][j])
+                      for j, (k, _) in enumerate(series)]
+    legend_handles.append(Line2D([], [], color="#7a7a7a", lw=1.0, ls="--",
+                                 label=f"constant predictor ({base_c:.3f})"))
+    if np.isfinite(base_f):
+        legend_handles.append(Line2D([], [], color="#7a7a7a", lw=1.0, ls=":",
+                                     label=f"family-mean predictor ({base_f:.3f})"))
+    axC.legend(handles=legend_handles, fontsize=5.6, loc="upper left", frameon=True,
+               borderpad=0.3, labelspacing=0.25, handlelength=1.6)
+    txt = (f"ICC(2,1): forced {stF['icc']['icc21']:.2f}" +
+           (f", resolution-preserved {stR['icc_raw']['icc21']:.2f} (raw forecast)" if has_rp else ""))
+    if has_rp and "sign_probability" in stR:
+        sp = stR["sign_probability"]
+        txt += f"\nsign AUC = {sp['auc']:.2f} from stated probability; Brier {sp['brier']:.3f}"
+    tc = cal.get("track_comparison", {}).get("forced_calibrated_vs_rp_raw", {})
+    if tc.get("n_paired"):
+        txt += f"\npaired error difference: Wilcoxon {_fmt_p(tc['wilcoxon_p'])}"
+    _annot(axC, txt, loc="upper right", fontsize=5.7)
 
-    # ── E: the fitted conversion from rubric points to g ────────────────────
-    axE = fig.add_subplot(gs[2, 1])
-    _panel_label(axE, "E", x=-0.15, y=1.05)
-    axE.set_title("Calibrated ECBSS scale", fontsize=9, loc="left", pad=6)
-    a = cal["calibration_applied"]["intercept"]
-    b = cal["calibration_applied"]["slope_d_per_1000_ecbss"]
+    # ── D: the conversion applied to the rubric ─────────────────────────────
+    axD = fig.add_subplot(gs[1, 1])
+    _panel_label(axD, "D", x=-0.17, y=1.06)
+    axD.set_title("Conversion of the rubric onto Hedges' $g$", fontsize=9, loc="left", pad=6)
     ee = np.linspace(-1000, 1000, 400)
     dd = a + b * ee / 1000.0
-    rp = cal.get("effect_resolution_preserved")
-    dd_rp = (rp["intercept"] + rp["slope_d_per_1000_ecbss"] * ee / 1000.0) if rp else None
-
-    # The panel is scaled to the map that is actually applied to the matrix, so
-    # the Cohen bands stay readable; the steeper resolution-preserved map runs
-    # past the frame, which is itself the point of showing them together.
-    ylo = float(min(dd.min(), -0.25) - 0.62)
-    yhi = float(max(dd.max(), 0.25) + 0.42)
-    for lo_, hi_, colr in [(0.0, 0.2, "#fbfbfb"), (0.2, 0.5, "#fdf1ee"),
-                           (0.5, 0.8, "#fbdfd7"), (0.8, 3.0, "#f7c6b8")]:
-        axE.axhspan(lo_, hi_, color=colr, lw=0, zorder=0)
-        axE.axhspan(-hi_, -lo_, color=colr, lw=0, zorder=0)
+    ylo = float(min(dd.min(), -0.25) - 0.55)
+    yhi = float(max(dd.max(), 0.25) + 0.35)
+    for lo_, hi_, colr, lab in COHEN_BANDS:
+        axD.axhspan(lo_, hi_, color=colr, lw=0, zorder=0)
+        axD.axhspan(-hi_, -lo_, color=colr, lw=0, zorder=0)
+        if lo_ < yhi:
+            axD.text(-1030, min(lo_ + 0.03, yhi - 0.05), lab, fontsize=5.4, color="#9a6b5f", va="bottom", ha="left")
     counts, edges = np.histogram(raw_mat.stack().values, bins=48, range=(-1000, 1000))
-    hist_top = ylo + 0.30 * (yhi - ylo)
-    scaled = ylo + (counts / counts.max()) * 0.28 * (yhi - ylo)
-    axE.stairs(scaled, edges, baseline=ylo, fill=True, color="#5b7fa8", alpha=0.32,
-               lw=0.6, ec="#3f6f9c", zorder=2)
-    axE.text(1020, ylo + 0.015 * (yhi - ylo), "distribution of the 2,629 elicited cells",
-             fontsize=5.8, color="#3f6f9c", va="bottom", ha="right", zorder=7)
-    _ = hist_top
-    if dd_rp is not None:
-        axE.plot(ee, dd_rp, color="#c76a1f", lw=1.7, ls=(0, (4.5, 2.2)), zorder=5)
-    axE.plot(ee, dd, color="white", lw=4.2, solid_capstyle="round", zorder=5.5)
-    axE.plot(ee, dd, color=INK, lw=2.4, solid_capstyle="round", zorder=6)
-    axE.axhline(0, color="#8a8a8a", lw=0.7, ls=":", zorder=4)
-    axE.axvline(0, color="#8a8a8a", lw=0.7, ls=":", zorder=4)
+    scaled = ylo + (counts / counts.max()) * 0.26 * (yhi - ylo)
+    axD.stairs(scaled, edges, baseline=ylo, fill=True, color="#4a6fa5", alpha=0.28,
+               lw=0.6, ec="#3a5a86", zorder=2)
+    axD.text(-1030, ylo + 0.012 * (yhi - ylo), "distribution of the 2,629 matrix cells",
+             fontsize=5.6, color="#3a5a86", va="bottom", ha="left", zorder=7)
+    axD.axhline(ov["estimate"], color=EMP, lw=1.0, ls=(0, (3, 2)), zorder=4)
+    axD.text(1040, ov["estimate"] + 0.02, f"empirical pooled $g$ = {ov['estimate']:.2f}", fontsize=5.8,
+             color=EMP, va="bottom", ha="right", zorder=7)
+    axD.plot(ee, dd, color="white", lw=4.0, solid_capstyle="round", zorder=5.5)
+    axD.plot(ee, dd, color=INK, lw=2.3, solid_capstyle="round", zorder=6)
+    axD.axhline(0, color="#8a8a8a", lw=0.7, ls=":", zorder=4)
+    axD.axvline(0, color="#8a8a8a", lw=0.7, ls=":", zorder=4)
     for v in (-1000, -500, 0, 500, 1000):
         gv = a + b * v / 1000.0
-        axE.plot([v], [gv], "o", ms=4.4, color=INK, mec="white", mew=0.8, zorder=8)
-        axE.annotate(f"{gv:+.2f}", (v, gv), textcoords="offset points", xytext=(5, 7),
-                     fontsize=6.3, fontweight="bold", color=INK, zorder=8)
-    axE.set_xlabel("ECBSS (rubric scale)", fontsize=8)
-    axE.set_ylabel("Calibrated Hedges' $g$", fontsize=8)
-    axE.set_xlim(-1050, 1050)
-    axE.set_ylim(ylo, yhi)
-    _despine(axE)
-    band_h = [plt.Rectangle((0, 0), 1, 1, fc=c, ec="#dcdcdc", lw=0.3)
-              for c in ["#fbfbfb", "#fdf1ee", "#fbdfd7", "#f7c6b8"]]
-    leg1 = axE.legend(band_h, ["negligible", "small", "medium", "large"], fontsize=5.6,
-                      loc="lower right", frameon=True, title="Cohen benchmark",
-                      title_fontsize=5.8, handlelength=1.1, borderpad=0.28, labelspacing=0.18)
-    axE.add_artist(leg1)
-    line_h = [Line2D([], [], color=INK, lw=2.2, label="applied map (forced-op.)")]
-    if dd_rp is not None:
-        line_h.append(Line2D([], [], color="#c76a1f", lw=1.6, ls=(0, (4.5, 2.2)),
-                             label="resolution-preserved map"))
-    axE.legend(handles=line_h, fontsize=5.7, loc="upper left", frameon=True,
-               borderpad=0.3, labelspacing=0.22, framealpha=0.93)
+        axD.plot([v], [gv], "o", ms=4.2, color=INK, mec="white", mew=0.8, zorder=8)
+        axD.annotate(f"{gv:+.2f}", (v, gv), textcoords="offset points", xytext=(6, -11),
+                     fontsize=6.2, fontweight="bold", color=INK, zorder=8)
+    axD.set_xlabel("ECBSS (rubric points)", fontsize=8)
+    axD.set_ylabel("Calibrated Hedges' $g$", fontsize=8)
+    axD.set_xlim(-1050, 1050)
+    axD.set_ylim(ylo, yhi)
+    _despine(axD)
+    axD.legend(handles=[Line2D([], [], color=INK, lw=2.2,
+                               label=f"applied map: $g$ = {a:.3f} + {b:.3f} $\\times$ ECBSS/1000\n"
+                                     f"(forced track, {cal['calibration_applied']['level']}-level criterion)")],
+               fontsize=5.7, loc="upper left", frameon=True, borderpad=0.3, labelspacing=0.22, framealpha=0.93)
 
-    # ── F: component coefficients, empirical against elicited ───────────────
-    axF = fig.add_subplot(gs[3, 0])
-    _panel_label(axF, "F", x=-0.24, y=1.05)
-    axF.set_title("Affective-component coefficients: empirical vs elicited", fontsize=9, loc="left", pad=6)
+    # ── E: component coefficients, empirical against elicited ───────────────
+    axE = fig.add_subplot(gs[2, 0])
+    _panel_label(axE, "E", x=-0.26, y=1.06)
+    axE.set_title("Affective-component coefficients: empirical vs elicited", fontsize=9, loc="left", pad=6)
     mr = meta["meta_regression_vacus"]
     dims = ["V", "A", "C", "U", "S"]
     emp = [mr["coefficients"].get(f"{d}_block", np.nan) for d in dims]
@@ -429,64 +328,209 @@ def fig4_meta_calibration() -> None:
     yy = np.arange(len(dims))
     off = 0.19
     for i, _d in enumerate(dims):
-        axF.plot([emp_lo[i], emp_hi[i]], [yy[i] + off] * 2, color="#2e7d5b", lw=1.3, solid_capstyle="round")
-        axF.scatter(emp[i], yy[i] + off, s=44, color="#2e7d5b", marker="o", ec="white", lw=0.7, zorder=3)
-        axF.plot([llm[i] - 1.96 * llm_se[i], llm[i] + 1.96 * llm_se[i]], [yy[i] - off] * 2,
+        axE.plot([emp_lo[i], emp_hi[i]], [yy[i] + off] * 2, color=EMP, lw=1.3, solid_capstyle="round")
+        axE.scatter(emp[i], yy[i] + off, s=42, color=EMP, marker="o", ec="white", lw=0.7, zorder=3)
+        axE.plot([llm[i] - 1.96 * llm_se[i], llm[i] + 1.96 * llm_se[i]], [yy[i] - off] * 2,
                  color=ACCENT, lw=1.3, solid_capstyle="round")
-        axF.scatter(llm[i], yy[i] - off, s=44, color=ACCENT, marker="s", ec="white", lw=0.7, zorder=3)
+        axE.scatter(llm[i], yy[i] - off, s=42, color=ACCENT, marker="s", ec="white", lw=0.7, zorder=3)
         m = _sig_marker(emp_p[i])
         if m:
-            axF.text(emp_hi[i] + 0.03, yy[i] + off, m, fontsize=7, va="center", color="#2e7d5b")
-    axF.axvline(0, color=INK, lw=0.8, ls="--")
-    axF.set_yticks(yy)
-    axF.set_yticklabels([DIM_LABELS[d] for d in dims], fontsize=7.8)
-    axF.set_xlabel("Coefficient (Hedges' $g$ per unit component)", fontsize=8)
-    axF.set_ylim(-0.65, len(dims) - 0.35)
+            axE.text(emp_hi[i] + 0.03, yy[i] + off, m, fontsize=7, va="center", color=EMP)
+    axE.axvline(0, color=INK, lw=0.8, ls="--")
+    axE.set_yticks(yy)
+    axE.set_yticklabels([DIM_LABELS[d] for d in dims], fontsize=7.8)
+    axE.set_xlabel("Coefficient (Hedges' $g$ per unit component)", fontsize=8)
+    axE.set_ylim(-0.65, len(dims) - 0.35)
+    _despine(axE)
+    axE.grid(axis="x", lw=0.4, color=GRID, zorder=0)
+    axE.set_axisbelow(True)
+    rr = stats.pearsonr(np.array(emp), np.array(llm))
+    axE.legend(handles=[Line2D([], [], color=EMP, marker="o", ls="-", ms=5,
+                               label=f"meta-regression (k = {mr['k']})"),
+                        Line2D([], [], color=ACCENT, marker="s", ls="-", ms=5,
+                               label="elicited mixed model (calibrated)")],
+               fontsize=5.9, loc="lower left", frameon=True, borderpad=0.32, labelspacing=0.25)
+    _annot(axE, f"profile agreement $r$ = {rr[0]:.2f}\n"
+                f"sign agreement = {np.mean(np.sign(emp) == np.sign(llm))*100:.0f}%\n"
+                f"meta-regression $R^2$ = {mr['r2']:.2f}", loc="upper right", fontsize=6.0)
+
+    # ── F: family marginals: empirical, calibrated matrix, forecast ─────────
+    axF = fig.add_subplot(gs[2, 1])
+    _panel_label(axF, "F", x=-0.24, y=1.06)
+    axF.set_title("Family marginals: empirical, matrix and forecast", fontsize=9, loc="left", pad=6)
+    fmar = pd.read_csv(MA_OUT / "10_criterion_family.csv")
+    fmar["g_cal"] = a + b * fmar["ecbss"] / 1000.0
+    fmar = fmar.sort_values("g_obs").reset_index(drop=True)
+    ag = cal["aggregate_agreement"]
+    fc = ag.get("family_forecast_means", {})
+    fmar["g_rp"] = fmar["family_label"].map(fc)
+    yg = np.arange(len(fmar))
+    for i, r in enumerate(fmar.itertuples()):
+        xs = [v for v in (r.g_cal, r.g_obs, getattr(r, "g_rp", np.nan)) if np.isfinite(v)]
+        axF.plot([min(xs), max(xs)], [i, i], color="#c8c8c8", lw=1.0, zorder=2)
+    axF.scatter(fmar["g_cal"], yg, s=36, color=ACCENT, marker="s", ec="white", lw=0.6, zorder=3,
+                label="calibrated matrix (forced)")
+    if fmar["g_rp"].notna().any():
+        axF.scatter(fmar["g_rp"], yg, s=40, color=TRACK_STYLE["rp"]["color"], marker="^", ec="white", lw=0.6,
+                    zorder=3, label="per-contrast forecast, family mean")
+    axF.scatter(fmar["g_obs"], yg, s=42, color=EMP, marker="o", ec="white", lw=0.6, zorder=4,
+                label="empirical pooled")
+    axF.axvline(0, color=INK, lw=0.8, ls="--", zorder=1)
+    axF.set_yticks(yg)
+    axF.set_yticklabels(fmar["family_label"], fontsize=6.8)
+    axF.set_xlabel("Hedges' $g$", fontsize=8)
+    axF.set_ylim(-0.7, len(fmar) - 0.3)
     _despine(axF)
     axF.grid(axis="x", lw=0.4, color=GRID, zorder=0)
     axF.set_axisbelow(True)
-    rr = stats.pearsonr(np.array(emp), np.array(llm))
-    axF.legend(handles=[Line2D([], [], color="#2e7d5b", marker="o", ls="-", ms=5,
-                               label=f"Meta-regression (k = {mr['k']})"),
-                        Line2D([], [], color=ACCENT, marker="s", ls="-", ms=5,
-                               label="LLM mixed model (calibrated)")],
-               fontsize=5.9, loc="lower left", frameon=True, borderpad=0.32, labelspacing=0.25)
-    _annot(axF, f"profile agreement $r$ = {rr[0]:.2f}\n"
-                f"sign agreement = {np.mean(np.sign(emp) == np.sign(llm))*100:.0f}%\n"
-                f"meta-regression $R^2$ = {mr['r2']:.2f}", loc="upper right", fontsize=6.2)
-
-    # ── G: family marginals, empirical against calibrated elicited ──────────
-    axG = fig.add_subplot(gs[3, 1])
-    _panel_label(axG, "G", x=-0.22, y=1.05)
-    axG.set_title("Family marginals: empirical vs calibrated elicited", fontsize=9, loc="left", pad=6)
-    fmar = pd.read_csv(MA_OUT / "10_criterion_family.csv")
-    fmar["g_cal"] = a + b * fmar["ecbss"] / 1000.0
-    fmar = fmar.sort_values("g_obs")
-    yg = np.arange(len(fmar))
-    for i, r in enumerate(fmar.itertuples()):
-        axG.plot([r.g_cal, r.g_obs], [i, i], color="#b6b6b6", lw=1.1, zorder=2)
-    axG.scatter(fmar["g_cal"], yg, s=38, color=ACCENT, marker="s", ec="white", lw=0.6,
-                zorder=3, label="calibrated elicited")
-    axG.scatter(fmar["g_obs"], yg, s=42, color="#2e7d5b", marker="o", ec="white", lw=0.6,
-                zorder=3, label="empirical pooled")
-    axG.axvline(0, color=INK, lw=0.8, ls="--", zorder=1)
-    axG.set_yticks(yg)
-    axG.set_yticklabels(fmar["family_label"], fontsize=6.8)
-    axG.set_xlabel("Hedges' $g$", fontsize=8)
-    axG.set_ylim(-0.7, len(fmar) - 0.3)
-    _despine(axG)
-    axG.grid(axis="x", lw=0.4, color=GRID, zorder=0)
-    axG.set_axisbelow(True)
-    axG.legend(fontsize=5.9, loc="lower right", frameon=True, borderpad=0.3, labelspacing=0.25)
-    ag = cal["aggregate_agreement"]
-    _annot(axG, f"rank agreement $\\rho$ = {ag['family_rank_spearman']:.2f} "
-                f"({_fmt_p(ag['family_rank_p'])})\n"
-                f"amplifying: {ag['pct_amplifying_llm']:.0f}% elicited vs "
-                f"{ag['pct_amplifying_empirical']:.0f}% empirical\n"
-                f"sign disagreements: {len(ag['families_with_sign_disagreement'])}/11",
-           loc="upper left", fontsize=6.0)
+    axF.legend(fontsize=5.7, loc="lower right", frameon=True, borderpad=0.3, labelspacing=0.25)
+    txt = (f"rank agreement with empirical: matrix $\\rho$ = {ag['family_rank_spearman']:.2f} "
+           f"({_fmt_p(ag['family_rank_p'])})")
+    if "family_rank_spearman_rp" in ag:
+        txt += f"\nforecast $\\rho$ = {ag['family_rank_spearman_rp']:.2f} ({_fmt_p(ag['family_rank_p_rp'])})"
+    txt += (f"\namplifying: {ag['pct_amplifying_llm']:.0f}% matrix, "
+            + (f"{ag['pct_positive_rp']:.0f}% forecast, " if "pct_positive_rp" in ag else "")
+            + f"{ag['pct_amplifying_empirical']:.0f}% empirical")
+    _annot(axF, txt, loc="upper left", fontsize=5.8)
 
     _save(fig, "fig4_meta_calibration")
+
+
+# ════════════════════════════════════════════════════════════════════════════
+# SUPPLEMENTARY: PRISMA-informed evidence flow of the meta-analytic search
+# ════════════════════════════════════════════════════════════════════════════
+
+def figS_meta_prisma() -> None:
+    """Evidence flow in the visual grammar of the taxonomy-curation workflow figure.
+
+    A log-scaled retention strip runs down the left of the main boxes: its
+    thickness at each stage is log10(n) / log10(n_identified), so the flow from
+    183,519 records to 302 contributing studies stays legible on one page.
+    """
+    harvest_parts = [json.loads(f.read_text()) for f in sorted(MA_OUT.glob("01_harvest_summary*.json"))]
+    by_source: dict[str, int] = {}
+    for h in harvest_parts:
+        for k, v in h["by_source"].items():
+            by_source[k] = by_source.get(k, 0) + v
+    hv = {"n_raw_records": sum(h["n_raw_records"] for h in harvest_parts),
+          "n_queries": max(h["n_queries"] for h in harvest_parts)}
+    dd = _load(MA_OUT / "02_dedup_summary.json")
+    sc = _load(MA_OUT / "03_screening_summary.json")
+    ft = _load(MA_OUT / "04_fulltext_summary.json")
+    ev = _load(MA_OUT / "05_evidence_summary.json")
+    ex = _load(MA_OUT / "06_extraction_summary.json")
+    hm = _load(MA_OUT / "07_harmonisation_summary.json")
+    src_names = {"europepmc": "Europe PMC", "crossref": "Crossref", "openalex": "OpenAlex"}
+    src_txt = ", ".join(f"{src_names.get(k, k)} {v:,}" for k, v in sorted(by_source.items(), key=lambda kv: -kv[1]))
+    reasons = sorted(sc.get("exclusion_reason_counts", {}).items(), key=lambda kv: -kv[1])[:4]
+    reason_txt = "\n".join(f"{k.replace('_', ' ').capitalize()}: n = {v:,}" for k, v in reasons)
+    routes = sorted(ft.get("by_route", {}).items(), key=lambda kv: -kv[1])[:4]
+    route_parts = [f"{_ROUTE_LABEL.get(k, k)} {v:,}" for k, v in routes]
+    route_txt = "; ".join(route_parts[:2]) + "\n" + "; ".join(route_parts[2:])
+
+    rows = [
+        {"stage": "Identification", "n": hv["n_raw_records"],
+         "main_title": "Records identified",
+         "main_body": (f"{hv['n_queries']} structured Boolean queries against three sources\n"
+                       f"{src_txt}\nRecords retrieved: n = {hv['n_raw_records']:,}"),
+         "side_title": "Removed before screening",
+         "side_body": (f"Duplicate records: n = {dd['n_duplicates_removed']:,}\n"
+                       f"No abstract or title: n = {dd['n_dropped_no_abstract_or_title']:,}\n"
+                       f"Unique records: n = {dd['n_unique_records']:,}")},
+        {"stage": "Screening", "n": sc["n_screened"],
+         "main_title": "Title and abstract screened",
+         "main_body": (f"n = {sc['n_screened']:,} unique records screened\n"
+                       f"n = {sc['n_excluded_title_abstract']:,} excluded by the weighted rule set\n"
+                       f"n = {sc['n_included_title_abstract']:,} retained"),
+         "side_title": "Excluded at title/abstract",
+         "side_body": reason_txt},
+        {"stage": "Retrieval", "n": sc["n_included_title_abstract"],
+         "main_title": "Reports sought for retrieval",
+         "main_body": (f"n = {ft['n_attempted']:,} prioritised by paradigm match,\n"
+                       f"statistic presence and construct coverage\n"
+                       f"n = {ft['n_retrieved']:,} open-access full texts obtained ({ft['retrieval_rate']*100:.0f}%)"),
+         "side_title": "Not retrieved",
+         "side_body": (f"No open-access copy: n = {ft['n_attempted'] - ft['n_retrieved']:,}\n"
+                       f"Retrieved by best route:\n{route_txt}")},
+        {"stage": "Eligibility", "n": ft["n_retrieved"],
+         "main_title": "Full records assessed",
+         "main_body": (f"n = {ev['n_packets']:,} evidence packets assembled\n"
+                       f"n = {ex['n_records_assessed_full']:,} read in full, in codability order,\n"
+                       f"each coded by hand from the packet"),
+         "side_title": "Excluded at full record",
+         "side_body": (f"Affect not the predictor, outcome not a\nbias measure, no computable statistic,\n"
+                       f"or no reported direction: n = {ex['n_records_excluded_full']:,}")},
+        {"stage": "Inclusion", "n": ex["n_studies"],
+         "main_title": "Studies contributing effects",
+         "main_body": (f"n = {ex['n_studies']:,} studies\n"
+                       f"n = {hm['n_effects_raw']:,} coded contrasts, {hm['n_effects_aggregated']:,} independent\n"
+                       f"N = {ex['total_participants']:,} participants"),
+         "side_title": "Coverage",
+         "side_body": (f"Bias families: {ex['families_covered']}/11\n"
+                       f"Emotion blocks: {ex['emotion_blocks_covered']}/35\n"
+                       f"Years {ex['year_range'][0]}-{ex['year_range'][1]}")},
+    ]
+
+    fig, ax = plt.subplots(figsize=(13.0, 15.5))
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 1)
+    ax.axis("off")
+
+    y_positions = np.linspace(0.885, 0.115, len(rows))
+    main_h, side_h, stage_h = 0.074, 0.066, 0.074
+    x_stage, w_stage = 0.025, 0.098
+    x_strip_c, w_strip = 0.172, 0.072
+    x_main, w_main = 0.228, 0.470
+    x_side, w_side = 0.722, 0.263
+
+    # Log-scaled retention strip: one polygon whose half-width at each stage is
+    # proportional to log10(n) / log10(n_identified).
+    n0 = rows[0]["n"]
+    widths = [w_strip * math.log10(max(r["n"], 10)) / math.log10(n0) for r in rows]
+    w_end = w_strip * math.log10(max(hm["n_effects_aggregated"], 10)) / math.log10(n0)
+    ys_poly = list(y_positions) + [y_positions[-1] - main_h]
+    ws_poly = widths + [w_end]
+    left = [(x_strip_c - w / 2, yv) for w, yv in zip(ws_poly, ys_poly)]
+    right = [(x_strip_c + w / 2, yv) for w, yv in zip(ws_poly, ys_poly)][::-1]
+    ax.add_patch(Polygon(left + right, closed=True, fc="#dfe7f1", ec="#5b7fa8", lw=1.4, zorder=1))
+    for r, yv, w in zip(rows, y_positions, widths):
+        pct = 100.0 * r["n"] / n0
+        lab = f"{pct:.0f}%" if pct >= 10 else (f"{pct:.1f}%" if pct >= 1 else f"{pct:.2f}%")
+        ax.text(x_strip_c, yv, lab, rotation=90, ha="center", va="center", fontsize=8.2,
+                color="#2f4a6e", fontweight="bold", zorder=3)
+    ax.text(x_strip_c, y_positions[0] + stage_h + 0.012, "retained\n(log scale)", ha="center", va="bottom",
+            fontsize=8.2, color="#2f4a6e", linespacing=1.1)
+
+    for idx, (row, yv) in enumerate(zip(rows, y_positions)):
+        last = idx == len(rows) - 1
+        ax.add_patch(FancyBboxPatch((x_stage, yv - stage_h), w_stage, stage_h * 2,
+                                    boxstyle="round,pad=0.005,rounding_size=0.008",
+                                    facecolor="#e7d26d", edgecolor="#c49900", linewidth=2.2, zorder=2))
+        ax.text(x_stage + w_stage / 2, yv, row["stage"], rotation=90, ha="center", va="center",
+                fontsize=14, fontweight="bold", color="#4a3d08", zorder=3)
+        ax.add_patch(FancyBboxPatch((x_main, yv - main_h), w_main, main_h * 2,
+                                    boxstyle="round,pad=0.007,rounding_size=0.010",
+                                    facecolor="#f7dbd4" if last else "#f2f2f2",
+                                    edgecolor=AMP if last else "#888888", linewidth=2.2, zorder=2))
+        ax.text(x_main + w_main / 2, yv + main_h * 0.58, row["main_title"], ha="center", va="center",
+                fontsize=12.5, fontweight="bold", color="#1e1e1e", zorder=3)
+        ax.text(x_main + w_main / 2, yv - main_h * 0.22, row["main_body"], ha="center", va="center",
+                fontsize=10.2, color="#2f2f2f", linespacing=1.32, zorder=3)
+        ax.annotate("", xy=(x_side - 0.002, yv), xytext=(x_main + w_main + 0.003, yv),
+                    arrowprops=dict(arrowstyle="-|>", color="#555555", lw=1.8, mutation_scale=18), zorder=4)
+        ax.add_patch(FancyBboxPatch((x_side, yv - side_h), w_side, side_h * 2,
+                                    boxstyle="round,pad=0.007,rounding_size=0.010",
+                                    facecolor="#fdf5d9", edgecolor="#bea84f", linewidth=2.2, zorder=2))
+        ax.text(x_side + w_side / 2, yv + side_h * 0.58, row["side_title"], ha="center", va="center",
+                fontsize=11.0, fontweight="bold", color="#1e1e1e", zorder=3)
+        ax.text(x_side + w_side / 2, yv - side_h * 0.22, row["side_body"], ha="center", va="center",
+                fontsize=9.2, color="#2f2f2f", linespacing=1.30, zorder=3)
+        if not last:
+            ax.annotate("", xy=(x_main + w_main / 2, y_positions[idx + 1] + main_h + 0.004),
+                        xytext=(x_main + w_main / 2, yv - main_h - 0.004),
+                        arrowprops=dict(arrowstyle="-|>", color="#555555", lw=2.2, mutation_scale=22), zorder=4)
+
+    _save(fig, "figS_meta_prisma")
 
 
 # ════════════════════════════════════════════════════════════════════════════
@@ -715,25 +759,20 @@ def figS_meta_evidence() -> None:
 
 
 # ════════════════════════════════════════════════════════════════════════════
-# SUPPLEMENTARY: calibration diagnostics
+# SUPPLEMENTARY: calibration and forecast diagnostics
 # ════════════════════════════════════════════════════════════════════════════
 
 def figS_meta_calibration_diagnostics() -> None:
     cal = _load(MA_OUT / "10_calibration_results.json")
-    blk = pd.read_csv(MA_OUT / "10_criterion_block.csv")
     clu = pd.read_csv(MA_OUT / "10_criterion_cluster.csv")
     fam = pd.read_csv(MA_OUT / "10_criterion_family.csv")
-    cal_mat = pd.read_csv(MA_OUT / "10_ecbss_calibrated_d.csv", index_col="emotion")
-    raw_mat = pd.read_csv(ROOT / "src/review_stages/analysis_outputs/ecbss_direct.csv", index_col="emotion")
+    eff = pd.read_csv(MA_OUT / "10_criterion_effect.csv")
+    stR = cal.get("effect_resolution_preserved", {})
+    has_rp = bool(stR) and "g_delib" in eff.columns
 
-    a = cal["calibration_applied"]["intercept"]
-    b = cal["calibration_applied"]["slope_d_per_1000_ecbss"]
-    lvl = cal["calibration_applied"]["level"]
-    stat = cal[lvl]
-
-    fig = plt.figure(figsize=(13.6, 9.2))
-    gs = gridspec.GridSpec(2, 3, figure=fig, hspace=0.42, wspace=0.32,
-                           left=0.055, right=0.985, top=0.955, bottom=0.07)
+    fig = plt.figure(figsize=(13.6, 9.4))
+    gs = gridspec.GridSpec(2, 3, figure=fig, hspace=0.44, wspace=0.34,
+                           left=0.06, right=0.985, top=0.955, bottom=0.075)
 
     def _scatter(ax, df, title, colour):
         x = df["ecbss"].values / 1000.0
@@ -746,12 +785,12 @@ def figS_meta_calibration_diagnostics() -> None:
             xs = np.linspace(x.min() - 0.03, x.max() + 0.03, 60)
             ax.plot(xs, np.polyval(coef, xs), color=INK, lw=1.4, zorder=4)
             r, p = stats.pearsonr(x, y)
-            _annot(ax, f"cells = {len(df)}\n$r$ = {r:.2f} ({_fmt_p(p)})\nslope = {coef[0]:.3f}",
+            _annot(ax, f"cells = {len(df)}\n$r$ = {r:.2f} ({_fmt_p(p)})\nslope = {coef[0]:.3f} per 1000",
                    loc="upper left", fontsize=6.4)
         ax.axhline(0, color="#999", lw=0.6, ls=":")
         ax.axvline(0, color="#999", lw=0.6, ls=":")
         ax.set_title(title, fontsize=9, loc="left", pad=6)
-        ax.set_xlabel("Mean ECBSS / 1000", fontsize=8)
+        ax.set_xlabel("Mean matrix ECBSS / 1000", fontsize=8)
         ax.set_ylabel("Pooled Hedges' $g$", fontsize=8)
         _despine(ax)
         ax.grid(lw=0.4, color=GRID, zorder=0)
@@ -759,123 +798,130 @@ def figS_meta_calibration_diagnostics() -> None:
 
     axA = fig.add_subplot(gs[0, 0])
     _panel_label(axA, "A", x=-0.19, y=1.06)
-    _scatter(axA, clu, "Emotion cluster x bias family", "#3f6f9c")
-
+    _scatter(axA, clu, "Forced track: emotion cluster x bias family", "#3f6f9c")
     axB = fig.add_subplot(gs[0, 1])
     _panel_label(axB, "B", x=-0.19, y=1.06)
-    _scatter(axB, fam, "Bias-family marginals", "#2e7d5b")
+    _scatter(axB, fam, "Forced track: bias-family marginals", "#2e7d5b")
 
-    # ── C: Bland-Altman ─────────────────────────────────────────────────────
+    # ── C: Bland-Altman of the raw forecast ─────────────────────────────────
     axC = fig.add_subplot(gs[0, 2])
     _panel_label(axC, "C", x=-0.19, y=1.06)
-    axC.set_title("Bland-Altman agreement after calibration", fontsize=9, loc="left", pad=6)
-    pred = a + b * blk["ecbss"].values / 1000.0
-    obs = blk["g_obs"].values
-    mean = (pred + obs) / 2
-    diff = pred - obs
-    axC.scatter(mean, diff, s=22, color="#7a5195", alpha=0.8, ec="white", lw=0.5, zorder=3)
-    md, sd = float(np.mean(diff)), float(np.std(diff, ddof=1))
-    axC.axhline(md, color=INK, lw=1.2)
-    for k, ls in [(1.96, "--"), (-1.96, "--")]:
-        axC.axhline(md + k * sd, color="#c0392b", lw=1.0, ls=ls)
-        axC.text(axC.get_xlim()[1], md + k * sd, f" {md + k*sd:+.2f}", fontsize=6,
-                 color="#c0392b", va="center")
-    axC.axhline(0, color="#999", lw=0.6, ls=":")
-    axC.set_xlabel("Mean of calibrated and observed $g$", fontsize=8)
-    axC.set_ylabel("Calibrated $-$ observed", fontsize=8)
+    axC.set_title("Forecast agreement without calibration", fontsize=9, loc="left", pad=6)
+    if has_rp:
+        d = eff[np.isfinite(eff["g_delib"])]
+        pred, obs = d["g_delib"].values, d["g_obs"].values
+        mean, diff = (pred + obs) / 2, pred - obs
+        axC.scatter(mean, diff, s=14, color="#c9651f", alpha=0.65, ec="white", lw=0.4, zorder=3)
+        md, sd = float(np.mean(diff)), float(np.std(diff, ddof=1))
+        axC.axhline(md, color=INK, lw=1.2)
+        for k in (1.96, -1.96):
+            axC.axhline(md + k * sd, color="#c0392b", lw=1.0, ls="--")
+            axC.text(axC.get_xlim()[1], md + k * sd, f" {md + k*sd:+.2f}", fontsize=6, color="#c0392b", va="center")
+        axC.axhline(0, color="#999", lw=0.6, ls=":")
+        cov = stR.get("interval_80", {})
+        _annot(axC, f"bias = {md:+.3f}\nLoA = [{md-1.96*sd:.2f}, {md+1.96*sd:.2f}]\n"
+                    f"ICC(2,1) = {stR['icc_raw']['icc21']:.2f}\n"
+                    + (f"80% interval coverage = {cov['coverage']*100:.0f}%\n(median width {cov['median_width']:.2f})"
+                       if cov else ""), loc="upper left", fontsize=6.2)
+    axC.set_xlabel("Mean of forecast and observed $g$", fontsize=8)
+    axC.set_ylabel("Forecast $-$ observed", fontsize=8)
     _despine(axC)
     axC.grid(lw=0.4, color=GRID, zorder=0)
     axC.set_axisbelow(True)
-    _annot(axC, f"bias = {md:+.3f}\nLoA = [{md-1.96*sd:.2f}, {md+1.96*sd:.2f}]",
-           loc="upper left", fontsize=6.4)
 
-    # ── D: linear vs isotonic calibration ───────────────────────────────────
+    # ── D: generation regimes of the per-contrast elicitation ───────────────
     axD = fig.add_subplot(gs[1, 0])
     _panel_label(axD, "D", x=-0.19, y=1.06)
-    axD.set_title("Linear versus monotone calibration map", fontsize=9, loc="left", pad=6)
-    from sklearn.isotonic import IsotonicRegression
-    x = blk["ecbss"].values / 1000.0
-    y = blk["g_obs"].values
-    w = 1.0 / np.maximum(blk["var_obs"].values, 1e-6)
-    iso = IsotonicRegression(out_of_bounds="clip").fit(x, y, sample_weight=w)
-    xs = np.linspace(x.min(), x.max(), 200)
-    axD.scatter(x, y, s=18, color="#b0b0b0", ec="white", lw=0.4, zorder=2)
-    axD.plot(xs, a + b * xs, color=INK, lw=1.7, label="weighted linear", zorder=4)
-    axD.plot(xs, iso.predict(xs), color="#c0392b", lw=1.5, ls="--", label="isotonic", zorder=4)
-    axD.set_xlabel("Mean ECBSS / 1000", fontsize=8)
-    axD.set_ylabel("Hedges' $g$", fontsize=8)
-    axD.legend(fontsize=6.2, loc="upper left", frameon=True, borderpad=0.3)
+    axD.set_title("What resolution, metric and deliberation each add", fontsize=9, loc="left", pad=6)
+    regimes = [("effect_forced", "matrix cell\n(forced)", "#4a6fa5"),
+               ("effect_rp_rubric", "per contrast,\nrubric", "#8d6e9e"),
+               ("effect_rp_direct", "per contrast,\n$g$ forecast", "#d9a25f"),
+               ("effect_rp_deliberative", "per contrast,\n$g$ forecast,\ndeliberative", "#c9651f")]
+    regimes = [(k, lab, col) for k, lab, col in regimes if k in cal]
+    xs = np.arange(len(regimes))
+    rs = [cal[k]["pearson_r"] for k, _, _ in regimes]
+    lo = [cal[k]["pearson_r"] - 1.96 * np.sqrt((1 - cal[k]["pearson_r"] ** 2) / max(cal[k]["n_cells"] - 2, 1))
+          for k, _, _ in regimes]
+    hi = [cal[k]["pearson_r"] + 1.96 * np.sqrt((1 - cal[k]["pearson_r"] ** 2) / max(cal[k]["n_cells"] - 2, 1))
+          for k, _, _ in regimes]
+    axD.bar(xs, rs, color=[c for _, _, c in regimes], ec="white", lw=0.7, width=0.62, zorder=3)
+    axD.errorbar(xs, rs, yerr=[np.array(rs) - np.array(lo), np.array(hi) - np.array(rs)], fmt="none",
+                 ecolor=INK, elinewidth=0.9, capsize=3, zorder=4)
+    for i, (k, _, _) in enumerate(regimes):
+        axD.text(i, hi[i] + 0.015, f"{rs[i]:.2f}\n{_fmt_p(cal[k]['pearson_perm_p'])}", ha="center",
+                 va="bottom", fontsize=6.0)
+    axD.axhline(0, color=INK, lw=0.8)
+    if has_rp and np.isfinite(stR.get("r_ceiling", np.nan)):
+        _annot(axD, f"attainable ceiling from criterion\nreliability: $r$ = {stR['r_ceiling']:.2f}",
+               loc="upper left", fontsize=6.0)
+    axD.set_xticks(xs)
+    axD.set_xticklabels([lab for _, lab, _ in regimes], fontsize=6.6)
+    axD.set_ylabel("Pearson $r$ with observed $g$ (95% CI)", fontsize=8)
+    axD.set_ylim(min(-0.05, min(lo) - 0.05), max(hi) + 0.22)
     _despine(axD)
-    axD.grid(lw=0.4, color=GRID, zorder=0)
+    axD.grid(axis="y", lw=0.4, color=GRID, zorder=0)
     axD.set_axisbelow(True)
-    _annot(axD, f"linear MAE = {stat['mae_calibrated']:.3f}\nisotonic MAE = {stat['isotonic_mae']:.3f}",
-           loc="lower right", fontsize=6.4)
 
-    # ── E: rubric versus calibrated distribution ────────────────────────────
+    # ── E: design-restricted subsets ────────────────────────────────────────
     axE = fig.add_subplot(gs[1, 1])
     _panel_label(axE, "E", x=-0.19, y=1.06)
-    axE.set_title("Score distribution before and after calibration", fontsize=9, loc="left", pad=6)
-    axE.hist(raw_mat.stack().values / 1000.0, bins=46, color="#8fa9c2", alpha=0.75,
-             lw=0.4, ec="white", label="rubric ECBSS / 1000")
-    axE.hist(cal_mat.stack().values, bins=46, color="#c0392b", alpha=0.62,
-             lw=0.4, ec="white", label="calibrated $g$")
-    axE.axvline(0, color="#666", lw=0.7, ls=":")
-    for t, lab in [(0.2, "small"), (0.5, "medium"), (0.8, "large")]:
-        axE.axvline(t, color="#999", lw=0.6, ls="--")
-        axE.text(t, axE.get_ylim()[1] * 0.97, f" {lab}", fontsize=5.6, color="#777",
-                 rotation=90, va="top")
-    axE.set_xlabel("Effect magnitude", fontsize=8)
-    axE.set_ylabel("Emotion-family cells", fontsize=8)
-    axE.legend(fontsize=6.2, loc="upper left", frameon=True, borderpad=0.3)
+    axE.set_title("Criterion validity within design subsets", fontsize=9, loc="left", pad=6)
+    subs = cal.get("subsets", {})
+    names = [("all", "all effects"), ("experimental_induction", "experimental inductions"),
+             ("measured_or_correlational", "measured or correlational"),
+             ("high_directness", "high-directness outcomes"), ("cyber_context", "cyber context")]
+    names = [(k, lab) for k, lab in names if k in subs and "rp_pearson_r" in subs[k]]
+    ys = np.arange(len(names))
+    for i, (k, _) in enumerate(names):
+        s = subs[k]
+        axE.scatter(s["forced_pearson_r"], i + 0.17, s=38, color="#4a6fa5", marker="o", ec="white", lw=0.6, zorder=3)
+        axE.scatter(s["rp_pearson_r"], i - 0.17, s=44, color="#c9651f", marker="^", ec="white", lw=0.6, zorder=3)
+        axE.text(1.01, i, f"n = {s['n']}", transform=axE.get_yaxis_transform(), fontsize=5.9, va="center", color="#666")
+        for v, yy_, col in ((s["forced_pearson_r"], i + 0.17, "#4a6fa5"), (s["rp_pearson_r"], i - 0.17, "#c9651f")):
+            axE.plot([0, v], [yy_, yy_], color=col, lw=1.0, alpha=0.6, zorder=2)
+    axE.axvline(0, color=INK, lw=0.8, ls="--")
+    axE.set_yticks(ys)
+    axE.set_yticklabels([lab for _, lab in names], fontsize=7)
+    axE.set_xlabel("Pearson $r$ with observed $g$", fontsize=8)
+    axE.legend(handles=[Line2D([], [], color="#4a6fa5", marker="o", ls="", ms=5, label="forced-operationalisation"),
+                        Line2D([], [], color="#c9651f", marker="^", ls="", ms=5.5, label="resolution-preserved")],
+               fontsize=6, loc="lower right", frameon=True, borderpad=0.3)
     _despine(axE)
-    _annot(axE, f"calibrated mean = {cal_mat.stack().mean():.2f}\n"
-                f"calibrated SD = {cal_mat.stack().std():.2f}\n"
-                f"|g| > 0.5 in {100*np.mean(np.abs(cal_mat.stack().values) > 0.5):.0f}% of cells",
-           loc="upper right", fontsize=6.3)
+    axE.grid(axis="x", lw=0.4, color=GRID, zorder=0)
+    axE.set_axisbelow(True)
 
-    # ── F: metric summary ───────────────────────────────────────────────────
+    # ── F: reliability of the stated sign probability ───────────────────────
     axF = fig.add_subplot(gs[1, 2])
     _panel_label(axF, "F", x=-0.19, y=1.06)
-    axF.set_title("Validation metrics across criterion levels", fontsize=9, loc="left", pad=6)
-    metrics = [("Pearson $r$", "pearson_r"), ("Spearman $\\rho$", "spearman_rho"),
-               ("ICC(2,1)", None), ("Sign concordance", "directional_concordance"),
-               ("Sign gain over base rate", "__signgain__"), ("$R^2_w$", "r2_weighted")]
-    levels = [("block", "Block x family"), ("cluster", "Cluster x family"), ("family", "Family")]
-    M = np.full((len(metrics), len(levels)), np.nan)
-    for j, (lv, _) in enumerate(levels):
-        s = cal.get(lv, {})
-        if "pearson_r" not in s:
-            continue
-        for i, (_, key) in enumerate(metrics):
-            if key is None:
-                M[i, j] = s["icc"]["icc21"]
-            elif key == "__signgain__":
-                M[i, j] = s["directional_concordance"] - s["majority_class_baseline"]
-            else:
-                M[i, j] = s.get(key, np.nan)
-    im = axF.imshow(M, cmap="RdYlGn", vmin=0, vmax=1, aspect="auto")
-    for i in range(M.shape[0]):
-        for j in range(M.shape[1]):
-            if np.isfinite(M[i, j]):
-                axF.text(j, i, f"{M[i, j]:.2f}", ha="center", va="center", fontsize=7.4,
-                         fontweight="bold", color="#1a1a1a")
-    axF.set_xticks(range(len(levels)))
-    axF.set_xticklabels([l[1] for l in levels], fontsize=7)
-    axF.set_yticks(range(len(metrics)))
-    axF.set_yticklabels([m[0] for m in metrics], fontsize=7)
-    axF.set_xticks(np.arange(-.5, len(levels), 1), minor=True)
-    axF.set_yticks(np.arange(-.5, len(metrics), 1), minor=True)
-    axF.grid(which="minor", color="white", lw=1.4)
-    axF.tick_params(which="minor", length=0)
-    for sp in axF.spines.values():
-        sp.set_visible(False)
-    cb = fig.colorbar(im, ax=axF, fraction=0.042, pad=0.03)
-    cb.ax.tick_params(labelsize=6)
-    cb.set_label("Agreement", fontsize=7)
-    counts = " | ".join(f"{l[1]}: {cal.get(l[0], {}).get('n_cells', 0)} cells" for l in levels)
-    bases = " | ".join(f"base rate {cal.get(l[0], {}).get('majority_class_baseline', float('nan'))*100:.0f}%"
-                       for l in levels)
-    axF.set_xlabel(counts + "\n" + bases, fontsize=6.0)
+    axF.set_title("Calibration of the forecast's sign probability", fontsize=9, loc="left", pad=6)
+    if has_rp and "p_positive_delib" in eff.columns:
+        d = eff[np.isfinite(eff["p_positive_delib"]) & np.isfinite(eff["g_obs"])]
+        pp = np.clip(d["p_positive_delib"].values / 100.0, 0, 1)
+        pos = (d["g_obs"].values > 0).astype(float)
+        bins = np.array([0, 0.5, 0.7, 0.8, 0.9, 1.0001])
+        idx = np.digitize(pp, bins) - 1
+        xs_, ys_, ns_ = [], [], []
+        for bi in range(len(bins) - 1):
+            m = idx == bi
+            if m.sum() >= 3:
+                xs_.append(pp[m].mean()); ys_.append(pos[m].mean()); ns_.append(int(m.sum()))
+        axF.plot([0, 1], [0, 1], color="#999", lw=0.8, ls=":")
+        axF.plot(xs_, ys_, color="#c9651f", lw=1.4, zorder=3)
+        axF.scatter(xs_, ys_, s=[18 + 2.2 * n for n in ns_], color="#c9651f", ec="white", lw=0.6, zorder=4)
+        for x_, y_, n_ in zip(xs_, ys_, ns_):
+            axF.text(x_, y_ + 0.05, f"n={n_}", ha="center", fontsize=5.8, color="#555")
+        sp = stR.get("sign_probability", {})
+        if sp:
+            _annot(axF, f"AUC = {sp['auc']:.2f}\nBrier = {sp['brier']:.3f} (base rate {sp['brier_base_rate']:.3f})\n"
+                        f"mean $p$ = {sp['mean_p']:.2f}; observed positive = {sp['observed_positive_rate']:.2f}",
+                   loc="lower right", fontsize=6.2)
+        axF.set_xlim(0, 1.02)
+        axF.set_ylim(0, 1.12)
+    axF.set_xlabel("Stated probability that $g > 0$", fontsize=8)
+    axF.set_ylabel("Observed proportion with $g > 0$", fontsize=8)
+    _despine(axF)
+    axF.grid(lw=0.4, color=GRID, zorder=0)
+    axF.set_axisbelow(True)
 
     _save(fig, "figS_meta_calibration_diagnostics")
 
@@ -1130,6 +1176,7 @@ def run_meta_figures(include_reliability: bool = True) -> None:
     print("Generating meta-analysis and reliability figures -> " + str(FIG_DIR))
     print("=" * 60)
     fig4_meta_calibration()
+    figS_meta_prisma()
     figS_meta_forest()
     figS_meta_evidence()
     figS_meta_calibration_diagnostics()

@@ -1,10 +1,10 @@
 {
   "n_records_assessed_full": 454,
-  "n_records_excluded_full": 151,
-  "n_effects": 318,
-  "n_studies": 303,
-  "n_records": 303,
-  "total_participants": 245556,
+  "n_records_excluded_full": 152,
+  "n_effects": 317,
+  "n_studies": 302,
+  "n_records": 302,
+  "total_participants": 245414,
   "year_range": [
     2006,
     2026
@@ -12,7 +12,7 @@
   "by_family": {
     "Attention & Salience": 71,
     "Risk & Probability": 46,
-    "Memory & Source": 32,
+    "Memory & Source": 31,
     "Affect & Mood": 28,
     "Social & Authority": 28,
     "Self-Assessment": 27,
@@ -24,7 +24,7 @@
   },
   "by_emotion_block": {
     "fear_anxiety": 96,
-    "unspecified_negative": 49,
+    "unspecified_negative": 48,
     "stress_tension": 33,
     "unspecified_positive": 28,
     "sadness": 20,
@@ -37,26 +37,26 @@
     "boredom_fatigue": 5,
     "loneliness": 5,
     "calm_relaxation": 4,
-    "compassion": 3,
-    "nostalgia": 3,
     "shame_embarrass": 3,
-    "love_affection": 2,
+    "nostalgia": 3,
+    "compassion": 3,
     "relief": 2,
+    "love_affection": 2,
+    "pride": 1,
     "surprise": 1,
     "confusion": 1,
-    "pride": 1,
     "distrust": 1,
     "frustration": 1,
     "trust_affiliative": 1
   },
   "by_design": {
-    "between": 123,
+    "between": 122,
     "correlational": 102,
     "within": 85,
     "quasi": 8
   },
   "by_es_type": {
-    "eta2p": 76,
+    "eta2p": 75,
     "r": 66,
     "beta": 65,
     "d": 52,
@@ -67,7 +67,7 @@
   },
   "by_quality": {
     "high": 154,
-    "moderate": 151,
+    "moderate": 150,
     "low": 13
   },
   "n_cyber_context": 36,
