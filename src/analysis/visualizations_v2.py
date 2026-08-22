@@ -112,23 +112,10 @@ FAMILY_COLORS = [
     "#98df8a", "#d62728", "#ff9896", "#9467bd", "#c5b0d5", "#8c564b",
 ]
 
-CLUSTER_LABELS = {
-    0: "Hostile & Defiant",
-    1: "Alarmed & Uncertain",
-    2: "Socially Vulnerable",
-    3: "Withdrawn & Low Arousal",
-    4: "High-Arousal Positive",
-    5: "Calm Positive",
-}
+from analysis.data_loader import get_cluster_labels
 
-CLUSTER_LABELS_SHORT = {
-    0: "Hostile",
-    1: "Alarmed",
-    2: "Social",
-    3: "Withdrawn",
-    4: "HA-Pos",
-    5: "Calm+",
-}
+CLUSTER_LABELS = get_cluster_labels()
+CLUSTER_LABELS_SHORT = get_cluster_labels(short=True)
 
 FAMILY_SHORT = {
     "attention_salience_and_signal_detection_biases":
@@ -287,6 +274,20 @@ def _confidence_ellipse(x: np.ndarray, y: np.ndarray, ax: plt.Axes,
               .translate(mean_x, mean_y))
     ellipse.set_transform(transf + ax.transData)
     return ax.add_patch(ellipse)
+
+
+def _calibration_map() -> Optional[tuple[float, float]]:
+    """Return (intercept, slope) of the fitted ECBSS-to-Hedges'-g calibration."""
+    path = (ROOT / "src/review_stages/18_meta_analytic_calibration/outputs"
+            / "08_calibration_results.json")
+    if not path.exists():
+        return None
+    try:
+        import json as _json
+        applied = _json.loads(path.read_text())["calibration_applied"]
+        return float(applied["intercept"]), float(applied["slope_d_per_1000_ecbss"])
+    except Exception:  # noqa: BLE001
+        return None
 
 
 def _ordered_families(df_columns) -> list[str]:
@@ -761,6 +762,25 @@ def fig3_ecbss_heatmap(
     cbar = fig.colorbar(im, cax=ax_cbar, orientation="horizontal")
     cbar.set_label("Mean ECBSS  (Emotion-Conditioned Bias Shift Score)", fontsize=7.2)
     cbar.ax.tick_params(labelsize=6.5)
+
+    # Secondary scale: the same colour axis expressed in calibrated Hedges' g,
+    # so the rubric units can be read directly as standardised effect sizes.
+    cal = _calibration_map()
+    if cal is not None:
+        a, b = cal
+        ax_cal = ax_cbar.twiny()
+        ax_cal.set_xlim(ax_cbar.get_xlim())
+        g_lo, g_hi = a + b * (-vmax) / 1000.0, a + b * vmax / 1000.0
+        step = 0.1 if (g_hi - g_lo) < 0.9 else (0.2 if (g_hi - g_lo) < 2.2 else 0.5)
+        ticks_g = np.arange(np.ceil(g_lo / step) * step, g_hi + 1e-9, step)
+        ticks_e = [(g - a) / b * 1000.0 for g in ticks_g]
+        ax_cal.set_xticks(ticks_e)
+        ax_cal.set_xticklabels([f"{g:+.1f}" for g in ticks_g], fontsize=6.5)
+        ax_cal.set_xlabel("Calibrated Hedges' $g$ (meta-analytic metric)", fontsize=7.2, labelpad=3)
+        ax_cal.xaxis.set_label_position("top")
+        ax_cal.tick_params(axis="x", which="both", length=2.2, pad=1.5)
+        for sp in ("left", "right", "bottom"):
+            ax_cal.spines[sp].set_visible(False)
 
     # Ensure dendrograms align flush with heatmap edges
     ax_dend_top.set_xlim(-3.8, n_cols * 10)

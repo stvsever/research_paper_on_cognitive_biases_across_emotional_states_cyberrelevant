@@ -1,0 +1,56 @@
+{
+  "min_score": 8.0,
+  "weights": {
+    "emotion": 2.0,
+    "bias": 2.5,
+    "design": 1.4,
+    "quant": 3.0,
+    "human": 0.8,
+    "title_bonus": 2.0,
+    "cyber_bonus": 1.5,
+    "citation_bonus": 0.6,
+    "predictor_bonus": 3.2,
+    "outcome_penalty": 3.0,
+    "core_paradigm_bonus": 4.5
+  },
+  "n_screened": 33184,
+  "n_included_title_abstract": 7500,
+  "n_excluded_title_abstract": 25684,
+  "exclusion_reason_counts": {
+    "no_bias_construct": 20135,
+    "non_primary_genre": 3946,
+    "no_emotion_construct": 8377,
+    "affect_is_outcome_not_predictor": 1110,
+    "offtarget_bias_sense": 149,
+    "non_human_subjects": 539,
+    "below_score_threshold": 1486,
+    "no_primary_study_signal": 2
+  },
+  "score_quantiles_included": {
+    "p05": 8.52,
+    "p25": 10.38,
+    "p50": 12.83,
+    "p75": 16.2,
+    "p95": 23.510499999999993
+  },
+  "included_by_top_family": {
+    "attention_salience_and_signal_detection_biases": 1372,
+    "risk_probability_uncertainty_and_outcome_valuation_biases": 1284,
+    "social_influence_authority_affiliation_and_identity_biases": 1103,
+    "temporal_choice_default_action_and_commitment_biases": 838,
+    "memory_familiarity_and_source_monitoring_biases": 826,
+    "trust_source_credibility_and_truth_judgment_biases": 680,
+    "privacy_disclosure_and_self_presentation_biases": 449,
+    "evidence_search_hypothesis_testing_and_belief_updating_biases": 408,
+    "self_assessment_attribution_and_metacognitive_biases": 325,
+    "interface_choice_architecture_automation_and_warning_response_biases": 150,
+    "affective_evaluation_and_mood_congruent_judgment_biases": 65
+  },
+  "included_with_quant_stat": 983,
+  "included_with_predictor_design": 620,
+  "included_core_paradigm": 890,
+  "included_core_and_quant": 66,
+  "included_core_ge2": 222,
+  "included_cyber_context": 945,
+  "included_year_median": 2023.0
+}

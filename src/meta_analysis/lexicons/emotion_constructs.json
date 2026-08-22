@@ -1,0 +1,854 @@
+{
+ "_doc": "Operationalisation layer linking emotion constructs as they appear in the empirical literature to the frozen 239-term emotion lexicon. 'canonical' members inherit their V-A-C-U-S coordinates and k-means cluster assignment from Stage 12; a block's affective profile is the mean profile of its canonical members.",
+ "blocks": {
+  "anger": {
+   "query": [
+    "anger",
+    "angry",
+    "anger induction",
+    "state anger",
+    "provocation"
+   ],
+   "screen": [
+    "anger",
+    "angry",
+    "angered",
+    "irritation",
+    "irate",
+    "enraged",
+    "rage",
+    "hostility",
+    "indignation",
+    "provoked"
+   ],
+   "canonical": [
+    "angry",
+    "irate",
+    "furious",
+    "enraged",
+    "indignant",
+    "outraged",
+    "hostile",
+    "irritated",
+    "annoyed",
+    "resentful",
+    "wrathful"
+   ]
+  },
+  "frustration": {
+   "query": [
+    "frustration",
+    "frustrated"
+   ],
+   "screen": [
+    "frustration",
+    "frustrated",
+    "exasperat",
+    "impatien"
+   ],
+   "canonical": [
+    "frustrated",
+    "exasperated",
+    "irked",
+    "impatient",
+    "discouraged"
+   ]
+  },
+  "fear_anxiety": {
+   "query": [
+    "fear",
+    "anxiety",
+    "anxious",
+    "threat induction",
+    "state anxiety"
+   ],
+   "screen": [
+    "fear",
+    "fearful",
+    "afraid",
+    "anxiety",
+    "anxious",
+    "apprehens",
+    "worry",
+    "worried",
+    "threat",
+    "panic",
+    "scared",
+    "terrif",
+    "phobi"
+   ],
+   "canonical": [
+    "afraid",
+    "alarmed",
+    "anxious",
+    "apprehensive",
+    "claustrophobic",
+    "concerned",
+    "dreadful",
+    "fearful",
+    "frightened",
+    "horrified",
+    "nervous",
+    "panicked",
+    "scared",
+    "terrified",
+    "threatened",
+    "worried"
+   ]
+  },
+  "sadness": {
+   "query": [
+    "sadness",
+    "sad mood",
+    "depressed mood",
+    "dysphoria"
+   ],
+   "screen": [
+    "sadness",
+    "sad ",
+    "sad,",
+    "sad.",
+    "dysphoric",
+    "depressed mood",
+    "depressive mood",
+    "gloom",
+    "melanchol",
+    "despond"
+   ],
+   "canonical": [
+    "blue",
+    "dejected",
+    "despondent",
+    "disheartened",
+    "forlorn",
+    "gloomy",
+    "let down",
+    "melancholic",
+    "miserable",
+    "pessimistic",
+    "sorrowful",
+    "sulky",
+    "unhappy"
+   ]
+  },
+  "grief_loss": {
+   "query": [
+    "grief",
+    "bereavement"
+   ],
+   "screen": [
+    "grief",
+    "bereave",
+    "mourning",
+    "heartbreak",
+    "devastat"
+   ],
+   "canonical": [
+    "anguished",
+    "bereaved",
+    "crushed",
+    "desolate",
+    "despairing",
+    "devastated",
+    "grief-stricken",
+    "haunted",
+    "heartbroken",
+    "shell-shocked"
+   ]
+  },
+  "happiness": {
+   "query": [
+    "happiness",
+    "happy mood",
+    "positive mood induction",
+    "positive affect"
+   ],
+   "screen": [
+    "happiness",
+    "happy",
+    "joy",
+    "cheerful",
+    "elated",
+    "positive mood",
+    "positive affect",
+    "good mood"
+   ],
+   "canonical": [
+    "happy",
+    "joyful",
+    "cheerful",
+    "glad",
+    "delighted",
+    "pleased",
+    "content",
+    "elated",
+    "jubilant",
+    "overjoyed",
+    "blissful"
+   ]
+  },
+  "excitement": {
+   "query": [
+    "excitement",
+    "enthusiasm",
+    "exhilaration",
+    "high arousal positive"
+   ],
+   "screen": [
+    "excitement",
+    "excited",
+    "enthusias",
+    "exhilarat",
+    "thrill",
+    "energiz",
+    "eager"
+   ],
+   "canonical": [
+    "excited",
+    "enthusiastic",
+    "thrilled",
+    "exhilarated",
+    "energized",
+    "eager",
+    "ecstatic",
+    "euphoric",
+    "invigorated"
+   ]
+  },
+  "calm_relaxation": {
+   "query": [
+    "relaxation",
+    "calm",
+    "serenity",
+    "low arousal positive affect"
+   ],
+   "screen": [
+    "relaxation",
+    "relaxed",
+    "calm",
+    "serene",
+    "tranquil",
+    "peaceful",
+    "soothing"
+   ],
+   "canonical": [
+    "calm",
+    "relaxed",
+    "serene",
+    "tranquil",
+    "peaceful",
+    "soothed",
+    "comfortable"
+   ]
+  },
+  "relief": {
+   "query": [
+    "relief",
+    "reassurance"
+   ],
+   "screen": [
+    "relief",
+    "relieved",
+    "reassur"
+   ],
+   "canonical": [
+    "relieved",
+    "reassured",
+    "comforted",
+    "safe",
+    "secure"
+   ]
+  },
+  "disgust": {
+   "query": [
+    "disgust",
+    "revulsion"
+   ],
+   "screen": [
+    "disgust",
+    "revulsion",
+    "repuls",
+    "nausea"
+   ],
+   "canonical": [
+    "disgusted",
+    "offended",
+    "insulted"
+   ]
+  },
+  "guilt": {
+   "query": [
+    "guilt",
+    "remorse"
+   ],
+   "screen": [
+    "guilt",
+    "guilty",
+    "remorse",
+    "regret"
+   ],
+   "canonical": [
+    "guilty",
+    "remorseful",
+    "regretful",
+    "self-critical"
+   ]
+  },
+  "shame_embarrass": {
+   "query": [
+    "shame",
+    "embarrassment",
+    "humiliation"
+   ],
+   "screen": [
+    "shame",
+    "ashamed",
+    "embarrass",
+    "humiliat",
+    "mortif",
+    "self-conscious"
+   ],
+   "canonical": [
+    "ashamed",
+    "embarrassed",
+    "humiliated",
+    "mortified",
+    "self-conscious",
+    "shamefaced",
+    "bashful",
+    "demeaned"
+   ]
+  },
+  "pride": {
+   "query": [
+    "pride",
+    "feeling proud"
+   ],
+   "screen": [
+    "pride",
+    "proud",
+    "triumph"
+   ],
+   "canonical": [
+    "proud",
+    "triumphant",
+    "self-assured",
+    "fulfilled"
+   ]
+  },
+  "gratitude": {
+   "query": [
+    "gratitude",
+    "thankfulness"
+   ],
+   "screen": [
+    "gratitude",
+    "grateful",
+    "thankful",
+    "appreciat"
+   ],
+   "canonical": [
+    "grateful",
+    "thankful",
+    "touched",
+    "moved"
+   ]
+  },
+  "hope_optimism": {
+   "query": [
+    "hope",
+    "optimism",
+    "dispositional optimism"
+   ],
+   "screen": [
+    "hope",
+    "hopeful",
+    "optimis"
+   ],
+   "canonical": [
+    "hopeful",
+    "optimistic",
+    "encouraged",
+    "inspired"
+   ]
+  },
+  "surprise": {
+   "query": [
+    "surprise",
+    "astonishment"
+   ],
+   "screen": [
+    "surprise",
+    "surprised",
+    "astonish",
+    "startl",
+    "unexpectedness"
+   ],
+   "canonical": [
+    "surprised",
+    "astonished",
+    "amazed",
+    "shocked",
+    "startled",
+    "baffled"
+   ]
+  },
+  "awe": {
+   "query": [
+    "awe",
+    "elevation emotion"
+   ],
+   "screen": [
+    " awe",
+    "awestruck",
+    "wonder",
+    "elevation"
+   ],
+   "canonical": [
+    "awestruck",
+    "enthralled",
+    "inspired",
+    "moved"
+   ]
+  },
+  "amusement": {
+   "query": [
+    "amusement",
+    "humor induction"
+   ],
+   "screen": [
+    "amusement",
+    "amused",
+    "humor",
+    "humour",
+    "funny",
+    "comedy"
+   ],
+   "canonical": [
+    "amused",
+    "playful",
+    "lighthearted",
+    "buoyant"
+   ]
+  },
+  "nostalgia": {
+   "query": [
+    "nostalgia"
+   ],
+   "screen": [
+    "nostalg",
+    "wistful",
+    "sentimental",
+    "homesick"
+   ],
+   "canonical": [
+    "nostalgic",
+    "wistful",
+    "sentimental",
+    "longing",
+    "homesick",
+    "yearning"
+   ]
+  },
+  "love_affection": {
+   "query": [
+    "romantic love",
+    "affection",
+    "attachment emotion"
+   ],
+   "screen": [
+    "romantic",
+    "love",
+    "affection",
+    "infatuat",
+    "passionate",
+    "intimacy"
+   ],
+   "canonical": [
+    "loving",
+    "amorous",
+    "romantic",
+    "infatuated",
+    "smitten",
+    "lovestruck",
+    "adoring",
+    "passionate",
+    "ardent",
+    "enchanted",
+    "captivated",
+    "affectionate",
+    "attached",
+    "cherished",
+    "tender",
+    "fond",
+    "warm"
+   ]
+  },
+  "compassion": {
+   "query": [
+    "compassion",
+    "empathy induction",
+    "sympathy"
+   ],
+   "screen": [
+    "compassion",
+    "empath",
+    "sympath",
+    "caring"
+   ],
+   "canonical": [
+    "compassionate",
+    "empathetic",
+    "sympathetic",
+    "caring",
+    "forgiving"
+   ]
+  },
+  "envy_jealousy": {
+   "query": [
+    "envy",
+    "jealousy"
+   ],
+   "screen": [
+    "envy",
+    "envious",
+    "jealous"
+   ],
+   "canonical": [
+    "envious",
+    "jealous",
+    "bitter",
+    "aggrieved"
+   ]
+  },
+  "contempt": {
+   "query": [
+    "contempt",
+    "scorn",
+    "disdain"
+   ],
+   "screen": [
+    "contempt",
+    "scorn",
+    "disdain"
+   ],
+   "canonical": [
+    "contemptuous",
+    "scornful",
+    "spiteful",
+    "vindictive",
+    "vengeful",
+    "hateful",
+    "antagonistic",
+    "defiant"
+   ]
+  },
+  "trust_affiliative": {
+   "query": [
+    "interpersonal trust",
+    "feeling of trust",
+    "warmth emotion"
+   ],
+   "screen": [
+    "trusting",
+    "felt trust",
+    "warmth",
+    "affiliative",
+    "rapport"
+   ],
+   "canonical": [
+    "trusting",
+    "warm",
+    "cherished",
+    "comforted"
+   ]
+  },
+  "distrust": {
+   "query": [
+    "distrust",
+    "suspicion",
+    "mistrust",
+    "state suspicion"
+   ],
+   "screen": [
+    "distrust",
+    "mistrust",
+    "suspicio",
+    "wary",
+    "skeptic",
+    "sceptic",
+    "paranoi"
+   ],
+   "canonical": [
+    "distrustful",
+    "mistrustful",
+    "suspicious",
+    "wary",
+    "guarded",
+    "paranoid",
+    "defensive"
+   ]
+  },
+  "stress_tension": {
+   "query": [
+    "acute stress",
+    "psychosocial stress",
+    "stress induction",
+    "cortisol stress"
+   ],
+   "screen": [
+    "stress",
+    "stressor",
+    "cortisol",
+    "trier social stress",
+    "tension",
+    "tense",
+    "overwhelm",
+    "time pressure"
+   ],
+   "canonical": [
+    "agitated",
+    "discomforted",
+    "distressed",
+    "disturbed",
+    "hysterical",
+    "jittery",
+    "on edge",
+    "overwhelmed",
+    "rattled",
+    "restless",
+    "shaken",
+    "stressed",
+    "tense",
+    "uneasy",
+    "unnerved"
+   ]
+  },
+  "loneliness": {
+   "query": [
+    "loneliness",
+    "social exclusion",
+    "ostracism",
+    "cyberball"
+   ],
+   "screen": [
+    "lonel",
+    "social exclusion",
+    "ostraci",
+    "cyberball",
+    "rejected",
+    "excluded",
+    "isolat"
+   ],
+   "canonical": [
+    "lonely",
+    "isolated",
+    "rejected",
+    "excluded",
+    "alienated",
+    "abandoned",
+    "unsupported",
+    "empty"
+   ]
+  },
+  "helplessness": {
+   "query": [
+    "helplessness",
+    "powerlessness",
+    "learned helplessness",
+    "low control"
+   ],
+   "screen": [
+    "helpless",
+    "powerless",
+    "lack of control",
+    "loss of control",
+    "learned helplessness",
+    "resign"
+   ],
+   "canonical": [
+    "cornered",
+    "demoralized",
+    "dependent",
+    "desperate",
+    "helpless",
+    "hopeless",
+    "needy",
+    "powerless",
+    "resigned",
+    "suffocated",
+    "tormented",
+    "trapped"
+   ]
+  },
+  "boredom_fatigue": {
+   "query": [
+    "boredom",
+    "mental fatigue",
+    "ego depletion",
+    "vigilance fatigue"
+   ],
+   "screen": [
+    "boredom",
+    "bored",
+    "fatigue",
+    "depletion",
+    "monoton",
+    "drowsy",
+    "sleep deprivation"
+   ],
+   "canonical": [
+    "numb",
+    "empty",
+    "withdrawn",
+    "discontented",
+    "unfulfilled",
+    "resigned"
+   ]
+  },
+  "confusion": {
+   "query": [
+    "confusion",
+    "feeling of uncertainty",
+    "ambiguity feeling"
+   ],
+   "screen": [
+    "confus",
+    "baffl",
+    "uncertain",
+    "ambiguity",
+    "perplex",
+    "conflicted"
+   ],
+   "canonical": [
+    "confused",
+    "baffled",
+    "doubtful",
+    "hesitant",
+    "conflicted",
+    "torn",
+    "unsettled",
+    "dismayed",
+    "disillusioned"
+   ]
+  },
+  "vulnerability": {
+   "query": [
+    "feeling vulnerable",
+    "insecurity emotion",
+    "perceived vulnerability"
+   ],
+   "screen": [
+    "vulnerab",
+    "insecur",
+    "fragile",
+    "exposed",
+    "intimidat"
+   ],
+   "canonical": [
+    "betrayed",
+    "exposed",
+    "fragile",
+    "hurt",
+    "insecure",
+    "intimidated",
+    "raw",
+    "self-doubting",
+    "threatened",
+    "unsafe",
+    "violated",
+    "vulnerable"
+   ]
+  },
+  "curiosity": {
+   "query": [
+    "curiosity",
+    "epistemic curiosity",
+    "interest emotion"
+   ],
+   "screen": [
+    "curiosity",
+    "curious",
+    "interest emotion",
+    "epistemic"
+   ],
+   "canonical": [
+    "curious",
+    "reflective",
+    "pensive"
+   ]
+  },
+  "unspecified_negative": {
+   "query": [
+    "negative mood induction",
+    "negative affect manipulation",
+    "induced negative emotion"
+   ],
+   "screen": [
+    "negative mood",
+    "negative affect",
+    "negative emotion"
+   ],
+   "canonical": [
+    "upset",
+    "distressed",
+    "unhappy",
+    "disappointed",
+    "discouraged",
+    "worried",
+    "annoyed",
+    "gloomy",
+    "tense",
+    "insecure"
+   ]
+  },
+  "unspecified_positive": {
+   "query": [
+    "positive mood induction",
+    "positive affect manipulation",
+    "induced positive emotion"
+   ],
+   "screen": [
+    "positive mood",
+    "positive affect",
+    "positive emotion"
+   ],
+   "canonical": [
+    "happy",
+    "pleased",
+    "content",
+    "cheerful",
+    "glad",
+    "optimistic",
+    "relaxed",
+    "satisfied",
+    "comfortable",
+    "encouraged"
+   ]
+  },
+  "unspecified_arousal": {
+   "query": [
+    "arousal induction",
+    "physiological arousal manipulation",
+    "emotional arousal"
+   ],
+   "screen": [
+    "arousal induction",
+    "physiological arousal",
+    "high arousal",
+    "emotional arousal",
+    "heart rate increase"
+   ],
+   "canonical": [
+    "aroused",
+    "energized",
+    "agitated",
+    "excited",
+    "alarmed",
+    "restless",
+    "on edge",
+    "invigorated"
+   ]
+  }
+ }
+}

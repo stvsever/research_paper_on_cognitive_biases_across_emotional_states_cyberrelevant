@@ -11,7 +11,7 @@
 
 This document records all material deviations from the preregistered analysis protocol.
 Deviations were made to improve methodological rigor, computational feasibility, or analytical
-sophistication — never to confirm preregistered hypotheses post-hoc. Each deviation is logged
+sophistication, never to confirm preregistered hypotheses post-hoc. Each deviation is logged
 with its justification and assessed for directional risk (i.e., whether it could inflate
 or inflate specific hypothesis tests).
 
@@ -148,6 +148,60 @@ rigorously than a simple correlation approach.
 | 4 | Cluster count specification (k=6) | Descriptive only | LOW | Logged |
 | 5 | Regression formalization | Strengthens analysis | LOW | Logged |
 | 6 | UMAP visualization | Visualization only | NONE | Logged |
+| 7 | Scoring model changed to deepseek/deepseek-v4-flash-0731 | Current-generation model, deterministic settings retained | LOW | Logged |
+| 8 | Meta-analytic benchmark added (Stage 18) | Supplies the external criterion the preregistration lacked | NONE (adds a validity test) | Logged |
+| 9 | Test-retest re-administration added (Stage 19) | Substitutes for the unfulfilled multi-model ensemble | NONE (adds a reliability bound) | Logged |
+
+---
+
+## Deviation 7: Scoring Model
+
+**Preregistered:** a large-language-model judge, model unspecified.
+**Implemented:** `deepseek/deepseek-v4-flash-0731` at temperature 0 with chain-of-thought emission disabled.
+
+**Justification:** the preregistration did not name a model. The current-generation model was
+selected for its deterministic JSON-schema compliance and low cost, which made the two full
+administrations required for the reliability analysis affordable (USD 0.35 in total).
+Results are therefore not comparable cell-by-cell with any earlier internal run; every number in
+the manuscript derives from administration 1 of this model, identified in
+`analysis_outputs/primary_run_provenance.json`.
+
+**Directional risk:** LOW. Model identity affects absolute ECBSS values, which is precisely why the
+Stage 18 calibration and Stage 19 reliability analyses were added.
+
+---
+
+## Deviation 8: Meta-Analytic Benchmark (Stage 18, Not Preregistered)
+
+**Preregistered:** no external validation of the elicited matrix.
+**Implemented:** a nine-stage systematic search, hand extraction and random-effects meta-analysis
+producing 74 effect estimates from 63 primary studies, used both as a criterion for the elicited
+matrix and as the anchor calibrating the ECBSS rubric onto Hedges' *g*.
+
+**Justification:** the principal objection to the preregistered design is that elicited scores have
+no external referent. The benchmark supplies one. It is reported as an unregistered addition and its
+own limitations (thin per-family coverage, high heterogeneity, funnel asymmetry) are stated in the
+manuscript.
+
+**Directional risk:** NONE for the confirmatory hypotheses; the benchmark can only weaken, not
+strengthen, claims about the elicited matrix, and in fact does so at cell level.
+
+---
+
+## Deviation 9: Test-Retest Re-administration (Stage 19, Not Preregistered)
+
+**Preregistered:** an ensemble of at least three architecturally distinct models, with ICC across
+models as the reliability index.
+**Implemented:** two independent administrations of the same model under identical settings, with
+agreement quantified at instrument, sub-domain and conclusion level.
+
+**Justification:** the ensemble was not executed (Deviation 2). A same-model re-administration
+measures a different quantity, namely generation stochasticity rather than cross-model consensus,
+and is reported as such. It bounds the resolution at which individual cells may be read
+(smallest detectable change = 417 rubric points) but does not substitute for cross-model validation,
+which remains a stated future direction.
+
+**Directional risk:** NONE. This is an added constraint on interpretation.
 
 ---
 
@@ -157,10 +211,16 @@ Per the preregistration, the following analyses are **confirmatory** (hypothesis
 - H1–H7 evaluation via cluster ECBSS profiles (all Sections 3.5)
 - Mixed-effects regression for H5/H6 (Section 3.4)
 
+RQ5 (criterion validity and calibration against the meta-analytic benchmark) was **not**
+preregistered and is reported as a planned-but-unregistered validation analysis, with its
+selection rules (primary criterion grid, inclusion thresholds) fixed before the metrics were
+inspected and stated explicitly in the manuscript.
+
 The following are **exploratory**:
-- The Hostile/Defiant attenuation finding (not preregistered)
+- The Affiliative & Warm selective-amplification pattern (not preregistered)
 - The low analytical-vs-LLM correlation as an interpretive finding
 - Network density and hub-node identification
 - Per-family R² decomposition patterns
+- All subgroup and moderator models within the meta-analytic benchmark
 
 All exploratory findings are clearly labeled as such in the manuscript.

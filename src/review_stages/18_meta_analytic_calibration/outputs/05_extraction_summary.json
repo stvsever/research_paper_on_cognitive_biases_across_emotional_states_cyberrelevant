@@ -1,0 +1,72 @@
+{
+  "n_effects": 74,
+  "n_studies": 63,
+  "n_records": 74,
+  "total_participants": 93826,
+  "year_range": [
+    2010,
+    2026
+  ],
+  "by_family": {
+    "Risk & Probability": 13,
+    "Temporal & Commitment": 10,
+    "Affect & Mood": 8,
+    "Evidence & Belief": 8,
+    "Memory & Source": 7,
+    "Social & Authority": 7,
+    "Attention & Salience": 6,
+    "Self-Assessment": 5,
+    "Interface & Automation": 4,
+    "Trust & Credibility": 3,
+    "Privacy & Disclosure": 3
+  },
+  "by_emotion_block": {
+    "fear_anxiety": 16,
+    "unspecified_positive": 11,
+    "unspecified_negative": 10,
+    "stress_tension": 10,
+    "happiness": 7,
+    "anger": 7,
+    "sadness": 2,
+    "guilt": 2,
+    "unspecified_arousal": 2,
+    "loneliness": 2,
+    "boredom_fatigue": 1,
+    "disgust": 1,
+    "shame_embarrass": 1,
+    "relief": 1,
+    "love_affection": 1
+  },
+  "by_design": {
+    "between": 30,
+    "within": 21,
+    "correlational": 21,
+    "quasi": 2
+  },
+  "by_es_type": {
+    "eta2p": 18,
+    "beta": 13,
+    "d": 12,
+    "r": 12,
+    "or": 7,
+    "t_ind": 5,
+    "f": 4,
+    "t_paired": 3
+  },
+  "by_quality": {
+    "moderate": 38,
+    "high": 31,
+    "low": 5
+  },
+  "n_cyber_context": 6,
+  "families_covered": 11,
+  "emotion_blocks_covered": 15,
+  "modal_clusters_covered": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ]
+}

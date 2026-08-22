@@ -13,29 +13,16 @@ from sklearn.preprocessing import StandardScaler
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
-from analysis.data_loader import load_emotion_scores, load_taxonomy, get_family_short_labels
+from analysis.data_loader import (load_emotion_scores, load_taxonomy,
+                                  get_family_short_labels, get_cluster_labels)
 
 OUTPUTS = ROOT / "src/review_stages/analysis_outputs"
 TABLES = ROOT / "paper/assets/tables"
 TABLES.mkdir(parents=True, exist_ok=True)
 
 SHORT = get_family_short_labels()
-CLUSTER_LABELS = {
-    0: "Hostile & Defiant",
-    1: "Alarmed & Uncertain",
-    2: "Socially Vulnerable",
-    3: "Withdrawn & Low Arousal",
-    4: "High-Arousal Positive",
-    5: "Calm Positive",
-}
-CLUSTER_SHORT = {
-    0: "Hostile",
-    1: "Alarmed",
-    2: "Social",
-    3: "Withdrawn",
-    4: "HA-Pos",
-    5: "Calm+",
-}
+CLUSTER_LABELS = get_cluster_labels()
+CLUSTER_SHORT = get_cluster_labels(short=True)
 DIMS = ["V", "A", "C", "U", "S"]
 
 
@@ -157,7 +144,7 @@ def main() -> None:
         r"\midrule",
     ]
     for _, row in family_stats.iterrows():
-        mean_ecbss = f"{row['Mean_ECBSS']:+.0f}" if pd.notna(row.get('Mean_ECBSS')) else "---"
+        mean_ecbss = f"{row['Mean_ECBSS']:+.0f}" if pd.notna(row.get('Mean_ECBSS')) else "n/a"
         lines.append(f"{row['Family']} & {int(row['N_clusters'])} & {int(row['N_biases'])} & {mean_ecbss} \\\\")
     lines += [
         r"\midrule",

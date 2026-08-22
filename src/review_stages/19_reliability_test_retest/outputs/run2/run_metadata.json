@@ -1,0 +1,19 @@
+{
+  "run_id": "run2",
+  "model": "deepseek/deepseek-v4-flash-0731",
+  "temperature": 0.0,
+  "reasoning": "disabled",
+  "n_emotions": 239,
+  "n_families": 11,
+  "n_ecbss_cells": 2629,
+  "n_emotion_ok": 239,
+  "elapsed_seconds": 554.8,
+  "usage": {
+    "calls": 2907,
+    "prompt_tokens": 1089663,
+    "completion_tokens": 307735,
+    "reasoning_tokens": 262,
+    "cost_usd": 0.168893
+  },
+  "timestamp_utc": "2026-08-22T01:30:50Z"
+}

@@ -1,0 +1,15 @@
+{
+  "phase": "openalex",
+  "n_queries": 241,
+  "n_raw_records": 3338,
+  "by_source": {
+    "openalex": 3338
+  },
+  "openalex_available": false,
+  "n_unique_doi": 1636,
+  "year_range": [
+    1941,
+    2026
+  ],
+  "elapsed_seconds": 292.9
+}

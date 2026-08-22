@@ -133,6 +133,34 @@ def get_family_keys() -> list[str]:
     return list(BIAS_FAMILY_DESCRIPTIONS.keys())
 
 
+# ── Emotion-cluster identities ─────────────────────────────────────────────
+# Derived from the k = 6 solution on the frozen V-A-C-U-S matrix (Stage 12).
+# Labels describe the cluster centroid; a small number of terms sit near a
+# cluster boundary and are placed by their non-valence components.
+CLUSTER_LABELS: dict[int, str] = {
+    0: "Withdrawn & Depleted",
+    1: "Alarmed & Uncertain",
+    2: "Socially Vulnerable",
+    3: "Affiliative & Warm",
+    4: "High-Arousal Positive",
+    5: "Calm Positive",
+}
+
+CLUSTER_LABELS_SHORT: dict[int, str] = {
+    0: "Withdrawn",
+    1: "Alarmed",
+    2: "Social",
+    3: "Affiliative",
+    4: "HA-Pos",
+    5: "Calm+",
+}
+
+
+def get_cluster_labels(short: bool = False) -> dict[int, str]:
+    """Canonical emotion-cluster names for the k = 6 solution."""
+    return dict(CLUSTER_LABELS_SHORT if short else CLUSTER_LABELS)
+
+
 def get_family_short_labels() -> dict[str, str]:
     """Short labels for bias families (for axes and legends)."""
     return {

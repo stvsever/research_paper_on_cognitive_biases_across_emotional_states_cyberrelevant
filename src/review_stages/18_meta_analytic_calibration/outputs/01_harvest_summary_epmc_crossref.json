@@ -1,0 +1,16 @@
+{
+  "n_queries": 241,
+  "n_raw_records": 76785,
+  "by_source": {
+    "europepmc": 62426,
+    "crossref": 14259,
+    "openalex": 100
+  },
+  "openalex_available": false,
+  "n_unique_doi": 34034,
+  "year_range": [
+    1903,
+    2027
+  ],
+  "elapsed_seconds": 173.5
+}

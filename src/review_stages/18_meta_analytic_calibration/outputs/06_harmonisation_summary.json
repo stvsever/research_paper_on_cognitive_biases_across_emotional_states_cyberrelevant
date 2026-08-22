@@ -1,0 +1,32 @@
+{
+  "n_effects_raw": 74,
+  "n_effects_aggregated": 72,
+  "n_studies": 63,
+  "n_winsorised": 0,
+  "assumed_within_r": 0.5,
+  "assumed_dependency_rho": 0.6,
+  "g_describe": {
+    "count": 74.0,
+    "mean": 0.32693113717212985,
+    "std": 0.5999385941846659,
+    "min": -1.1226792190452044,
+    "25%": 0.02213912168022364,
+    "50%": 0.303604629313398,
+    "75%": 0.6727150392414618,
+    "max": 2.5625879188998035
+  },
+  "pct_amplifying": 75.67567567567568,
+  "median_abs_g": 0.44003517638047773,
+  "conversion_types": {
+    "eta2p": 18,
+    "beta": 13,
+    "d": 12,
+    "r": 12,
+    "or": 7,
+    "t_ind": 5,
+    "f": 4,
+    "t_paired": 3
+  },
+  "n_approximate_conversions": 41,
+  "median_n_per_effect": 105.0
+}

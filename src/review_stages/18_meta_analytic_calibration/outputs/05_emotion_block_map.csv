@@ -1,0 +1,36 @@
+emotion_block,n_canonical,modal_cluster,cluster_purity,V_block,A_block,C_block,U_block,S_block,canonical_members
+anger,11,2,0.45454545454545453,-749.0909090909091,654.5454545454545,-400.0,-363.6363636363636,-63.63636363636363,angry|irate|furious|enraged|indignant|outraged|hostile|irritated|annoyed|resentful|wrathful
+frustration,5,1,0.6,-620.0,200.0,-560.0,40.0,-360.0,frustrated|exasperated|irked|impatient|discouraged
+fear_anxiety,16,1,1.0,-718.75,622.5,-618.75,512.5,-356.25,afraid|alarmed|anxious|apprehensive|claustrophobic|concerned|dreadful|fearful|frightened|horrified|nervous|panicked|scared|terrified|threatened|worried
+sadness,13,0,0.9230769230769231,-746.1538461538462,-484.61538461538464,-653.8461538461538,-276.9230769230769,-215.3846153846154,blue|dejected|despondent|disheartened|forlorn|gloomy|let down|melancholic|miserable|pessimistic|sorrowful|sulky|unhappy
+grief_loss,10,0,0.6,-820.0,20.0,-760.0,-60.0,-440.0,anguished|bereaved|crushed|desolate|despairing|devastated|grief-stricken|haunted|heartbroken|shell-shocked
+happiness,11,4,0.6363636363636364,809.0909090909091,118.18181818181819,327.27272727272725,-454.54545454545456,-254.54545454545453,happy|joyful|cheerful|glad|delighted|pleased|content|elated|jubilant|overjoyed|blissful
+excitement,9,4,1.0,766.6666666666666,722.2222222222222,388.8888888888889,-311.1111111111111,-333.3333333333333,excited|enthusiastic|thrilled|exhilarated|energized|eager|ecstatic|euphoric|invigorated
+calm_relaxation,7,5,1.0,671.4285714285714,-614.2857142857143,342.85714285714283,-457.14285714285717,-228.57142857142858,calm|relaxed|serene|tranquil|peaceful|soothed|comfortable
+relief,5,5,0.8,720.0,-500.0,480.0,-640.0,-120.0,relieved|reassured|comforted|safe|secure
+disgust,3,0,0.3333333333333333,-766.6666666666666,266.6666666666667,-400.0,0.0,-266.6666666666667,disgusted|offended|insulted
+guilt,4,0,0.5,-675.0,-250.0,-500.0,-300.0,-100.0,guilty|remorseful|regretful|self-critical
+shame_embarrass,8,2,0.875,-675.0,100.0,-600.0,0.0,300.0,ashamed|embarrassed|humiliated|mortified|self-conscious|shamefaced|bashful|demeaned
+pride,4,4,0.5,725.0,50.0,700.0,-550.0,-450.0,proud|triumphant|self-assured|fulfilled
+gratitude,4,3,1.0,725.0,-200.0,-300.0,-425.0,600.0,grateful|thankful|touched|moved
+hope_optimism,4,4,0.5,775.0,100.0,475.0,-150.0,-75.0,hopeful|optimistic|encouraged|inspired
+surprise,6,1,1.0,-166.66666666666666,566.6666666666666,-500.0,783.3333333333334,-100.0,surprised|astonished|amazed|shocked|startled|baffled
+awe,4,4,0.5,675.0,350.0,-50.0,-200.0,150.0,awestruck|enthralled|inspired|moved
+amusement,4,4,0.75,750.0,150.0,325.0,-300.0,-150.0,amused|playful|lighthearted|buoyant
+nostalgia,6,2,0.3333333333333333,-183.33333333333334,-233.33333333333334,-450.0,-200.0,116.66666666666667,nostalgic|wistful|sentimental|longing|homesick|yearning
+love_affection,17,3,0.7058823529411765,744.7058823529412,94.11764705882354,-17.647058823529413,-335.29411764705884,352.94117647058823,loving|amorous|romantic|infatuated|smitten|lovestruck|adoring|passionate|ardent|enchanted|captivated|affectionate|attached|cherished|tender|fond|warm
+compassion,5,3,1.0,620.0,-360.0,120.0,-400.0,720.0,compassionate|empathetic|sympathetic|caring|forgiving
+envy_jealousy,4,2,0.75,-650.0,50.0,-500.0,-150.0,200.0,envious|jealous|bitter|aggrieved
+contempt,8,2,0.625,-700.0,275.0,250.0,-425.0,375.0,contemptuous|scornful|spiteful|vindictive|vengeful|hateful|antagonistic|defiant
+trust_affiliative,4,3,1.0,675.0,-425.0,300.0,-625.0,550.0,trusting|warm|cherished|comforted
+distrust,7,1,0.7142857142857143,-514.2857142857143,257.14285714285717,-328.57142857142856,457.14285714285717,-228.57142857142858,distrustful|mistrustful|suspicious|wary|guarded|paranoid|defensive
+stress_tension,15,1,1.0,-633.3333333333334,566.6666666666666,-566.6666666666666,400.0,-306.6666666666667,agitated|discomforted|distressed|disturbed|hysterical|jittery|on edge|overwhelmed|rattled|restless|shaken|stressed|tense|uneasy|unnerved
+loneliness,8,2,0.75,-645.0,-337.5,-637.5,-87.5,175.0,lonely|isolated|rejected|excluded|alienated|abandoned|unsupported|empty
+helplessness,12,0,0.5,-708.3333333333334,-41.666666666666664,-808.3333333333334,-25.0,-175.0,cornered|demoralized|dependent|desperate|helpless|hopeless|needy|powerless|resigned|suffocated|tormented|trapped
+boredom_fatigue,6,0,1.0,-600.0,-533.3333333333334,-616.6666666666666,-233.33333333333334,-300.0,numb|empty|withdrawn|discontented|unfulfilled|resigned
+confusion,9,1,0.7777777777777778,-522.2222222222222,-11.11111111111111,-566.6666666666666,466.6666666666667,-188.88888888888889,confused|baffled|doubtful|hesitant|conflicted|torn|unsettled|dismayed|disillusioned
+vulnerability,12,1,0.6666666666666666,-675.0,208.33333333333334,-608.3333333333334,275.0,-283.3333333333333,betrayed|exposed|fragile|hurt|insecure|intimidated|raw|self-doubting|threatened|unsafe|violated|vulnerable
+curiosity,3,0,0.3333333333333333,100.0,-200.0,0.0,66.66666666666667,-266.6666666666667,curious|reflective|pensive
+unspecified_negative,10,0,0.6,-714.0,60.0,-550.0,10.0,-340.0,upset|distressed|unhappy|disappointed|discouraged|worried|annoyed|gloomy|tense|insecure
+unspecified_positive,10,5,0.6,730.0,-230.0,410.0,-440.0,-190.0,happy|pleased|content|cheerful|glad|optimistic|relaxed|satisfied|comfortable|encouraged
+unspecified_arousal,8,1,0.5,-50.0,737.5,-137.5,150.0,-275.0,aroused|energized|agitated|excited|alarmed|restless|on edge|invigorated
