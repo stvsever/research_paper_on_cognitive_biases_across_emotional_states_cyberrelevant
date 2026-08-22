@@ -4,10 +4,10 @@
 
 ### Hierarchical Emotion-Bias Mapping via LLM-based Synthetic Scoring with Latent Affective Component Analysis
 
-**Stijn Van Severen**<sup>1</sup> · **Salvatore Lo Bue**<sup>2</sup>
+**Stijn Van Severen**<sup>1</sup> <a href="https://orcid.org/0009-0003-9181-966X"><img src="https://orcid.org/sites/default/files/images/orcid_16x16.png" alt="ORCID iD" width="14" height="14"></a> &nbsp;&nbsp; **Salvatore Lo Bue**<sup>2</sup> <a href="https://orcid.org/0000-0001-7521-3404"><img src="https://orcid.org/sites/default/files/images/orcid_16x16.png" alt="ORCID iD" width="14" height="14"></a>
 
-<sup>1</sup> Ghent University, Ghent, Belgium · [0009-0003-9181-966X](https://orcid.org/0009-0003-9181-966X)
-<sup>2</sup> PEPS, Royal Military Academy, Brussels, Belgium · [0000-0001-7521-3404](https://orcid.org/0000-0001-7521-3404)
+<sup>1</sup> Ghent University, Ghent, Belgium<br>
+<sup>2</sup> Royal Military Academy, Brussels, Belgium
 
 [![Research](https://img.shields.io/badge/Research-cyberpsychology-8A2BE2)](paper/report/main.tex)
 [![OSF](https://img.shields.io/badge/OSF-registered-0F766E)](src/protocol/osf/osf_preregistration.md)

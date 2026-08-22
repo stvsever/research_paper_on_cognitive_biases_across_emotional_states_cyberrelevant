@@ -26,6 +26,17 @@
 \usepackage[round,authoryear]{natbib}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 \usepackage{nameref}
+\usepackage{tikz}
+
+%% Official ORCID iD mark, drawn inline at text size and hyperlinked to the record,
+%% so each author carries their identifier the way a journal byline does.
+\definecolor{orcidgreen}{HTML}{A6CE39}
+\newcommand{\orcidmark}{%
+  \begin{tikzpicture}[baseline=-0.25ex]
+    \fill[orcidgreen] (0,0) circle (0.46ex);
+    \node[white, font=\fontsize{2.6}{2.6}\selectfont\bfseries] at (0,-0.02ex) {iD};
+  \end{tikzpicture}}
+\newcommand{\orcid}[1]{\href{https://orcid.org/#1}{\orcidmark}}
 
 \setstretch{1.15}
 \setlength{\parindent}{0.5in}
@@ -116,14 +127,12 @@
 \begin{center}
 {\fontsize{18}{22}\selectfont\bfseries Cognitive Bias Vulnerability Across Emotional States\\[2pt] in Cyber-Relevant Decision Contexts\par}
 \vspace{1.2cm}
-{\large Stijn Van Severen\textsuperscript{1,*} \quad Salvatore Lo Bue\textsuperscript{2}\par}
-\vspace{0.30cm}
+{\large Stijn Van Severen\,\orcid{0009-0003-9181-966X}\textsuperscript{1,*} \quad Salvatore Lo Bue\,\orcid{0000-0001-7521-3404}\textsuperscript{2}\par}
+\vspace{0.34cm}
 {\normalsize \textsuperscript{1} Ghent University, Ghent, Belgium\par}
-\vspace{0.06cm}
-{\normalsize \textsuperscript{2} PEPS, Royal Military Academy, Brussels, Belgium\par}
-\vspace{0.20cm}
-{\small ORCID: \href{https://orcid.org/0009-0003-9181-966X}{0009-0003-9181-966X} (S.V.S.); \href{https://orcid.org/0000-0001-7521-3404}{0000-0001-7521-3404} (S.L.B.)\par}
-\vspace{0.15cm}
+\vspace{0.08cm}
+{\normalsize \textsuperscript{2} Royal Military Academy, Brussels, Belgium\par}
+\vspace{0.24cm}
 {\normalsize \textsuperscript{*}Corresponding author: \href{mailto:stijn.vanseveren@ugent.be}{stijn.vanseveren@ugent.be}\par}
 \end{center}
 \vspace{0.7cm}
@@ -553,6 +562,8 @@ This study provides a large-scale, dimensionally structured characterisation of 
 \section*{Supplementary Materials}
 
 \subsection*{Supplementary Figures}
+%% No float may be placed above this heading, so the section opens the page.
+\suppressfloats[t]
 
 \begin{figure}[!htb]
   \raggedright
@@ -671,8 +682,11 @@ This study provides a large-scale, dimensionally structured characterisation of 
 
 \clearpage
 \subsection*{Supplementary Tables}
+%% No float may be placed above this heading, and the first table is pinned in
+%% place, so the section opens its page with its own first table.
+\suppressfloats[t]
 
-\begin{table}[t]
+\begin{table}[H]
   \raggedright
   \footnotesize
   \caption{Taxonomy summary statistics}

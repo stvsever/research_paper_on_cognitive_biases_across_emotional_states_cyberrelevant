@@ -516,15 +516,15 @@ def fig2_emotion_landscape(
         # Align to emotion order
         mean_ecbss = np.array([mean_ecbss_series.get(e, np.nan) for e in emotions])
 
-    fig = plt.figure(figsize=(16, 14))
+    fig = plt.figure(figsize=(16, 11.4))
     _figure_title(fig, "Figure 2",
                   "Multidimensional Affective Space: UMAP Projections and Emotion Cluster Structure",
                   y_num=0.988, y_title=0.972)
 
     gs = gridspec.GridSpec(2, 2, figure=fig,
-                           hspace=0.42, wspace=0.30,
-                           left=0.07, right=0.97,
-                           top=0.94, bottom=0.10)
+                           hspace=0.24, wspace=0.22,
+                           left=0.055, right=0.975,
+                           top=0.945, bottom=0.065)
 
     def _annotate_top_bottom(ax, vals_arr, emotions_list, coords, n=10):
         """Annotate top-n and bottom-n emotions by vals_arr on ax."""

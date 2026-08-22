@@ -157,9 +157,9 @@ def fig4_meta_calibration() -> None:
     axA.set_xlabel("Hedges' $g$ (positive = amplifies bias-consistent responding)", fontsize=8)
     for i, r in enumerate(fam.itertuples()):
         axA.text(1.005, i, f"k={int(r.k)}", transform=axA.get_yaxis_transform(),
-                 fontsize=5.7, va="center", ha="left", color="#666")
+                 fontsize=7.6, va="center", ha="left", color="#666")
     axA.text(1.005, -1.05, f"k={int(ov['k'])}", transform=axA.get_yaxis_transform(),
-             fontsize=5.7, va="center", ha="left", color="#333", fontweight="bold")
+             fontsize=7.6, va="center", ha="left", color="#333", fontweight="bold")
     _despine(axA)
     axA.grid(axis="x", lw=0.4, color=GRID, zorder=0)
     axA.set_axisbelow(True)
@@ -167,12 +167,12 @@ def fig4_meta_calibration() -> None:
         Line2D([], [], marker="o", ls="none", color="#aab8c8", ms=3.6, label="independent effect (area = precision)"),
         Line2D([], [], color="#4a4a4a", lw=1.0, ls=(0, (2.2, 1.5)), label="family median"),
         Line2D([], [], color=AMP, marker="o", ls="-", ms=4.0, label="pooled RE mean, 95% CI"),
-    ], fontsize=5.4, loc="lower right", frameon=True, borderpad=0.28, labelspacing=0.22,
+    ], fontsize=7.2, loc="upper right", frameon=True, borderpad=0.28, labelspacing=0.22,
         handlelength=1.5, framealpha=0.93)
     _annot(axA, f"overall $g$ = {ov['estimate']:.2f} [{ov['ci_low']:.2f}, {ov['ci_high']:.2f}]\n"
                 f"$I^2$ = {ov['I2']:.0f}%, $\\tau^2$ = {ov['tau2']:.3f}\n"
                 f"median $g$ = {agg['g'].median():.2f}; {(agg['g'] > 0).mean()*100:.0f}% amplifying",
-           loc="lower left", fontsize=6.0)
+           loc="lower left", fontsize=7.6)
 
     # ── B: both tracks against the criterion on one predicted-g axis ────────
     axB = fig.add_subplot(gs[0, 1])
@@ -189,8 +189,8 @@ def fig4_meta_calibration() -> None:
     _wls_line(xf, y, w, axB, stl["color"], lw=2.0)
     handles.append(Line2D([], [], color=stl["color"], marker=stl["marker"], ls="-", ms=4.4, lw=1.8,
                           label="forcibly-operationalised (calibrated matrix cell)"))
-    lines.append(f"forcibly-op.: $r$ = {stF['pearson_r']:.2f} ({_fmt_p(stF['pearson_perm_p'])}), "
-                 f"slope {_fmt_p(stF['slope_p']).replace('p', 'p')}")
+    lines.append(f"forcibly-oper.: $r$ = {stF['pearson_r']:.2f} ({_fmt_p(stF['pearson_perm_p'])}), "
+                 f"slope {_fmt_p(stF['slope_p'])}")
     if has_rp:
         ok = np.isfinite(eff[rp_col].values)
         xr = eff[rp_col].values[ok]
@@ -215,9 +215,9 @@ def fig4_meta_calibration() -> None:
     _despine(axB)
     axB.grid(lw=0.4, color=GRID, zorder=0)
     axB.set_axisbelow(True)
-    axB.legend(handles=handles, fontsize=5.5, loc="lower right", frameon=True,
-               borderpad=0.3, labelspacing=0.25, framealpha=0.93)
-    _annot(axB, "\n".join(lines) + f"\n{len(eff)} independent effects", loc="upper left", fontsize=5.8)
+    axB.legend(handles=handles, fontsize=7.4, loc="lower right", frameon=True,
+               borderpad=0.4, labelspacing=0.3, framealpha=0.95)
+    _annot(axB, "\n".join(lines) + f"\n{len(eff)} independent effects", loc="upper left", fontsize=7.6)
 
     # ── C: recovery accuracy of both tracks against two baselines ───────────
     axC = fig.add_subplot(gs[1, 0])
@@ -238,17 +238,17 @@ def fig4_meta_calibration() -> None:
         for rct, v in zip(bars, vals):
             if np.isfinite(v):
                 axC.text(rct.get_x() + rct.get_width() / 2, v + 0.006, f"{v:.3f}", ha="center",
-                         va="bottom", fontsize=5.6, color=INK)
+                         va="bottom", fontsize=7.5, color=INK)
     base_c = stF["constant_predictor_mae"]
     base_f = stF.get("family_mean_loo_mae", np.nan)
     axC.axhline(base_c, color="#7a7a7a", lw=1.0, ls="--", zorder=4)
     if np.isfinite(base_f):
         axC.axhline(base_f, color="#7a7a7a", lw=1.0, ls=":", zorder=4)
     axC.set_xticks(xpos)
-    axC.set_xticklabels(labels, fontsize=6.6)
+    axC.set_xticklabels(labels, fontsize=7.6)
     axC.set_ylabel("Mean absolute error (Hedges' $g$)", fontsize=8)
     allv = [v for _, vals in series for v in vals if np.isfinite(v)] + [base_c]
-    axC.set_ylim(0, max(allv) * 1.32)
+    axC.set_ylim(0, max(allv) * 2.05)
     axC.set_xlim(-0.6, len(labels) - 0.35)
     _despine(axC)
     axC.grid(axis="y", lw=0.4, color=GRID, zorder=0)
@@ -261,7 +261,7 @@ def fig4_meta_calibration() -> None:
     if np.isfinite(base_f):
         legend_handles.append(Line2D([], [], color="#7a7a7a", lw=1.0, ls=":",
                                      label=f"family-mean predictor ({base_f:.3f})"))
-    axC.legend(handles=legend_handles, fontsize=5.6, loc="upper left", frameon=True,
+    axC.legend(handles=legend_handles, fontsize=7.5, loc="upper left", frameon=True,
                borderpad=0.3, labelspacing=0.25, handlelength=1.6)
     txt = (f"ICC(2,1): forcibly-op. {stF['icc']['icc21']:.2f}" +
            (f", resolution-preserved {stR['icc_raw']['icc21']:.2f} (raw forecast)" if has_rp else ""))
@@ -271,7 +271,11 @@ def fig4_meta_calibration() -> None:
     tc = cal.get("track_comparison", {}).get("forced_calibrated_vs_rp_raw", {})
     if tc.get("n_paired"):
         txt += f"\npaired error difference: Wilcoxon {_fmt_p(tc['wilcoxon_p'])}"
-    _annot(axC, txt, loc="upper right", fontsize=5.7)
+    # Placed below the legend rather than beside it: the legend is wide enough
+    # that an upper-right box would sit on top of it.
+    axC.text(0.985, 0.725, txt, transform=axC.transAxes, fontsize=7.4, ha="right", va="top",
+             linespacing=1.35,
+             bbox=dict(boxstyle="round,pad=0.35", fc="white", ec="#b0b0b0", lw=0.5, alpha=0.94))
 
     # ── D: the conversion applied to the rubric ─────────────────────────────
     axD = fig.add_subplot(gs[1, 1])
@@ -285,17 +289,17 @@ def fig4_meta_calibration() -> None:
         axD.axhspan(lo_, hi_, color=colr, lw=0, zorder=0)
         axD.axhspan(-hi_, -lo_, color=colr, lw=0, zorder=0)
         if lo_ < yhi:
-            axD.text(-1030, min(lo_ + 0.03, yhi - 0.05), lab, fontsize=5.4, color="#9a6b5f", va="bottom", ha="left")
+            axD.text(-1030, min(lo_ + 0.03, yhi - 0.05), lab, fontsize=7.2, color="#9a6b5f", va="bottom", ha="left")
     counts, edges = np.histogram(raw_mat.stack().values, bins=48, range=(-1000, 1000))
     scaled = ylo + (counts / counts.max()) * 0.26 * (yhi - ylo)
     axD.stairs(scaled, edges, baseline=ylo, fill=True, color="#4a6fa5", alpha=0.28,
                lw=0.6, ec="#3a5a86", zorder=2)
     axD.text(-1030, ylo + 0.012 * (yhi - ylo), "distribution of the 2,629 matrix cells",
-             fontsize=5.6, color="#3a5a86", va="bottom", ha="left", zorder=7)
+             fontsize=7.5, color="#3a5a86", va="bottom", ha="left", zorder=7)
     axD.axhline(ov["estimate"], color=EMP, lw=1.0, ls=(0, (3, 2)), zorder=4)
     # Left-hand anchor: the right side of this panel carries the conversion
     # annotations, which the label would otherwise sit on top of.
-    axD.text(-1030, ov["estimate"] + 0.02, f"empirical pooled $g$ = {ov['estimate']:.2f}", fontsize=5.8,
+    axD.text(-1030, ov["estimate"] + 0.02, f"empirical pooled $g$ = {ov['estimate']:.2f}", fontsize=7.6,
              color=EMP, va="bottom", ha="left", zorder=7)
     axD.plot(ee, dd, color="white", lw=4.0, solid_capstyle="round", zorder=5.5)
     axD.plot(ee, dd, color=INK, lw=2.3, solid_capstyle="round", zorder=6)
@@ -305,7 +309,7 @@ def fig4_meta_calibration() -> None:
         gv = a + b * v / 1000.0
         axD.plot([v], [gv], "o", ms=4.2, color=INK, mec="white", mew=0.8, zorder=8)
         axD.annotate(f"{gv:+.2f}", (v, gv), textcoords="offset points", xytext=(6, -11),
-                     fontsize=6.2, fontweight="bold", color=INK, zorder=8)
+                     fontsize=7.6, fontweight="bold", color=INK, zorder=8)
     axD.set_xlabel("ECBSS (rubric points)", fontsize=8)
     axD.set_ylabel("Calibrated Hedges' $g$", fontsize=8)
     axD.set_xlim(-1050, 1050)
@@ -315,7 +319,7 @@ def fig4_meta_calibration() -> None:
                                label=f"applied map: $g$ = {a:.3f} + {b:.3f} $\\times$ ECBSS/1000\n"
                                      f"(forcibly-operationalised track, "
                                      f"{cal['calibration_applied']['level']}-level criterion)")],
-               fontsize=5.7, loc="upper left", frameon=True, borderpad=0.3, labelspacing=0.22, framealpha=0.93)
+               fontsize=7.0, loc="upper left", frameon=True, borderpad=0.3, labelspacing=0.22, framealpha=0.93)
 
     # ── E: component coefficients, empirical against elicited ───────────────
     axE = fig.add_subplot(gs[2, 0])
@@ -353,10 +357,10 @@ def fig4_meta_calibration() -> None:
                                label=f"meta-regression (k = {mr['k']})"),
                         Line2D([], [], color=ACCENT, marker="s", ls="-", ms=5,
                                label="elicited mixed model (calibrated)")],
-               fontsize=5.9, loc="lower left", frameon=True, borderpad=0.32, labelspacing=0.25)
+               fontsize=7.6, loc="lower left", frameon=True, borderpad=0.32, labelspacing=0.25)
     _annot(axE, f"profile agreement $r$ = {rr[0]:.2f}\n"
                 f"sign agreement = {np.mean(np.sign(emp) == np.sign(llm))*100:.0f}%\n"
-                f"meta-regression $R^2$ = {mr['r2']:.2f}", loc="upper right", fontsize=6.0)
+                f"meta-regression $R^2$ = {mr['r2']:.2f}", loc="upper right", fontsize=7.6)
 
     # ── F: family marginals: empirical, calibrated matrix, forecast ─────────
     axF = fig.add_subplot(gs[2, 1])
@@ -381,13 +385,15 @@ def fig4_meta_calibration() -> None:
                 label="empirical pooled")
     axF.axvline(0, color=INK, lw=0.8, ls="--", zorder=1)
     axF.set_yticks(yg)
-    axF.set_yticklabels(fmar["family_label"], fontsize=6.8)
+    axF.set_yticklabels(fmar["family_label"], fontsize=7.6)
     axF.set_xlabel("Hedges' $g$", fontsize=8)
-    axF.set_ylim(-0.7, len(fmar) - 0.3)
+    axF.set_ylim(-0.9, len(fmar) - 0.3)
+    xl = axF.get_xlim()
+    axF.set_xlim(xl[0], xl[1] + 0.13 * (xl[1] - xl[0]))
     _despine(axF)
     axF.grid(axis="x", lw=0.4, color=GRID, zorder=0)
     axF.set_axisbelow(True)
-    axF.legend(fontsize=5.7, loc="lower right", frameon=True, borderpad=0.3, labelspacing=0.25)
+    axF.legend(fontsize=7.6, loc="lower right", frameon=True, borderpad=0.3, labelspacing=0.25)
     txt = (f"rank agreement with empirical: matrix $\\rho$ = {ag['family_rank_spearman']:.2f} "
            f"({_fmt_p(ag['family_rank_p'])})")
     if "family_rank_spearman_rp" in ag:
@@ -395,7 +401,7 @@ def fig4_meta_calibration() -> None:
     txt += (f"\namplifying: {ag['pct_amplifying_llm']:.0f}% matrix, "
             + (f"{ag['pct_positive_rp']:.0f}% forecast, " if "pct_positive_rp" in ag else "")
             + f"{ag['pct_amplifying_empirical']:.0f}% empirical")
-    _annot(axF, txt, loc="upper left", fontsize=5.8)
+    _annot(axF, txt, loc="upper left", fontsize=7.0)
 
     _save(fig, "fig4_meta_calibration")
 
@@ -740,7 +746,7 @@ def figS_meta_evidence() -> None:
     # inset nor the summary box can sit on top of a bar.
     ymax = axF.get_ylim()[1]
     axF.set_ylim(0, ymax * 1.42)
-    axFi = axF.inset_axes([0.035, 0.60, 0.40, 0.38])
+    axFi = axF.inset_axes([0.14, 0.60, 0.38, 0.36])
     axFi.hist(np.log10(raw["n_analysis"].clip(lower=5)), bins=18, color="#c0392b", ec="white", lw=0.5)
     axFi.set_xlabel("$\\log_{10}$ N", fontsize=6, labelpad=1.5)
     axFi.set_ylabel("Contrasts", fontsize=6, labelpad=1.5)
