@@ -39,7 +39,7 @@
   "pca_with_loadings": {
     "n_components": 5,
     "n_emotions": 239,
-    "biplot_scale": 1.5518988623113654
+    "biplot_scale": 1.5518988623113656
   },
   "icc_across_models": {
     "icc2": 0.24865224682969325,

@@ -152,3 +152,14 @@ R20B37A886  # only stimulus-rating manipulation checks reported
 R002EE9696  # only affect-rating manipulation checks reported
 R672D51708  # gaze disengagement is the predictor and later depression the outcome
 R83134AA2B  # hindsight-bias group difference non-significant with no reported direction; sign had been set to the hypothesised direction (second-pass audit)
+
+# --- third-pass construct-validity audit (2026-08-22) ---
+R847D236C9  # affective state belongs to a third party (patient distress), the decision maker is the physician
+R4931F0BA5  # outcome is the recipients' supportive response, not the discloser's own decision
+R150224FA5  # outcome is the recipients' supportive response, not the discloser's own decision
+RDD7761663  # reported statistic is an ANOVA on classifier SHAP values, not a behavioural contrast
+RFC3087099  # reported statistic is a three-way interaction that does not isolate the focal contrast
+R148E182F9  # interpersonal re-disclosure to a confidant; outside the family's public or networked-channel mechanism
+RCFD2A99D7  # interpersonal disclosure to parents; outside the family's public or networked-channel mechanism
+RBBF6D7805  # interpersonal disclosure to peers; outside the family's public or networked-channel mechanism
+R69FFB69EB  # interpersonal disclosure to family and clinicians; outside the family's public or networked-channel mechanism

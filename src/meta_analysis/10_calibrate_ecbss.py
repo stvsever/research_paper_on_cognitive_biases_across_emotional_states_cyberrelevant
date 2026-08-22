@@ -4,13 +4,16 @@ Two prediction tracks are evaluated against the same benchmark, on identical
 units (one point per independent aggregated effect, y = harmonised Hedges' g,
 weights = inverse criterion variance).
 
-  Forced-operationalisation
+  Forcibly-operationalised
       The prediction for a study is the mean ECBSS of the frozen matrix cell its
       constructs were mapped onto: the emotion block's lexicon terms crossed with
       the bias family. This is the track that governs the published matrix, and
       its accuracy is a joint property of the elicitation and of the
       operationalisation layer that collapses study constructs onto it. Its
-      predictions live on the rubric, so an affine map onto g is fitted.
+      predictions live on the rubric, so an affine map onto g is fitted. At every
+      criterion level the elicited value is standardised to the emotion mix the
+      criterion cell was actually estimated from, so that the two sides of the
+      comparison are marginals over the same population of emotional states.
 
   Resolution-preserved
       The prediction is a blinded forecast of the study's own contrast (Stage
@@ -20,13 +23,22 @@ weights = inverse criterion variance).
       error, the calibration slope (ideal 1) and absolute-agreement ICC are all
       interpretable as they stand. Three generation regimes are scored: the
       original rubric administered per contrast, a direct g forecast with
-      chain-of-thought suppressed, and a deliberative g forecast (primary).
+      chain-of-thought suppressed, and a deliberative g forecast. The primary
+      prediction is the mean of three independent deliberative administrations,
+      which is a composite rating in the ordinary psychometric sense; each single
+      administration is reported alongside it.
 
 The scale-conversion map that the manuscript applies to the 2,629 matrix cells
-comes from the forced track, because that is what the matrix cells are.
+comes from the forcibly-operationalised track, because that is what the matrix
+cells are.
+
+All fits are weighted by 1 / (v_i + tau^2), the random-effects meta-regression
+weight. Weighting by 1 / v_i alone would let the handful of very large-sample
+effects carry most of the weight, which is the wrong inference when between-study
+heterogeneity is the dominant variance component.
 
 Validation metrics: Pearson/Spearman/Kendall correlation with permutation
-references, the disattenuated correlation given the criterion's own reliability,
+references and bootstrap intervals, Lin's concordance correlation coefficient, the disattenuated correlation given the criterion's own reliability,
 ICC(2,1) and ICC(3,1) on raw and on calibrated predictions, directional
 concordance against the majority-class base rate, sign-recovery AUC from the
 forecast and from the stated sign probability, Brier score, 80% interval
@@ -77,10 +89,14 @@ MIN_K_COARSE = 2
 # resolution-preserved track is the deliberative forecast.
 MODES = ["rubric", "direct", "deliberative"]
 PRIMARY_MODE = "deliberative"
+# The primary resolution-preserved prediction is the mean of these independent
+# administrations of the deliberative regime; each is also scored on its own.
+DELIB_RUNS = ["r1", "r2", "r3"]
 TRACK_COLS = {"rubric": "ecbss_rubric", "direct": "g_direct", "deliberative": "g_delib"}
 TRACK_SCALE = {"ecbss_forced": 1000.0, "ecbss_rubric": 1000.0, "g_direct": 1.0, "g_delib": 1.0,
-               "g_delib_r2": 1.0, "g_delib_mean": 1.0}
+               "g_delib_r2": 1.0, "g_delib_r3": 1.0, "g_delib_mean": 1.0}
 N_PERM = 5000
+N_BOOT = 2000
 
 
 def _criterion_var(pooled: dict, tau2_global: float) -> float:
@@ -94,7 +110,7 @@ def _criterion_var(pooled: dict, tau2_global: float) -> float:
     return float(pooled["se"] ** 2 + tau2_global / max(pooled["k"], 1))
 
 
-# ── Criterion grids for the forced track ──────────────────────────────────────
+# ── Criterion grids for the forcibly-operationalised track ───────────────────
 
 def build_criterion_sets(agg: pd.DataFrame, ecbss: pd.DataFrame, clusters: pd.Series) -> dict[str, pd.DataFrame]:
     tau2_global = lib.random_effects(agg["g"], agg["var_g"])["tau2"]
@@ -102,15 +118,49 @@ def build_criterion_sets(agg: pd.DataFrame, ecbss: pd.DataFrame, clusters: pd.Se
     short = get_family_short_labels()
     lab2key = {v: k for k, v in short.items()}
 
+    def _standardised(grp: pd.DataFrame, members: list[str], fam_key: str) -> float:
+        """Elicited marginal at the same resolution, and under the same weights,
+        as the criterion cell it is compared with.
+
+        A criterion cell is a random-effects weighted mean over whatever emotional
+        states the literature happens to have studied. Reading the matrix over its
+        full 239-term lexicon, or over the unweighted membership of the matching
+        unit, would put a differently composed marginal on the other side of the
+        comparison. So each contributing emotion block is given exactly the weight
+        its studies carry in the pooled estimate, and only lexicon terms inside the
+        matching unit contribute:
+
+            block x family    one block; the block's own lexicon mean
+            cluster x family  the blocks studied in that cluster, RE-weighted
+            family marginal   every block studied in that family, RE-weighted
+
+        Below the emotion block the instrument has no finer resolution, so that is
+        where matching stops; the residual mismatch is stated in the manuscript.
+        """
+        allowed = set(members)
+        pooled = lib.random_effects(grp["g"], grp["var_g"])
+        w = 1.0 / (grp["var_g"].values + pooled["tau2"])
+        num, den = 0.0, 0.0
+        for blk, wt in pd.Series(w, index=grp["emotion_block"].values).groupby(level=0).sum().items():
+            terms = [m for m in blocks.get(blk, {}).get("canonical", []) if m in allowed]
+            if not terms:
+                continue
+            num += wt * float(ecbss.loc[terms, fam_key].mean())
+            den += wt
+        if den <= 0:
+            return float(ecbss.loc[members, fam_key].mean())
+        return num / den
+
     def _row(level: str, grp: pd.DataFrame, members: list[str], fam_key: str, fam_label: str, **extra) -> dict:
         pooled = lib.random_effects(grp["g"], grp["var_g"])
         return {
             "level": level, "family_key": fam_key, "family_label": fam_label, **extra,
-            "ecbss": float(ecbss.loc[members, fam_key].mean()),
+            "ecbss": _standardised(grp, members, fam_key),
+            "ecbss_unstandardised": float(ecbss.loc[members, fam_key].mean()),
             "ecbss_sd": float(ecbss.loc[members, fam_key].std()),
             "n_lexicon_members": len(members),
             "g_obs": pooled["estimate"], "se_obs": math.sqrt(_criterion_var(pooled, tau2_global)),
-            "var_obs": _criterion_var(pooled, tau2_global),
+            "var_obs": _criterion_var(pooled, tau2_global), "tau2_level": 0.0,
             "k": pooled["k"], "I2": pooled["I2"],
             "n_studies": int(grp["study_key"].nunique()),
         }
@@ -178,11 +228,23 @@ def build_effect_level(agg: pd.DataFrame, ecbss: pd.DataFrame) -> tuple[pd.DataF
                 d[e] = float(grp[e].mean()) if grp[e].notna().any() else np.nan
             m[key] = d
         track_maps[mode] = m
-    retest = _load_forecast(PRIMARY_MODE, "r2")
-    retest_map: dict[tuple, float] = {}
-    if retest is not None:
-        j = raw.merge(retest[["row_index", "g_hat"]], on="row_index", how="inner")
-        retest_map = {k: float(g["g_hat"].mean()) for k, g in j.groupby(key_cols)}
+    # Further administrations of the primary regime: each scored on its own and
+    # averaged into the composite that is the primary prediction. The sign
+    # probability and the interval bounds are averaged over the same
+    # administrations, so every composite quantity comes from the same set.
+    admin_maps: dict[str, dict[tuple, float]] = {}
+    admin_extra: dict[str, dict[tuple, dict]] = {}
+    extra_cols = ["p_positive", "g_low80", "g_high80", "manipulation_strength", "outcome_directness"]
+    for run in DELIB_RUNS[1:]:
+        f = _load_forecast(PRIMARY_MODE, run)
+        if f is None:
+            continue
+        cols = ["row_index", "g_hat"] + [c for c in extra_cols if c in f.columns]
+        j = raw.merge(f[cols], on="row_index", how="inner")
+        admin_maps[run] = {k: float(g["g_hat"].mean()) for k, g in j.groupby(key_cols)}
+        admin_extra[run] = {
+            k: {c: (float(g[c].mean()) if c in g and g[c].notna().any() else np.nan) for c in extra_cols}
+            for k, g in j.groupby(key_cols)}
 
     rows = []
     for _, r in agg.iterrows():
@@ -209,12 +271,50 @@ def build_effect_level(agg: pd.DataFrame, ecbss: pd.DataFrame) -> tuple[pd.DataF
                 pref = "direct" if mode == "direct" else "delib"
                 for e in ["p_positive", "g_low80", "g_high80", "manipulation_strength", "outcome_directness"]:
                     row[f"{e}_{pref}"] = d[e] if d else np.nan
-        row["g_delib_r2"] = retest_map.get(key, np.nan)
+        for run, m in admin_maps.items():
+            row[f"g_delib_{run}"] = m.get(key, np.nan)
+        admins = [row.get("g_delib")] + [row.get(f"g_delib_{r}") for r in admin_maps]
+        admins = [a for a in admins if a is not None and np.isfinite(a)]
+        row["g_delib_mean"] = float(np.mean(admins)) if admins else np.nan
+        row["n_administrations"] = len(admins)
+        for e in extra_cols:
+            vals = [row.get(f"{e}_delib")] + [admin_extra[r].get(key, {}).get(e) for r in admin_extra]
+            vals = [v for v in vals if v is not None and np.isfinite(v)]
+            row[f"{e}_delib"] = float(np.mean(vals)) if vals else np.nan
         rows.append(row)
     return pd.DataFrame(rows), available
 
 
 # ── Validation of one prediction column against the criterion ─────────────────
+
+def lins_ccc(x: np.ndarray, y: np.ndarray) -> float:
+    """Lin's concordance correlation: agreement about the identity line.
+
+    Unlike Pearson's r it is not invariant to a shift or a rescaling of the
+    prediction, so it answers whether the predicted value IS the observed value
+    rather than whether the two are linearly related.
+    """
+    x = np.asarray(x, float)
+    y = np.asarray(y, float)
+    sxy = float(np.mean((x - x.mean()) * (y - y.mean())))
+    den = float(np.var(x) + np.var(y) + (x.mean() - y.mean()) ** 2)
+    return float(2 * sxy / den) if den > 0 else np.nan
+
+
+def _boot_rank(x: np.ndarray, y: np.ndarray, n_boot: int = N_BOOT, seed: int = 7) -> list[float]:
+    """Percentile interval for Spearman's rho, the rank-stability statistic."""
+    rng = np.random.default_rng(seed)
+    n = len(x)
+    vals = []
+    for _ in range(n_boot):
+        idx = rng.integers(0, n, n)
+        if len(np.unique(x[idx])) < 3 or len(np.unique(y[idx])) < 3:
+            continue
+        vals.append(float(stats.spearmanr(x[idx], y[idx])[0]))
+    if not vals:
+        return [np.nan, np.nan]
+    return [float(np.percentile(vals, 2.5)), float(np.percentile(vals, 97.5))]
+
 
 def _family_loo_baseline(d: pd.DataFrame, w: np.ndarray) -> tuple[float, float]:
     """Leave-one-out family-mean predictor: what knowing only the family buys."""
@@ -234,7 +334,11 @@ def fit_calibration(df: pd.DataFrame, xcol: str = "ecbss", scale: float | None =
     d = df[np.isfinite(df[xcol]) & np.isfinite(df["g_obs"])].reset_index(drop=True)
     x = d[xcol].values / scale
     y = d["g_obs"].values
-    w = 1.0 / np.maximum(d["var_obs"].values, 1e-6)
+    # Random-effects meta-regression weights. The criterion grids already carry
+    # tau^2/k inside var_obs; the effect-level set carries sampling variance only
+    # and has tau^2 added through tau2_level.
+    tau2 = float(d["tau2_level"].iloc[0]) if "tau2_level" in d and len(d) else 0.0
+    w = 1.0 / np.maximum(d["var_obs"].values + tau2, 1e-6)
     X = sm.add_constant(x)
     fit = sm.WLS(y, X, weights=w).fit()
     a, b = float(fit.params[0]), float(fit.params[1])
@@ -297,7 +401,11 @@ def fit_calibration(df: pd.DataFrame, xcol: str = "ecbss", scale: float | None =
         "criterion_reliability": rel, "r_ceiling": r_max,
         "pearson_r_disattenuated": float(r / r_max) if np.isfinite(r_max) and r_max > 0 else np.nan,
         "spearman_rho": float(rho), "spearman_p": float(p_rho),
+        "spearman_ci": _boot_rank(x, y),
         "kendall_tau": float(tau), "kendall_p": float(tau_p),
+        "lins_ccc": lins_ccc(x, y),
+        "lins_ccc_calibrated": lins_ccc(pred, y),
+        "tau2_weight": tau2,
         "n_positive_cells": pos, "n_negative_cells": neg,
         "icc": lib.icc_two_way(pred, y),
         "icc_raw": lib.icc_two_way(x, y),
@@ -362,7 +470,8 @@ def cross_validate(df: pd.DataFrame, xcol: str = "ecbss", seed: int = 42) -> dic
     d = df[np.isfinite(df[xcol]) & np.isfinite(df["g_obs"])].reset_index(drop=True)
     x = d[xcol].values / scale
     y = d["g_obs"].values
-    w = 1.0 / np.maximum(d["var_obs"].values, 1e-6)
+    tau2 = float(d["tau2_level"].iloc[0]) if "tau2_level" in d and len(d) else 0.0
+    w = 1.0 / np.maximum(d["var_obs"].values + tau2, 1e-6)
 
     def _fold_errors(splits):
         errs, sq = [], []
@@ -414,17 +523,40 @@ def main() -> None:
     clusters = pd.read_csv(ANALYSIS / "emotion_cluster_labels.csv", index_col=0).iloc[:, 0]
 
     sets = build_criterion_sets(agg, ecbss, clusters)
+    resolution_match: dict[str, dict] = {}
     for name, d in sets.items():
         d.to_csv(lib.OUT / f"10_criterion_{name}.csv", index=False)
         print(f"  criterion set '{name}': {len(d)} cells")
+        if len(d) >= 5 and "ecbss_unstandardised" in d:
+            # What the resolution matching costs or buys at this level: the
+            # unstandardised marginal is the matrix read over the whole matching
+            # unit, the standardised one over the emotion mix actually studied.
+            fit_u = fit_calibration(d.assign(ecbss=d["ecbss_unstandardised"]))
+            fit_s = fit_calibration(d)
+            resolution_match[name] = {
+                "n_cells": int(len(d)),
+                "mean_lexicon_members": float(d["n_lexicon_members"].mean()),
+                "r_between_the_two_readings": float(np.corrcoef(d["ecbss"], d["ecbss_unstandardised"])[0, 1])
+                if len(d) > 2 else np.nan,
+                "unstandardised": {"pearson_r": fit_u["pearson_r"], "spearman_rho": fit_u["spearman_rho"],
+                                   "slope": fit_u["slope_d_per_1000_ecbss"], "slope_p": fit_u["slope_p"],
+                                   "lins_ccc": fit_u["lins_ccc"]},
+                "standardised": {"pearson_r": fit_s["pearson_r"], "spearman_rho": fit_s["spearman_rho"],
+                                 "slope": fit_s["slope_d_per_1000_ecbss"], "slope_p": fit_s["slope_p"],
+                                 "lins_ccc": fit_s["lins_ccc"]},
+            }
 
     eff, available = build_effect_level(agg, ecbss)
+    # Effect-level units carry sampling variance only; the random-effects
+    # meta-regression weight needs the residual between-study variance as well.
+    eff["tau2_level"] = float(lib.random_effects(agg["g"], agg["var_g"])["tau2"])
     eff.to_csv(lib.OUT / "10_criterion_effect.csv", index=False)
     print(f"  effect-level set: {len(eff)} independent effects; forecast regimes available: "
           f"{[m for m, ok in available.items() if ok]}")
 
     results: dict = {"min_k_block": MIN_K_BLOCK, "min_k_coarse": MIN_K_COARSE,
-                     "primary_forecast_mode": PRIMARY_MODE, "n_permutations": N_PERM}
+                     "primary_forecast_mode": PRIMARY_MODE, "n_permutations": N_PERM,
+                     "resolution_matching": resolution_match}
     for name, d in sets.items():
         if len(d) < 5:
             results[name] = {"n_cells": int(len(d)), "note": "too few cells for calibration"}
@@ -450,13 +582,31 @@ def main() -> None:
         res.update(cross_validate(eff, col))
         results[f"effect_rp_{mode}"] = res
         track_res[mode] = res
-    if PRIMARY_MODE in track_res:
-        results["effect_resolution_preserved"] = track_res[PRIMARY_MODE]
-    primary_col = TRACK_COLS[PRIMARY_MODE]
+
+    # The primary resolution-preserved prediction is the composite of the
+    # independent deliberative administrations; a composite of k ratings is more
+    # reliable than any one of them by the Spearman-Brown relation, so the single
+    # administrations are reported beside it rather than replaced by it.
+    n_admin = int(eff["n_administrations"].max()) if "n_administrations" in eff else 1
+    if n_admin > 1 and np.isfinite(eff["g_delib_mean"]).sum() >= 8:
+        primary_col = "g_delib_mean"
+        res_c = fit_calibration(eff, primary_col, p_col="p_positive_delib",
+                                lo_col="g_low80_delib", hi_col="g_high80_delib")
+        res_c.update(cross_validate(eff, primary_col))
+        res_c["n_administrations"] = n_admin
+        results["effect_rp_composite"] = res_c
+        track_res["composite"] = res_c
+        results["effect_resolution_preserved"] = res_c
+    else:
+        primary_col = TRACK_COLS[PRIMARY_MODE]
+        if PRIMARY_MODE in track_res:
+            results["effect_resolution_preserved"] = track_res[PRIMARY_MODE]
+    results["primary_resolution_preserved_column"] = primary_col
 
     # ── Track comparison on shared units ─────────────────────────────────────
-    if PRIMARY_MODE in track_res:
-        rp = track_res[PRIMARY_MODE]
+    primary_key = "composite" if "composite" in track_res else PRIMARY_MODE
+    if primary_key in track_res:
+        rp = track_res[primary_key]
         e_forced_cal = _errors(eff, res_f, "ecbss_forced", calibrated=True)
         e_rp_raw = _errors(eff, rp, primary_col, calibrated=False)
         e_rp_cal = _errors(eff, rp, primary_col, calibrated=True)
@@ -464,9 +614,11 @@ def main() -> None:
         rr = stats.pearsonr(eff.loc[ok, "ecbss_forced"], eff.loc[ok, primary_col])
         results["track_comparison"] = {
             "forced_calibrated_vs_rp_raw": _paired_error_test(
-                eff, e_forced_cal, e_rp_raw, "forced (calibrated)", "resolution-preserved (raw forecast)"),
+                eff, e_forced_cal, e_rp_raw, "forcibly-operationalised (calibrated)",
+                "resolution-preserved (raw forecast)"),
             "forced_calibrated_vs_rp_calibrated": _paired_error_test(
-                eff, e_forced_cal, e_rp_cal, "forced (calibrated)", "resolution-preserved (calibrated)"),
+                eff, e_forced_cal, e_rp_cal, "forcibly-operationalised (calibrated)",
+                "resolution-preserved (calibrated)"),
             "between_track_r": float(rr[0]), "between_track_p": float(rr[1]),
             "n_paired": int(ok.sum()),
         }
@@ -498,7 +650,7 @@ def main() -> None:
         results["regime_comparison"] = comp
 
     # ── Design-restricted subsets for the primary forecast ───────────────────
-    if PRIMARY_MODE in track_res:
+    if primary_key in track_res:
         subsets = {
             "all": np.ones(len(eff), bool),
             "experimental_induction": (eff["design"].isin(["between", "within"]) & (eff["induction"] != "measured")).values,
@@ -532,10 +684,10 @@ def main() -> None:
             }
         results["subsets"] = sub_res
 
-    # ── Forecast test-retest (primary regime, two administrations) ───────────
+    # ── Forecast agreement across the independent administrations ────────────
     if "g_delib_r2" in eff and np.isfinite(eff["g_delib_r2"]).sum() >= 10:
-        d = eff[np.isfinite(eff[primary_col]) & np.isfinite(eff["g_delib_r2"])]
-        x1, x2 = d[primary_col].values, d["g_delib_r2"].values
+        d = eff[np.isfinite(eff["g_delib"]) & np.isfinite(eff["g_delib_r2"])]
+        x1, x2 = d["g_delib"].values, d["g_delib_r2"].values
         diff = x2 - x1
         icc = lib.icc_two_way(x1, x2)
         nz = (x1 != 0) | (x2 != 0)
@@ -556,13 +708,20 @@ def main() -> None:
                                            "pearson_perm_p": r2_res["pearson_perm_p"],
                                            "slope": r2_res["slope_d_per_1000_ecbss"],
                                            "mae_raw": r2_res["mae_uncalibrated"]},
-            "pooled_two_administration_validity": fit_calibration(
-                d.assign(g_delib_mean=(x1 + x2) / 2), "g_delib_mean")["pearson_r"],
+            "single_administration_validity": {
+                run: fit_calibration(eff, col)["pearson_r"]
+                for run, col in [("r1", "g_delib"), ("r2", "g_delib_r2"), ("r3", "g_delib_r3")]
+                if col in eff and np.isfinite(eff[col]).sum() >= 8},
+            "composite_validity_pearson_r": (
+                results["effect_rp_composite"]["pearson_r"] if "effect_rp_composite" in results else np.nan),
+            "n_administrations": n_admin,
+            "icc_2k_composite": (float(n_admin * icc["icc21"] / (1 + (n_admin - 1) * icc["icc21"]))
+                                 if np.isfinite(icc["icc21"]) and icc["icc21"] > 0 else np.nan),
         }
 
     # ── Primary calibration level for the published matrix ───────────────────
     # Fixed by a stated rule rather than by which level happens to look best:
-    # among the forced-operationalisation criterion grids with at least eight
+    # among the forcibly-operationalised criterion grids with at least eight
     # cells, take the one with the lowest leave-one-family-out error.
     eligible = {k: v for k, v in results.items()
                 if k in ("block", "cluster", "family")
@@ -571,7 +730,7 @@ def main() -> None:
     primary_level = min(eligible, key=lambda k: eligible[k]["leave_one_family_out_mae"])
     primary = results[primary_level]
     results["primary_level_selection"] = {
-        "rule": ("lowest leave-one-family-out MAE among forced-operationalisation criterion "
+        "rule": ("lowest leave-one-family-out MAE among forcibly-operationalised criterion "
                  "levels with >= 8 cells"),
         "candidates": {k: round(v["leave_one_family_out_mae"], 4) for k, v in eligible.items()},
         "selected": primary_level,
@@ -594,7 +753,7 @@ def main() -> None:
     }
     results["calibration_applied"] = {
         "level": primary_level,
-        "track": "forced_operationalisation",
+        "track": "forcibly_operationalised",
         "intercept": a,
         "slope_d_per_1000_ecbss": b,
         "interpretation": (
@@ -632,7 +791,7 @@ def main() -> None:
             r["family_label"] for _, r in fam_set.iterrows() if np.sign(r["ecbss"]) != np.sign(r["g_obs"])
         ],
     }
-    if PRIMARY_MODE in track_res:
+    if primary_key in track_res:
         fam_rp = eff.groupby("family_label")[primary_col].mean()
         fam_obs = fam_set.set_index("family_label")["g_obs"]
         common = fam_rp.index.intersection(fam_obs.index)
@@ -645,13 +804,91 @@ def main() -> None:
         })
     results["aggregate_agreement"] = agg_agree
 
+    # ── Where in the hierarchy the signal sits ───────────────────────────────
+    # A correlation computed over all effects mixes two things: whether a track
+    # orders the bias families correctly, and whether it orders the effects
+    # inside a family correctly. Splitting each side into its family mean and its
+    # within-family deviation separates them, on the same units, for both tracks.
+    def _decompose(col: str) -> dict | None:
+        d = eff[np.isfinite(eff[col]) & np.isfinite(eff["g_obs"])]
+        if len(d) < 20:
+            return None
+        x = d[col].values / TRACK_SCALE.get(col, 1000.0)
+        y = d["g_obs"].values
+        fam = d["family_label"].values
+        w = 1.0 / (d["var_obs"].values + float(d["tau2_level"].iloc[0]))
+        fx, fy = {}, {}
+        for f in np.unique(fam):
+            m = fam == f
+            fx[f] = float(np.average(x[m], weights=w[m]))
+            fy[f] = float(np.average(y[m], weights=w[m]))
+        bx = np.array([fx[f] for f in fam])
+        by = np.array([fy[f] for f in fam])
+        out = {"n": int(len(d)), "n_families": int(len(fx))}
+        if len(fx) > 2:
+            mx = np.array([fx[f] for f in sorted(fx)])
+            my = np.array([fy[f] for f in sorted(fy)])
+            out["between_family_r"] = float(stats.pearsonr(mx, my)[0])
+            out["between_family_rho"] = float(stats.spearmanr(mx, my)[0])
+        wx, wy = x - bx, y - by
+        if np.std(wx) > 1e-9 and np.std(wy) > 1e-9:
+            out["within_family_r"] = float(stats.pearsonr(wx, wy)[0])
+            out["within_family_rho"] = float(stats.spearmanr(wx, wy)[0])
+        out["share_of_prediction_variance_between_family"] = (
+            float(np.var(bx) / np.var(x)) if np.var(x) > 0 else np.nan)
+        out["share_of_criterion_variance_between_family"] = (
+            float(np.var(by) / np.var(y)) if np.var(y) > 0 else np.nan)
+        return out
+
+    results["variance_decomposition"] = {
+        k: v for k, v in [
+            ("resolution_preserved", _decompose(primary_col)),
+            ("forcibly_operationalised", _decompose("ecbss_forced")),
+        ] if v}
+
+    # ── Validity as a function of resolution ─────────────────────────────────
+    # One rung per level at which the two sides can be compared, from the single
+    # contrast up to the family marginal, so that the answer to "does the
+    # elicitation recover the literature" is read off the hierarchy rather than
+    # from one number. Every rung is matched: the elicited side is aggregated the
+    # same way, and under the same weights, as the criterion side.
+    def _rung(label: str, src: dict | None, unit: str) -> dict | None:
+        if not src or "pearson_r" not in src:
+            return None
+        return {
+            "level": label, "unit": unit, "n": int(src["n_cells"]),
+            "pearson_r": src["pearson_r"], "pearson_perm_p": src["pearson_perm_p"],
+            "spearman_rho": src["spearman_rho"], "spearman_ci": src.get("spearman_ci"),
+            "lins_ccc": src["lins_ccc"],
+            "slope": src["slope_d_per_1000_ecbss"], "slope_p": src["slope_p"],
+            "icc21_raw": src["icc_raw"]["icc21"],
+            "mae_as_given": src["mae_uncalibrated"], "mae_calibrated": src["mae_calibrated"],
+            "constant_predictor_mae": src["constant_predictor_mae"],
+        }
+
+    ladder = [
+        _rung("resolution-preserved forecast", results.get("effect_resolution_preserved"),
+              "one extracted contrast"),
+        _rung("forcibly-operationalised, effect", results.get("effect_forced"),
+              "one extracted contrast"),
+        _rung("forcibly-operationalised, emotion block x family", results.get("block"),
+              "pooled cell"),
+        _rung("forcibly-operationalised, emotion cluster x family", results.get("cluster"),
+              "pooled cell"),
+        _rung("forcibly-operationalised, bias-family marginal", results.get("family"),
+              "pooled marginal"),
+    ]
+    results["validity_by_resolution"] = [r for r in ladder if r]
+
     lib.save_json(results, "10_calibration_results.json")
-    keys = ["primary_level_selection", "track_comparison", "regime_comparison", "subsets",
-            "forecast_retest", "aggregate_agreement"]
+    keys = ["validity_by_resolution", "variance_decomposition", "resolution_matching",
+            "primary_level_selection",
+            "track_comparison", "regime_comparison", "subsets", "forecast_retest",
+            "aggregate_agreement"]
     print(json.dumps({k: results[k] for k in keys if k in results}, indent=2, default=str)[:6000])
     print("\nApplied calibration:", json.dumps(results["calibration_applied"]["anchors"]))
-    if PRIMARY_MODE in track_res:
-        rp = track_res[PRIMARY_MODE]
+    if primary_key in track_res:
+        rp = track_res[primary_key]
         print(f"\nPrimary forecast track: r = {rp['pearson_r']:.3f} (perm p = {rp['pearson_perm_p']:.4f}), "
               f"slope = {rp['slope_d_per_1000_ecbss']:.2f} (p = {rp['slope_p']:.2g}), "
               f"ICC(2,1) raw = {rp['icc_raw']['icc21']:.3f}, MAE raw = {rp['mae_uncalibrated']:.3f} "

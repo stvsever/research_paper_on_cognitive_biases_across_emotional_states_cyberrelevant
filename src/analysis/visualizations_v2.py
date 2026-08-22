@@ -1447,7 +1447,7 @@ def fig7_hypothesis_evaluation(
 
         # Compute effect
         d_val = np.nan
-        evidence_str = "—"
+        evidence_str = "n/a"
         verdict = "TBD"
 
         if fam_key and fam_key in ecbss_df.columns:
@@ -1486,7 +1486,7 @@ def fig7_hypothesis_evaluation(
 
         row_data = [
             hid, pred, group, expected,
-            f"{d_val:.2f}" if not np.isnan(d_val) else "—",
+            f"{d_val:.2f}" if not np.isnan(d_val) else "n/a",
             evidence_str, verdict
         ]
 
@@ -2043,7 +2043,7 @@ def figS4_cluster_validation(emotion_df: pd.DataFrame) -> None:
         ch_scores.append(calinski_harabasz_score(X, lbls))
         all_labels[k] = lbls
 
-    fig = plt.figure(figsize=(16, 12))
+    fig = plt.figure(figsize=(16, 10.2))
     _maybe_figtext(fig, 0.015, 0.988, "Figure S5", fontsize=10, fontweight="bold",
              ha="left", va="top", fontstyle="italic")
     _maybe_figtext(fig, 0.015, 0.975,
@@ -2051,8 +2051,8 @@ def figS4_cluster_validation(emotion_df: pd.DataFrame) -> None:
              fontsize=10, fontweight="bold", ha="left", va="top")
 
     gs = gridspec.GridSpec(2, 2, figure=fig,
-                           hspace=0.48, wspace=0.42,
-                           left=0.09, right=0.97, top=0.91, bottom=0.10,
+                           hspace=0.26, wspace=0.24,
+                           left=0.07, right=0.975, top=0.925, bottom=0.065,
                            height_ratios=[1.0, 1.0])
 
     # ── Panel A: Elbow + silhouette ───────────────────────────────────────────
@@ -2202,7 +2202,7 @@ def figS5_bias_similarity(ecbss_df: pd.DataFrame) -> None:
     Z = optimal_leaf_ordering(linkage(dist_condensed, method="average"), dist_condensed)
 
     # ── Figure layout ────────────────────────────────────────────────────────
-    fig = plt.figure(figsize=(18, 16))
+    fig = plt.figure(figsize=(18, 13.6))
     _maybe_figtext(fig, 0.015, 0.997, "Figure S6", fontsize=10, fontweight="bold",
              ha="left", va="top", fontstyle="italic")
     _maybe_figtext(fig, 0.015, 0.990,
@@ -2212,8 +2212,8 @@ def figS5_bias_similarity(ecbss_df: pd.DataFrame) -> None:
     # 2×2 outer GridSpec
     gs_outer = gridspec.GridSpec(
         2, 2, figure=fig,
-        hspace=0.38, wspace=0.38,
-        left=0.08, right=0.97, top=0.96, bottom=0.06,
+        hspace=0.20, wspace=0.22,
+        left=0.065, right=0.975, top=0.955, bottom=0.045,
     )
 
     # ── Panel A: top-left — cosine similarity matrix with aligned dendrograms ─

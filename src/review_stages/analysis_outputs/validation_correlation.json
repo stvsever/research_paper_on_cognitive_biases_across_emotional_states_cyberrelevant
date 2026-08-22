@@ -1,44 +1,44 @@
 {
-  "pearson_r": 0.26200188608433306,
-  "pearson_p": 1.6015472441381998e-42,
+  "pearson_r": 0.2620018860843355,
+  "pearson_p": 1.6015472441355514e-42,
   "spearman_r": 0.2479530460664807,
   "spearman_p": 3.9761144929179456e-38,
   "n_pairs": 2629,
   "per_family": {
     "memory_familiarity_and_source_monitoring_biases": {
-      "pearson_r": 0.34567638967239656,
-      "p": 4.1098908084821694e-08
+      "pearson_r": 0.34567638967239644,
+      "p": 4.109890808482259e-08
     },
     "attention_salience_and_signal_detection_biases": {
-      "pearson_r": 0.6705349535552518,
-      "p": 1.4265326849474412e-32
+      "pearson_r": 0.6705349535552521,
+      "p": 1.426532684947347e-32
     },
     "interface_choice_architecture_automation_and_warning_response_biases": {
-      "pearson_r": 0.4427067635749504,
-      "p": 6.829018960217364e-13
+      "pearson_r": 0.4427067635749503,
+      "p": 6.829018960217572e-13
     },
     "social_influence_authority_affiliation_and_identity_biases": {
-      "pearson_r": 0.3668521424949557,
-      "p": 5.011703458858173e-09
+      "pearson_r": 0.3668521424949558,
+      "p": 5.011703458858059e-09
     },
     "trust_source_credibility_and_truth_judgment_biases": {
-      "pearson_r": 0.256957067608963,
+      "pearson_r": 0.25695706760896303,
       "p": 5.8364401392437245e-05
     },
     "risk_probability_uncertainty_and_outcome_valuation_biases": {
-      "pearson_r": 0.5496723622412776,
-      "p": 2.860676498395249e-20
+      "pearson_r": 0.5496723622412771,
+      "p": 2.860676498395492e-20
     },
     "affective_evaluation_and_mood_congruent_judgment_biases": {
-      "pearson_r": 0.2614236172876108,
+      "pearson_r": 0.26142361728761077,
       "p": 4.282159736824154e-05
     },
     "privacy_disclosure_and_self_presentation_biases": {
-      "pearson_r": 0.42864506872190766,
+      "pearson_r": 0.42864506872190755,
       "p": 4.228366189124731e-12
     },
     "self_assessment_attribution_and_metacognitive_biases": {
-      "pearson_r": -0.22765042108270006,
+      "pearson_r": -0.22765042108269992,
       "p": 0.0003887084095298903
     },
     "temporal_choice_default_action_and_commitment_biases": {
@@ -46,8 +46,8 @@
       "p": 1.2435337886444057e-09
     },
     "evidence_search_hypothesis_testing_and_belief_updating_biases": {
-      "pearson_r": 0.3178785218520188,
-      "p": 5.185627601684591e-07
+      "pearson_r": 0.3178785218520186,
+      "p": 5.185627601684695e-07
     }
   }
 }

@@ -48,7 +48,7 @@ def table_meta_family(meta: dict) -> None:
     egg = meta["small_study_effects"]["egger_by_family"]
     rows = sorted(meta["by_bias_family"].items(), key=lambda kv: -kv[1]["estimate"])
     out = ["% Pooled empirical effect sizes by bias family",
-           r"\begin{tabular}{@{}lrrrlrrl@{}}", r"\toprule",
+           r"\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrlrrl@{}}", r"\toprule",
            r"Bias family & $k$ & Studies & $N$ & $g$ [95\% CI] & $I^2$ & $\tau^2$ & Egger $p$ \\",
            r"\midrule"]
     for fam, v in rows:
@@ -64,7 +64,7 @@ def table_meta_family(meta: dict) -> None:
             f"{int(ov['n_participants']):,} & ${ov['estimate']:+.2f}$ "
             f"[{ov['ci_low']:+.2f}, {ov['ci_high']:+.2f}] & {ov['I2']:.0f}\\% & {ov['tau2']:.3f} & "
             f"{_p(meta['small_study_effects']['egger'].get('p'))} \\\\",
-            r"\bottomrule", r"\end{tabular}"]
+            r"\bottomrule", r"\end{tabular*}"]
     (TABLES / "tableM1_meta_family.tex").write_text("\n".join(out) + "\n")
 
 
@@ -74,13 +74,16 @@ def _r(x, nd=2) -> str:
 
 def table_track_validity(cal: dict) -> None:
     """Both tracks and the three per-contrast regimes on the same effect-level units."""
-    cols = [("effect_forced", "Forced-op."), ("effect_rp_rubric", "Per contrast, rubric"),
-            ("effect_rp_direct", "Per contrast, $g$ direct"), ("effect_rp_deliberative", "Per contrast, $g$ deliberative")]
+    cols = [("effect_forced", "Forcibly-op."), ("effect_rp_rubric", "Rubric"),
+            ("effect_rp_direct", "$g$ direct"), ("effect_rp_deliberative", "$g$ delib."),
+            ("effect_rp_composite", "$g$ composite")]
     cols = [(k, lab) for k, lab in cols if k in cal]
     rows = [
         ("Independent effects", lambda s: f"{int(s['n_cells'])}"),
         ("Pearson $r$ (permutation $p$)", lambda s: f"{s['pearson_r']:.2f} ({_p(s['pearson_perm_p'])})"),
-        ("Spearman $\\rho$", lambda s: _r(s["spearman_rho"])),
+        ("Spearman $\\rho$ [95\\% CI]", lambda s: f"{s['spearman_rho']:.2f} "
+                                                 f"[{s['spearman_ci'][0]:.2f}, {s['spearman_ci'][1]:.2f}]"),
+        ("Lin's CCC, prediction as given", lambda s: _r(s.get("lins_ccc"))),
         ("Disattenuated $r$", lambda s: _r(s.get("pearson_r_disattenuated"))),
         ("Calibration slope [95\\% CI]", lambda s: f"{s['slope_d_per_1000_ecbss']:.2f} "
                                                  f"[{s['slope_ci'][0]:.2f}, {s['slope_ci'][1]:.2f}]"),
@@ -113,76 +116,120 @@ def table_track_validity(cal: dict) -> None:
 
 
 def table_calibration(cal: dict) -> None:
-    levels = [("block", "Emotion block $\\times$ family"),
-              ("cluster", "Emotion cluster $\\times$ family"),
-              ("family", "Bias-family marginals")]
+    """Validity as a function of the resolution at which the comparison is made.
+
+    One column per rung of the hierarchy, from a single extracted contrast up to
+    the bias-family marginal. Every rung is matched: the elicited side is
+    aggregated the same way, and under the same random-effects weights, as the
+    criterion side, so the columns differ in resolution and in nothing else.
+    """
+    ladder = cal.get("validity_by_resolution", [])
+    labels = {
+        "resolution-preserved forecast": r"Forecast, per contrast",
+        "forcibly-operationalised, effect": r"Matrix, per contrast",
+        "forcibly-operationalised, emotion block x family": r"Matrix, block $\times$ fam.",
+        "forcibly-operationalised, emotion cluster x family": r"Matrix, cluster $\times$ fam.",
+        "forcibly-operationalised, bias-family marginal": r"Matrix, family marg.",
+    }
+    cols = [(r, labels.get(r["level"], r["level"])) for r in ladder]
     metrics = [
-        ("Criterion cells", lambda s: f"{int(s['n_cells'])}"),
-        ("Pooled estimates ($k$)", lambda s: f"{int(s['total_k'])}"),
-        ("Pearson $r$", lambda s: f"{s['pearson_r']:.2f} ({_p(s['pearson_p'])})"),
-        ("Spearman $\\rho$", lambda s: f"{s['spearman_rho']:.2f}"),
-        ("ICC(2,1)", lambda s: f"{s['icc']['icc21']:.2f}"),
-        ("Weighted $R^2$", lambda s: f"{s['r2_weighted']:.2f}"),
-        ("Directional concordance", lambda s: f"{s['directional_concordance']*100:.0f}\\%"),
-        ("Sign-recovery AUC", lambda s: "n/a" if not np.isfinite(s.get('roc_auc_sign', np.nan))
-                                        else f"{s['roc_auc_sign']:.2f}"),
-        ("Calibration slope ($g$ per 1000 points)", lambda s: f"{s['slope_d_per_1000_ecbss']:.3f}"),
-        ("Calibration intercept", lambda s: f"{s['intercept']:+.3f}"),
-        ("MAE, uncalibrated", lambda s: f"{s['mae_uncalibrated']:.3f}"),
-        ("MAE, calibrated", lambda s: f"{s['mae_calibrated']:.3f}"),
-        ("RMSE, calibrated", lambda s: f"{s['rmse_calibrated']:.3f}"),
-        ("MAE, 5-fold cross-validated", lambda s: f"{s['kfold_mae']:.3f}"),
-        ("MAE, leave-one-family-out", lambda s: "n/a" if not np.isfinite(s.get('leave_one_family_out_mae', np.nan))
-                                                else f"{s['leave_one_family_out_mae']:.3f}"),
+        ("Units compared", lambda r: f"{int(r['n'])}"),
+        ("Pearson $r$ (permutation $p$)", lambda r: f"{r['pearson_r']:.2f} ({_p(r['pearson_perm_p'])})"),
+        ("Spearman $\\rho$ [95\\% CI]", lambda r: (
+            f"{r['spearman_rho']:.2f} [{r['spearman_ci'][0]:.2f}, {r['spearman_ci'][1]:.2f}]"
+            if r.get("spearman_ci") else f"{r['spearman_rho']:.2f}")),
+        ("Lin's CCC", lambda r: _r(r["lins_ccc"])),
+        ("Slope on the criterion ($p$)", lambda r: f"{r['slope']:.2f} ({_p(r['slope_p'])})"),
+        ("ICC(2,1), as given", lambda r: _r(r["icc21_raw"])),
+        ("MAE, as given", lambda r: _r(r["mae_as_given"], 3)),
+        ("MAE, calibrated", lambda r: _r(r["mae_calibrated"], 3)),
+        ("MAE, constant predictor", lambda r: _r(r["constant_predictor_mae"], 3)),
     ]
-    out = ["% ECBSS calibration and recovery metrics",
-           r"\begin{tabular}{@{}lccc@{}}", r"\toprule",
-           "Metric & " + " & ".join(l[1] for l in levels) + r" \\", r"\midrule"]
+    out = ["% Criterion validity as a function of resolution",
+           r"\begin{tabular}{@{}l" + "c" * len(cols) + "@{}}", r"\toprule",
+           "Metric & " + " & ".join(lab for _, lab in cols) + r" \\", r"\midrule"]
     for name, fn in metrics:
         cells = []
-        for lv, _ in levels:
-            s = cal.get(lv, {})
-            cells.append(fn(s) if "pearson_r" in s else "n/a")
+        for r, _ in cols:
+            try:
+                cells.append(fn(r))
+            except (KeyError, TypeError, IndexError):
+                cells.append("n/a")
         out.append(f"{name} & " + " & ".join(cells) + r" \\")
     out += [r"\bottomrule", r"\end{tabular}"]
     (TABLES / "tableS_meta_calibration.tex").write_text("\n".join(out) + "\n")
 
 
+# Reporting order of the bias families in the study inventory: the families are
+# the grouping variable there, so the order is fixed rather than data-dependent.
+FAMILY_ORDER = [
+    "Evidence & Belief", "Social & Authority", "Risk & Probability", "Self-Assessment",
+    "Attention & Salience", "Temporal & Commitment", "Interface & Automation",
+    "Memory & Source", "Trust & Credibility", "Affect & Mood", "Privacy & Disclosure",
+]
+
+
+def _clip(text: str, limit: int) -> str:
+    """Keep every cell to a single line: truncate and mark the truncation."""
+    t = " ".join(str(text).split())
+    return t if len(t) <= limit else t[: limit - 3].rstrip(" ,;:-") + "..."
+
+
 def table_studies(agg: pd.DataFrame, raw: pd.DataFrame) -> None:
-    short_block = {b: b.replace("_", " ") for b in raw["emotion_block"].unique()}
-    fam_abbr = {
-        "Attention & Salience": "Att", "Trust & Credibility": "Tru", "Evidence & Belief": "Evi",
-        "Memory & Source": "Mem", "Risk & Probability": "Ris", "Temporal & Commitment": "Tem",
-        "Social & Authority": "Soc", "Self-Assessment": "Slf", "Interface & Automation": "Int",
-        "Privacy & Disclosure": "Pri", "Affect & Mood": "Aff",
-    }
-    d = agg.sort_values(["family_label", "emotion_block", "year"]).copy()
+    """Study inventory, grouped by bias family rather than repeating it in a column.
+
+    Dropping the family column frees the width for the two identifying fields,
+    the byline and the emotion construct the authors actually studied. Bylines are
+    written as they would be cited: two authors joined by an ampersand, three or
+    more abbreviated.
+    """
+    authors = {}
+    path = lib.DATA_DIR / "study_authors.tsv"
+    if path.exists():
+        a = pd.read_csv(path, sep="\t")
+        authors = dict(zip(a["doi"], a["authors_label"].fillna("")))
+
+    key = ["study_key", "bias_family", "emotion_block"]
+    construct = raw.groupby(key)["emotion_construct"].first()
+    d = agg.sort_values(["family_label", "year", "first_author"]).copy()
+
     lines = [
         "% Inventory of studies contributing to the meta-analytic benchmark",
-        r"\begin{longtable}{@{}p{3.5cm}rp{2.6cm}p{2.9cm}crr@{}}",
+        r"\setlength{\tabcolsep}{3pt}%",
+        r"\begin{longtable}{@{}p{0.315\textwidth}>{\raggedleft\arraybackslash}p{0.05\textwidth}"
+        r"p{0.335\textwidth}>{\centering\arraybackslash}p{0.07\textwidth}"
+        r">{\raggedleft\arraybackslash}p{0.065\textwidth}>{\raggedleft\arraybackslash}p{0.06\textwidth}@{}}",
         r"\caption{Studies contributing effect estimates to the meta-analytic benchmark}",
         r"\label{tab:s-meta-studies}\\",
         r"\toprule",
-        r"Study & $N$ & Emotion construct & Bias family & Design & $g$ & $SE$ \\",
+        r"Study & $N$ & Emotion construct & Design & $g$ & $SE$ \\",
         r"\midrule", r"\endfirsthead",
-        r"\multicolumn{7}{@{}l}{\textit{Table \thetable\ continued}}\\",
+        r"\multicolumn{6}{@{}l}{\textit{Table \thetable\ continued}}\\",
         r"\toprule",
-        r"Study & $N$ & Emotion construct & Bias family & Design & $g$ & $SE$ \\",
+        r"Study & $N$ & Emotion construct & Design & $g$ & $SE$ \\",
         r"\midrule", r"\endhead",
-        r"\midrule\multicolumn{7}{r@{}}{\textit{continued on next page}}\\", r"\endfoot",
+        r"\midrule\multicolumn{6}{r@{}}{\textit{continued on next page}}\\", r"\endfoot",
         r"\bottomrule", r"\endlastfoot",
     ]
     design_abbr = {"between": "BS", "within": "WS", "correlational": "Corr", "quasi": "Quasi"}
-    for _, r in d.iterrows():
-        study = f"{r['first_author']} ({int(r['year'])})" if str(r["first_author"]) else f"({int(r['year'])})"
-        lines.append(
-            f"{esc(study)} & {int(r['n_analysis'])} & {esc(short_block[r['emotion_block']])} & "
-            f"{esc(r['family_label'])} & {design_abbr.get(r['design'], r['design'])} & "
-            f"${r['g']:+.2f}$ & {r['se_g']:.3f} \\\\"
-        )
+    order = [f for f in FAMILY_ORDER if f in set(d["family_label"])]
+    order += [f for f in d["family_label"].unique() if f not in order]
+    for fam in order:
+        sub = d[d["family_label"] == fam]
+        lines.append(r"\addlinespace[2pt]\multicolumn{6}{@{}l}{\textbf{"
+                     + esc(fam) + f"}} ($k = {len(sub)}$)}} \\\\")
+        for _, r in sub.iterrows():
+            byline = authors.get(r["study_key"]) or f"{r['first_author']} et al."
+            study = f"{byline} ({int(r['year'])})"
+            emo = construct.get((r["study_key"], r["bias_family"], r["emotion_block"]),
+                                str(r["emotion_block"]).replace("_", " "))
+            lines.append(
+                f"{_clip(esc(study), 29)} & {int(r['n_analysis'])} & {_clip(esc(emo), 32)} & "
+                f"{design_abbr.get(r['design'], r['design'])} & "
+                f"${r['g']:+.2f}$ & {r['se_g']:.3f} \\\\"
+            )
     lines.append(r"\end{longtable}")
     (TABLES / "tableS_meta_studies.tex").write_text("\n".join(lines) + "\n")
-    _ = fam_abbr
 
 
 def table_test_retest(rel: dict, forecast_retest: dict | None = None) -> None:
@@ -200,7 +247,7 @@ def table_test_retest(rel: dict, forecast_retest: dict | None = None) -> None:
         return out
 
     out = ["% Test-retest agreement by measurement sub-domain",
-           r"\begin{tabular}{@{}lrrrrrrr@{}}", r"\toprule",
+           r"\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}", r"\toprule",
            r"Sub-domain & $n$ & $r$ & $\rho$ & ICC(2,1) & MAD & Within tol. & Sign \\",
            r"\midrule"]
     out += block("Instrument level", {
@@ -225,7 +272,7 @@ def table_test_retest(rel: dict, forecast_retest: dict | None = None) -> None:
             f"{f['spearman_rho']:.3f} & {f['icc21']:.3f} & {f['mean_abs_diff']:.3f} & "
             f"{f['pct_within_0.20']:.1f}\\% & {f['sign_concordance']*100:.1f}\\% \\\\"
         )
-    out += [r"\bottomrule", r"\end{tabular}"]
+    out += [r"\bottomrule", r"\end{tabular*}"]
     (TABLES / "tableS_test_retest.tex").write_text("\n".join(out) + "\n")
 
 

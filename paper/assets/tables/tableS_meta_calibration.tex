@@ -1,22 +1,16 @@
-% ECBSS calibration and recovery metrics
-\begin{tabular}{@{}lccc@{}}
+% Criterion validity as a function of resolution
+\begin{tabular}{@{}lccccc@{}}
 \toprule
-Metric & Emotion block $\times$ family & Emotion cluster $\times$ family & Bias-family marginals \\
+Metric & Forecast, per contrast & Matrix, per contrast & Matrix, block $\times$ fam. & Matrix, cluster $\times$ fam. & Matrix, family marg. \\
 \midrule
-Criterion cells & 101 & 43 & 11 \\
-Pooled estimates ($k$) & 314 & 308 & 314 \\
-Pearson $r$ & 0.02 (.823) & 0.01 (.948) & 0.19 (.582) \\
-Spearman $\rho$ & 0.01 & -0.01 & 0.06 \\
-ICC(2,1) & 0.00 & 0.00 & 0.09 \\
-Weighted $R^2$ & 0.02 & 0.04 & 0.09 \\
-Directional concordance & 78\% & 81\% & 91\% \\
-Sign-recovery AUC & 0.66 & 0.46 & n/a \\
-Calibration slope ($g$ per 1000 points) & 0.224 & 0.318 & 0.509 \\
-Calibration intercept & +0.368 & +0.344 & +0.326 \\
-MAE, uncalibrated & 0.383 & 0.283 & 0.246 \\
-MAE, calibrated & 0.337 & 0.228 & 0.142 \\
-RMSE, calibrated & 0.458 & 0.287 & 0.214 \\
-MAE, 5-fold cross-validated & 0.337 & 0.234 & 0.179 \\
-MAE, leave-one-family-out & 0.343 & 0.238 & 0.172 \\
+Units compared & 312 & 312 & 103 & 43 & 11 \\
+Pearson $r$ (permutation $p$) & 0.42 ($<$.001) & 0.10 (.070) & -0.02 (.855) & -0.06 (.710) & 0.50 (.116) \\
+Spearman $\rho$ [95\% CI] & 0.43 [0.33, 0.53] & 0.09 [-0.03, 0.20] & -0.02 [-0.22, 0.18] & -0.07 [-0.37, 0.26] & 0.26 [-0.60, 0.83] \\
+Lin's CCC & 0.36 & 0.06 & -0.01 & -0.04 & 0.27 \\
+Slope on the criterion ($p$) & 0.73 ($<$.001) & 0.27 (.111) & 0.17 (.356) & 0.19 (.287) & 0.68 (.050) \\
+ICC(2,1), as given & 0.36 & 0.06 & -0.01 & -0.05 & 0.28 \\
+MAE, as given & 0.388 & 0.467 & 0.400 & 0.286 & 0.170 \\
+MAE, calibrated & 0.390 & 0.427 & 0.343 & 0.222 & 0.087 \\
+MAE, constant predictor & 0.427 & 0.427 & 0.339 & 0.222 & 0.117 \\
 \bottomrule
 \end{tabular}

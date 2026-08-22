@@ -175,16 +175,17 @@ Stage 18 calibration and Stage 19 reliability analyses were added.
 
 **Preregistered:** no external validation of the elicited matrix.
 **Implemented:** an eleven-stage systematic search, multi-source open-access full-text retrieval,
-hand extraction and random-effects meta-analysis producing 317 effect estimates from 302 primary
-studies (after a second-pass audit that added an explicit bias-consistent pole to every contrast
-and removed one non-significant contrast whose sign had been set to the hypothesised direction),
-used both as a criterion for the elicited matrix and as the anchor calibrating the ECBSS rubric onto
-Hedges' *g*. The criterion is evaluated against two elicitation tracks: the frozen matrix
-(forced-operationalisation) and a blinded per-contrast forecast of the harmonised Hedges' *g* in
-the criterion's own metric (resolution-preserved), run in three generation regimes on identical
-inputs (the original rubric, a direct *g* forecast, and a deliberative *g* forecast designated in
-advance as primary) so that the contributions of resolution, metric and deliberation can be
-separated.
+hand extraction and random-effects meta-analysis producing 316 effect estimates from 298 primary
+studies (after two audits of the coded table: one adding an explicit bias-consistent pole to every
+contrast, one applying uniform codability rules on whose state is measured, whose judgment is the
+outcome and whether the reported statistic isolates the focal contrast), used both as a criterion
+for the elicited matrix and as the anchor calibrating the ECBSS rubric onto Hedges' *g*. The
+criterion is evaluated against two elicitation tracks: the frozen matrix (forcibly-operationalised)
+and a blinded per-contrast forecast of the harmonised Hedges' *g* in the criterion's own metric
+(resolution-preserved), run in three generation regimes on identical inputs (the original rubric, a
+direct *g* forecast, and a deliberative *g* forecast designated in advance as primary, the last
+administered three times and averaged) so that the contributions of resolution, metric and
+deliberation can be separated.
 
 **Justification:** the principal objection to the preregistered design is that elicited scores have
 no external referent. The benchmark supplies one. It is reported as an unregistered addition and its

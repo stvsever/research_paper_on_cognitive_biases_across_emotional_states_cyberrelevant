@@ -1,0 +1,33 @@
+{
+  "mode": "deliberative",
+  "run": "r3",
+  "model": "deepseek/deepseek-v4-flash-0731",
+  "temperature": 0.0,
+  "reasoning_enabled": true,
+  "n_contrasts": 316,
+  "n_ok": 315,
+  "value_column": "g_hat",
+  "describe": {
+    "count": 315.0,
+    "mean": 0.43425396825396834,
+    "std": 0.3426809795802065,
+    "min": -0.88,
+    "25%": 0.43,
+    "50%": 0.54,
+    "75%": 0.6,
+    "max": 1.12
+  },
+  "pct_positive": 89.52380952380953,
+  "pct_on_round_values": 11.11111111111111,
+  "n_distinct_values": 80,
+  "elapsed_seconds": 1671.9,
+  "usage": {
+    "calls": 329,
+    "prompt_tokens": 531998,
+    "completion_tokens": 1547970,
+    "reasoning_tokens": 1412447,
+    "cost_usd": 0.336177
+  },
+  "interval_width_median": 0.6799999999999999,
+  "p_positive_mean": 82.62857142857143
+}

@@ -64,9 +64,9 @@ def cluster_representatives(emotion_df: pd.DataFrame, cluster_labels: pd.Series,
 
 
 def make_cluster_matrix(cluster_ecbss: pd.DataFrame, families: list[str]) -> str:
+    """One panel of the cluster-by-family matrix, spread across the full text width."""
     lines = [
-        r"{\renewcommand{\tabcolsep}{10pt}",
-        r"\begin{tabular}{l" + "r" * len(families) + "r}",
+        r"\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l" + "r" * len(families) + "r@{}}",
         r"\toprule",
         "Cluster & " + " & ".join(esc(SHORT[f]) for f in families) + r" & \textit{Mean} \\",
         r"\midrule",
@@ -75,7 +75,7 @@ def make_cluster_matrix(cluster_ecbss: pd.DataFrame, families: list[str]) -> str
         vals = [f"{cluster_ecbss.loc[cid, fam]:+.0f}" for fam in families]
         row_mean = cluster_ecbss.loc[cid, families].mean()
         lines.append(f"{esc(CLUSTER_SHORT[cid])} & " + " & ".join(vals) + f" & \\textit{{{row_mean:+.0f}}} \\\\")
-    lines += [r"\bottomrule", r"\end{tabular}", "}"]
+    lines += [r"\bottomrule", r"\end{tabular*}"]
     return "\n".join(lines)
 
 
@@ -167,7 +167,7 @@ def main() -> None:
     emotion_to_cluster = cluster_labels.to_dict()
 
     lines = [
-        r"\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\centering\arraybackslash}p{1.4cm}>{\centering\arraybackslash}p{1.2cm}@{}}",
+        r"\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\centering\arraybackslash}p{1.3cm}>{\centering\arraybackslash}p{1.9cm}@{}}",
         r"\toprule",
         r"Emotion & Bias family & ECBSS & Cluster \\",
         r"\midrule",
@@ -227,15 +227,12 @@ def main() -> None:
     lines += [r"\bottomrule", r"\end{tabularx}"]
     write_table("tableS9_bias_sensitivity.tex", "\n".join(lines))
 
-    # Supplementary Table S4a / S4b: cluster x family matrix
+    # Supplementary Table S4a-c: cluster x family matrix, at most four families
+    # per panel so that every column keeps its full family label.
     matrix_families = [f for f in SHORT if f in cluster_ecbss.columns]
-    split = (len(matrix_families) + 1) // 2
-    first_half = matrix_families[:split]
-    second_half = matrix_families[split:]
-    matrix_text_a = make_cluster_matrix(cluster_ecbss, first_half)
-    matrix_text_b = make_cluster_matrix(cluster_ecbss, second_half)
-    write_table("tableS4a_cluster_ecbss.tex", matrix_text_a)
-    write_table("tableS4b_cluster_ecbss.tex", matrix_text_b)
+    panels = [matrix_families[i:i + 4] for i in range(0, len(matrix_families), 4)]
+    for suffix, fams in zip("abc", panels):
+        write_table(f"tableS4{suffix}_cluster_ecbss.tex", make_cluster_matrix(cluster_ecbss, fams))
 
     # Supplementary Table S5: cluster profiles and exemplar emotions
     cluster_summary = (
@@ -284,8 +281,8 @@ def main() -> None:
         name="tableS6_taxonomy_inventory.tex",
         caption="Taxonomy clusters grouped by bias family",
         label="tab:s6-taxonomy",
-        colspec=r"p{0.74\textwidth}r",
-        header=r"Taxonomy cluster & $n_{\mathrm{biases}}$ \\",
+        colspec=r"@{}p{0.845\textwidth}>{\raggedleft\arraybackslash}p{0.125\textwidth}@{}",
+        header=r"Taxonomy cluster & Biases \\",
         body_lines=body_lines,
         n_cols=2,
     )
@@ -314,8 +311,8 @@ def main() -> None:
         name="tableS8_emotion_lexicon.tex",
         caption="Emotion states in the final lexicon with affective component scores (V = Valence, A = Arousal, C = Control/Coping, U = Uncertainty, S = Social Orientation)",
         label="tab:s8-emotions",
-        colspec=r"@{}p{0.30\textwidth}rrrrr",
-        header=r"Emotion & Valence (V) & Arousal (A) & Control (C) & Uncertainty (U) & Social Orientation (S) \\",
+        colspec=(r"@{}p{0.47\textwidth}" + 5 * r">{\raggedleft\arraybackslash}p{0.078\textwidth}" + r"@{}"),
+        header=r"Emotion & V & A & C & U & S \\",
         body_lines=body_lines,
         n_cols=6,
     )
@@ -331,21 +328,28 @@ def main() -> None:
     for fam in [f for f in SHORT if f in s10_df["family"].unique()]:
         fam_sub = s10_df[s10_df["family"] == fam]
         body_s10.append(
-            rf"\addlinespace[2pt]\multicolumn{{5}}{{@{{}}l}}{{\textbf{{{esc(SHORT[fam])}}} ($n_{{\mathrm{{leaves}}}}={len(fam_sub)}$)}} \\"
+            rf"\addlinespace[2pt]\multicolumn{{4}}{{@{{}}l}}{{\textbf{{{esc(SHORT[fam])}}} ($n_{{\mathrm{{leaves}}}}={len(fam_sub)}$)}} \\"
         )
+        seen = ""
         for row in fam_sub.itertuples(index=False):
+            # The cluster name is printed on the first row of its block only:
+            # repeating a long name on every leaf wraps the column and adds nothing.
+            label = "" if str(row.cluster_label) == seen else esc(str(row.cluster_label))
+            seen = str(row.cluster_label)
             body_s10.append(
-                f"{esc(str(row.cluster_label))} & {esc(str(row.leaf_label))} & {int(row.cluster_n)} & {int(row.family_n)} & {esc(str(row.leaf_bias))} \\\\"
+                f"{label} & {esc(str(row.leaf_label))} & {int(row.cluster_n)} & {int(row.family_n)} \\\\"
             )
 
     make_longtable(
         name="tableS10_taxonomy_leaf_inventory.tex",
         caption="Full hierarchical cognitive-bias inventory at leaf level",
         label="tab:s10-taxonomy",
-        colspec=r"@{}p{0.26\textwidth}p{0.26\textwidth}rrp{0.26\textwidth}@{}",
-        header=r"Cluster & Leaf bias label & Cluster $n$ & Family $n$ & Canonical key \\",
+        colspec=(r"@{}p{0.35\textwidth}p{0.35\textwidth}"
+                r">{\raggedleft\arraybackslash}p{0.115\textwidth}"
+                r">{\raggedleft\arraybackslash}p{0.10\textwidth}@{}"),
+        header=r"Cluster & Leaf bias label & Cluster $n$ & Family $n$ \\",
         body_lines=body_s10,
-        n_cols=5,
+        n_cols=4,
     )
 
     print("All tables generated successfully.")
