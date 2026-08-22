@@ -171,7 +171,7 @@ def main() -> None:
         r"\toprule",
         r"Emotion & Bias family & ECBSS & Cluster \\",
         r"\midrule",
-        r"\multicolumn{4}{@{}l}{Highest amplifying pairs} \\[2pt]",
+        r"\multicolumn{4}{@{}l}{\textbf{Highest amplifying pairs}} \\[2pt]",
     ]
     for _, row in top_amp.iterrows():
         em = str(row['emotion'])
@@ -180,7 +180,7 @@ def main() -> None:
         lines.append(
             f"{esc(em.title())} & {esc(SHORT[row['family']])} & $+${row['ecbss']:.0f} & {cl_label} \\\\"
         )
-    lines += [r"\midrule", r"\multicolumn{4}{@{}l}{Strongest attenuating pairs} \\[2pt]"]
+    lines += [r"\midrule", r"\multicolumn{4}{@{}l}{\textbf{Strongest attenuating pairs}} \\[2pt]"]
     for _, row in top_att.iterrows():
         em = str(row['emotion'])
         cl = emotion_to_cluster.get(em, "?")

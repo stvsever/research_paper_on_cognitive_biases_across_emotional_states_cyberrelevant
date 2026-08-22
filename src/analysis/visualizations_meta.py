@@ -189,8 +189,8 @@ def fig4_meta_calibration() -> None:
     _wls_line(xf, y, w, axB, stl["color"], lw=2.0)
     handles.append(Line2D([], [], color=stl["color"], marker=stl["marker"], ls="-", ms=4.4, lw=1.8,
                           label="forcibly-operationalised (calibrated matrix cell)"))
-    lines.append(f"forcibly-oper.: $r$ = {stF['pearson_r']:.2f} ({_fmt_p(stF['pearson_perm_p'])}), "
-                 f"slope {_fmt_p(stF['slope_p'])}")
+    lines.append(f"forcibly-operationalised: $r$ = {stF['pearson_r']:.2f} "
+                 f"({_fmt_p(stF['pearson_perm_p'])}), slope {_fmt_p(stF['slope_p'])}")
     if has_rp:
         ok = np.isfinite(eff[rp_col].values)
         xr = eff[rp_col].values[ok]
