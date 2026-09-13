@@ -56,3 +56,6 @@ src/review_stages/18_meta_analytic_calibration/outputs/05_evidence_packets.jsonl
 
 # ── Run logs ──────────────────────────────────────────────────────────────────
 logs/
+
+# ── Local presentation material (not versioned) ───────────────────────────────
+src/docs/

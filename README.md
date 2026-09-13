@@ -10,7 +10,7 @@
 <sup>2</sup> Royal Military Academy, Brussels, Belgium
 
 [![Research](https://img.shields.io/badge/Research-cyberpsychology-8A2BE2)](paper/report/main.tex)
-[![OSF](https://img.shields.io/badge/OSF-registered-0F766E)](src/protocol/osf/osf_preregistration.md)
+[![Protocol](https://img.shields.io/badge/Preregistration-working%20draft-0F766E)](src/protocol/preregistration.md)
 [![Dockerized](https://img.shields.io/badge/Docker-ready-2496ED)](docker/)
 [![MIT License](https://img.shields.io/badge/License-MIT-16A34A)](LICENSE)
 
@@ -25,6 +25,7 @@
 - [Key findings](#key-findings)
 - [Why the benchmark is posed as a forecast](#why-the-benchmark-is-posed-as-a-forecast)
 - [Full paper](#full-paper)
+- [Study protocol](#study-protocol)
 - [Repository structure](#repository-structure)
 - [Setup](#setup)
 - [Usage](#usage)
@@ -35,9 +36,9 @@
 
 ## Abstract
 
-Human susceptibility to cognitive biases in cybersecurity is modulated by transient emotional states, yet no unified framework maps the full cross-domain interaction, and none has asked whether such a map recovers what the empirical literature reports. This preregistered study combines a hierarchical systematic-review taxonomy (200 leaf biases, 40 clusters, 11 families) with LLM-as-judge elicitation, then benchmarks the result against a purpose-built meta-analysis of human experimental work.
+Human susceptibility to cognitive biases in cybersecurity is modulated by transient emotional states, yet no unified framework maps the full cross-domain interaction, and none has asked whether such a map recovers what the empirical literature reports. This study combines a hierarchical systematic-review taxonomy (200 leaf biases, 40 clusters, 11 families) with LLM-as-judge elicitation, then benchmarks the result against a purpose-built meta-analysis of human experimental work.
 
-**2,629 Emotion-Conditioned Bias Shift Scores (ECBSS)** were elicited across 239 emotions and 11 bias families using *deepseek/deepseek-v4-flash-0731* at temperature 0. Emotions were characterised on five factor-analytically grounded affective components (Valence, Arousal, Control, Uncertainty, Social orientation; **V-A-C-U-S**). Mixed-effects regression identified **arousal** as the dominant amplifier (β = 288.7, *p* < .001) and **control/coping** as the strongest attenuator (β = −206.1, *p* < .001).
+**2,629 Emotion-Conditioned Bias Shift Scores (ECBSS)** were elicited across 239 emotions and 11 bias families using *deepseek/deepseek-v4-flash-0731* at temperature 0. Emotions were characterised on five appraisal-grounded affective components (Valence, Arousal, Control, Uncertainty, Social orientation; **V-A-C-U-S**). Mixed-effects regression identified **arousal** as the dominant amplifier (β = 288.7, *p* < .001) and **control/coping** as the strongest attenuator (β = −206.1, *p* < .001).
 
 A structured search of **183,519 records** produced **3,711 open-access full texts**, from which **316 effect estimates in 298 primary studies (158,248 participants)** were hand-coded across all 11 families, each with an explicit bias-consistent pole. Random-effects pooling gave *g* = 0.44, 95% CI [0.38, 0.51], *I²* = 95.0%, with every family marginal positive.
 
@@ -57,13 +58,13 @@ Sunburst of the three-level taxonomy: 200 cognitive biases (outer ring) nested i
 
 ![Emotion landscape in affective component space](paper/assets/figures/fig2_emotion_landscape.png)
 
-The 239-term lexicon projected into V-A-C-U-S space, coloured by k-means cluster, with the ten most amplifying and ten most attenuating states annotated.
+UMAP projection of the 239-term lexicon in V-A-C-U-S space, coloured by mean ECBSS (A), arousal (B) and valence (C) with the ten highest and lowest states annotated, and by k-means cluster (D).
 
 **Figure 3. Cluster-by-family mean ECBSS heatmap**
 
 ![Cluster-by-family ECBSS heatmap](paper/assets/figures/fig3_ecbss_heatmap.png)
 
-Mean Emotion-Conditioned Bias Shift Score for each of the six emotion clusters (rows) and 11 bias families (columns). Both axes are hierarchically clustered. Red = amplification; blue = attenuation. Asterisks mark cells whose 95% bootstrap CI excludes zero. The upper colour axis gives the same scale in calibrated Hedges' *g*.
+Mean Emotion-Conditioned Bias Shift Score for each of the six emotion clusters (rows) and 11 bias families (columns). Both axes are hierarchically clustered. Red = amplification; blue = attenuation. Asterisks mark cells whose 95% bootstrap CI excludes zero.
 
 **Figure 4. Bipartite network of emotion clusters and bias families**
 
@@ -93,14 +94,14 @@ Pooled Hedges' *g* per bias family over the raw effect distribution (A); predict
 - **Matching the comparison matters.** A criterion cell pools only the emotions the literature studied. Standardising the elicited side to that same emotion mix, under the same random-effects weights, raises the family-level correlation from .38 to .50 without changing a single elicited score.
 - **Where the gain comes from.** Three generation regimes on identical inputs: the explicit pole and contrast resolution raise *r* from .10 to .29 on the original rubric, the criterion metric raises it to .36, and deliberation to .43. Averaging three administrations does not raise *r* further (.42), but it is what makes that value an estimate rather than a draw: single administrations ranged from .36 to .43, whereas the composite has ICC(2,k) = .94, the best rank agreement of any regime (ρ = .43) and the lowest error (0.388).
 - **The rubric was never claiming large effects.** Calibration maps the full ±1000 range onto *g* = -0.44 to 0.92, so coefficients of several hundred rubric points correspond to modest standardised effects.
-- **The space is nearly unexplored.** Only 103 of 2,629 emotion-by-family cells have any published estimate, and 43 have more than one.
+- **The space is nearly unexplored.** Only 103 of the 385 emotion-block × family cells have any published estimate, and 59 have more than one.
 
 **Instrument reliability (two independent administrations)**
 
 - ECBSS cells: ICC(2,1) = .753, MAD = 124 rubric points, 87.2% sign concordance, smallest detectable change 394 points (*g* = 0.27).
-- V-A-C-U-S ratings: ICC(2,1) = .915 (valence .991 → social orientation .695).
+- V-A-C-U-S ratings: ICC(2,1) = .923 (valence .991 to social orientation .694).
 - Conclusions are far more stable than cells: model coefficients *r* = .991 with all signs preserved.
-- Per-contrast forecast: ICC(2,1) = .83 between administrations, rising to ICC(2,k) = .94 for the three-administration composite that is the primary track.
+- Per-contrast forecast: ICC(2,1) = .83 between administrations, rising to a projected ICC(2,k) = .94 for the three-administration composite that is the primary track.
 
 ## Why the benchmark is posed as a forecast
 
@@ -118,6 +119,10 @@ The second track then has to be scored down the hierarchy rather than at one poi
 - LaTeX source: [paper/report/main.tex](paper/report/main.tex)
 - References: [paper/report/other/references.bib](paper/report/other/references.bib)
 
+## Study protocol
+
+The study protocol is maintained as a working draft in [`src/protocol/preregistration.md`](src/protocol/preregistration.md) and will be registered on OSF before its confirmatory phase begins. Every result reported in this repository belongs to the development phase and is therefore exploratory. The confirmatory phase forecasts effects from reports first published after registration, which two coders code before any forecast is generated, and it replicates the affective structure of the elicited map with two further model families. Departures from the registered protocol are recorded in [`src/protocol/methodological_deviations.md`](src/protocol/methodological_deviations.md).
+
 ## Repository structure
 
 ```text
@@ -133,7 +138,7 @@ The second track then has to be scored down the hierarchy rather than at one poi
     ├── meta_analysis/          # stage 18: search, extraction, pooling, calibration
     ├── reliability/            # stage 19: repeated administrations and agreement
     ├── ontologies/             # frozen taxonomy and emotion lexicon
-    ├── protocol/osf/           # preregistration text
+    ├── protocol/               # study protocol (working draft) and deviations log
     └── review_stages/          # numbered stage directories, each inputs/ and outputs/
 ```
 
@@ -159,7 +164,7 @@ docker compose -f docker/docker-compose.yml up --build
 The study runs as three ordered blocks. Every script is idempotent.
 
 ```bash
-# 1. Elicitation (LLM; about 9 min per administration)
+# 1. Elicitation (LLM; about 13 min per administration)
 python3 src/reliability/01_run_scoring_replicate.py --run run1
 python3 src/reliability/02_promote_primary.py --run run1
 
@@ -184,7 +189,7 @@ tectonic -X compile paper/report/main.tex
 ## Pipeline overview
 
 ```text
-[Stages 1-11: preregistered protocol -> taxonomy -> emotion lexicon]
+[Stages 1-11: protocol -> taxonomy -> emotion lexicon]
 
 Stage 12  Emotion dimensional calibration (V-A-C-U-S per emotion)
 Stage 13  Scenario/persona prompt calibration
@@ -229,7 +234,7 @@ Stage 19  Repeated administration and test-retest agreement
   year         = {2026},
   institution  = {Ghent University and Royal Military Academy},
   address      = {Ghent and Brussels, Belgium},
-  note         = {Preregistered study. ORCID 0009-0003-9181-966X, 0000-0001-7521-3404}
+  note         = {ORCID 0009-0003-9181-966X, 0000-0001-7521-3404}
 }
 ```
 
