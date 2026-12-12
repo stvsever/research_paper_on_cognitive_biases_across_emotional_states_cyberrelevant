@@ -65,6 +65,10 @@ src/docs/
 src/review_stages/22_full_rescore/outputs/*/cache/
 src/review_stages/22_full_rescore/outputs/spend_ledger.jsonl
 src/review_stages/22_full_rescore/outputs/progress.txt
+# Stage 23 leaf-level ECBSS: the same (caches, ledger and progress screen stay local)
+src/review_stages/23_leaf_rescore/outputs/*/cache/
+src/review_stages/23_leaf_rescore/outputs/spend_ledger.jsonl
+src/review_stages/23_leaf_rescore/outputs/progress.txt
 # Stage 21 second review round: raw API caches (about 200 MB)
 src/review_stages/21_taxonomy_review_round2/outputs/raw/
 # Stage 21 review: record-level files carry publisher abstracts (licence terms) and stay local;

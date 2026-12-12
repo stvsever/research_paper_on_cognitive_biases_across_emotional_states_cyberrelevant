@@ -1,0 +1,1689 @@
+{
+  "salience_bias": {
+    "label": "Salience bias",
+    "definition": "Tendency to focus on and give more weight to information that stands out perceptually or contextually than to less conspicuous information of equal relevance.",
+    "family": "attention_salience_and_signal_detection_biases",
+    "cluster": "salience_prominence_and_vividness",
+    "note": ""
+  },
+  "vividness_effect": {
+    "label": "Vividness effect",
+    "definition": "Tendency for concrete, imageable and sensorially detailed information to influence judgment more than abstract or statistical information of equal or greater relevance.",
+    "family": "attention_salience_and_signal_detection_biases",
+    "cluster": "salience_prominence_and_vividness",
+    "note": ""
+  },
+  "picture_superiority_effect": {
+    "label": "Picture superiority effect",
+    "definition": "Tendency for information presented as pictures to be remembered and recognized better than the same information presented as words.",
+    "family": "attention_salience_and_signal_detection_biases",
+    "cluster": "salience_prominence_and_vividness",
+    "note": "Defined in the standard memory sense; some sources use the label for a preference for visual over textual information."
+  },
+  "von_restorff_effect": {
+    "label": "Von Restorff effect",
+    "definition": "Tendency for an item that clearly differs from the other items in a list or display to be noticed and remembered better than those items.",
+    "family": "attention_salience_and_signal_detection_biases",
+    "cluster": "salience_prominence_and_vividness",
+    "note": ""
+  },
+  "novelty_effect": {
+    "label": "Novelty effect",
+    "definition": "Tendency for new or unfamiliar stimuli and technologies to attract more attention and engagement than familiar ones, an advantage that fades as they become familiar.",
+    "family": "attention_salience_and_signal_detection_biases",
+    "cluster": "salience_prominence_and_vividness",
+    "note": "Combines the attentional sense with the HCI sense of a temporary rise in engagement with new technology."
+  },
+  "prominence_effect": {
+    "label": "Prominence effect",
+    "definition": "Tendency to judge information as more credible or important the more prominently it is displayed, so that the most noticeable elements drive the overall evaluation.",
+    "family": "attention_salience_and_signal_detection_biases",
+    "cluster": "salience_prominence_and_vividness",
+    "note": "Assumed in the sense of Fogg's prominence-interpretation theory (credibility by visibility), not the choice-matching prominence effect of Tversky, Sattath and Slovic; close to salience_bias."
+  },
+  "attentional_bias": {
+    "label": "Attentional bias",
+    "definition": "Tendency for attention to be preferentially captured and held by particular categories of stimuli that are personally significant to the observer, at the expense of other stimuli.",
+    "family": "attention_salience_and_signal_detection_biases",
+    "cluster": "attentional_selection_under_load",
+    "note": "The clinical literature mostly studies threat-related stimuli; defined here without a content direction."
+  },
+  "inattentional_blindness": {
+    "label": "Inattentional blindness",
+    "definition": "Tendency to fail to notice a clearly visible but unexpected object or event when attention is engaged by another task.",
+    "family": "attention_salience_and_signal_detection_biases",
+    "cluster": "attentional_selection_under_load",
+    "note": ""
+  },
+  "change_blindness": {
+    "label": "Change blindness",
+    "definition": "Tendency to fail to notice substantial changes to a visual scene or display when the change coincides with a brief interruption, eye movement or distraction.",
+    "family": "attention_salience_and_signal_detection_biases",
+    "cluster": "attentional_selection_under_load",
+    "note": ""
+  },
+  "cognitive_tunneling": {
+    "label": "Cognitive tunneling",
+    "definition": "Tendency to lock attention onto a single information source, display or task and stop processing other relevant information, especially under high workload.",
+    "family": "attention_salience_and_signal_detection_biases",
+    "cluster": "attentional_selection_under_load",
+    "note": ""
+  },
+  "attentional_narrowing": {
+    "label": "Attentional narrowing",
+    "definition": "Tendency for the range of cues used to shrink toward central or task-relevant cues under high demand or time pressure, so that peripheral cues are dropped.",
+    "family": "attention_salience_and_signal_detection_biases",
+    "cluster": "attentional_selection_under_load",
+    "note": "Close to cognitive_tunneling; separated here as a reduced breadth of cue use rather than fixation on one source."
+  },
+  "divided_attention_effect": {
+    "label": "Divided attention effect",
+    "definition": "Tendency for performance and memory encoding on each task to decline when attention has to be shared between concurrent tasks or input streams.",
+    "family": "attention_salience_and_signal_detection_biases",
+    "cluster": "attentional_selection_under_load",
+    "note": ""
+  },
+  "goal_shielding": {
+    "label": "Goal shielding",
+    "definition": "Tendency for an active focal goal to inhibit the accessibility of competing goals and goal-irrelevant information, keeping processing directed at the current goal.",
+    "family": "attention_salience_and_signal_detection_biases",
+    "cluster": "attentional_selection_under_load",
+    "note": "A self-regulation mechanism (Shah, Friedman and Kruglanski) rather than a judgment bias in the strict sense."
+  },
+  "vigilance_decrement": {
+    "label": "Vigilance decrement",
+    "definition": "Tendency for the detection rate of infrequent signals to decline as time on a sustained monitoring task increases.",
+    "family": "attention_salience_and_signal_detection_biases",
+    "cluster": "attentional_selection_under_load",
+    "note": ""
+  },
+  "satisfaction_of_search": {
+    "label": "Satisfaction of search",
+    "definition": "Tendency to miss further targets in a display once a first target has been found, because search ends or becomes less thorough.",
+    "family": "attention_salience_and_signal_detection_biases",
+    "cluster": "attentional_selection_under_load",
+    "note": ""
+  },
+  "attentional_blink": {
+    "label": "Attentional blink",
+    "definition": "Tendency to miss a second target that appears roughly 200 to 500 milliseconds after a first target in a rapid stream of stimuli.",
+    "family": "attention_salience_and_signal_detection_biases",
+    "cluster": "attentional_selection_under_load",
+    "note": ""
+  },
+  "negativity_bias": {
+    "label": "Negativity bias",
+    "definition": "Tendency to give negative information, events or feedback more weight in attention, judgment and memory than positive information of equal intensity.",
+    "family": "attention_salience_and_signal_detection_biases",
+    "cluster": "threat_and_warning_signal_processing",
+    "note": ""
+  },
+  "threat_superiority_effect": {
+    "label": "Threat superiority effect",
+    "definition": "Tendency for threat-relevant stimuli to be detected faster and to capture attention more readily than neutral stimuli in visual search.",
+    "family": "attention_salience_and_signal_detection_biases",
+    "cluster": "threat_and_warning_signal_processing",
+    "note": ""
+  },
+  "alarm_fatigue": {
+    "label": "Alarm fatigue",
+    "definition": "Tendency to respond more slowly to, ignore or silence alarms after exposure to a high volume of alarms, many of which require no action.",
+    "family": "attention_salience_and_signal_detection_biases",
+    "cluster": "threat_and_warning_signal_processing",
+    "note": ""
+  },
+  "warning_habituation": {
+    "label": "Warning habituation",
+    "definition": "Tendency for attention to and compliance with a specific warning to decline as the same or a similar warning is encountered repeatedly.",
+    "family": "attention_salience_and_signal_detection_biases",
+    "cluster": "threat_and_warning_signal_processing",
+    "note": "Domain-specific form of habituation (separate leaf in the interface family)."
+  },
+  "cry_wolf_effect": {
+    "label": "Cry-wolf effect",
+    "definition": "Tendency to trust and comply less with a warning source after it has issued false alarms, so that later genuine alarms receive weaker responses.",
+    "family": "attention_salience_and_signal_detection_biases",
+    "cluster": "threat_and_warning_signal_processing",
+    "note": ""
+  },
+  "banner_blindness": {
+    "label": "Banner blindness",
+    "definition": "Tendency to overlook page elements that resemble advertisements or sit where advertisements usually appear, even when they contain relevant information.",
+    "family": "attention_salience_and_signal_detection_biases",
+    "cluster": "threat_and_warning_signal_processing",
+    "note": ""
+  },
+  "low_prevalence_effect": {
+    "label": "Low prevalence effect",
+    "definition": "Tendency to miss targets more often when they occur rarely in a search or screening task than when they occur frequently.",
+    "family": "attention_salience_and_signal_detection_biases",
+    "cluster": "threat_and_warning_signal_processing",
+    "note": ""
+  },
+  "halo_effect": {
+    "label": "Halo effect",
+    "definition": "Tendency for a favorable impression of one attribute of a person, source or object to raise judgments of its other, unrelated attributes.",
+    "family": "trust_source_credibility_and_truth_judgment_biases",
+    "cluster": "source_credibility_shortcuts",
+    "note": ""
+  },
+  "horn_effect": {
+    "label": "Horn effect",
+    "definition": "Tendency for an unfavorable impression of one attribute of a person, source or object to lower judgments of its other, unrelated attributes.",
+    "family": "trust_source_credibility_and_truth_judgment_biases",
+    "cluster": "source_credibility_shortcuts",
+    "note": "Negative counterpart of halo_effect; often treated as part of the halo effect."
+  },
+  "prestige_bias": {
+    "label": "Prestige bias",
+    "definition": "Tendency to copy, believe or defer to individuals with high social status or prestige, regardless of their competence in the matter at hand.",
+    "family": "trust_source_credibility_and_truth_judgment_biases",
+    "cluster": "source_credibility_shortcuts",
+    "note": ""
+  },
+  "reputation_heuristic": {
+    "label": "Reputation heuristic",
+    "definition": "Tendency to judge information as credible because its source has a recognized name or established reputation, without evaluating the information itself.",
+    "family": "trust_source_credibility_and_truth_judgment_biases",
+    "cluster": "source_credibility_shortcuts",
+    "note": ""
+  },
+  "expertise_heuristic": {
+    "label": "Expertise heuristic",
+    "definition": "Tendency to accept a message as valid because its source appears to be an expert, using qualifications or titles as a cue instead of evaluating the arguments.",
+    "family": "trust_source_credibility_and_truth_judgment_biases",
+    "cluster": "source_credibility_shortcuts",
+    "note": ""
+  },
+  "effort_heuristic": {
+    "label": "Effort heuristic",
+    "definition": "Tendency to judge the quality or value of an object or piece of work by the amount of effort perceived to have gone into producing it.",
+    "family": "trust_source_credibility_and_truth_judgment_biases",
+    "cluster": "source_credibility_shortcuts",
+    "note": ""
+  },
+  "fairness_heuristic": {
+    "label": "Fairness heuristic",
+    "definition": "Tendency to use the perceived fairness of an authority's procedures and treatment as a shortcut for deciding whether to trust it and accept its decisions.",
+    "family": "trust_source_credibility_and_truth_judgment_biases",
+    "cluster": "source_credibility_shortcuts",
+    "note": ""
+  },
+  "truth_bias": {
+    "label": "Truth bias",
+    "definition": "Tendency to judge others' messages as honest by default, independent of whether they are actually truthful or deceptive.",
+    "family": "trust_source_credibility_and_truth_judgment_biases",
+    "cluster": "familiarity_fluency_and_repetition",
+    "note": ""
+  },
+  "illusory_truth_effect": {
+    "label": "Illusory truth effect",
+    "definition": "Tendency to rate statements as more likely to be true after repeated exposure to them, independent of their actual truth.",
+    "family": "trust_source_credibility_and_truth_judgment_biases",
+    "cluster": "familiarity_fluency_and_repetition",
+    "note": ""
+  },
+  "fluency_heuristic": {
+    "label": "Fluency heuristic",
+    "definition": "Tendency to infer that, of two recognized options, the one retrieved or recognized more quickly has the higher value on the criterion being judged.",
+    "family": "trust_source_credibility_and_truth_judgment_biases",
+    "cluster": "familiarity_fluency_and_repetition",
+    "note": "Defined in the Schooler and Hertwig sense to separate it from processing_fluency_effect; the two labels are often used interchangeably."
+  },
+  "processing_fluency_effect": {
+    "label": "Processing fluency effect",
+    "definition": "Tendency for information that is easy to perceive or comprehend to be judged as more true, frequent, familiar or attractive than information that is harder to process.",
+    "family": "trust_source_credibility_and_truth_judgment_biases",
+    "cluster": "familiarity_fluency_and_repetition",
+    "note": ""
+  },
+  "familiarity_heuristic": {
+    "label": "Familiarity heuristic",
+    "definition": "Tendency to judge familiar options, sources or situations as better, less risky or more credible than unfamiliar ones on the basis of familiarity alone.",
+    "family": "trust_source_credibility_and_truth_judgment_biases",
+    "cluster": "familiarity_fluency_and_repetition",
+    "note": ""
+  },
+  "recognition_heuristic": {
+    "label": "Recognition heuristic",
+    "definition": "Tendency, when only one of two options is recognized, to infer that the recognized option has the higher value on the criterion being judged.",
+    "family": "trust_source_credibility_and_truth_judgment_biases",
+    "cluster": "familiarity_fluency_and_repetition",
+    "note": ""
+  },
+  "mere_exposure_effect": {
+    "label": "Mere exposure effect",
+    "definition": "Tendency to evaluate a stimulus more favorably the more often one has encountered it, even without conscious recognition of the earlier encounters.",
+    "family": "trust_source_credibility_and_truth_judgment_biases",
+    "cluster": "familiarity_fluency_and_repetition",
+    "note": ""
+  },
+  "lie_bias": {
+    "label": "Lie bias",
+    "definition": "Tendency to judge others' messages as deceptive by default, independent of whether they are actually truthful or deceptive.",
+    "family": "trust_source_credibility_and_truth_judgment_biases",
+    "cluster": "familiarity_fluency_and_repetition",
+    "note": ""
+  },
+  "first_impression_bias": {
+    "label": "First impression bias",
+    "definition": "Tendency for an initial impression of a person, source or object formed from limited early cues to persist and dominate later judgments despite new information.",
+    "family": "trust_source_credibility_and_truth_judgment_biases",
+    "cluster": "first_impression_and_surface_inference",
+    "note": "Overlaps with primacy_effect; separated here by its focus on rapid impression formation about one target."
+  },
+  "primacy_effect": {
+    "label": "Primacy effect",
+    "definition": "Tendency for information presented first in a sequence to be remembered better or to weigh more heavily in the final judgment than later information.",
+    "family": "trust_source_credibility_and_truth_judgment_biases",
+    "cluster": "first_impression_and_surface_inference",
+    "note": ""
+  },
+  "barnum_effect": {
+    "label": "Barnum effect",
+    "definition": "Tendency to accept vague, generally applicable personality descriptions as accurate and specifically tailored to oneself.",
+    "family": "trust_source_credibility_and_truth_judgment_biases",
+    "cluster": "first_impression_and_surface_inference",
+    "note": ""
+  },
+  "realism_heuristic": {
+    "label": "Realism heuristic",
+    "definition": "Tendency to judge information presented in a perceptually realistic format, such as photographs or video, as more credible than the same claim presented in text.",
+    "family": "trust_source_credibility_and_truth_judgment_biases",
+    "cluster": "first_impression_and_surface_inference",
+    "note": ""
+  },
+  "implied_truth_effect": {
+    "label": "Implied truth effect",
+    "definition": "Tendency to judge unlabeled items as more accurate when warning labels are added to some but not all false items.",
+    "family": "trust_source_credibility_and_truth_judgment_biases",
+    "cluster": "first_impression_and_surface_inference",
+    "note": ""
+  },
+  "confirmation_bias": {
+    "label": "Confirmation bias",
+    "definition": "Tendency to seek, favor and test evidence in ways that would confirm a currently held hypothesis or expectation rather than evidence that could disconfirm it.",
+    "family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+    "cluster": "confirmatory_processing",
+    "note": "Umbrella construct; the other leaves in this cluster specify narrower forms."
+  },
+  "myside_bias": {
+    "label": "Myside bias",
+    "definition": "Tendency to generate and evaluate arguments and evidence in favor of one's own position, while producing and crediting fewer arguments for the opposing side.",
+    "family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+    "cluster": "confirmatory_processing",
+    "note": ""
+  },
+  "belief_perseverance": {
+    "label": "Belief perseverance",
+    "definition": "Tendency to maintain a belief after the evidence on which it was originally based has been discredited or retracted.",
+    "family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+    "cluster": "confirmatory_processing",
+    "note": "Overlaps with continued_influence_effect; here the belief persists, there the retracted information keeps shaping inferences."
+  },
+  "motivated_reasoning": {
+    "label": "Motivated reasoning",
+    "definition": "Tendency for a preferred conclusion, rather than accuracy, to steer how information is gathered, weighted and interpreted, so that reasoning arrives at that conclusion.",
+    "family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+    "cluster": "confirmatory_processing",
+    "note": ""
+  },
+  "selective_exposure": {
+    "label": "Selective exposure",
+    "definition": "Tendency to choose information sources and messages that agree with one's existing attitudes and to avoid sources that challenge them.",
+    "family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+    "cluster": "confirmatory_processing",
+    "note": ""
+  },
+  "selective_scrutiny": {
+    "label": "Selective scrutiny",
+    "definition": "Tendency to examine information that contradicts one's beliefs more critically and at greater length than information that supports them.",
+    "family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+    "cluster": "confirmatory_processing",
+    "note": "Also called disconfirmation bias or motivated skepticism."
+  },
+  "biased_assimilation": {
+    "label": "Biased assimilation",
+    "definition": "Tendency to rate evidence that supports one's prior view as more valid and convincing than equally strong evidence that opposes it.",
+    "family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+    "cluster": "confirmatory_processing",
+    "note": "Close to selective_scrutiny; separated here as the evaluation outcome rather than the effort spent examining."
+  },
+  "attitude_polarization": {
+    "label": "Attitude polarization",
+    "definition": "Tendency for individuals' existing attitudes to become more extreme after they process the same mixed or balanced evidence on a contested issue.",
+    "family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+    "cluster": "confirmatory_processing",
+    "note": "Individual-level effect; group_polarization is the separate group-discussion effect."
+  },
+  "information_avoidance": {
+    "label": "Information avoidance",
+    "definition": "Tendency to avoid or delay obtaining freely available, decision-relevant information because of its anticipated consequences for one's beliefs or well-being.",
+    "family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+    "cluster": "confirmatory_processing",
+    "note": ""
+  },
+  "belief_bias": {
+    "label": "Belief bias",
+    "definition": "Tendency to judge an argument's logical validity by how believable its conclusion is rather than by whether the conclusion follows from the premises.",
+    "family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+    "cluster": "confirmatory_processing",
+    "note": ""
+  },
+  "anchoring_effect": {
+    "label": "Anchoring effect",
+    "definition": "Tendency for numerical estimates to be pulled toward an initial value presented or considered beforehand, even when that value is uninformative.",
+    "family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+    "cluster": "anchoring_and_framing",
+    "note": ""
+  },
+  "insufficient_adjustment": {
+    "label": "Insufficient adjustment",
+    "definition": "Tendency to adjust too little away from a self-generated starting value when reaching a final estimate, so that the estimate stays close to that start.",
+    "family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+    "cluster": "anchoring_and_framing",
+    "note": "Mechanism of anchoring; specified for self-generated anchors (Epley and Gilovich) to separate it from anchoring_effect."
+  },
+  "framing_effect": {
+    "label": "Framing effect",
+    "definition": "Tendency for risky choices to change with how logically equivalent options are described, particularly as gains versus losses.",
+    "family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+    "cluster": "anchoring_and_framing",
+    "note": "Defined as risky-choice framing; attribute_framing and goal_framing are the other two types."
+  },
+  "attribute_substitution": {
+    "label": "Attribute substitution",
+    "definition": "Tendency to answer a difficult judgment question by unknowingly substituting an easier, more accessible attribute for the target attribute.",
+    "family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+    "cluster": "anchoring_and_framing",
+    "note": ""
+  },
+  "attribute_framing": {
+    "label": "Attribute framing",
+    "definition": "Tendency to evaluate an object more favorably when one of its attributes is described in positive terms than in logically equivalent negative terms.",
+    "family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+    "cluster": "anchoring_and_framing",
+    "note": ""
+  },
+  "goal_framing": {
+    "label": "Goal framing",
+    "definition": "Tendency for compliance with a recommended behavior to depend on whether its consequences are framed as gains from doing it or as losses from not doing it.",
+    "family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+    "cluster": "anchoring_and_framing",
+    "note": ""
+  },
+  "contrast_effect": {
+    "label": "Contrast effect",
+    "definition": "Tendency to judge a target as more different from a preceding or co-present comparison standard than it would be judged in isolation.",
+    "family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+    "cluster": "anchoring_and_framing",
+    "note": ""
+  },
+  "representativeness_heuristic": {
+    "label": "Representativeness heuristic",
+    "definition": "Tendency to judge the probability that an item belongs to a category by how closely it resembles the typical member, neglecting other relevant information.",
+    "family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+    "cluster": "representativeness_and_diagnosticity_errors",
+    "note": ""
+  },
+  "base_rate_neglect": {
+    "label": "Base-rate neglect",
+    "definition": "Tendency to underweight or ignore prior probability information in favor of specific case information when judging likelihood.",
+    "family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+    "cluster": "representativeness_and_diagnosticity_errors",
+    "note": ""
+  },
+  "conjunction_fallacy": {
+    "label": "Conjunction fallacy",
+    "definition": "Tendency to judge the conjunction of two events as more probable than one of those events on its own.",
+    "family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+    "cluster": "representativeness_and_diagnosticity_errors",
+    "note": ""
+  },
+  "disjunction_fallacy": {
+    "label": "Disjunction fallacy",
+    "definition": "Tendency to judge a disjunction of events as less probable than one of the events it contains.",
+    "family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+    "cluster": "representativeness_and_diagnosticity_errors",
+    "note": "Not the disjunction effect of Tversky and Shafir (choice under unresolved uncertainty), which some sources conflate with it."
+  },
+  "law_of_small_numbers": {
+    "label": "Law of small numbers",
+    "definition": "Tendency to expect small samples to closely resemble the population they come from, and to generalize strongly from few observations.",
+    "family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+    "cluster": "representativeness_and_diagnosticity_errors",
+    "note": "Overlaps with insensitivity_to_sample_size; here the expectation of representative samples, there disregard of sample size in probability judgments."
+  },
+  "insensitivity_to_sample_size": {
+    "label": "Insensitivity to sample size",
+    "definition": "Tendency to judge the likelihood of a sample result without regard to sample size, expecting small and large samples to deviate equally from the population.",
+    "family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+    "cluster": "representativeness_and_diagnosticity_errors",
+    "note": ""
+  },
+  "ratio_bias": {
+    "label": "Ratio bias",
+    "definition": "Tendency to judge an event as more likely when its probability is expressed with larger numbers, such as 10 in 100 rather than 1 in 10.",
+    "family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+    "cluster": "representativeness_and_diagnosticity_errors",
+    "note": "Overlaps with denominator_neglect, its usual explanation."
+  },
+  "denominator_neglect": {
+    "label": "Denominator neglect",
+    "definition": "Tendency to attend to the number of target cases in a ratio while giving too little weight to the total number of cases it refers to.",
+    "family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+    "cluster": "representativeness_and_diagnosticity_errors",
+    "note": "Absorbs denominator_insensitivity (merged in round 2)."
+  },
+  "regression_fallacy": {
+    "label": "Regression fallacy",
+    "definition": "Tendency to attribute a causal explanation to changes that only reflect regression toward the mean after unusually extreme observations.",
+    "family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+    "cluster": "representativeness_and_diagnosticity_errors",
+    "note": ""
+  },
+  "survivorship_bias": {
+    "label": "Survivorship bias",
+    "definition": "Tendency to draw conclusions from cases that passed a selection process while overlooking the cases that were filtered out and are therefore not observed.",
+    "family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+    "cluster": "representativeness_and_diagnosticity_errors",
+    "note": ""
+  },
+  "narrative_fallacy": {
+    "label": "Narrative fallacy",
+    "definition": "Tendency to link sequences of facts into a coherent causal story and to judge that story as more likely or explanatory than the evidence supports.",
+    "family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+    "cluster": "causal_pattern_and_story_completion",
+    "note": ""
+  },
+  "apophenia": {
+    "label": "Apophenia",
+    "definition": "Tendency to perceive meaningful patterns or connections in random or unrelated data.",
+    "family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+    "cluster": "causal_pattern_and_story_completion",
+    "note": ""
+  },
+  "clustering_illusion": {
+    "label": "Clustering illusion",
+    "definition": "Tendency to perceive streaks or clusters in small random sequences or distributions as evidence of a non-random process.",
+    "family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+    "cluster": "causal_pattern_and_story_completion",
+    "note": "Specific form of apophenia for random sequences."
+  },
+  "illusion_of_validity": {
+    "label": "Illusion of validity",
+    "definition": "Tendency to hold confidence in a prediction according to how coherent and consistent the available information appears, regardless of its actual predictive validity.",
+    "family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+    "cluster": "causal_pattern_and_story_completion",
+    "note": ""
+  },
+  "proportionality_bias": {
+    "label": "Proportionality bias",
+    "definition": "Tendency to assume that an event with large consequences must have had a cause of comparable magnitude.",
+    "family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+    "cluster": "causal_pattern_and_story_completion",
+    "note": ""
+  },
+  "intentionality_bias": {
+    "label": "Intentionality bias",
+    "definition": "Tendency to interpret actions and events as deliberately caused by an agent rather than as accidental or unintended.",
+    "family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+    "cluster": "causal_pattern_and_story_completion",
+    "note": ""
+  },
+  "teleological_bias": {
+    "label": "Teleological bias",
+    "definition": "Tendency to explain objects and events by the purpose they appear to serve rather than by their physical or mechanistic causes.",
+    "family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+    "cluster": "causal_pattern_and_story_completion",
+    "note": ""
+  },
+  "causal_oversimplification": {
+    "label": "Causal oversimplification",
+    "definition": "Tendency to explain an outcome by a single salient cause, or to infer causation from co-occurrence, when the outcome depends on multiple or confounded causes.",
+    "family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+    "cluster": "causal_pattern_and_story_completion",
+    "note": "Not a standard bias label; combines the single-cause fallacy with correlation-causation inference, following the round-2 surface names."
+  },
+  "illusory_correlation": {
+    "label": "Illusory correlation",
+    "definition": "Tendency to perceive a relationship between two variables, or a stronger one than exists, when they are unrelated or only weakly related.",
+    "family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+    "cluster": "causal_pattern_and_story_completion",
+    "note": ""
+  },
+  "conservatism_bias": {
+    "label": "Conservatism bias",
+    "definition": "Tendency to revise beliefs less than new evidence warrants, giving too much weight to prior beliefs relative to Bayesian updating.",
+    "family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+    "cluster": "updating_failures",
+    "note": ""
+  },
+  "order_effect": {
+    "label": "Order effect",
+    "definition": "Tendency for a final judgment to depend on the sequence in which the same pieces of information are presented.",
+    "family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+    "cluster": "updating_failures",
+    "note": "Umbrella of primacy_effect and recency_bias."
+  },
+  "recency_bias": {
+    "label": "Recency bias",
+    "definition": "Tendency to give more weight in judgment to the most recently encountered information or events than to earlier ones.",
+    "family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+    "cluster": "updating_failures",
+    "note": ""
+  },
+  "continued_influence_effect": {
+    "label": "Continued influence effect",
+    "definition": "Tendency to keep relying on information in reasoning after it has been explicitly corrected or retracted, even when the correction is remembered.",
+    "family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+    "cluster": "updating_failures",
+    "note": ""
+  },
+  "misinformation_effect": {
+    "label": "Misinformation effect",
+    "definition": "Tendency for memory of an event to incorporate misleading details encountered after the event, so that later reports include them.",
+    "family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+    "cluster": "updating_failures",
+    "note": "A memory effect, placed here under belief updating."
+  },
+  "belief_echo_effect": {
+    "label": "Belief echo effect",
+    "definition": "Tendency for evaluations formed on the basis of false information to persist after the information is corrected and the false belief itself is given up.",
+    "family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+    "cluster": "updating_failures",
+    "note": "Construct from Thorson's work on belief echoes; unrelated to echo chambers."
+  },
+  "premature_closure": {
+    "label": "Premature closure",
+    "definition": "Tendency to settle on a conclusion early and stop considering alternative explanations before the available evidence has been fully checked.",
+    "family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+    "cluster": "updating_failures",
+    "note": ""
+  },
+  "backfire_effect": {
+    "label": "Backfire effect",
+    "definition": "Tendency for a correction to strengthen, rather than weaken, belief in the claim it targets.",
+    "family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+    "cluster": "updating_failures",
+    "note": "Disputed: large replications find it rare, and corrections usually reduce belief."
+  },
+  "overcorrection_effect": {
+    "label": "Overcorrection effect",
+    "definition": "Tendency for judgments after a correction to move beyond the level held by people who never encountered the original claim, in the direction of the correction.",
+    "family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+    "cluster": "updating_failures",
+    "note": "Small evidence base."
+  },
+  "functional_fixedness": {
+    "label": "Functional fixedness",
+    "definition": "Tendency to perceive an object or tool only in terms of its customary function, which hinders using it in a new way to solve a problem.",
+    "family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+    "cluster": "updating_failures",
+    "note": ""
+  },
+  "satisficing": {
+    "label": "Satisficing",
+    "definition": "Tendency to end search at the first option that meets an aspiration level rather than continuing to look for the best available option.",
+    "family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+    "cluster": "bounded_search_and_stopping_heuristics",
+    "note": ""
+  },
+  "take_the_best_heuristic": {
+    "label": "Take-the-best heuristic",
+    "definition": "Tendency to compare options on cues in order of their validity and to decide on the first cue that discriminates, ignoring all remaining cues.",
+    "family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+    "cluster": "bounded_search_and_stopping_heuristics",
+    "note": ""
+  },
+  "tallying_heuristic": {
+    "label": "Tallying heuristic",
+    "definition": "Tendency to decide by counting the cues that favor each option, giving all cues equal weight and ignoring their differing validities.",
+    "family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+    "cluster": "bounded_search_and_stopping_heuristics",
+    "note": ""
+  },
+  "availability_heuristic": {
+    "label": "Availability heuristic",
+    "definition": "Tendency to judge the frequency or probability of an event by how easily instances or associations come to mind.",
+    "family": "memory_familiarity_and_source_monitoring_biases",
+    "cluster": "availability_and_retrievability",
+    "note": ""
+  },
+  "availability_cascade": {
+    "label": "Availability cascade",
+    "definition": "Tendency for a belief to gain plausibility as its repetition in public discourse makes it more available, which in turn drives further repetition and acceptance.",
+    "family": "memory_familiarity_and_source_monitoring_biases",
+    "cluster": "availability_and_retrievability",
+    "note": ""
+  },
+  "retrievability_bias": {
+    "label": "Retrievability bias",
+    "definition": "Tendency to base frequency judgments on the experienced ease of retrieving instances rather than on how many instances are retrieved, so that hard retrieval lowers the judgment.",
+    "family": "memory_familiarity_and_source_monitoring_biases",
+    "cluster": "availability_and_retrievability",
+    "note": "Sub-form of availability_heuristic (retrievability of instances); defined via the ease-of-retrieval effect that round-2 sources use."
+  },
+  "google_effect": {
+    "label": "Google effect",
+    "definition": "Tendency to remember less of information one expects to remain accessible externally, and to remember instead where it can be found.",
+    "family": "memory_familiarity_and_source_monitoring_biases",
+    "cluster": "availability_and_retrievability",
+    "note": "Replication evidence is mixed."
+  },
+  "zeigarnik_effect": {
+    "label": "Zeigarnik effect",
+    "definition": "Tendency to remember uncompleted or interrupted tasks better than completed ones, keeping them accessible until they are finished.",
+    "family": "memory_familiarity_and_source_monitoring_biases",
+    "cluster": "availability_and_retrievability",
+    "note": "The memory advantage replicates inconsistently; the tendency to resume interrupted tasks (Ovsiankina effect) is more robust."
+  },
+  "source_monitoring_error": {
+    "label": "Source monitoring error",
+    "definition": "Tendency to misjudge whether a remembered item originated in perception, imagination, one's own thoughts or another person, because origin is inferred at retrieval.",
+    "family": "memory_familiarity_and_source_monitoring_biases",
+    "cluster": "source_monitoring_and_attribution_errors",
+    "note": "Umbrella for source_confusion and misattribution, which overlap with it heavily."
+  },
+  "source_confusion": {
+    "label": "Source confusion",
+    "definition": "Tendency to mix up which of several external sources, such as different people, documents or occasions, supplied a remembered piece of information.",
+    "family": "memory_familiarity_and_source_monitoring_biases",
+    "cluster": "source_monitoring_and_attribution_errors",
+    "note": ""
+  },
+  "misattribution": {
+    "label": "Misattribution",
+    "definition": "Tendency to assign a correctly retrieved memory, idea or sense of familiarity to a source, time or cause other than its actual one.",
+    "family": "memory_familiarity_and_source_monitoring_biases",
+    "cluster": "source_monitoring_and_attribution_errors",
+    "note": "Schacter's broad memory category; near-duplicate of source_monitoring_error."
+  },
+  "false_attribution": {
+    "label": "False attribution",
+    "definition": "Tendency to judge new items or events as previously encountered by attributing their sense of familiarity to a past experience that did not occur.",
+    "family": "memory_familiarity_and_source_monitoring_biases",
+    "cluster": "source_monitoring_and_attribution_errors",
+    "note": "Uncommon label; taken as false recognition (illusory recollection), following the round-2 surface names; overlaps with misattribution."
+  },
+  "cryptomnesia": {
+    "label": "Cryptomnesia",
+    "definition": "Tendency to recall information without recognizing it as a memory, so that an idea encountered earlier is experienced as newly self-generated.",
+    "family": "memory_familiarity_and_source_monitoring_biases",
+    "cluster": "source_monitoring_and_attribution_errors",
+    "note": ""
+  },
+  "sleeper_effect": {
+    "label": "Sleeper effect",
+    "definition": "Tendency for a message first discounted because of a low-credibility source to gain persuasive impact over time, as memory for the source cue fades.",
+    "family": "memory_familiarity_and_source_monitoring_biases",
+    "cluster": "source_monitoring_and_attribution_errors",
+    "note": ""
+  },
+  "hindsight_bias": {
+    "label": "Hindsight bias",
+    "definition": "Tendency, after learning an outcome, to overestimate how predictable it was and how likely one would have judged it beforehand.",
+    "family": "memory_familiarity_and_source_monitoring_biases",
+    "cluster": "reconstructive_memory_distortions",
+    "note": ""
+  },
+  "consistency_bias": {
+    "label": "Consistency bias",
+    "definition": "Tendency to recall one's past attitudes, beliefs and behaviors as more similar to one's present ones than they actually were.",
+    "family": "memory_familiarity_and_source_monitoring_biases",
+    "cluster": "reconstructive_memory_distortions",
+    "note": "Memory construct; not the commitment and consistency principle (commitment_consistency_effect)."
+  },
+  "rosy_retrospection": {
+    "label": "Rosy retrospection",
+    "definition": "Tendency to recall past events more favorably than they were evaluated at the time they occurred.",
+    "family": "memory_familiarity_and_source_monitoring_biases",
+    "cluster": "reconstructive_memory_distortions",
+    "note": ""
+  },
+  "telescoping_effect": {
+    "label": "Telescoping effect",
+    "definition": "Tendency to misdate events, placing them as more recent than they were (forward telescoping) or more distant (backward telescoping).",
+    "family": "memory_familiarity_and_source_monitoring_biases",
+    "cluster": "reconstructive_memory_distortions",
+    "note": ""
+  },
+  "peak_end_rule": {
+    "label": "Peak-end rule",
+    "definition": "Tendency to evaluate a past experience mainly by its most intense moment and its final moment, largely ignoring its total duration.",
+    "family": "memory_familiarity_and_source_monitoring_biases",
+    "cluster": "reconstructive_memory_distortions",
+    "note": ""
+  },
+  "imagination_inflation": {
+    "label": "Imagination inflation",
+    "definition": "Tendency for imagining an event that did not occur to increase confidence that it actually occurred.",
+    "family": "memory_familiarity_and_source_monitoring_biases",
+    "cluster": "reconstructive_memory_distortions",
+    "note": ""
+  },
+  "memory_conformity": {
+    "label": "Memory conformity",
+    "definition": "Tendency for one person's report of an event to converge on another person's account after discussing the event with them.",
+    "family": "memory_familiarity_and_source_monitoring_biases",
+    "cluster": "reconstructive_memory_distortions",
+    "note": ""
+  },
+  "risk_aversion": {
+    "label": "Risk aversion",
+    "definition": "Tendency to prefer a sure outcome over a risky option with equal or higher expected value, particularly when outcomes are framed as gains.",
+    "family": "risk_probability_uncertainty_and_outcome_valuation_biases",
+    "cluster": "reference_dependence_and_risk_attitude",
+    "note": "A bias only relative to an expected-value benchmark; under expected utility theory it is a preference."
+  },
+  "loss_aversion": {
+    "label": "Loss aversion",
+    "definition": "Tendency to weigh potential losses more heavily than gains of equal size, so that losses have a greater impact on choice.",
+    "family": "risk_probability_uncertainty_and_outcome_valuation_biases",
+    "cluster": "reference_dependence_and_risk_attitude",
+    "note": ""
+  },
+  "endowment_effect": {
+    "label": "Endowment effect",
+    "definition": "Tendency to value an object more highly once one owns it, demanding more to give it up than one would pay to acquire it.",
+    "family": "risk_probability_uncertainty_and_outcome_valuation_biases",
+    "cluster": "reference_dependence_and_risk_attitude",
+    "note": ""
+  },
+  "status_quo_bias": {
+    "label": "Status quo bias",
+    "definition": "Tendency to prefer the current state of affairs and to choose options that keep it unchanged over alternatives of equal or greater value.",
+    "family": "risk_probability_uncertainty_and_outcome_valuation_biases",
+    "cluster": "reference_dependence_and_risk_attitude",
+    "note": ""
+  },
+  "omission_bias": {
+    "label": "Omission bias",
+    "definition": "Tendency to judge harm caused by an action as more blameworthy than equal harm caused by a failure to act, and to prefer inaction accordingly.",
+    "family": "risk_probability_uncertainty_and_outcome_valuation_biases",
+    "cluster": "reference_dependence_and_risk_attitude",
+    "note": ""
+  },
+  "reference_dependence": {
+    "label": "Reference dependence",
+    "definition": "Tendency to evaluate outcomes as gains or losses relative to a reference point, such as the status quo or an expectation, rather than in absolute terms.",
+    "family": "risk_probability_uncertainty_and_outcome_valuation_biases",
+    "cluster": "reference_dependence_and_risk_attitude",
+    "note": ""
+  },
+  "mental_accounting": {
+    "label": "Mental accounting",
+    "definition": "Tendency to assign money or other resources to separate mental accounts by source or purpose and to treat them as non-interchangeable when deciding.",
+    "family": "risk_probability_uncertainty_and_outcome_valuation_biases",
+    "cluster": "reference_dependence_and_risk_attitude",
+    "note": ""
+  },
+  "betrayal_aversion": {
+    "label": "Betrayal aversion",
+    "definition": "Tendency to require better odds before relying on another person when a possible loss would result from that person deliberately exploiting one's reliance rather than from chance.",
+    "family": "risk_probability_uncertainty_and_outcome_valuation_biases",
+    "cluster": "reference_dependence_and_risk_attitude",
+    "note": ""
+  },
+  "probability_neglect": {
+    "label": "Probability neglect",
+    "definition": "Tendency to give little weight to probability when judging risky prospects, responding mainly to the severity of the possible outcome rather than its likelihood.",
+    "family": "risk_probability_uncertainty_and_outcome_valuation_biases",
+    "cluster": "certainty_ambiguity_and_probability_weighting",
+    "note": ""
+  },
+  "certainty_effect": {
+    "label": "Certainty effect",
+    "definition": "Tendency to overweight outcomes that are certain relative to outcomes that are merely probable, so that a drop from certainty matters more than an equal drop elsewhere.",
+    "family": "risk_probability_uncertainty_and_outcome_valuation_biases",
+    "cluster": "certainty_ambiguity_and_probability_weighting",
+    "note": ""
+  },
+  "possibility_effect": {
+    "label": "Possibility effect",
+    "definition": "Tendency to overweight small probabilities, so that moving an outcome from impossible to slightly possible has a disproportionately large effect on its value.",
+    "family": "risk_probability_uncertainty_and_outcome_valuation_biases",
+    "cluster": "certainty_ambiguity_and_probability_weighting",
+    "note": ""
+  },
+  "pseudo_certainty_effect": {
+    "label": "Pseudocertainty effect",
+    "definition": "Tendency to treat an outcome as certain when it is certain only within one stage of a multistage problem, ignoring the uncertainty of the earlier stage.",
+    "family": "risk_probability_uncertainty_and_outcome_valuation_biases",
+    "cluster": "certainty_ambiguity_and_probability_weighting",
+    "note": ""
+  },
+  "zero_risk_bias": {
+    "label": "Zero-risk bias",
+    "definition": "Tendency to prefer eliminating a small risk completely over achieving a larger reduction in a greater risk.",
+    "family": "risk_probability_uncertainty_and_outcome_valuation_biases",
+    "cluster": "certainty_ambiguity_and_probability_weighting",
+    "note": ""
+  },
+  "ambiguity_aversion": {
+    "label": "Ambiguity aversion",
+    "definition": "Tendency to prefer options with known probabilities over options with unknown or vaguely specified probabilities, even when expected values are equal.",
+    "family": "risk_probability_uncertainty_and_outcome_valuation_biases",
+    "cluster": "certainty_ambiguity_and_probability_weighting",
+    "note": ""
+  },
+  "probability_weighting": {
+    "label": "Probability weighting",
+    "definition": "Tendency to transform stated probabilities nonlinearly in decisions, overweighting small probabilities and underweighting moderate to large ones.",
+    "family": "risk_probability_uncertainty_and_outcome_valuation_biases",
+    "cluster": "certainty_ambiguity_and_probability_weighting",
+    "note": "Umbrella of certainty_effect and possibility_effect."
+  },
+  "scope_insensitivity": {
+    "label": "Scope insensitivity",
+    "definition": "Tendency for valuations of a good or problem to vary little with its quantity or scale, such as the number of items or people involved.",
+    "family": "risk_probability_uncertainty_and_outcome_valuation_biases",
+    "cluster": "certainty_ambiguity_and_probability_weighting",
+    "note": ""
+  },
+  "optimism_bias": {
+    "label": "Optimism bias",
+    "definition": "Tendency to judge one's own likelihood of favorable outcomes as higher, and of unfavorable outcomes as lower, than base rates or comparable others warrant.",
+    "family": "risk_probability_uncertainty_and_outcome_valuation_biases",
+    "cluster": "vulnerability_and_severity_estimation",
+    "note": "Absorbs unrealistic_optimism (merged in round 2)."
+  },
+  "normalcy_bias": {
+    "label": "Normalcy bias",
+    "definition": "Tendency to underestimate the likelihood or impact of an unfolding disaster and to assume that things will continue as usual, delaying protective response.",
+    "family": "risk_probability_uncertainty_and_outcome_valuation_biases",
+    "cluster": "vulnerability_and_severity_estimation",
+    "note": ""
+  },
+  "invulnerability_bias": {
+    "label": "Invulnerability bias",
+    "definition": "Tendency to believe that one is personally immune to harms that can befall others, so that one's own risk is judged close to zero.",
+    "family": "risk_probability_uncertainty_and_outcome_valuation_biases",
+    "cluster": "vulnerability_and_severity_estimation",
+    "note": "Often treated as the extreme form of optimism_bias."
+  },
+  "pessimism_bias": {
+    "label": "Pessimism bias",
+    "definition": "Tendency to overestimate the likelihood of unfavorable outcomes, for oneself or in general, relative to base rates or comparable others.",
+    "family": "risk_probability_uncertainty_and_outcome_valuation_biases",
+    "cluster": "vulnerability_and_severity_estimation",
+    "note": ""
+  },
+  "dread_risk_effect": {
+    "label": "Dread risk effect",
+    "definition": "Tendency to judge hazards that are uncontrollable, involuntary or able to kill many people at once as riskier, and to avoid them more, than statistically larger diffuse hazards.",
+    "family": "risk_probability_uncertainty_and_outcome_valuation_biases",
+    "cluster": "vulnerability_and_severity_estimation",
+    "note": ""
+  },
+  "exponential_growth_bias": {
+    "label": "Exponential growth bias",
+    "definition": "Tendency to perceive and project exponentially growing quantities as if they grew linearly, underestimating their future size.",
+    "family": "risk_probability_uncertainty_and_outcome_valuation_biases",
+    "cluster": "vulnerability_and_severity_estimation",
+    "note": ""
+  },
+  "normalization_of_deviance": {
+    "label": "Normalization of deviance",
+    "definition": "Tendency to come to accept repeated departures from rules or standards as normal practice when no harmful outcome has yet followed them.",
+    "family": "risk_probability_uncertainty_and_outcome_valuation_biases",
+    "cluster": "vulnerability_and_severity_estimation",
+    "note": ""
+  },
+  "gambler_fallacy": {
+    "label": "Gambler's fallacy",
+    "definition": "Tendency to expect a random outcome to become less likely after it has occurred several times in a row, and more likely after a run without it.",
+    "family": "risk_probability_uncertainty_and_outcome_valuation_biases",
+    "cluster": "randomness_frequency_and_small_sample_inference",
+    "note": ""
+  },
+  "hot_hand_fallacy": {
+    "label": "Hot hand fallacy",
+    "definition": "Tendency to expect a run of successes to continue, treating independent random outcomes as if each success made the next one more likely.",
+    "family": "risk_probability_uncertainty_and_outcome_valuation_biases",
+    "cluster": "randomness_frequency_and_small_sample_inference",
+    "note": "Disputed: corrected analyses find a modest genuine hot hand in some skill domains."
+  },
+  "base_rate_dilution": {
+    "label": "Base-rate dilution (dilution effect)",
+    "definition": "Tendency for added nondiagnostic information to weaken the influence of diagnostic information on a judgment, making predictions less extreme.",
+    "family": "risk_probability_uncertainty_and_outcome_valuation_biases",
+    "cluster": "randomness_frequency_and_small_sample_inference",
+    "note": "Uncommon label; taken as the dilution effect of Nisbett, Zukier and Lemley, as the round-2 sources name it."
+  },
+  "present_bias": {
+    "label": "Present bias",
+    "definition": "Tendency to place extra weight on payoffs in the present over any later payoffs, so that plans made in advance are reversed when the moment of choice arrives.",
+    "family": "temporal_choice_default_action_and_commitment_biases",
+    "cluster": "present_oriented_choice",
+    "note": ""
+  },
+  "hyperbolic_discounting": {
+    "label": "Hyperbolic discounting",
+    "definition": "Tendency to discount delayed outcomes at a rate that declines with delay, producing preference reversals between smaller-sooner and larger-later rewards as both draw nearer.",
+    "family": "temporal_choice_default_action_and_commitment_biases",
+    "cluster": "present_oriented_choice",
+    "note": "Formal model behind present_bias; the two overlap."
+  },
+  "immediacy_effect": {
+    "label": "Immediacy effect",
+    "definition": "Tendency to value an outcome available right now disproportionately more than the same outcome after even a short delay.",
+    "family": "temporal_choice_default_action_and_commitment_biases",
+    "cluster": "present_oriented_choice",
+    "note": "Near-synonym of present_bias."
+  },
+  "delay_discounting": {
+    "label": "Delay discounting",
+    "definition": "Tendency for the subjective value of an outcome to decline as the delay to its receipt grows, often more steeply than interest rates would justify.",
+    "family": "temporal_choice_default_action_and_commitment_biases",
+    "cluster": "present_oriented_choice",
+    "note": "Generic process; counts as a bias when discounting is steep; overlaps with hyperbolic_discounting."
+  },
+  "myopic_loss_aversion": {
+    "label": "Myopic loss aversion",
+    "definition": "Tendency to avoid risky options with positive expected returns when outcomes are evaluated frequently, because short evaluation periods make losses visible more often.",
+    "family": "temporal_choice_default_action_and_commitment_biases",
+    "cluster": "present_oriented_choice",
+    "note": ""
+  },
+  "urgency_bias": {
+    "label": "Urgency bias",
+    "definition": "Tendency to prioritize tasks or requests framed as urgent or time-limited over more important ones without a deadline, even when the urgency adds no value.",
+    "family": "temporal_choice_default_action_and_commitment_biases",
+    "cluster": "present_oriented_choice",
+    "note": "Defined as the mere urgency effect (Zhu, Yang and Hsee)."
+  },
+  "default_effect": {
+    "label": "Default effect",
+    "definition": "Tendency to accept a pre-selected option rather than actively choosing an alternative.",
+    "family": "temporal_choice_default_action_and_commitment_biases",
+    "cluster": "inertia_delay_and_nonaction",
+    "note": ""
+  },
+  "inertia_bias": {
+    "label": "Inertia bias",
+    "definition": "Tendency to repeat a previous choice or course of action regardless of new information indicating that a change would be better.",
+    "family": "temporal_choice_default_action_and_commitment_biases",
+    "cluster": "inertia_delay_and_nonaction",
+    "note": "Taken as decision inertia; overlaps with status_quo_bias."
+  },
+  "procrastination": {
+    "label": "Procrastination",
+    "definition": "Tendency to voluntarily delay an intended course of action despite expecting to be worse off for the delay.",
+    "family": "temporal_choice_default_action_and_commitment_biases",
+    "cluster": "inertia_delay_and_nonaction",
+    "note": ""
+  },
+  "inaction_inertia": {
+    "label": "Inaction inertia",
+    "definition": "Tendency to forgo an attractive opportunity to act after having missed a superior earlier opportunity to take a similar action.",
+    "family": "temporal_choice_default_action_and_commitment_biases",
+    "cluster": "inertia_delay_and_nonaction",
+    "note": ""
+  },
+  "decision_fatigue": {
+    "label": "Decision fatigue",
+    "definition": "Tendency for decision quality to decline over a long sequence of decisions, with an increasing shift toward defaults, postponement or the simplest option.",
+    "family": "temporal_choice_default_action_and_commitment_biases",
+    "cluster": "inertia_delay_and_nonaction",
+    "note": "Disputed: the ego-depletion account behind it has replicated poorly."
+  },
+  "sunk_cost_fallacy": {
+    "label": "Sunk cost fallacy",
+    "definition": "Tendency to continue an endeavor because of previously invested, unrecoverable time, money or effort rather than its expected future costs and benefits.",
+    "family": "temporal_choice_default_action_and_commitment_biases",
+    "cluster": "escalation_and_commitment",
+    "note": ""
+  },
+  "escalation_of_commitment": {
+    "label": "Escalation of commitment",
+    "definition": "Tendency to increase investment in a course of action one chose, in response to negative feedback about its progress.",
+    "family": "temporal_choice_default_action_and_commitment_biases",
+    "cluster": "escalation_and_commitment",
+    "note": "Overlaps with sunk_cost_fallacy and entrapment."
+  },
+  "plan_continuation_bias": {
+    "label": "Plan continuation bias",
+    "definition": "Tendency to continue with an original plan despite changing conditions that call for revising it, especially as the goal draws near.",
+    "family": "temporal_choice_default_action_and_commitment_biases",
+    "cluster": "escalation_and_commitment",
+    "note": ""
+  },
+  "entrapment": {
+    "label": "Entrapment",
+    "definition": "Tendency to remain in a course of action that requires repeated investments toward an uncertain goal, as accumulated investment makes quitting increasingly unacceptable.",
+    "family": "temporal_choice_default_action_and_commitment_biases",
+    "cluster": "escalation_and_commitment",
+    "note": "Overlaps with escalation_of_commitment and sunk_cost_fallacy."
+  },
+  "effort_justification": {
+    "label": "Effort justification",
+    "definition": "Tendency to value an outcome or group more highly the more effort, cost or hardship one endured to obtain it.",
+    "family": "temporal_choice_default_action_and_commitment_biases",
+    "cluster": "escalation_and_commitment",
+    "note": ""
+  },
+  "illusion_of_control": {
+    "label": "Illusion of control",
+    "definition": "Tendency to overestimate one's ability to influence outcomes that are determined largely or entirely by chance.",
+    "family": "temporal_choice_default_action_and_commitment_biases",
+    "cluster": "control_and_protective_action",
+    "note": ""
+  },
+  "action_bias": {
+    "label": "Action bias",
+    "definition": "Tendency to prefer taking action over waiting or doing nothing, even when inaction would yield an equal or better expected outcome.",
+    "family": "temporal_choice_default_action_and_commitment_biases",
+    "cluster": "control_and_protective_action",
+    "note": ""
+  },
+  "risk_compensation": {
+    "label": "Risk compensation",
+    "definition": "Tendency to take more risks when one perceives oneself as better protected, offsetting part of the benefit of protective measures.",
+    "family": "temporal_choice_default_action_and_commitment_biases",
+    "cluster": "control_and_protective_action",
+    "note": ""
+  },
+  "bandwagon_effect": {
+    "label": "Bandwagon effect",
+    "definition": "Tendency to adopt a belief, product or behavior because many others are seen to have adopted it, with uptake rising as adoption spreads.",
+    "family": "social_influence_authority_affiliation_and_identity_biases",
+    "cluster": "conformity_and_consensus",
+    "note": "Close to social_proof."
+  },
+  "social_proof": {
+    "label": "Social proof",
+    "definition": "Tendency to use the observed behavior or endorsements of others as evidence of the correct action or belief, particularly when the situation is uncertain.",
+    "family": "social_influence_authority_affiliation_and_identity_biases",
+    "cluster": "conformity_and_consensus",
+    "note": ""
+  },
+  "conformity_bias": {
+    "label": "Conformity bias",
+    "definition": "Tendency to align one's judgments or behavior with those of a group majority, even when they conflict with one's own perception or private judgment.",
+    "family": "social_influence_authority_affiliation_and_identity_biases",
+    "cluster": "conformity_and_consensus",
+    "note": ""
+  },
+  "false_consensus_effect": {
+    "label": "False consensus effect",
+    "definition": "Tendency to overestimate the extent to which others share one's own opinions, choices and behaviors.",
+    "family": "social_influence_authority_affiliation_and_identity_biases",
+    "cluster": "conformity_and_consensus",
+    "note": ""
+  },
+  "pluralistic_ignorance": {
+    "label": "Pluralistic ignorance",
+    "definition": "Tendency to privately reject a group norm while assuming that most other group members accept it.",
+    "family": "social_influence_authority_affiliation_and_identity_biases",
+    "cluster": "conformity_and_consensus",
+    "note": ""
+  },
+  "groupthink": {
+    "label": "Groupthink",
+    "definition": "Tendency of cohesive groups to prioritize consensus over critical appraisal, suppressing dissent and alternative options during decision making.",
+    "family": "social_influence_authority_affiliation_and_identity_biases",
+    "cluster": "conformity_and_consensus",
+    "note": "Janis's model has mixed empirical support."
+  },
+  "group_polarization": {
+    "label": "Group polarization",
+    "definition": "Tendency for group discussion to shift members' average position toward a more extreme version of the view they initially leaned toward.",
+    "family": "social_influence_authority_affiliation_and_identity_biases",
+    "cluster": "conformity_and_consensus",
+    "note": ""
+  },
+  "authority_bias": {
+    "label": "Authority bias",
+    "definition": "Tendency to attribute greater accuracy to the opinions of an authority figure and to be more influenced by them, regardless of the merits of what is said.",
+    "family": "social_influence_authority_affiliation_and_identity_biases",
+    "cluster": "authority_deference_and_compliance",
+    "note": "Overlaps with obedience_to_authority (belief versus compliance)."
+  },
+  "obedience_to_authority": {
+    "label": "Obedience to authority",
+    "definition": "Tendency to comply with direct instructions from a perceived legitimate authority, even when they conflict with one's own judgment or values.",
+    "family": "social_influence_authority_affiliation_and_identity_biases",
+    "cluster": "authority_deference_and_compliance",
+    "note": ""
+  },
+  "psychological_reactance": {
+    "label": "Psychological reactance",
+    "definition": "Tendency to resist a persuasive attempt or rule perceived as restricting one's freedom of choice, often by doing the opposite or valuing the restricted option more.",
+    "family": "social_influence_authority_affiliation_and_identity_biases",
+    "cluster": "authority_deference_and_compliance",
+    "note": ""
+  },
+  "commitment_consistency_effect": {
+    "label": "Commitment and consistency effect",
+    "definition": "Tendency to comply with requests that are consistent with an earlier commitment or action, including larger requests that follow a small initial one.",
+    "family": "social_influence_authority_affiliation_and_identity_biases",
+    "cluster": "authority_deference_and_compliance",
+    "note": ""
+  },
+  "liking_bias": {
+    "label": "Liking bias",
+    "definition": "Tendency to comply with or be persuaded by requests from people one regards favorably or finds attractive, independent of the merits of the request.",
+    "family": "social_influence_authority_affiliation_and_identity_biases",
+    "cluster": "liking_similarity_reciprocity_and_scarcity",
+    "note": ""
+  },
+  "similarity_attraction_effect": {
+    "label": "Similarity-attraction effect",
+    "definition": "Tendency to evaluate more favorably and be drawn to people perceived as similar to oneself in attitudes, values or background.",
+    "family": "social_influence_authority_affiliation_and_identity_biases",
+    "cluster": "liking_similarity_reciprocity_and_scarcity",
+    "note": ""
+  },
+  "reciprocity_norm": {
+    "label": "Reciprocity norm",
+    "definition": "Tendency to return favors, gifts or concessions in kind, increasing compliance with requests from someone who has first given something.",
+    "family": "social_influence_authority_affiliation_and_identity_biases",
+    "cluster": "liking_similarity_reciprocity_and_scarcity",
+    "note": ""
+  },
+  "scarcity_effect": {
+    "label": "Scarcity effect",
+    "definition": "Tendency to value items, opportunities or information more highly when they are perceived as scarce, limited or becoming less available.",
+    "family": "social_influence_authority_affiliation_and_identity_biases",
+    "cluster": "liking_similarity_reciprocity_and_scarcity",
+    "note": ""
+  },
+  "in_group_bias": {
+    "label": "In-group bias",
+    "definition": "Tendency to evaluate one's own group and its members more positively than other groups, covering both in-group favoritism and out-group derogation.",
+    "family": "social_influence_authority_affiliation_and_identity_biases",
+    "cluster": "group_identity_and_intergroup_judgment",
+    "note": "Broader than in_group_favoritism, which it contains."
+  },
+  "in_group_favoritism": {
+    "label": "In-group favoritism",
+    "definition": "Tendency to give members of one's own group preferential treatment, trust and resources, without necessarily treating out-group members worse.",
+    "family": "social_influence_authority_affiliation_and_identity_biases",
+    "cluster": "group_identity_and_intergroup_judgment",
+    "note": ""
+  },
+  "out_group_homogeneity_bias": {
+    "label": "Out-group homogeneity bias",
+    "definition": "Tendency to perceive members of other groups as more similar to one another than members of one's own group.",
+    "family": "social_influence_authority_affiliation_and_identity_biases",
+    "cluster": "group_identity_and_intergroup_judgment",
+    "note": ""
+  },
+  "stereotype_bias": {
+    "label": "Stereotype bias",
+    "definition": "Tendency to judge an individual on the basis of generalized beliefs about a group they belong to rather than on individuating information.",
+    "family": "social_influence_authority_affiliation_and_identity_biases",
+    "cluster": "group_identity_and_intergroup_judgment",
+    "note": ""
+  },
+  "identity_protective_cognition": {
+    "label": "Identity-protective cognition",
+    "definition": "Tendency to accept or dismiss factual claims according to whether they affirm or challenge the values and standing of groups one identifies with.",
+    "family": "social_influence_authority_affiliation_and_identity_biases",
+    "cluster": "group_identity_and_intergroup_judgment",
+    "note": ""
+  },
+  "hostile_media_effect": {
+    "label": "Hostile media effect",
+    "definition": "Tendency for partisans to perceive balanced media coverage as biased against their own side.",
+    "family": "social_influence_authority_affiliation_and_identity_biases",
+    "cluster": "group_identity_and_intergroup_judgment",
+    "note": ""
+  },
+  "reactive_devaluation": {
+    "label": "Reactive devaluation",
+    "definition": "Tendency to value a proposal less because it was offered by an adversary or opposing party.",
+    "family": "social_influence_authority_affiliation_and_identity_biases",
+    "cluster": "group_identity_and_intergroup_judgment",
+    "note": ""
+  },
+  "system_justification": {
+    "label": "System justification",
+    "definition": "Tendency to defend and legitimize existing social, economic and political arrangements as fair and natural, even when they disadvantage one's own group.",
+    "family": "social_influence_authority_affiliation_and_identity_biases",
+    "cluster": "group_identity_and_intergroup_judgment",
+    "note": ""
+  },
+  "diffusion_of_responsibility": {
+    "label": "Diffusion of responsibility",
+    "definition": "Tendency to assume less personal responsibility for acting when others are present or share the task, as responsibility is perceived as spread across them.",
+    "family": "social_influence_authority_affiliation_and_identity_biases",
+    "cluster": "responsibility_distribution_and_public_self",
+    "note": ""
+  },
+  "bystander_effect": {
+    "label": "Bystander effect",
+    "definition": "Tendency to be less likely to help in an emergency, or to intervene at all, when other potential helpers are present.",
+    "family": "social_influence_authority_affiliation_and_identity_biases",
+    "cluster": "responsibility_distribution_and_public_self",
+    "note": "One of its mechanisms is diffusion_of_responsibility."
+  },
+  "social_desirability_bias": {
+    "label": "Social desirability bias",
+    "definition": "Tendency to answer questions or report one's own behavior in a way that others will view favorably rather than accurately.",
+    "family": "social_influence_authority_affiliation_and_identity_biases",
+    "cluster": "responsibility_distribution_and_public_self",
+    "note": ""
+  },
+  "evaluation_apprehension": {
+    "label": "Evaluation apprehension",
+    "definition": "Tendency to adjust one's behavior or performance when one expects it to be observed and evaluated by others, shifting toward what will be judged favorably.",
+    "family": "social_influence_authority_affiliation_and_identity_biases",
+    "cluster": "responsibility_distribution_and_public_self",
+    "note": ""
+  },
+  "overconfidence_effect": {
+    "label": "Overconfidence effect",
+    "definition": "Tendency for subjective confidence in one's judgments or answers to exceed their objective accuracy.",
+    "family": "self_assessment_attribution_and_metacognitive_biases",
+    "cluster": "confidence_calibration_errors",
+    "note": "Umbrella term; Moore and Healy split it into overestimation, overplacement and overprecision (separate leaves)."
+  },
+  "overestimation": {
+    "label": "Overestimation",
+    "definition": "Tendency to overestimate one's own actual ability, performance, level of control or chance of success.",
+    "family": "self_assessment_attribution_and_metacognitive_biases",
+    "cluster": "confidence_calibration_errors",
+    "note": ""
+  },
+  "overplacement": {
+    "label": "Overplacement",
+    "definition": "Tendency to believe that one's abilities or performance exceed those of others by more than the actual comparison warrants.",
+    "family": "self_assessment_attribution_and_metacognitive_biases",
+    "cluster": "confidence_calibration_errors",
+    "note": ""
+  },
+  "overprecision": {
+    "label": "Overprecision",
+    "definition": "Tendency to be more certain than warranted that one's beliefs or estimates are accurate, shown for instance in confidence intervals that are too narrow.",
+    "family": "self_assessment_attribution_and_metacognitive_biases",
+    "cluster": "confidence_calibration_errors",
+    "note": ""
+  },
+  "dunning_kruger_effect": {
+    "label": "Dunning-Kruger effect",
+    "definition": "Tendency for people with low competence in a domain to overestimate their performance the most, while highly competent people slightly underestimate theirs.",
+    "family": "self_assessment_attribution_and_metacognitive_biases",
+    "cluster": "confidence_calibration_errors",
+    "note": "Disputed: part of the pattern is a statistical artifact of regression and the better-than-average effect."
+  },
+  "overclaiming_bias": {
+    "label": "Overclaiming bias",
+    "definition": "Tendency to claim familiarity with or knowledge of items beyond one's actual knowledge, including items that do not exist.",
+    "family": "self_assessment_attribution_and_metacognitive_biases",
+    "cluster": "confidence_calibration_errors",
+    "note": ""
+  },
+  "underconfidence": {
+    "label": "Underconfidence",
+    "definition": "Tendency for subjective confidence in one's judgments to fall below their objective accuracy, most often on easy tasks.",
+    "family": "self_assessment_attribution_and_metacognitive_biases",
+    "cluster": "confidence_calibration_errors",
+    "note": ""
+  },
+  "illusion_of_explanatory_depth": {
+    "label": "Illusion of explanatory depth",
+    "definition": "Tendency to believe one understands how something works in far more detail than one can actually explain.",
+    "family": "self_assessment_attribution_and_metacognitive_biases",
+    "cluster": "explanatory_forecasting_and_projection_illusions",
+    "note": ""
+  },
+  "planning_fallacy": {
+    "label": "Planning fallacy",
+    "definition": "Tendency to underestimate the time, costs and risks of one's own future tasks, even with knowledge that similar past tasks overran.",
+    "family": "self_assessment_attribution_and_metacognitive_biases",
+    "cluster": "explanatory_forecasting_and_projection_illusions",
+    "note": ""
+  },
+  "projection_bias": {
+    "label": "Projection bias",
+    "definition": "Tendency to expect one's current preferences and tastes to persist into the future, and to plan as if one's future self will share them.",
+    "family": "self_assessment_attribution_and_metacognitive_biases",
+    "cluster": "explanatory_forecasting_and_projection_illusions",
+    "note": "Economics sense (Loewenstein, O'Donoghue and Rabin); in social psychology projection also means attributing one's own traits to others. Overlaps with hot_cold_empathy_gap."
+  },
+  "affective_forecasting_error": {
+    "label": "Affective forecasting error",
+    "definition": "Tendency to mispredict how strongly and for how long future events will change one's subjective well-being, typically overestimating both.",
+    "family": "self_assessment_attribution_and_metacognitive_biases",
+    "cluster": "explanatory_forecasting_and_projection_illusions",
+    "note": ""
+  },
+  "curse_of_knowledge": {
+    "label": "Curse of knowledge",
+    "definition": "Tendency for better-informed people to find it hard to take the perspective of less-informed others, assuming others share their knowledge.",
+    "family": "self_assessment_attribution_and_metacognitive_biases",
+    "cluster": "explanatory_forecasting_and_projection_illusions",
+    "note": ""
+  },
+  "fundamental_attribution_error": {
+    "label": "Fundamental attribution error",
+    "definition": "Tendency to overattribute others' behavior to their personal dispositions while underweighting the situational influences on that behavior.",
+    "family": "self_assessment_attribution_and_metacognitive_biases",
+    "cluster": "attribution_biases",
+    "note": "Near-synonym of correspondence_bias."
+  },
+  "correspondence_bias": {
+    "label": "Correspondence bias",
+    "definition": "Tendency to infer stable dispositions that correspond to a person's behavior even when the behavior is fully explained by situational constraints.",
+    "family": "self_assessment_attribution_and_metacognitive_biases",
+    "cluster": "attribution_biases",
+    "note": "Near-synonym of fundamental_attribution_error; part of the literature separates the two."
+  },
+  "actor_observer_bias": {
+    "label": "Actor-observer bias",
+    "definition": "Tendency to attribute one's own actions to situational factors while attributing the same actions by others to their dispositions.",
+    "family": "self_assessment_attribution_and_metacognitive_biases",
+    "cluster": "attribution_biases",
+    "note": "Disputed: meta-analytic support for the classic asymmetry is weak."
+  },
+  "self_serving_bias": {
+    "label": "Self-serving bias",
+    "definition": "Tendency to attribute one's successes to internal factors and one's failures to external factors.",
+    "family": "self_assessment_attribution_and_metacognitive_biases",
+    "cluster": "attribution_biases",
+    "note": ""
+  },
+  "defensive_attribution": {
+    "label": "Defensive attribution",
+    "definition": "Tendency to assign more blame to the person responsible for a mishap as its severity increases, especially when one sees oneself as dissimilar to that person.",
+    "family": "self_assessment_attribution_and_metacognitive_biases",
+    "cluster": "attribution_biases",
+    "note": "Overlaps with just_world_belief in victim blaming."
+  },
+  "just_world_belief": {
+    "label": "Just-world belief",
+    "definition": "Tendency to believe that people get what they deserve, leading to blaming victims for their misfortunes.",
+    "family": "self_assessment_attribution_and_metacognitive_biases",
+    "cluster": "attribution_biases",
+    "note": ""
+  },
+  "hostile_attribution_bias": {
+    "label": "Hostile attribution bias",
+    "definition": "Tendency to interpret others' ambiguous behavior as intended to harm or provoke.",
+    "family": "self_assessment_attribution_and_metacognitive_biases",
+    "cluster": "attribution_biases",
+    "note": ""
+  },
+  "bias_blind_spot": {
+    "label": "Bias blind spot",
+    "definition": "Tendency to recognize the influence of biases on others' judgments while failing to see their influence on one's own.",
+    "family": "self_assessment_attribution_and_metacognitive_biases",
+    "cluster": "reflective_blind_spots_and_closure",
+    "note": ""
+  },
+  "naive_realism": {
+    "label": "Naive realism",
+    "definition": "Tendency to believe that one perceives the world objectively, so that others who disagree must be uninformed or biased.",
+    "family": "self_assessment_attribution_and_metacognitive_biases",
+    "cluster": "reflective_blind_spots_and_closure",
+    "note": ""
+  },
+  "cognitive_miserliness": {
+    "label": "Cognitive miserliness",
+    "definition": "Tendency to default to the least effortful processing available, relying on intuitive shortcuts instead of deliberate reasoning even when the task requires it.",
+    "family": "self_assessment_attribution_and_metacognitive_biases",
+    "cluster": "reflective_blind_spots_and_closure",
+    "note": ""
+  },
+  "need_for_closure": {
+    "label": "Need for closure",
+    "definition": "Tendency to seek a firm answer quickly and hold on to it, with low tolerance for ambiguity and little consideration of alternatives.",
+    "family": "self_assessment_attribution_and_metacognitive_biases",
+    "cluster": "reflective_blind_spots_and_closure",
+    "note": "Usually measured as an individual-difference motivation rather than a bias; close to premature_closure."
+  },
+  "outcome_bias": {
+    "label": "Outcome bias",
+    "definition": "Tendency to judge the quality of a decision by its outcome rather than by the information and reasoning available when it was made.",
+    "family": "self_assessment_attribution_and_metacognitive_biases",
+    "cluster": "reflective_blind_spots_and_closure",
+    "note": ""
+  },
+  "choice_blindness": {
+    "label": "Choice blindness",
+    "definition": "Tendency to fail to notice when the outcome of one's choice is covertly replaced by an alternative, and then to justify the option not chosen.",
+    "family": "self_assessment_attribution_and_metacognitive_biases",
+    "cluster": "reflective_blind_spots_and_closure",
+    "note": ""
+  },
+  "moral_licensing": {
+    "label": "Moral licensing",
+    "definition": "Tendency to act in less ethical or prosocial ways after a prior good deed or a display of one's moral standing.",
+    "family": "self_assessment_attribution_and_metacognitive_biases",
+    "cluster": "moral_self_regulation_distortions",
+    "note": "Disputed: recent large replications find small or null effects."
+  },
+  "self_licensing_effect": {
+    "label": "Self-licensing effect",
+    "definition": "Tendency to permit oneself an indulgence or a lapse in self-control after prior virtuous behavior or progress toward a goal.",
+    "family": "self_assessment_attribution_and_metacognitive_biases",
+    "cluster": "moral_self_regulation_distortions",
+    "note": "Umbrella of moral_licensing."
+  },
+  "position_bias": {
+    "label": "Position bias",
+    "definition": "Tendency to choose or click options because of their position in a list or display, usually favoring the first or top items, independent of their quality.",
+    "family": "interface_choice_architecture_automation_and_warning_response_biases",
+    "cluster": "option_structure_and_order_effects",
+    "note": ""
+  },
+  "serial_position_effect": {
+    "label": "Serial position effect",
+    "definition": "Tendency to recall the first and last items of a list better than the items in the middle.",
+    "family": "interface_choice_architecture_automation_and_warning_response_biases",
+    "cluster": "option_structure_and_order_effects",
+    "note": "Combines primacy_effect and recency_bias for recall."
+  },
+  "decoy_effect": {
+    "label": "Decoy effect",
+    "definition": "Tendency for adding an option that is clearly inferior to one alternative to increase the choice share of that dominating alternative.",
+    "family": "interface_choice_architecture_automation_and_warning_response_biases",
+    "cluster": "option_structure_and_order_effects",
+    "note": ""
+  },
+  "compromise_effect": {
+    "label": "Compromise effect",
+    "definition": "Tendency to prefer an option that lies between more extreme options in a choice set over the same option presented without them.",
+    "family": "interface_choice_architecture_automation_and_warning_response_biases",
+    "cluster": "option_structure_and_order_effects",
+    "note": ""
+  },
+  "partition_dependence": {
+    "label": "Partition dependence",
+    "definition": "Tendency for allocations or probability judgments to be pulled toward an equal split across whichever way the options or events happen to be partitioned.",
+    "family": "interface_choice_architecture_automation_and_warning_response_biases",
+    "cluster": "option_structure_and_order_effects",
+    "note": ""
+  },
+  "choice_overload": {
+    "label": "Choice overload",
+    "definition": "Tendency for a large number of options to reduce the likelihood of choosing at all and to lower confidence in the choice made.",
+    "family": "interface_choice_architecture_automation_and_warning_response_biases",
+    "cluster": "option_structure_and_order_effects",
+    "note": "Disputed: meta-analytic mean effect is close to zero, with strong moderators."
+  },
+  "automation_bias": {
+    "label": "Automation bias",
+    "definition": "Tendency to rely on automated recommendations or output as a substitute for one's own checking, so that incorrect recommendations are followed and unflagged problems missed.",
+    "family": "interface_choice_architecture_automation_and_warning_response_biases",
+    "cluster": "automation_and_algorithm_reliance",
+    "note": "Overlaps with automation_complacency."
+  },
+  "automation_complacency": {
+    "label": "Automation complacency",
+    "definition": "Tendency to monitor a usually reliable automated system less often and less closely, so that failures of the automation go undetected.",
+    "family": "interface_choice_architecture_automation_and_warning_response_biases",
+    "cluster": "automation_and_algorithm_reliance",
+    "note": ""
+  },
+  "algorithm_appreciation": {
+    "label": "Algorithm appreciation",
+    "definition": "Tendency to rely more on advice when it is attributed to an algorithm than when the same advice is attributed to a person.",
+    "family": "interface_choice_architecture_automation_and_warning_response_biases",
+    "cluster": "automation_and_algorithm_reliance",
+    "note": "Behavioral counterpart of machine_heuristic."
+  },
+  "algorithm_aversion": {
+    "label": "Algorithm aversion",
+    "definition": "Tendency to discount or abandon algorithmic advice in favor of human judgment, especially after seeing the algorithm err, even when it performs better.",
+    "family": "interface_choice_architecture_automation_and_warning_response_biases",
+    "cluster": "automation_and_algorithm_reliance",
+    "note": ""
+  },
+  "machine_heuristic": {
+    "label": "Machine heuristic",
+    "definition": "Tendency to judge information or decisions as more objective, accurate and free of bias when they are attributed to a machine rather than a person.",
+    "family": "interface_choice_architecture_automation_and_warning_response_biases",
+    "cluster": "automation_and_algorithm_reliance",
+    "note": ""
+  },
+  "eliza_effect": {
+    "label": "ELIZA effect",
+    "definition": "Tendency to attribute understanding, intentions and human-like knowledge to a conversational computer program on the basis of its text output.",
+    "family": "interface_choice_architecture_automation_and_warning_response_biases",
+    "cluster": "automation_and_algorithm_reliance",
+    "note": ""
+  },
+  "habituation": {
+    "label": "Habituation",
+    "definition": "Tendency for attention and response to a stimulus to decline with repeated exposure to it, independent of its current relevance.",
+    "family": "interface_choice_architecture_automation_and_warning_response_biases",
+    "cluster": "routine_interaction_and_alert_response",
+    "note": "General form; warning_habituation is a specific case."
+  },
+  "capture_error": {
+    "label": "Capture error",
+    "definition": "Tendency for a frequently performed action sequence to take over from an intended, similar sequence that shares its initial steps.",
+    "family": "interface_choice_architecture_automation_and_warning_response_biases",
+    "cluster": "routine_interaction_and_alert_response",
+    "note": ""
+  },
+  "post_completion_error": {
+    "label": "Post-completion error",
+    "definition": "Tendency to omit a final step of a task that remains after its main goal has been achieved, such as retrieving an original after copying.",
+    "family": "interface_choice_architecture_automation_and_warning_response_biases",
+    "cluster": "routine_interaction_and_alert_response",
+    "note": ""
+  },
+  "mode_error": {
+    "label": "Mode error",
+    "definition": "Tendency to perform an action suited to one operating mode of a system while the system is actually in a different mode.",
+    "family": "interface_choice_architecture_automation_and_warning_response_biases",
+    "cluster": "routine_interaction_and_alert_response",
+    "note": ""
+  },
+  "privacy_paradox": {
+    "label": "Privacy paradox",
+    "definition": "Tendency to disclose personal information readily for small benefits while stating that one places a high value on privacy.",
+    "family": "privacy_disclosure_and_self_presentation_biases",
+    "cluster": "privacy_and_disclosure_tradeoffs",
+    "note": "Disputed: may reflect context-specific trade-offs rather than an inconsistency."
+  },
+  "third_person_effect": {
+    "label": "Third-person effect",
+    "definition": "Tendency to believe that media messages influence other people more strongly than they influence oneself.",
+    "family": "privacy_disclosure_and_self_presentation_biases",
+    "cluster": "privacy_and_disclosure_tradeoffs",
+    "note": ""
+  },
+  "transparency_heuristic": {
+    "label": "Transparency heuristic",
+    "definition": "Tendency to infer that a system or organization handles data in a trustworthy way because it is open about its data practices, whatever those practices are.",
+    "family": "privacy_disclosure_and_self_presentation_biases",
+    "cluster": "privacy_and_disclosure_tradeoffs",
+    "note": ""
+  },
+  "online_disinhibition_effect": {
+    "label": "Online disinhibition effect",
+    "definition": "Tendency to self-disclose more or act with fewer behavioral restraints in online interaction than in comparable face-to-face settings.",
+    "family": "privacy_disclosure_and_self_presentation_biases",
+    "cluster": "self_presentation_visibility_and_audience_misperception",
+    "note": ""
+  },
+  "spotlight_effect": {
+    "label": "Spotlight effect",
+    "definition": "Tendency to overestimate how much one's appearance and actions are noticed and remembered by others.",
+    "family": "privacy_disclosure_and_self_presentation_biases",
+    "cluster": "self_presentation_visibility_and_audience_misperception",
+    "note": ""
+  },
+  "illusion_of_transparency": {
+    "label": "Illusion of transparency",
+    "definition": "Tendency to overestimate how clearly one's internal states, thoughts and intentions are apparent to others.",
+    "family": "privacy_disclosure_and_self_presentation_biases",
+    "cluster": "self_presentation_visibility_and_audience_misperception",
+    "note": ""
+  },
+  "false_uniqueness_effect": {
+    "label": "False uniqueness effect",
+    "definition": "Tendency to underestimate how many others share one's abilities and desirable traits or behaviors, seeing oneself as more distinctive than one is.",
+    "family": "privacy_disclosure_and_self_presentation_biases",
+    "cluster": "self_presentation_visibility_and_audience_misperception",
+    "note": ""
+  },
+  "spiral_of_silence": {
+    "label": "Spiral of silence",
+    "definition": "Tendency to withhold one's opinion in public when one perceives it to be in the minority, which further lowers the opinion's visible support.",
+    "family": "privacy_disclosure_and_self_presentation_biases",
+    "cluster": "self_presentation_visibility_and_audience_misperception",
+    "note": ""
+  },
+  "affect_heuristic": {
+    "label": "Affect heuristic",
+    "definition": "Tendency to base judgments of risk and benefit on the overall positive or negative impression a stimulus evokes, so that judged risk and benefit become inversely related.",
+    "family": "affective_evaluation_and_mood_congruent_judgment_biases",
+    "cluster": "incidental_affect_and_valuation",
+    "note": ""
+  },
+  "misattribution_of_affect": {
+    "label": "Misattribution of affect",
+    "definition": "Tendency to attribute an internal state produced by one source to a different, unrelated target and to use it as information when judging that target.",
+    "family": "affective_evaluation_and_mood_congruent_judgment_biases",
+    "cluster": "incidental_affect_and_valuation",
+    "note": "Includes misattribution of arousal; phrased as internal state to stay neutral."
+  },
+  "mood_congruent_judgment": {
+    "label": "Mood-congruent judgment",
+    "definition": "Tendency for evaluations and likelihood estimates to shift toward the valence of one's current internal state, even when that state has no bearing on the object judged.",
+    "family": "affective_evaluation_and_mood_congruent_judgment_biases",
+    "cluster": "mood_congruence_and_state_dependence",
+    "note": "Phrased as state valence so that no direction is named."
+  },
+  "mood_congruent_memory": {
+    "label": "Mood-congruent memory",
+    "definition": "Tendency to encode and recall information more readily when its valence matches the valence of one's current internal state.",
+    "family": "affective_evaluation_and_mood_congruent_judgment_biases",
+    "cluster": "mood_congruence_and_state_dependence",
+    "note": ""
+  },
+  "state_dependent_memory": {
+    "label": "State-dependent memory",
+    "definition": "Tendency for recall to be better when one's physiological or internal state at retrieval matches the state at encoding, regardless of the valence of the material.",
+    "family": "affective_evaluation_and_mood_congruent_judgment_biases",
+    "cluster": "mood_congruence_and_state_dependence",
+    "note": ""
+  },
+  "interpretation_bias": {
+    "label": "Interpretation bias",
+    "definition": "Tendency to resolve ambiguous information or situations consistently toward one particular meaning or valence rather than weighing alternative interpretations evenly.",
+    "family": "affective_evaluation_and_mood_congruent_judgment_biases",
+    "cluster": "mood_congruence_and_state_dependence",
+    "note": "The clinical literature mostly studies a threat-related or negative direction; defined here without a direction."
+  },
+  "hot_cold_empathy_gap": {
+    "label": "Hot-cold empathy gap",
+    "definition": "Tendency to underestimate, while in one bodily or motivational state, how strongly a different state would shape one's own or others' preferences and behavior.",
+    "family": "affective_evaluation_and_mood_congruent_judgment_biases",
+    "cluster": "hot_cold_gaps_and_state_projection",
+    "note": "Loewenstein's construct covers drive and affective states; phrased in terms of states to stay neutral."
+  },
+  "visceral_bias": {
+    "label": "Visceral bias",
+    "definition": "Tendency for a decision maker's immediate visceral reactions to a person or situation, whether favorable or unfavorable, to override deliberate evaluation of the evidence.",
+    "family": "affective_evaluation_and_mood_congruent_judgment_biases",
+    "cluster": "hot_cold_gaps_and_state_projection",
+    "note": "Assumed in Croskerry's clinical sense (visceral arousal and reactions toward a case); related to Loewenstein's visceral factors; no round-2 source."
+  }
+}

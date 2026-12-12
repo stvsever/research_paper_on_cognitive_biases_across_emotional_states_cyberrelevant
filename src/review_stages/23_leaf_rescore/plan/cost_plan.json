@@ -1,0 +1,188 @@
+{
+  "checked_utc": "2026-12-12T17:57:05Z",
+  "cap_usd": 50.0,
+  "margin": 0.2,
+  "smoke_spent_usd": 0.014758,
+  "planned_usd": 26.78398432,
+  "planned_usd_with_margin": 32.140781184,
+  "committed_usd": 32.155539184,
+  "within_cap": true,
+  "endpoints": [
+    {
+      "model": "v41flash",
+      "provider": "cohere",
+      "live": {
+        "tag": "cohere/fp8",
+        "prompt_usd_m": 0.195,
+        "completion_usd_m": 0.66,
+        "logprobs": true,
+        "within_ceiling": true
+      },
+      "flag": "ok"
+    },
+    {
+      "model": "haiku",
+      "provider": "anthropic",
+      "live": {
+        "tag": "anthropic",
+        "prompt_usd_m": 0.09999999999999999,
+        "completion_usd_m": 0.5,
+        "logprobs": false,
+        "within_ceiling": true
+      },
+      "flag": "ok"
+    },
+    {
+      "model": "luna",
+      "provider": "openai",
+      "live": {
+        "tag": "openai/flex",
+        "prompt_usd_m": 0.049999999999999996,
+        "completion_usd_m": 0.25,
+        "logprobs": false,
+        "within_ceiling": true
+      },
+      "flag": "ok"
+    },
+    {
+      "model": "muse",
+      "provider": "meta",
+      "live": {
+        "tag": "meta",
+        "prompt_usd_m": 0.09999999999999999,
+        "completion_usd_m": 0.5,
+        "logprobs": false,
+        "within_ceiling": true
+      },
+      "flag": "ok"
+    },
+    {
+      "model": "glm",
+      "provider": "z-ai",
+      "live": {
+        "tag": "z-ai/fp8",
+        "prompt_usd_m": 0.15,
+        "completion_usd_m": 0.5,
+        "logprobs": false,
+        "within_ceiling": true
+      },
+      "flag": "ok"
+    }
+  ],
+  "by_model": [
+    {
+      "model": "v41flash",
+      "label": "DeepSeek V4.1 Flash",
+      "role": "primary",
+      "readout": "logprob",
+      "passes": 2,
+      "k": 1,
+      "administrations": 2,
+      "calls": 7648,
+      "cells": 115198,
+      "prompt_tokens_per_call": 1080,
+      "completion_tokens_per_call": 252,
+      "reasoning_tokens_per_call": 0,
+      "prompt_usd_m": 0.195,
+      "completion_usd_m": 0.66,
+      "usd_per_call": 0.00037687125,
+      "usd_per_pass": 1.44115566,
+      "usd": 2.88231132,
+      "usd_with_margin": 3.458773584,
+      "token_source": "smoke test"
+    },
+    {
+      "model": "haiku",
+      "label": "Claude Haiku 5.5",
+      "role": "cross-provider",
+      "readout": "sample_mean",
+      "passes": 5,
+      "k": 5,
+      "administrations": 1,
+      "calls": 19120,
+      "cells": 287995,
+      "prompt_tokens_per_call": 1738,
+      "completion_tokens_per_call": 290,
+      "reasoning_tokens_per_call": 0,
+      "prompt_usd_m": 0.09999999999999999,
+      "completion_usd_m": 0.5,
+      "usd_per_call": 0.00031892499999999996,
+      "usd_per_pass": 1.2195691999999998,
+      "usd": 6.097846,
+      "usd_with_margin": 7.317415199999999,
+      "token_source": "smoke test"
+    },
+    {
+      "model": "luna",
+      "label": "GPT-6 Luna",
+      "role": "cross-provider",
+      "readout": "sample_mean",
+      "passes": 5,
+      "k": 5,
+      "administrations": 1,
+      "calls": 19120,
+      "cells": 287995,
+      "prompt_tokens_per_call": 1092,
+      "completion_tokens_per_call": 260,
+      "reasoning_tokens_per_call": 0,
+      "prompt_usd_m": 0.049999999999999996,
+      "completion_usd_m": 0.25,
+      "usd_per_call": 0.000119625,
+      "usd_per_pass": 0.45744599999999996,
+      "usd": 2.28723,
+      "usd_with_margin": 2.744676,
+      "token_source": "smoke test"
+    },
+    {
+      "model": "muse",
+      "label": "Muse Ember",
+      "role": "cross-provider",
+      "readout": "sample_mean",
+      "passes": 5,
+      "k": 5,
+      "administrations": 1,
+      "calls": 19120,
+      "cells": 287995,
+      "prompt_tokens_per_call": 1096,
+      "completion_tokens_per_call": 584,
+      "reasoning_tokens_per_call": 339,
+      "prompt_usd_m": 0.09999999999999999,
+      "completion_usd_m": 0.5,
+      "usd_per_call": 0.00040175,
+      "usd_per_pass": 1.536292,
+      "usd": 7.6814599999999995,
+      "usd_with_margin": 9.217751999999999,
+      "token_source": "smoke test"
+    },
+    {
+      "model": "glm",
+      "label": "GLM-5.3 Flash",
+      "role": "cross-provider",
+      "readout": "sample_mean",
+      "passes": 5,
+      "k": 5,
+      "administrations": 1,
+      "calls": 19120,
+      "cells": 287995,
+      "prompt_tokens_per_call": 1100,
+      "completion_tokens_per_call": 490,
+      "reasoning_tokens_per_call": 236,
+      "prompt_usd_m": 0.15,
+      "completion_usd_m": 0.5,
+      "usd_per_call": 0.0004097875,
+      "usd_per_pass": 1.5670274,
+      "usd": 7.8351370000000005,
+      "usd_with_margin": 9.4021644,
+      "token_source": "smoke test"
+    }
+  ],
+  "affordable_k": {
+    "common": 5,
+    "greedy": {
+      "haiku": 5,
+      "luna": 5,
+      "muse": 5,
+      "glm": 5
+    }
+  }
+}
