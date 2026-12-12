@@ -2007,7 +2007,7 @@ def figSPRISMA_review_flow() -> None:
          "side": {"head": f"Reports excluded (n = {n_ft_excl:,})",
                   "body": [f"{k} (n = {v:,})" for k, v in ft_excl]}},
         {"head": f"Sources included (n = {n_sources:,})",
-         "body": ["Concept extraction: GPT-5.4 generative scaffolding and PRISMA-informed manual curation"]},
+         "body": ["Concept extraction and manual curation against the draft hierarchy"]},
         {"head": f"Frozen taxonomy: {n_leaf} leaf biases, {n_clu} clusters, {n_fam} families",
          "highlight": True,
          "side": {"kind": "note", "head": "Normalisation",
