@@ -63,6 +63,13 @@ class OpenRouterClient:
 	disable_reasoning: bool = True
 	ledger: UsageLedger | None = None
 	wall_timeout_seconds: float | None = None
+	# Optional endpoint policy for cross-provider panels (Stage 20): a pinned OpenRouter
+	# provider block, an explicit reasoning block that overrides disable_reasoning, a
+	# completion cap, and whether the model accepts a temperature parameter at all.
+	provider: dict[str, Any] | None = None
+	reasoning: dict[str, Any] | None = None
+	max_tokens: int | None = None
+	send_temperature: bool = True
 	_session: requests.Session = field(init=False, repr=False)
 
 	def __post_init__(self) -> None:
@@ -97,14 +104,19 @@ class OpenRouterClient:
 				{"role": "system", "content": system_prompt},
 				{"role": "user", "content": user_prompt},
 			],
-			"temperature": temperature,
 			"response_format": {"type": "json_object"},
 		}
+		if self.send_temperature:
+			payload["temperature"] = temperature
+		if self.provider:
+			payload["provider"] = self.provider
+		if self.max_tokens:
+			payload["max_tokens"] = int(self.max_tokens)
 		# Reasoning is controlled explicitly in both directions. The matrix elicitation
 		# suppresses chain-of-thought emission so that each request returns a single
 		# deterministic JSON verdict; the deliberative forecast track (Stage 18.9)
 		# enables it so the estimate is conditioned on an explicit reasoning trace.
-		payload["reasoning"] = {"enabled": not self.disable_reasoning}
+		payload["reasoning"] = dict(self.reasoning) if self.reasoning is not None else {"enabled": not self.disable_reasoning}
 		payload["usage"] = {"include": True}
 
 		# The gateway emits SSE keep-alive comment lines while a request is queued,

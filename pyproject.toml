@@ -32,6 +32,7 @@ dependencies = [
 	# API / environment
 	"python-dotenv>=1.0.1",
 	"requests>=2.32",
+	"pyyaml>=6.0",
 ]
 
 [project.optional-dependencies]
