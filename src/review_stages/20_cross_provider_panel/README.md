@@ -46,3 +46,18 @@ resolution instruction), and the primary model is added to the panel in that sam
 (`v4flash`, pinned to DeepInfra fp8), so that six raters share one response format. Agreement of
 each stated-form rater with the v2 probability-weighted primary is reported alongside. Overall cap
 for all paid calls of this revision: USD 8.
+
+## Results (12 Dec 2026)
+
+Part A, 330 cells, six raters in the stated-integer form: ICC(2,1) = .58, ICC(2,6) = .89,
+Krippendorff's alpha = .58; each other model vs the primary r = .58 to .78 (sign agreement 74% to
+85%); panel mean vs the primary's probability-weighted readout r = .75; component ICC(2,1) .83 (S)
+to .98 (V). Arousal positive and control and uncertainty negative in all six models; valence
+positive in five of six; coefficient rank order vs the primary rho = .9 to 1.0 for four of five.
+
+Part B, per-contrast forecasts (deliberative, one administration each): r = .35 to .42 per model
+(all 95% CIs exclude zero); intercorrelations .68 to .85; pre-specified six-forecast ensemble
+r = .44 [.31, .56], slope 1.03, MAE 0.378 (292 effects forecast by all six). DeepSeek V4.1 Flash
+returned 296 of 316 forecasts (above the 90% rule, kept in the ensemble).
+
+Cost: USD 0.39 (Part A) + USD 1.58 (Part B) = USD 1.97. Full metrics: outputs/panel_results.json.

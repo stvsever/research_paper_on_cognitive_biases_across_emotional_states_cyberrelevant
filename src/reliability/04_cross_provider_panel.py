@@ -71,8 +71,14 @@ def _spent_earlier() -> float:
 SPENT_EARLIER = _spent_earlier() if OUT.exists() else 0.0
 
 
+PROCESS_CAP: float | None = None  # optional hard cap for one process (parallel runs)
+
+
 def over_budget() -> bool:
-    return SPENT_EARLIER + LEDGER.snapshot()["cost_usd"] >= float(CFG["budget_usd"])
+    spent = LEDGER.snapshot()["cost_usd"]
+    if PROCESS_CAP is not None and spent >= PROCESS_CAP:
+        return True
+    return SPENT_EARLIER + spent >= float(CFG["budget_usd"])
 
 
 def subsample() -> list[str]:
@@ -174,12 +180,14 @@ def instrument() -> None:
 
 # ── Part B: per-contrast forecasts ───────────────────────────────────────────
 
-def forecast() -> None:
+def forecast(only: list[str] | None = None) -> None:
     f09 = _load_module(ROOT / "src/meta_analysis/09_elicit_resolution_preserved.py", "f09")
     df = pd.read_csv(MA_OUT / "06_extractions_validated.csv")
     short = f09.get_family_short_labels()
     for m in CFG["panel"]:
         if m["key"] == "v4flash":  # the primary model's forecasts already exist (three administrations)
+            continue
+        if only and m["key"] not in only:
             continue
         path = OUT / m["key"] / "forecast_deliberative.csv"
         if path.exists():
@@ -388,5 +396,11 @@ def analyse() -> None:
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("part", choices=["instrument", "forecast", "analyse"])
+    ap.add_argument("--only", default="", help="comma-separated panel keys (forecast)")
+    ap.add_argument("--max-usd", type=float, default=None, help="hard cap for this process")
     a = ap.parse_args()
-    {"instrument": instrument, "forecast": forecast, "analyse": analyse}[a.part]()
+    PROCESS_CAP = a.max_usd
+    if a.part == "forecast":
+        forecast([k for k in a.only.split(",") if k] or None)
+    else:
+        {"instrument": instrument, "analyse": analyse}[a.part]()

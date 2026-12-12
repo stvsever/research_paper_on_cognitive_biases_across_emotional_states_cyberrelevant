@@ -38,21 +38,19 @@
 
 Human susceptibility to cognitive biases in cybersecurity is modulated by transient emotional states, yet no unified framework maps the full cross-domain interaction, and none has asked whether such a map recovers what the empirical literature reports. This study combines a hierarchical systematic-review taxonomy (200 leaf biases, 40 clusters, 11 families) with LLM-as-judge elicitation, then benchmarks the result against a purpose-built meta-analysis of human experimental work.
 
-**2,629 Emotion-Conditioned Bias Shift Scores (ECBSS)** were elicited across 239 emotions and 11 bias families using *deepseek/deepseek-v4-flash-0731* at temperature 0. Emotions were characterised on five appraisal-grounded affective components (Valence, Arousal, Control, Uncertainty, Social orientation; **V-A-C-U-S**). Mixed-effects regression identified **arousal** as the dominant amplifier (β = 288.7, *p* < .001) and **control/coping** as the strongest attenuator (β = −206.1, *p* < .001).
+**2,629 Emotion-Conditioned Bias Shift Scores (ECBSS)** were elicited across 239 emotions and 11 bias families with *deepseek/deepseek-v4-flash-0731* at temperature 0, and each answer is read as a **probability-weighted value** (stated sign times the probability-weighted magnitude of the value token) instead of a rounded integer. Emotions were characterised on five appraisal components (Valence, Arousal, Control, Uncertainty, Social orientation; **V-A-C-U-S**). In standardised units, **arousal** is the dominant amplifier (beta* = 0.55 SD per SD) and **control** (-0.40) and **uncertainty** (-0.33) the strongest attenuators; five models from four other developers reproduce this structure.
 
-A structured search of **183,519 records** produced **3,711 open-access full texts**, from which **316 effect estimates in 298 primary studies (158,248 participants)** were hand-coded across all 11 families, each with an explicit bias-consistent pole. Random-effects pooling gave *g* = 0.44, 95% CI [0.38, 0.51], *I²* = 95.0%, with every family marginal positive.
+A structured search of **183,519 records** produced **316 effect estimates in 298 primary studies (158,248 participants)**, hand-coded across all 11 families with an explicit bias-consistent pole. Random-effects pooling gave *g* = 0.44, 95% CI [0.38, 0.51], *I*² = 95.0%.
 
-Criterion validity depends on how the model is asked and at what resolution the answer is scored. Asked to forecast each extracted contrast blind, in the criterion's own metric (**resolution-preserved**), the model's Hedges' *g* estimates track the observed effects (*r* = .42, ρ = .43 [.33, .53], permutation *p* < .001; slope of observed on forecast *b* = 0.73; Lin's concordance .36) and beat both a constant predictor (MAE 0.388 vs 0.427) and a family-mean predictor (0.433) out of sample without any calibration. The published matrix, queried at its own resolution after study constructs are collapsed onto the frozen lexicon and taxonomy (**forcibly-operationalised**), is valid at exactly one rung of the hierarchy: it recovers the bias-family marginals (*r* = .50, slope 0.68, *p* = .050) and nothing inside them (between families *r* = .54 against .56 for the forecast; within families .01 against .40). The loss is in the operationalisation layer and the arbitrary rubric, not in the model.
-
-Calibration places the rubric on an interpretable metric (*g* = 0.238 + 0.679 × ECBSS/1000; matrix mean *g* = 0.37 against an empirical 0.44), and an independent re-administration gives ICC(2,1) = .753 for ECBSS and *r* = .991 for the model coefficients. The map is therefore a **calibrated, reliability-bounded prior** that is valid at family level, and per-contrast forecasting in the criterion's metric is the form in which the elicitation validates at full resolution.
+Asked to forecast each extracted contrast blind, in the criterion's own metric, the model tracks the observed effects (*r* = .42, permutation *p* < .001; slope 0.73) and beats a constant and a family-mean predictor out of sample. Every model of a five-model cross-provider panel does so on its own (*r* = .35 to .42), and the pre-specified six-model ensemble is exactly on scale (*r* = .44, slope 1.03). The matrix, queried at its own resolution, is informative only about the bias-family marginals (*r* = .44 on 11 points) and carries nothing within families: the loss is in the operationalisation layer, not in the model. The probability-weighted readout raised cell test-retest reliability from ICC .75 to .95.
 
 ## Main figures
 
 **Figure 1. Taxonomy of cyber-relevant cognitive biases**
 
-![Taxonomy of cyber-relevant cognitive biases](paper/assets/figures/fig1_taxonomy_sunburst.png)
+![Taxonomy of cyber-relevant cognitive biases](paper/assets/figures/fig1_taxonomy_tree.png)
 
-Sunburst of the three-level taxonomy: 200 cognitive biases (outer ring) nested in 40 mechanistic clusters (middle ring) across 11 bias families (inner ring). Segment area reflects bias count per cluster. The taxonomy was built through a PRISMA-informed systematic review with generative scaffolding.
+Circular dendrogram of the three-level taxonomy: 11 families (coloured arcs), 40 mechanistic clusters (inner nodes) and 200 leaf biases (labelled). Built through a PRISMA-informed systematic review with generative scaffolding.
 
 **Figure 2. Emotion landscape in affective component space**
 
@@ -64,7 +62,7 @@ UMAP projection of the 239-term lexicon in V-A-C-U-S space, coloured by mean ECB
 
 ![Cluster-by-family ECBSS heatmap](paper/assets/figures/fig3_ecbss_heatmap.png)
 
-Mean Emotion-Conditioned Bias Shift Score for each of the six emotion clusters (rows) and 11 bias families (columns). Both axes are hierarchically clustered. Red = amplification; blue = attenuation. Asterisks mark cells whose 95% bootstrap CI excludes zero.
+Mean bias shift in SD units for each of the six emotion clusters (rows) and 11 bias families (columns). Both axes are hierarchically clustered. Red = amplification; blue = attenuation. Asterisks mark cells whose 95% bootstrap CI excludes zero.
 
 **Figure 4. Bipartite network of emotion clusters and bias families**
 
@@ -80,28 +78,22 @@ Pooled Hedges' *g* per bias family over the raw effect distribution (A); predict
 
 ## Key findings
 
-**Structure of the elicited map**
+**Structure of the elicited map** (bias shift in SD units of all cells, SD = 317 rubric points; predictors standardised)
 
-- **Arousal dominates.** High-arousal states are the strongest amplifier of bias susceptibility (β = 288.7, *p* < .001; *g* = 0.196 per unit on the calibrated metric). This reframes the security discourse from negative affect to *activation level*.
-- **Control attenuates.** High perceived control is the strongest protective component (β = −206.1, *p* < .001).
-- **Positive valence amplifies** (β = +84.2, *p* < .001), consistent with broaden-and-build accounts reducing threat vigilance.
-- **Valence alone is insufficient.** The five-component model explains 16.3% of ECBSS variance versus 0.1% for valence alone; across families mean R² rises from .093 to .330.
-- **Warm states open a specific surface.** Affiliative & Warm emotions amplify privacy disclosure (+349), social influence (+334) and trust (+283) while *attenuating* attention (−84) and warning response (−67). Calm Positive states show the mirror pattern with no social opening, so "positive mood" is not a single risk category.
+- **Arousal dominates** (beta* = 0.55 [0.51, 0.59]); **control** (-0.40) and **uncertainty** (-0.33) attenuate; **positive valence amplifies** (0.26); social orientation is small (-0.05).
+- **Valence alone is insufficient**: the five components explain 21.3% of the variance against 0.03% for valence alone; mean family R² .425 against .111.
+- **Comfortable activation is the most uniform risk**: the High-Arousal Positive cluster (amused, excited, elated, thrilled; mean 1.18 SD) amplifies all 11 families, most of all privacy and disclosure, self-assessment and trust (Discussion: feelings-as-information, humour and reduced counterarguing).
+- **Warm states open a specific surface**: Affiliative & Warm emotions amplify privacy disclosure, social influence and trust while attenuating attention and warning response; Calm Positive states close the analytic surface.
+
+**Instrument**
+
+- **Resolution restored without changing the question**: stated integers heaped on multiples of 50 (76 distinct values); the probability-weighted readout gives 2,150 distinct values and raises test-retest ICC from .753 to .952 (smallest detectable change 394 -> 192 points).
+- **Cross-provider panel** (DeepSeek V4.1 Flash, Claude Haiku 5.5, GPT-6 Luna, Muse Ember, GLM-5.3 Flash): cell-level agreement is moderate (ICC(2,1) = .58, panel ICC(2,6) = .89), every component sign replicates in five or six of six models, and forecast validity is provider-general.
 
 **What the empirical benchmark shows**
 
-- **Validity is level-dependent.** Forecasting each contrast in Hedges' *g* with the sign convention stated tracks the empirical record (*r* = .42, *p* < .001; slope 0.73; MAE 0.388 vs 0.427 for a constant predictor). The published matrix recovers the bias-family marginals (*r* = .50) and carries no within-family information (.01).
-- **Matching the comparison matters.** A criterion cell pools only the emotions the literature studied. Standardising the elicited side to that same emotion mix, under the same random-effects weights, raises the family-level correlation from .38 to .50 without changing a single elicited score.
-- **Where the gain comes from.** Three generation regimes on identical inputs: the explicit pole and contrast resolution raise *r* from .10 to .29 on the original rubric, the criterion metric raises it to .36, and deliberation to .43. Averaging three administrations does not raise *r* further (.42), but it is what makes that value an estimate rather than a draw: single administrations ranged from .36 to .43, whereas the composite has ICC(2,k) = .94, the best rank agreement of any regime (ρ = .43) and the lowest error (0.388).
-- **The rubric was never claiming large effects.** Calibration maps the full ±1000 range onto *g* = -0.44 to 0.92, so coefficients of several hundred rubric points correspond to modest standardised effects.
-- **The space is nearly unexplored.** Only 103 of the 385 emotion-block × family cells have any published estimate, and 59 have more than one.
-
-**Instrument reliability (two independent administrations)**
-
-- ECBSS cells: ICC(2,1) = .753, MAD = 124 rubric points, 87.2% sign concordance, smallest detectable change 394 points (*g* = 0.27).
-- V-A-C-U-S ratings: ICC(2,1) = .923 (valence .991 to social orientation .694).
-- Conclusions are far more stable than cells: model coefficients *r* = .991 with all signs preserved.
-- Per-contrast forecast: ICC(2,1) = .83 between administrations, rising to a projected ICC(2,k) = .94 for the three-administration composite that is the primary track.
+- **Validity is level-dependent**: per-contrast forecasts track the human record (r = .42; ensemble .44, slope 1.03); the matrix recovers the family marginals at best (r = .44, p = .17 on 11 points) and nothing within families (.00 against .40 for the forecast).
+- **The space is nearly unexplored**: only 103 of the 385 emotion-block x family cells have any published estimate.
 
 ## Why the benchmark is posed as a forecast
 
@@ -164,16 +156,19 @@ docker compose -f docker/docker-compose.yml up --build
 The study runs as three ordered blocks. Every script is idempotent.
 
 ```bash
-# 1. Elicitation (LLM; about 13 min per administration)
-python3 src/reliability/01_run_scoring_replicate.py --run run1
-python3 src/reliability/02_promote_primary.py --run run1
+# 1. Elicitation (LLM; instrument v2, probability-weighted readout; about 1 min and USD 0.12 per administration)
+python3 src/reliability/05_run_probability_weighted.py --run v2r1
+python3 src/reliability/05_run_probability_weighted.py --run v2r2
+python3 src/reliability/02_promote_primary.py --run v2r1
 
 # 2. Confirmatory analysis, figures and tables (offline, deterministic)
 python3 src/analysis/run_pipeline.py
 
-# 3. Reliability: second administration and agreement metrics
-python3 src/reliability/01_run_scoring_replicate.py --run run2
+# 3. Reliability: agreement between v2r1 and v2r2, and the cross-provider panel (Stage 20)
 python3 src/reliability/03_test_retest_metrics.py
+python3 src/reliability/04_cross_provider_panel.py instrument
+python3 src/reliability/04_cross_provider_panel.py forecast
+python3 src/reliability/04_cross_provider_panel.py analyse
 ```
 
 The meta-analytic benchmark is a separate eleven-step pipeline with its own
@@ -204,7 +199,8 @@ Stage 18  Meta-analytic benchmark and effect-size calibration
    09 per-contrast forecasts (three regimes, three administrations)
    10 two-track criterion validity and the ECBSS -> g map -> 11 tables
 
-Stage 19  Repeated administration and test-retest agreement
+Stage 19  Repeated administration and test-retest agreement (v1 stated integers: run1, run2; v2 readout: v2r1, v2r2)
+Stage 20  Cross-provider panel: five models from four other developers (subsample rescoring and per-contrast forecasts)
 
 [Confirmatory analysis: src/analysis/run_pipeline.py]
    analytical ECBSS benchmark, k-means clustering in V-A-C-U-S space,
