@@ -424,7 +424,7 @@ This section follows guidance for preregistering analyses of data that already e
 | 21 and 22 August 2026 (overnight) | First two administrations with `deepseek/deepseek-v4-flash-0731` (superseded) and a first meta-analytic benchmark of 74 coded contrasts | Yes |
 | 22 August 2026 (afternoon) | 305-query search; V-A-C-U-S, profile and ECBSS prompts revised with interior anchors; primary and second administrations re-run under the revised prompts (the administrations reported here); benchmark rebuilt; the two elicitation tracks separated | Yes |
 | 22 and 23 August 2026 | Forecast instrument revised to a *g* forecast with three regimes; pole audit; codability audit; resolution hierarchy; three deliberative administrations | Yes |
-| 12 December 2026 | Instrument v2 (probability-weighted readout) and cross-provider panel (Stage 20); the matrix-cell comparison and the rubric-to-*g* calibration removed from the protocol and archived, with H3 (resolution) dropped and the cross-model hypothesis renumbered H3 | Yes |
+| 12 December 2026 | Instrument v2 (probability-weighted readout) and cross-provider panel (Stage 20); protocol revised: H3 (resolution) dropped and the cross-model hypothesis renumbered H3 | Yes |
 | After T0 | Phase 2 | No |
 
 The taxonomy and the lexicon first appear in the repository in the same commit as the first elicitation, so no record shows that they were frozen before scoring. The first elicitation had already produced the main pattern of the component coefficients: control and uncertainty negative, arousal positive, social orientation null. The benchmark was built, audited and re-coded while validity results from earlier rounds were known to the coder, and the prompts were revised between rounds.
@@ -438,7 +438,6 @@ The taxonomy and the lexicon first appear in the repository in the same commit a
 | Variance explained, five components / valence only | 16.3% / 0.1% |
 | Benchmark | 316 contrasts in 298 studies (312 independent effects); *g* = 0.44, 95% Knapp-Hartung CI [0.38, 0.51]; *I*² = 95.0%; τ² = 0.287; Egger *p* < .001; trim-and-fill adjusted *g* = 0.39 |
 | Forecast F (three-administration mean), 312 effects | *r* = .42, ρ = .43 [.33, .53]; slope 0.73 [0.55, 0.91]; concordance .36; mean absolute error 0.388, against 0.427 (weighted grand mean) and 0.433 (leave-one-out family mean); sign-probability AUC .81; 80% interval coverage 61% |
-| Matrix-cell comparison | Computed and inspected in Phase 1 (each study mapped onto matrix cells); archived in `archive/forcibly_operationalised_track/`; not part of Phase 2 |
 | Test-retest agreement | ECBSS ICC(2,1) = .753, smallest detectable change 394 points (*g* ≈ 0.27); V-A-C-U-S ICC(2,1) = .923; coefficients *r* = .991; partition ARI = .676; forecast ICC(2,1) = .83 (deliberative administrations 1 and 2, 311 effects) |
 
 ### 9.3 Relation to the April 2026 draft

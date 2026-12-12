@@ -1,0 +1,196 @@
+{
+  "checked_utc": "2026-12-12T12:43:47Z",
+  "n_contrasts": 316,
+  "margin": 0.2,
+  "endpoints": [
+    {
+      "model": "v41flash",
+      "part": "scoring",
+      "provider": "cohere",
+      "live": {
+        "tag": "cohere/fp8",
+        "prompt_usd_m": 0.195,
+        "completion_usd_m": 0.66,
+        "logprobs": true,
+        "within_ceiling": true
+      },
+      "needs_logprobs": true
+    },
+    {
+      "model": "v41flash",
+      "part": "forecasts",
+      "provider": "deepinfra",
+      "live": {
+        "tag": "deepinfra/fp8/flex",
+        "prompt_usd_m": 0.112,
+        "completion_usd_m": 0.33599999999999997,
+        "logprobs": false,
+        "within_ceiling": true
+      },
+      "needs_logprobs": false
+    },
+    {
+      "model": "haiku",
+      "part": "scoring",
+      "provider": "anthropic",
+      "live": {
+        "tag": "anthropic",
+        "prompt_usd_m": 0.09999999999999999,
+        "completion_usd_m": 0.5,
+        "logprobs": false,
+        "within_ceiling": true
+      },
+      "needs_logprobs": false
+    },
+    {
+      "model": "haiku",
+      "part": "forecasts",
+      "provider": "anthropic",
+      "live": {
+        "tag": "anthropic",
+        "prompt_usd_m": 0.09999999999999999,
+        "completion_usd_m": 0.5,
+        "logprobs": false,
+        "within_ceiling": true
+      },
+      "needs_logprobs": false
+    },
+    {
+      "model": "luna",
+      "part": "scoring",
+      "provider": "openai",
+      "live": {
+        "tag": "openai/flex",
+        "prompt_usd_m": 0.049999999999999996,
+        "completion_usd_m": 0.25,
+        "logprobs": false,
+        "within_ceiling": true
+      },
+      "needs_logprobs": false
+    },
+    {
+      "model": "luna",
+      "part": "forecasts",
+      "provider": "openai",
+      "live": {
+        "tag": "openai/flex",
+        "prompt_usd_m": 0.049999999999999996,
+        "completion_usd_m": 0.25,
+        "logprobs": false,
+        "within_ceiling": true
+      },
+      "needs_logprobs": false
+    },
+    {
+      "model": "muse",
+      "part": "scoring",
+      "provider": "meta",
+      "live": {
+        "tag": "meta",
+        "prompt_usd_m": 0.09999999999999999,
+        "completion_usd_m": 0.5,
+        "logprobs": false,
+        "within_ceiling": true
+      },
+      "needs_logprobs": false
+    },
+    {
+      "model": "muse",
+      "part": "forecasts",
+      "provider": "meta",
+      "live": {
+        "tag": "meta",
+        "prompt_usd_m": 0.09999999999999999,
+        "completion_usd_m": 0.5,
+        "logprobs": false,
+        "within_ceiling": true
+      },
+      "needs_logprobs": false
+    },
+    {
+      "model": "glm",
+      "part": "scoring",
+      "provider": "z-ai",
+      "live": {
+        "tag": "z-ai/fp8",
+        "prompt_usd_m": 0.15,
+        "completion_usd_m": 0.5,
+        "logprobs": false,
+        "within_ceiling": true
+      },
+      "needs_logprobs": false
+    },
+    {
+      "model": "glm",
+      "part": "forecasts",
+      "provider": "z-ai",
+      "live": {
+        "tag": "z-ai/fp8",
+        "prompt_usd_m": 0.15,
+        "completion_usd_m": 0.5,
+        "logprobs": false,
+        "within_ceiling": true
+      },
+      "needs_logprobs": false
+    }
+  ],
+  "by_model": [
+    {
+      "model": "v41flash",
+      "label": "DeepSeek V4.1 Flash",
+      "role": "primary",
+      "calls": 7998,
+      "prompt_tokens": 6070821,
+      "completion_tokens": 7397334,
+      "usd": 3.5705108803367347,
+      "usd_with_margin": 4.284613056404081
+    },
+    {
+      "model": "haiku",
+      "label": "Claude Haiku 5.5",
+      "role": "cross-provider",
+      "calls": 15288,
+      "prompt_tokens": 16325796,
+      "completion_tokens": 3661125,
+      "usd": 3.463142125,
+      "usd_with_margin": 4.15577055
+    },
+    {
+      "model": "luna",
+      "label": "GPT-6 Luna",
+      "role": "cross-provider",
+      "calls": 15288,
+      "prompt_tokens": 10213334,
+      "completion_tokens": 2170138,
+      "usd": 1.0532011875,
+      "usd_with_margin": 1.263841425
+    },
+    {
+      "model": "muse",
+      "label": "Muse Ember",
+      "role": "cross-provider",
+      "calls": 15288,
+      "prompt_tokens": 10354786,
+      "completion_tokens": 4842604,
+      "usd": 3.4567802249999993,
+      "usd_with_margin": 4.148136269999999
+    },
+    {
+      "model": "glm",
+      "label": "GLM-5.3 Flash",
+      "role": "cross-provider",
+      "calls": 15288,
+      "prompt_tokens": 10388536,
+      "completion_tokens": 2795833,
+      "usd": 2.956197225,
+      "usd_with_margin": 3.5474366699999997
+    }
+  ],
+  "total": {
+    "calls": 69150.0,
+    "prompt_tokens": 53353273.0,
+    "completion_tokens": 20867034.0,
+    "usd": 14.499831642836735,
+    "usd_with_margin": 17.39979797140408
+  }
+}

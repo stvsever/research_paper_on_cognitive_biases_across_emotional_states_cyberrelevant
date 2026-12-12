@@ -1,0 +1,134 @@
+{
+  "spend_usd": 0.002722,
+  "by_task": [
+    {
+      "model": "glm",
+      "task": "ecbss",
+      "calls": 9,
+      "prompt": 5584,
+      "completion": 1360,
+      "reasoning": 277,
+      "usd": 0.00095264
+    },
+    {
+      "model": "glm",
+      "task": "forecast_deliberative",
+      "calls": 2,
+      "prompt": 3156,
+      "completion": 427,
+      "reasoning": 119,
+      "usd": 0.000278844
+    },
+    {
+      "model": "glm",
+      "task": "vacus",
+      "calls": 10,
+      "prompt": 6160,
+      "completion": 2588,
+      "reasoning": 0,
+      "usd": 0.0014908640000000002
+    }
+  ],
+  "models": {
+    "glm": {
+      "cells": [
+        {
+          "emotion": "alarmed",
+          "family_key": "trust_source_credibility_and_truth_judgment_biases",
+          "status": "error: HTTPError: 429 Client Error: Too Many Requests for url: https://openrouter.ai/api/v1/chat/completions"
+        },
+        {
+          "emotion": "curious",
+          "family_key": "memory_familiarity_and_source_monitoring_biases",
+          "status": "error: HTTPError: 429 Client Error: Too Many Requests for url: https://openrouter.ai/api/v1/chat/completions"
+        },
+        {
+          "emotion": "guilty",
+          "family_key": "social_influence_authority_affiliation_and_identity_biases",
+          "status": "error: HTTPError: 429 Client Error: Too Many Requests for url: https://openrouter.ai/api/v1/chat/completions"
+        },
+        {
+          "emotion": "amused",
+          "family_key": "affective_evaluation_and_mood_congruent_judgment_biases",
+          "status": "error: HTTPError: 429 Client Error: Too Many Requests for url: https://openrouter.ai/api/v1/chat/completions"
+        }
+      ],
+      "emotions": [
+        {
+          "emotion": "alarmed",
+          "status": "ok",
+          "provider": "Near AI",
+          "V": -620.0,
+          "V_samples": "[-640, -540, -640, -640, -640]",
+          "A": 548.0,
+          "A_samples": "[520, 560, 500, 560, 600]",
+          "C": -292.0,
+          "C_samples": "[-160, -240, -300, -360, -400]",
+          "U": 496.0,
+          "U_samples": "[560, 440, 400, 520, 560]",
+          "S": -220.0,
+          "S_samples": "[-100, -300, -300, -100, -300]"
+        },
+        {
+          "emotion": "amused",
+          "status": "ok",
+          "provider": "Near AI",
+          "V": 584.0,
+          "V_samples": "[600, 640, 560, 560, 560]",
+          "A": 124.0,
+          "A_samples": "[120, 120, 120, 100, 160]",
+          "C": 232.0,
+          "C_samples": "[240, 200, 240, 240, 240]",
+          "U": 208.0,
+          "U_samples": "[240, 280, 120, 200, 200]",
+          "S": -8.0,
+          "S_samples": "[120, 40, -140, -100, 40]"
+        }
+      ],
+      "forecasts": [
+        {
+          "row_index": 308,
+          "record_id": "RB22BC40C6",
+          "study_key": "10.1007/s10508-022-02292-w",
+          "emotion_block": "loneliness",
+          "bias_family": "privacy_disclosure_and_self_presentation_biases",
+          "g_hat": 0.45,
+          "g_low80": 0.15,
+          "g_high80": 0.75,
+          "p_positive": 80.0,
+          "manipulation_strength": 3.0,
+          "outcome_directness": 5.0,
+          "anchor_band": "0.40-0.80",
+          "mechanism": "COVID-19-related isolation engages appraisal of loneliness and unmet need for intimacy, motivating compensatory intimate self-disclosure. This need for relational connection pushes disclosure toward greater willingness to sext, consistent with the privacy-disclosure pole named. Direction should be positive, though isolation could alternatively increase privacy caution; the intimacy-compensation account is more specific here.",
+          "status": "ok"
+        },
+        {
+          "row_index": 269,
+          "record_id": "RF67441050",
+          "study_key": "10.3390/ijerph20020980",
+          "emotion_block": "fear_anxiety",
+          "bias_family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+          "g_hat": 0.31,
+          "g_low80": 0.05,
+          "g_high80": 0.58,
+          "p_positive": 78.0,
+          "manipulation_strength": 3.0,
+          "outcome_directness": 4.0,
+          "anchor_band": "0.20-0.35",
+          "mechanism": "The vignette induces higher perceived threat from misinformation, engaging an appraisal of vulnerability and vigilance. Threat increases systematic processing and sceptical scrutiny of dubious claims, which should push responding toward greater resistance to COVID-19 misinformation. Because the outcome is the bias-relevant pole itself, the sign is expected positive, though a vignette threat manipulation is somewhat diffuse.",
+          "status": "ok"
+        }
+      ],
+      "summary": {
+        "cells_ok": "0/4",
+        "cell_values": [],
+        "cell_values_off_multiples_of_10": 0,
+        "emotions_ok": "2/2",
+        "forecasts_ok": "2/2",
+        "errors": [
+          "error: HTTPError: 429 Client Error: Too Many Requests for url: https://openrouter.ai/api/v1/chat/completions"
+        ]
+      }
+    }
+  }
+}

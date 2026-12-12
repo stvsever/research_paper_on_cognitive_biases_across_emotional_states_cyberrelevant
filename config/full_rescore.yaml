@@ -1,0 +1,124 @@
+# Stage 22: full rescoring with the five-model set of the authors' LLM-assisted scoping review.
+# Primary coder: DeepSeek V4.1 Flash. Cross-provider coders: Claude Haiku 5.5 (Anthropic),
+# GPT-6 Luna (OpenAI), Muse Ember (Meta) and GLM-5.3 Flash (Z.ai).
+#
+# Every model rescores the complete instrument (239 emotions: V-A-C-U-S ratings and 2,629 ECBSS
+# cells), not a subsample. The primary coder also re-elicits the 11 family sensitivity profiles,
+# runs a second administration for test-retest, and forecasts every contrast in all three
+# regimes (rubric, g direct, g deliberative x 3). Each cross-provider coder forecasts every
+# contrast three times in the deliberative regime, so every model has a composite forecast.
+#
+# Resolution: a score is an expectation over the model's answer distribution, never a rounded
+# integer.
+#   readout: logprob      -> probability-weighted readout of the value token (one call; the
+#                            pinned endpoint must return top-20 log-probabilities)
+#   readout: sample_mean  -> mean of k independent samples of the same call (for models whose
+#                            endpoints return no log-probabilities)
+#
+# Endpoints: one pinned provider per model and task, 8-bit or better for open-weight models, no
+# data collection. The prices below are ceilings sent as max_price; `plan` reads the live prices
+# from https://openrouter.ai/api/v1/models/<id>/endpoints and warns when a ceiling is too low.
+# Checked 12 Dec 2026.
+
+contrasts_file: src/review_stages/18_meta_analytic_calibration/outputs/06_extractions_validated.csv
+emotions: 239
+families: 11
+margin: 0.20          # retries, repair passes and price drift, added to every estimate
+workers: 24
+
+models:
+  - key: v41flash
+    role: primary
+    label: DeepSeek V4.1 Flash
+    model: deepseek/deepseek-v4.1-flash
+    developer: DeepSeek
+    administrations: 2
+    profiles: true
+    estimator_check: {emotions: 12, k: 5, temperature: 1.0}   # readout vs sample mean on the primary, 132 cells
+    scoring:
+      readout: logprob
+      endpoint: {provider: cohere, quantizations: [fp8], prompt_usd_m: 0.195, completion_usd_m: 0.66}   # CoreWeave lists logprobs but returns none (smoke test)
+      temperature: 0.0
+      reasoning: {enabled: false}
+    forecasts:
+      endpoint: {provider: deepinfra, quantizations: [fp8], service_tier: flex, prompt_usd_m: 0.112, completion_usd_m: 0.336}
+      regimes: {rubric: 1, direct: 1, deliberative: 3}
+
+  - key: haiku
+    role: cross-provider
+    label: Claude Haiku 5.5
+    model: anthropic/claude-haiku-5.5
+    developer: Anthropic
+    administrations: 1
+    scoring:
+      readout: sample_mean
+      k: 5
+      endpoint: {provider: anthropic, prompt_usd_m: 0.10, completion_usd_m: 0.50}
+      temperature: null          # the endpoint does not accept temperature; samples at its default
+      reasoning: {enabled: false}
+    forecasts:
+      endpoint: {provider: anthropic, prompt_usd_m: 0.10, completion_usd_m: 0.50}
+      regimes: {deliberative: 3}
+
+  - key: luna
+    role: cross-provider
+    label: GPT-6 Luna
+    model: openai/gpt-6-luna
+    developer: OpenAI
+    administrations: 1
+    scoring:
+      readout: sample_mean
+      k: 5
+      endpoint: {provider: openai, service_tier: flex, prompt_usd_m: 0.05, completion_usd_m: 0.25}
+      temperature: null
+      reasoning: {enabled: false}
+    forecasts:
+      endpoint: {provider: openai, service_tier: flex, prompt_usd_m: 0.05, completion_usd_m: 0.25}
+      regimes: {deliberative: 3}
+
+  - key: muse
+    role: cross-provider
+    label: Muse Ember
+    model: meta/muse-ember
+    developer: Meta
+    administrations: 1
+    scoring:
+      readout: sample_mean
+      k: 5
+      endpoint: {provider: meta, prompt_usd_m: 0.10, completion_usd_m: 0.50}
+      temperature: 1.0
+      reasoning: {effort: minimal}   # reasoning cannot be disabled; minimal reasons ~2.5x less than low
+      max_tokens: 3000
+    forecasts:
+      endpoint: {provider: meta, prompt_usd_m: 0.10, completion_usd_m: 0.50}
+      regimes: {deliberative: 3}
+
+  - key: glm
+    role: cross-provider
+    label: GLM-5.3 Flash
+    model: z-ai/glm-5.3-flash
+    developer: Z.ai
+    administrations: 1
+    scoring:
+      readout: sample_mean      # the endpoint returns logprobs, but the tokenizer splits some numbers (780 -> 7 + 80)
+      k: 5
+      endpoint: {provider: z-ai, quantizations: [fp8], prompt_usd_m: 0.15, completion_usd_m: 0.50}   # developer endpoint; Near AI rate-limited at 4 parallel calls
+      temperature: 1.0
+      reasoning: {effort: minimal}   # reasoning cannot be disabled on this model
+      max_tokens: 1500
+    forecasts:
+      endpoint: {provider: z-ai, quantizations: [fp8], prompt_usd_m: 0.15, completion_usd_m: 0.50}
+      regimes: {deliberative: 3}
+
+# Measured tokens per call (prompt, completion incl. reasoning) used by `plan` when the smoke
+# test has not measured a task yet. Sources: the primary v2 administrations, the three forecast
+# regimes of Stage 18 (09_*_summary.json) and the Stage 20 panel (run and forecast metadata).
+reference_tokens:
+  rubric:   {prompt: 660, completion: 87}
+  direct:   {prompt: 1573, completion: 156}
+  deliberative_cost_per_contrast_panel_usd:   # panel cost / 316 contrasts, at the panel endpoint prices
+    v41flash: {usd: 0.003221, prompt_usd_m: 0.1029, completion_usd_m: 0.4116}
+    haiku:    {usd: 0.000530, prompt_usd_m: 0.10, completion_usd_m: 0.50}
+    luna:     {usd: 0.000399, prompt_usd_m: 0.10, completion_usd_m: 0.50}
+    muse:     {usd: 0.000480, prompt_usd_m: 0.10, completion_usd_m: 0.50}
+    glm:      {usd: 0.000354, prompt_usd_m: 0.15, completion_usd_m: 0.50}

@@ -22,6 +22,7 @@ from __future__ import annotations
 import math
 import os
 import re
+import threading
 import time
 from typing import Any
 
@@ -33,7 +34,8 @@ DIGITS = re.compile(r"^\d{1,3}$")
 
 class ReadoutClient:
     def __init__(self, model: str, provider: str | None, quantizations: list[str] | None = None,
-                 timeout: int = 60, api_key: str | None = None) -> None:
+                 timeout: int = 60, api_key: str | None = None, max_price: dict | None = None,
+                 reasoning: dict | None = None) -> None:
         self.model = model
         self.api_key = api_key or os.environ.get("OPENROUTER_API_KEY", "")
         self.provider = None
@@ -42,17 +44,24 @@ class ReadoutClient:
                              "require_parameters": True}
             if quantizations:
                 self.provider["quantizations"] = quantizations
+            if max_price:
+                self.provider["max_price"] = dict(max_price)
+        self.reasoning = dict(reasoning) if reasoning is not None else {"enabled": False}
         self.timeout = timeout
         self.session = requests.Session()
+        self._lock = threading.Lock()
         self.cost_usd = 0.0
         self.calls = 0
+        self.prompt_tokens = 0
+        self.completion_tokens = 0
+        self.last_usage: dict = {}
 
     def tokens(self, system: str, user: str, max_tokens: int) -> tuple[str, list[dict]]:
         payload: dict[str, Any] = {
             "model": self.model,
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
             "temperature": 0.0, "max_tokens": max_tokens, "logprobs": True, "top_logprobs": 20,
-            "response_format": {"type": "json_object"}, "reasoning": {"enabled": False},
+            "response_format": {"type": "json_object"}, "reasoning": self.reasoning,
             "usage": {"include": True},
         }
         if self.provider:
@@ -61,8 +70,13 @@ class ReadoutClient:
                               timeout=self.timeout)
         r.raise_for_status()
         body = r.json()
-        self.calls += 1
-        self.cost_usd += float((body.get("usage") or {}).get("cost") or 0.0)
+        usage = body.get("usage") or {}
+        with self._lock:
+            self.calls += 1
+            self.cost_usd += float(usage.get("cost") or 0.0)
+            self.prompt_tokens += int(usage.get("prompt_tokens") or 0)
+            self.completion_tokens += int(usage.get("completion_tokens") or 0)
+        self.last_usage = usage
         ch = body["choices"][0]
         content = (ch.get("logprobs") or {}).get("content") or []
         if not content:
@@ -98,9 +112,14 @@ def read_values(content: list[dict], after_key: str, scale_max: int = 1000) -> l
             dist = _number_dist(tok.get("top_logprobs") or [])
             stated = int(stripped)
             # a 4-digit value (1000) is split into "100" + "0"
-            if stated == 100 and i + 1 < len(content) and content[i + 1].get("token", "").strip() == "0":
+            nxt = content[i + 1].get("token", "") if i + 1 < len(content) else ""
+            if stated == 100 and nxt.strip() == "0":
                 stated = 1000
                 dist = {(1000 if k == 100 else k): v for k, v in dist.items()}
+            elif nxt and nxt == nxt.strip() and nxt.strip().isdigit():
+                # the number continues in the next token (a tokenizer that splits 780 into 7 + 80): the
+                # distribution at this position is not a distribution over values, so no readout
+                raise ValueError("number split across tokens; readout not valid for this tokenizer")
             ev = sum(k * p for k, p in dist.items()) if dist else float(stated)
             ev = min(ev, float(scale_max))
             sign, p_sign = 1, 1.0

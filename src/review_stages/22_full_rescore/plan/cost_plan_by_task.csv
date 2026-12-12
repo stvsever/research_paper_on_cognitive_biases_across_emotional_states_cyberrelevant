@@ -1,0 +1,20 @@
+model,label,role,task,calls,prompt_tokens,completion_tokens,prompt_usd_m,completion_usd_m,usd,usd_with_margin,token_source
+v41flash,DeepSeek V4.1 Flash,primary,vacus,478,287278,130494,0.195,0.66,0.14214525,0.17057429999999998,smoke test
+v41flash,DeepSeek V4.1 Flash,primary,ecbss,5258,3166630,84128,0.195,0.66,0.6730174275,0.807620913,smoke test
+v41flash,DeepSeek V4.1 Flash,primary,profiles,22,11220,3872,0.195,0.66,0.00474342,0.005692104,smoke test
+v41flash,DeepSeek V4.1 Flash,primary,forecast_rubric,316,206348,38078,0.112,0.33599999999999997,0.035905184,0.0430862208,smoke test
+v41flash,DeepSeek V4.1 Flash,primary,forecast_direct,316,494540,56722,0.112,0.33599999999999997,0.074447072,0.0893364864,smoke test
+v41flash,DeepSeek V4.1 Flash,primary,forecast_deliberative,948,1507320,7041800,0.112,0.33599999999999997,2.5348645518367343,3.041837462204081,Stage 20 panel (316 contrasts) and smoke test
+v41flash,DeepSeek V4.1 Flash,primary,estimator_check,660,397485,42240,0.195,0.66,0.10538797500000001,0.12646557,smoke test (stated JSON)
+haiku,Claude Haiku 5.5,cross-provider,vacus,1195,1028895,505604,0.09999999999999999,0.5,0.35569175,0.42683009999999993,smoke test
+haiku,Claude Haiku 5.5,cross-provider,ecbss,13145,13052985,2599424,0.09999999999999999,0.5,2.605010375,3.1260124499999997,smoke test
+haiku,Claude Haiku 5.5,cross-provider,forecast_deliberative,948,2243916,556097,0.09999999999999999,0.5,0.50244,0.602928,Stage 20 panel (316 contrasts) and smoke test
+luna,GPT-6 Luna,cross-provider,vacus,1195,727158,292775,0.049999999999999996,0.25,0.109551625,0.13146195,smoke test
+luna,GPT-6 Luna,cross-provider,ecbss,13145,7995446,1369709,0.049999999999999996,0.25,0.7421995625,0.890639475,smoke test
+luna,GPT-6 Luna,cross-provider,forecast_deliberative,948,1490730,507654,0.049999999999999996,0.25,0.20145,0.24173999999999998,Stage 20 panel (316 contrasts) and smoke test
+muse,Muse Ember,cross-provider,vacus,1195,743290,424584,0.09999999999999999,0.5,0.28662075,0.34394489999999994,smoke test
+muse,Muse Ember,cross-provider,ecbss,13145,8123610,3771958,0.09999999999999999,0.5,2.6983398749999994,3.2380078499999994,smoke test
+muse,Muse Ember,cross-provider,forecast_deliberative,948,1487886,646062,0.09999999999999999,0.5,0.47181959999999995,0.5661835199999999,Stage 20 panel (316 contrasts) and smoke test
+glm,GLM-5.3 Flash,cross-provider,vacus,1195,736120,292894,0.15,0.5,0.25686525,0.30823829999999997,smoke test
+glm,GLM-5.3 Flash,cross-provider,ecbss,13145,8156472,2263569,0.15,0.5,2.355255375,2.82630645,smoke test
+glm,GLM-5.3 Flash,cross-provider,forecast_deliberative,948,1495944,239370,0.15,0.5,0.34407659999999995,0.4128919199999999,Stage 20 panel (316 contrasts) and smoke test

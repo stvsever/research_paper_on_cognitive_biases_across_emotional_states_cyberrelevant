@@ -1,0 +1,138 @@
+{
+  "haiku": {
+    "ecbss": {
+      "calls": 20,
+      "prompt": 19860,
+      "completion": 3955,
+      "reasoning": 0,
+      "usd": 0.003963499999999999
+    },
+    "forecast_deliberative": {
+      "calls": 2,
+      "prompt": 4734,
+      "completion": 1080,
+      "reasoning": 617,
+      "usd": 0.0010134
+    },
+    "vacus": {
+      "calls": 10,
+      "prompt": 8610,
+      "completion": 4231,
+      "reasoning": 0,
+      "usd": 0.0029765
+    }
+  },
+  "luna": {
+    "ecbss": {
+      "calls": 20,
+      "prompt": 12165,
+      "completion": 2084,
+      "reasoning": 0,
+      "usd": 0.00112925
+    },
+    "forecast_deliberative": {
+      "calls": 2,
+      "prompt": 3145,
+      "completion": 1071,
+      "reasoning": 799,
+      "usd": 0.0004642375
+    },
+    "vacus": {
+      "calls": 10,
+      "prompt": 6085,
+      "completion": 2450,
+      "reasoning": 0,
+      "usd": 0.00091675
+    }
+  },
+  "muse": {
+    "ecbss": {
+      "calls": 20,
+      "prompt": 12360,
+      "completion": 5739,
+      "reasoning": 3517,
+      "usd": 0.0035341079999999998
+    },
+    "forecast_deliberative": {
+      "calls": 2,
+      "prompt": 3139,
+      "completion": 1363,
+      "reasoning": 1026,
+      "usd": 0.0007273679999999999
+    },
+    "vacus": {
+      "calls": 10,
+      "prompt": 6220,
+      "completion": 3553,
+      "reasoning": 750,
+      "usd": 0.0021842279999999994
+    }
+  },
+  "v41flash": {
+    "ecbss": {
+      "calls": 4,
+      "prompt": 2409,
+      "completion": 64,
+      "reasoning": 0,
+      "usd": 0.000192507
+    },
+    "forecast_deliberative": {
+      "calls": 2,
+      "prompt": 3180,
+      "completion": 8658,
+      "reasoning": 8336,
+      "usd": 0.003265248
+    },
+    "forecast_direct": {
+      "calls": 2,
+      "prompt": 3130,
+      "completion": 359,
+      "reasoning": 0,
+      "usd": 0.00047118400000000003
+    },
+    "forecast_rubric": {
+      "calls": 2,
+      "prompt": 1306,
+      "completion": 241,
+      "reasoning": 0,
+      "usd": 0.000227248
+    },
+    "profiles": {
+      "calls": 1,
+      "prompt": 510,
+      "completion": 176,
+      "reasoning": 0,
+      "usd": 0.00021561
+    },
+    "vacus": {
+      "calls": 2,
+      "prompt": 1202,
+      "completion": 546,
+      "reasoning": 0,
+      "usd": 0.00059475
+    }
+  },
+  "glm": {
+    "ecbss": {
+      "calls": 20,
+      "prompt": 12410,
+      "completion": 3444,
+      "reasoning": 1057,
+      "usd": 0.0035835000000000003
+    },
+    "forecast_deliberative": {
+      "calls": 2,
+      "prompt": 3156,
+      "completion": 505,
+      "reasoning": 196,
+      "usd": 0.0007259
+    },
+    "vacus": {
+      "calls": 10,
+      "prompt": 6160,
+      "completion": 2451,
+      "reasoning": 10,
+      "usd": 0.0021494999999999995
+    }
+  }
+}

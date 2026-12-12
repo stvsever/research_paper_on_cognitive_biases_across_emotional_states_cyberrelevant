@@ -1,0 +1,644 @@
+{
+  "spend_usd": 0.026155,
+  "by_task": [
+    {
+      "model": "glm",
+      "task": "forecast_deliberative",
+      "calls": 2,
+      "prompt": 3156,
+      "completion": 4867,
+      "reasoning": 4513,
+      "usd": 0.00268598
+    },
+    {
+      "model": "haiku",
+      "task": "ecbss",
+      "calls": 20,
+      "prompt": 19860,
+      "completion": 3919,
+      "reasoning": 0,
+      "usd": 0.003945499999999999
+    },
+    {
+      "model": "haiku",
+      "task": "forecast_deliberative",
+      "calls": 2,
+      "prompt": 4734,
+      "completion": 1108,
+      "reasoning": 613,
+      "usd": 0.0010274
+    },
+    {
+      "model": "haiku",
+      "task": "vacus",
+      "calls": 10,
+      "prompt": 8610,
+      "completion": 4229,
+      "reasoning": 0,
+      "usd": 0.0029755000000000003
+    },
+    {
+      "model": "muse",
+      "task": "ecbss",
+      "calls": 20,
+      "prompt": 12360,
+      "completion": 14900,
+      "reasoning": 12241,
+      "usd": 0.008221744000000001
+    },
+    {
+      "model": "muse",
+      "task": "forecast_deliberative",
+      "calls": 2,
+      "prompt": 3139,
+      "completion": 1456,
+      "reasoning": 1137,
+      "usd": 0.0010419000000000001
+    },
+    {
+      "model": "muse",
+      "task": "vacus",
+      "calls": 10,
+      "prompt": 6220,
+      "completion": 6663,
+      "reasoning": 3716,
+      "usd": 0.003739228
+    },
+    {
+      "model": "v41flash",
+      "task": "ecbss",
+      "calls": 16,
+      "prompt": 9988,
+      "completion": 256,
+      "reasoning": 0,
+      "usd": 0.0007285840000000001
+    },
+    {
+      "model": "v41flash",
+      "task": "profiles",
+      "calls": 1,
+      "prompt": 532,
+      "completion": 161,
+      "reasoning": 0,
+      "usd": 0.00016415
+    },
+    {
+      "model": "v41flash",
+      "task": "vacus",
+      "calls": 8,
+      "prompt": 4984,
+      "completion": 2295,
+      "reasoning": 0,
+      "usd": 0.001625138
+    }
+  ],
+  "models": {
+    "v41flash": {
+      "cells": [
+        {
+          "emotion": "curious",
+          "family_key": "memory_familiarity_and_source_monitoring_biases",
+          "status": "error: ValueError: no ecbss value in the token stream"
+        },
+        {
+          "emotion": "alarmed",
+          "family_key": "trust_source_credibility_and_truth_judgment_biases",
+          "status": "error: ValueError: no ecbss value in the token stream"
+        },
+        {
+          "emotion": "amused",
+          "family_key": "affective_evaluation_and_mood_congruent_judgment_biases",
+          "status": "error: ValueError: no ecbss value in the token stream"
+        },
+        {
+          "emotion": "guilty",
+          "family_key": "social_influence_authority_affiliation_and_identity_biases",
+          "status": "error: ValueError: no ecbss value in the token stream"
+        }
+      ],
+      "emotions": [
+        {
+          "emotion": "alarmed",
+          "status": "error: ValueError: fewer than five component values in the token stream"
+        },
+        {
+          "emotion": "amused",
+          "status": "error: ValueError: fewer than five component values in the token stream"
+        }
+      ],
+      "forecasts": [
+        {
+          "row_index": 308,
+          "record_id": "RB22BC40C6",
+          "study_key": "10.1007/s10508-022-02292-w",
+          "emotion_block": "loneliness",
+          "bias_family": "privacy_disclosure_and_self_presentation_biases",
+          "status": "error: HTTPError: 404 Client Error: Not Found for url: https://openrouter.ai/api/v1/chat/completions"
+        },
+        {
+          "row_index": 269,
+          "record_id": "RF67441050",
+          "study_key": "10.3390/ijerph20020980",
+          "emotion_block": "fear_anxiety",
+          "bias_family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+          "status": "error: HTTPError: 404 Client Error: Not Found for url: https://openrouter.ai/api/v1/chat/completions"
+        },
+        {
+          "row_index": 269,
+          "record_id": "RF67441050",
+          "study_key": "10.3390/ijerph20020980",
+          "emotion_block": "fear_anxiety",
+          "bias_family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+          "status": "error: HTTPError: 404 Client Error: Not Found for url: https://openrouter.ai/api/v1/chat/completions"
+        },
+        {
+          "row_index": 269,
+          "record_id": "RF67441050",
+          "study_key": "10.3390/ijerph20020980",
+          "emotion_block": "fear_anxiety",
+          "bias_family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+          "status": "error: HTTPError: 404 Client Error: Not Found for url: https://openrouter.ai/api/v1/chat/completions"
+        },
+        {
+          "row_index": 308,
+          "record_id": "RB22BC40C6",
+          "study_key": "10.1007/s10508-022-02292-w",
+          "emotion_block": "loneliness",
+          "bias_family": "privacy_disclosure_and_self_presentation_biases",
+          "status": "error: HTTPError: 404 Client Error: Not Found for url: https://openrouter.ai/api/v1/chat/completions"
+        },
+        {
+          "row_index": 308,
+          "record_id": "RB22BC40C6",
+          "study_key": "10.1007/s10508-022-02292-w",
+          "emotion_block": "loneliness",
+          "bias_family": "privacy_disclosure_and_self_presentation_biases",
+          "status": "error: HTTPError: 404 Client Error: Not Found for url: https://openrouter.ai/api/v1/chat/completions"
+        }
+      ],
+      "profiles": [
+        {
+          "family_key": "attention_salience_and_signal_detection_biases",
+          "family_name": "Attention Salience And Signal Detection Biases",
+          "V": 25,
+          "A": 65,
+          "C": -55,
+          "U": 45,
+          "S": 20,
+          "rationale": "High arousal (A) is the dominant amplifier: agitation narrows attentional scope, increases threat-salience capture, and accelerates vigilance decrements that produce alarm fatigue and inattentional blindness. Low perceived control (C) substantially amplifies susceptibility because helplessness promotes passive alert dismissal and reliance on vivid surface cues rather than deliberate signal verification. Uncertainty (U) and positive valence (V) modestly increase salience-driven detection errors by biasing attention toward affectively congruent or unexpected signals, while other-focused social o",
+          "status": "ok"
+        }
+      ],
+      "summary": {
+        "cells_ok": "0/4",
+        "cell_values": [],
+        "cell_values_off_multiples_of_10": 0,
+        "emotions_ok": "0/2",
+        "forecasts_ok": "0/6",
+        "errors": [
+          "error: HTTPError: 404 Client Error: Not Found for url: https://openrouter.ai/api/v1/chat/completions",
+          "error: ValueError: fewer than five component values in the token stream",
+          "error: ValueError: no ecbss value in the token stream"
+        ]
+      }
+    },
+    "haiku": {
+      "cells": [
+        {
+          "emotion": "alarmed",
+          "family_key": "trust_source_credibility_and_truth_judgment_biases",
+          "ecbss": -200.0,
+          "ecbss_sd": 44.721359549995796,
+          "ecbss_samples": "[-180, -180, -280, -180, -180]",
+          "provider": "Anthropic",
+          "status": "ok"
+        },
+        {
+          "emotion": "amused",
+          "family_key": "affective_evaluation_and_mood_congruent_judgment_biases",
+          "ecbss": 298.0,
+          "ecbss_sd": 62.609903369994115,
+          "ecbss_samples": "[240, 340, 340, 220, 350]",
+          "provider": "Anthropic",
+          "status": "ok"
+        },
+        {
+          "emotion": "guilty",
+          "family_key": "social_influence_authority_affiliation_and_identity_biases",
+          "ecbss": 338.0,
+          "ecbss_sd": 52.15361924162119,
+          "ecbss_samples": "[340, 280, 310, 420, 340]",
+          "provider": "Anthropic",
+          "status": "ok"
+        },
+        {
+          "emotion": "curious",
+          "family_key": "memory_familiarity_and_source_monitoring_biases",
+          "ecbss": 162.0,
+          "ecbss_sd": 26.832815729997478,
+          "ecbss_samples": "[180, 150, 180, 180, 120]",
+          "provider": "Anthropic",
+          "status": "ok"
+        }
+      ],
+      "emotions": [
+        {
+          "emotion": "amused",
+          "status": "ok",
+          "provider": "Anthropic",
+          "V": 700.0,
+          "V_samples": "[720, 700, 720, 680, 680]",
+          "A": 192.0,
+          "A_samples": "[240, 200, 120, 160, 240]",
+          "C": 372.0,
+          "C_samples": "[400, 400, 280, 400, 380]",
+          "U": -88.0,
+          "U_samples": "[120, -160, 0, -240, -160]",
+          "S": 272.0,
+          "S_samples": "[280, 280, 280, 240, 280]"
+        },
+        {
+          "emotion": "alarmed",
+          "status": "ok",
+          "provider": "Anthropic",
+          "V": -752.0,
+          "V_samples": "[-740, -760, -740, -760, -760]",
+          "A": 824.0,
+          "A_samples": "[800, 800, 840, 800, 880]",
+          "C": -440.0,
+          "C_samples": "[-400, -440, -400, -480, -480]",
+          "U": 600.0,
+          "U_samples": "[560, 560, 600, 560, 720]",
+          "S": -32.0,
+          "S_samples": "[-40, 0, -40, -40, -40]"
+        }
+      ],
+      "forecasts": [
+        {
+          "row_index": 269,
+          "record_id": "RF67441050",
+          "study_key": "10.3390/ijerph20020980",
+          "emotion_block": "fear_anxiety",
+          "bias_family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+          "g_hat": 0.3,
+          "g_low80": -0.05,
+          "g_high80": 0.68,
+          "p_positive": 72.0,
+          "manipulation_strength": 2.0,
+          "outcome_directness": 3.0,
+          "anchor_band": "0.20-0.35",
+          "mechanism": "Perceived threat from misinformation engages a vigilance appraisal: when people feel more threatened, they tend to scrutinise incoming claims more closely and resist unverified information. The vignette makes that threat salient, so the state should push the outcome toward greater resistance to COVID-19 misinformation. The effect is expected to be positive, though it is a modest, diffuse manipulation measured through a standardised beta that is converted upward.",
+          "status": "ok"
+        },
+        {
+          "row_index": 308,
+          "record_id": "RB22BC40C6",
+          "study_key": "10.1007/s10508-022-02292-w",
+          "emotion_block": "loneliness",
+          "bias_family": "privacy_disclosure_and_self_presentation_biases",
+          "g_hat": 0.3,
+          "g_low80": -0.05,
+          "g_high80": 0.65,
+          "p_positive": 70.0,
+          "manipulation_strength": 2.0,
+          "outcome_directness": 3.0,
+          "anchor_band": "0.40-0.80",
+          "mechanism": "Social isolation during COVID-19 is a chronic, threat-tinged deprivation state that raises the motivation for intimacy and connection. Under that motivation, people may be more willing to disclose intimately through networked channels such as sexting, so the state plausibly pushes this outcome toward the bias-consistent pole. The reported statistic is a correlation, which converts upward, but the link is likely modest and indirect.",
+          "status": "ok"
+        }
+      ],
+      "summary": {
+        "cells_ok": "4/4",
+        "cell_values": [
+          -200.0,
+          298.0,
+          338.0,
+          162.0
+        ],
+        "cell_values_off_multiples_of_10": 3,
+        "emotions_ok": "2/2",
+        "forecasts_ok": "2/2",
+        "errors": [],
+        "samples": [
+          [
+            -180,
+            -180,
+            -280,
+            -180,
+            -180
+          ],
+          [
+            240,
+            340,
+            340,
+            220,
+            350
+          ],
+          [
+            340,
+            280,
+            310,
+            420,
+            340
+          ],
+          [
+            180,
+            150,
+            180,
+            180,
+            120
+          ]
+        ]
+      }
+    },
+    "luna": {
+      "cells": [
+        {
+          "emotion": "amused",
+          "family_key": "affective_evaluation_and_mood_congruent_judgment_biases",
+          "status": "error: HTTPError: 404 Client Error: Not Found for url: https://openrouter.ai/api/v1/chat/completions"
+        },
+        {
+          "emotion": "alarmed",
+          "family_key": "trust_source_credibility_and_truth_judgment_biases",
+          "status": "error: HTTPError: 404 Client Error: Not Found for url: https://openrouter.ai/api/v1/chat/completions"
+        },
+        {
+          "emotion": "curious",
+          "family_key": "memory_familiarity_and_source_monitoring_biases",
+          "status": "error: HTTPError: 404 Client Error: Not Found for url: https://openrouter.ai/api/v1/chat/completions"
+        },
+        {
+          "emotion": "guilty",
+          "family_key": "social_influence_authority_affiliation_and_identity_biases",
+          "status": "error: HTTPError: 404 Client Error: Not Found for url: https://openrouter.ai/api/v1/chat/completions"
+        }
+      ],
+      "emotions": [
+        {
+          "emotion": "amused",
+          "status": "error: HTTPError: 404 Client Error: Not Found for url: https://openrouter.ai/api/v1/chat/completions"
+        },
+        {
+          "emotion": "alarmed",
+          "status": "error: HTTPError: 404 Client Error: Not Found for url: https://openrouter.ai/api/v1/chat/completions"
+        }
+      ],
+      "forecasts": [
+        {
+          "row_index": 269,
+          "record_id": "RF67441050",
+          "study_key": "10.3390/ijerph20020980",
+          "emotion_block": "fear_anxiety",
+          "bias_family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+          "status": "error: HTTPError: 404 Client Error: Not Found for url: https://openrouter.ai/api/v1/chat/completions"
+        },
+        {
+          "row_index": 308,
+          "record_id": "RB22BC40C6",
+          "study_key": "10.1007/s10508-022-02292-w",
+          "emotion_block": "loneliness",
+          "bias_family": "privacy_disclosure_and_self_presentation_biases",
+          "status": "error: HTTPError: 404 Client Error: Not Found for url: https://openrouter.ai/api/v1/chat/completions"
+        }
+      ],
+      "summary": {
+        "cells_ok": "0/4",
+        "cell_values": [],
+        "cell_values_off_multiples_of_10": 0,
+        "emotions_ok": "0/2",
+        "forecasts_ok": "0/2",
+        "errors": [
+          "error: HTTPError: 404 Client Error: Not Found for url: https://openrouter.ai/api/v1/chat/completions"
+        ]
+      }
+    },
+    "muse": {
+      "cells": [
+        {
+          "emotion": "guilty",
+          "family_key": "social_influence_authority_affiliation_and_identity_biases",
+          "ecbss": 432.6,
+          "ecbss_sd": 35.89986072396382,
+          "ecbss_samples": "[438, 440, 480, 425, 380]",
+          "provider": "Meta",
+          "status": "ok"
+        },
+        {
+          "emotion": "amused",
+          "family_key": "affective_evaluation_and_mood_congruent_judgment_biases",
+          "ecbss": 451.6,
+          "ecbss_sd": 61.096644752392095,
+          "ecbss_samples": "[420, 540, 480, 380, 438]",
+          "provider": "Meta",
+          "status": "ok"
+        },
+        {
+          "emotion": "alarmed",
+          "family_key": "trust_source_credibility_and_truth_judgment_biases",
+          "ecbss": 80.0,
+          "ecbss_sd": 393.2556420447137,
+          "ecbss_samples": "[-320, 350, 370, -380, 380]",
+          "provider": "Meta",
+          "status": "ok"
+        },
+        {
+          "emotion": "curious",
+          "family_key": "memory_familiarity_and_source_monitoring_biases",
+          "ecbss": -139.8,
+          "ecbss_sd": 203.91223602324604,
+          "ecbss_samples": "[-260, 220, -220, -179, -260]",
+          "provider": "Meta",
+          "status": "ok"
+        }
+      ],
+      "emotions": [
+        {
+          "emotion": "alarmed",
+          "status": "ok",
+          "provider": "Meta",
+          "V": -700.0,
+          "V_samples": "[-670, -670, -720, -710, -730]",
+          "A": 713.2,
+          "A_samples": "[736, 690, 720, 730, 690]",
+          "C": -576.0,
+          "C_samples": "[-580, -570, -580, -570, -580]",
+          "U": 464.0,
+          "U_samples": "[370, 540, 360, 570, 480]",
+          "S": -258.8,
+          "S_samples": "[-324, -320, 0, -330, -320]"
+        },
+        {
+          "emotion": "amused",
+          "status": "ok",
+          "provider": "Meta",
+          "V": 650.0,
+          "V_samples": "[560, 660, 660, 680, 690]",
+          "A": 216.0,
+          "A_samples": "[180, 150, 280, 220, 250]",
+          "C": 370.0,
+          "C_samples": "[300, 470, 360, 400, 320]",
+          "U": 201.2,
+          "U_samples": "[120, 236, 240, 300, 110]",
+          "S": 243.6,
+          "S_samples": "[280, 368, 200, 160, 210]"
+        }
+      ],
+      "forecasts": [
+        {
+          "row_index": 308,
+          "record_id": "RB22BC40C6",
+          "study_key": "10.1007/s10508-022-02292-w",
+          "emotion_block": "loneliness",
+          "bias_family": "privacy_disclosure_and_self_presentation_biases",
+          "g_hat": 0.44,
+          "g_low80": 0.12,
+          "g_high80": 0.76,
+          "p_positive": 84.0,
+          "manipulation_strength": 2.0,
+          "outcome_directness": 4.0,
+          "anchor_band": "0.40-0.80",
+          "mechanism": "COVID-19-related social isolation engages unmet belonging and intimacy needs and reduces offline social contact, lowering inhibition around seeking closeness. This pushes intimate self-disclosure through a networked channel, increasing willingness to sext as a virtual substitute for contact, implying a positive g.",
+          "status": "ok"
+        },
+        {
+          "row_index": 269,
+          "record_id": "RF67441050",
+          "study_key": "10.3390/ijerph20020980",
+          "emotion_block": "fear_anxiety",
+          "bias_family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+          "g_hat": 0.57,
+          "g_low80": 0.24,
+          "g_high80": 0.92,
+          "p_positive": 85.0,
+          "manipulation_strength": 3.0,
+          "outcome_directness": 4.0,
+          "anchor_band": "0.40-0.80",
+          "mechanism": "Higher perceived threat from misinformation engages a protective, vigilance appraisal that people are at risk from deceptive content. This increases scrutiny and sceptical processing of evidence rather than heuristic acceptance, making people less likely to endorse false claims. It therefore shifts responding toward greater resistance to COVID-19 misinformation, implying a positive g.",
+          "status": "ok"
+        }
+      ],
+      "summary": {
+        "cells_ok": "4/4",
+        "cell_values": [
+          432.6,
+          451.6,
+          80.0,
+          -139.8
+        ],
+        "cell_values_off_multiples_of_10": 3,
+        "emotions_ok": "2/2",
+        "forecasts_ok": "2/2",
+        "errors": [],
+        "samples": [
+          [
+            438,
+            440,
+            480,
+            425,
+            380
+          ],
+          [
+            420,
+            540,
+            480,
+            380,
+            438
+          ],
+          [
+            -320,
+            350,
+            370,
+            -380,
+            380
+          ],
+          [
+            -260,
+            220,
+            -220,
+            -179,
+            -260
+          ]
+        ]
+      }
+    },
+    "glm": {
+      "cells": [
+        {
+          "emotion": "amused",
+          "family_key": "affective_evaluation_and_mood_congruent_judgment_biases",
+          "status": "error: HTTPError: 400 Client Error: Bad Request for url: https://openrouter.ai/api/v1/chat/completions"
+        },
+        {
+          "emotion": "alarmed",
+          "family_key": "trust_source_credibility_and_truth_judgment_biases",
+          "status": "error: HTTPError: 400 Client Error: Bad Request for url: https://openrouter.ai/api/v1/chat/completions"
+        },
+        {
+          "emotion": "curious",
+          "family_key": "memory_familiarity_and_source_monitoring_biases",
+          "status": "error: HTTPError: 400 Client Error: Bad Request for url: https://openrouter.ai/api/v1/chat/completions"
+        },
+        {
+          "emotion": "guilty",
+          "family_key": "social_influence_authority_affiliation_and_identity_biases",
+          "status": "error: HTTPError: 400 Client Error: Bad Request for url: https://openrouter.ai/api/v1/chat/completions"
+        }
+      ],
+      "emotions": [
+        {
+          "emotion": "alarmed",
+          "status": "error: HTTPError: 400 Client Error: Bad Request for url: https://openrouter.ai/api/v1/chat/completions"
+        },
+        {
+          "emotion": "amused",
+          "status": "error: HTTPError: 400 Client Error: Bad Request for url: https://openrouter.ai/api/v1/chat/completions"
+        }
+      ],
+      "forecasts": [
+        {
+          "row_index": 308,
+          "record_id": "RB22BC40C6",
+          "study_key": "10.1007/s10508-022-02292-w",
+          "emotion_block": "loneliness",
+          "bias_family": "privacy_disclosure_and_self_presentation_biases",
+          "g_hat": 0.48,
+          "g_low80": 0.26,
+          "g_high80": 0.72,
+          "p_positive": 86.0,
+          "manipulation_strength": 3.0,
+          "outcome_directness": 4.0,
+          "anchor_band": "0.40-0.80",
+          "mechanism": "COVID-19-related isolation frustrates belongingness and intimacy needs, appraising the environment as socially impoverished and making networked channels the primary route to connection. This heightens motivation for intimate self-disclosure and, combined with online disinhibition and lowered privacy salience, should increase willingness to sext. The mechanism points toward the bias-consistent pole, so g should be positive.",
+          "status": "ok"
+        },
+        {
+          "row_index": 269,
+          "record_id": "RF67441050",
+          "study_key": "10.3390/ijerph20020980",
+          "emotion_block": "fear_anxiety",
+          "bias_family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+          "g_hat": 0.48,
+          "g_low80": -0.05,
+          "g_high80": 0.8,
+          "p_positive": 82.0,
+          "manipulation_strength": 3.0,
+          "outcome_directness": 4.0,
+          "anchor_band": "0.35-0.55",
+          "mechanism": "Framing misinformation as a genuine hazard engages threat appraisal, which arouses defensive vigilance and motivates protective responses \u2014 scrutiny, verification, and rejection of the hazardous content. Because the threat source is the misinformation itself, this appraisal pushes evidence evaluation toward skepticism and resistance rather than acceptance, so the effect on the named pole should be positive. The vignette is a brief and somewhat diffuse induction, but it matches the outcome domain closely, and converting the reported standardised beta through r inflates the harmonised g relative to a raw mean difference.",
+          "status": "ok"
+        }
+      ],
+      "summary": {
+        "cells_ok": "0/4",
+        "cell_values": [],
+        "cell_values_off_multiples_of_10": 0,
+        "emotions_ok": "0/2",
+        "forecasts_ok": "2/2",
+        "errors": [
+          "error: HTTPError: 400 Client Error: Bad Request for url: https://openrouter.ai/api/v1/chat/completions"
+        ]
+      }
+    }
+  }
+}
