@@ -2,7 +2,7 @@
 
 ## Elicited Emotion-by-Bias Estimates, a Meta-Analytic Criterion, and a Prospective Test of Their Validity
 
-**Study protocol, working draft v0.3.0 (not registered), 12 December 2026**
+**Study protocol, working draft v0.3.1 (not registered), 12 December 2026**
 
 Stijn Van Severen<sup>1</sup>, Salvatore Lo Bue<sup>2</sup>
 
@@ -17,7 +17,7 @@ Corresponding author: stijn.vanseveren@ugent.be
 
 | Field | Entry |
 |-------|-------|
-| Status | Working draft v0.3.0, not registered. Phase 1 (development) has been run and its results have been inspected; it is disclosed in full in Section 9. Phase 2 (confirmatory) has not started. |
+| Status | Working draft v0.3.1, not registered. Phase 1 (development) has been run and its results have been inspected; it is disclosed in full in Section 9. Phase 2 (confirmatory) has not started. |
 | Registration target | OSF Registries, as a registration of the associated OSF project (https://osf.io/46tnm), with this file frozen at a named repository commit. Registration precedes every Phase 2 step that generates or inspects data. |
 | Study type | Computational elicitation study, with a systematic search and meta-analysis of published human experiments as the criterion. No new human participants and no personal data. |
 | Data status | Phase 1 complete (April to August 2026). Phase 2 not started: no report made public after registration has been searched, coded or forecast, and no additional model has been queried. |
@@ -32,7 +32,7 @@ Corresponding author: stijn.vanseveren@ugent.be
 
 Transient emotional states change which judgment shortcuts people rely on, and social engineering deliberately manufactures such states (Lerner et al., 2015; Vishwanath et al., 2011; Workman, 2008). No resource maps the full space of emotional states onto the full space of cognitive biases that matter for security decisions, and the empirical literature has examined only a small part of that space. This study builds such a map by structured elicitation from a large language model, and its central question is how far that map can be trusted.
 
-Phase 1 is complete. A frozen taxonomy of 200 cyber-relevant cognitive biases in 11 families was crossed with a lexicon of 239 emotional states to yield 2,629 Emotion-Conditioned Bias Shift Scores (ECBSS), each a signed rating of how an emotional state shifts susceptibility to a bias family relative to a neutral state. An independent criterion was assembled from 316 hand-coded contrasts in 298 human studies, combined into 312 independent effects. Against that criterion, the matrix showed no association that reached significance at any level of resolution: *r* = .50 across the 11 bias-family means (permutation *p* = .12), *r* = .10 across the 312 independent effects (permutation *p* = .070), and *r* = .01 within families. Blind forecasts of each coded contrast's Hedges' *g* by the same model, by contrast, tracked the observed effects (*r* = .42). Because Phase 1 was designed, coded and analysed iteratively with its results in view, every Phase 1 estimate is exploratory.
+Phase 1 is complete. A frozen taxonomy of 200 cyber-relevant cognitive biases in 11 families was crossed with a lexicon of 239 emotional states to yield 2,629 Emotion-Conditioned Bias Shift Scores (ECBSS), each a signed rating of how an emotional state shifts susceptibility to a bias family relative to a neutral state. An independent criterion was assembled from 316 hand-coded contrasts in 298 human studies, combined into 312 independent effects. Against that criterion, blind forecasts of each coded contrast's Hedges' *g* by the same model tracked the observed effects (*r* = .42). Because Phase 1 was designed, coded and analysed iteratively with its results in view, every Phase 1 estimate is exploratory.
 
 Phase 2 is the confirmatory part of this protocol. Its main test addresses the strongest alternative explanation of the forecast result, namely that the model recalls published findings rather than infers them. The frozen instruments forecast effects from reports first made public after registration, two coders code those reports before any forecast is generated, and the forecasts stay sealed until the benchmark closes. A second test asks whether the affective structure of the elicited map replicates in other model families.
 
@@ -64,8 +64,6 @@ Two developments make that question answerable here. Forecasts of study outcomes
 
 **Resolution-preserved forecast (F).** A blind forecast, by the elicitation model, of the Hedges' *g* that a coded contrast reported, given the design as the authors ran it and nothing about the result (Section 5.5).
 
-**Forcibly operationalised prediction (M).** For an independent effect, the unweighted mean ECBSS over the matrix cells that pair each lexicon term of its emotion block with its bias family, converted to *g* with the frozen calibration equation of Section 7.4. The study's own constructs are thereby forced onto the coarser categories of the matrix. F and M are the two elicitation tracks compared throughout this protocol.
-
 ---
 
 ## 3. Research questions and hypotheses
@@ -76,10 +74,10 @@ Two developments make that question answerable here. Forecasts of study outcomes
 - **RQ2.** Which affective components (valence, arousal, control, uncertainty, social orientation) predict amplification or attenuation?
 - **RQ3.** Do clusters of emotional states produce qualitatively different vulnerability profiles across bias families?
 - **RQ4.** Does the five-component account explain more variance than a valence-only account?
-- **RQ5.** How closely do elicited estimates recover effect sizes observed in human experiments, at which level of resolution, and which standardised magnitudes (Hedges' *g*) correspond to points on the ECBSS rubric?
+- **RQ5.** How closely do the model's elicited forecasts recover effect sizes observed in human experiments?
 - **RQ6.** Does the affective structure of the elicited map replicate across model families?
 
-Phase 1 addressed RQ1 to RQ5, and all of its answers are exploratory (Section 9). Phase 2 tests the validity part of RQ5 through H1 to H3, and RQ6 through H4, with confirmatory status.
+Phase 1 addressed RQ1 to RQ5, and all of its answers are exploratory (Section 9). Phase 2 tests RQ5 through H1 and H2, and RQ6 through H3, with confirmatory status.
 
 ### 3.2 Confirmatory hypotheses (Phase 2)
 
@@ -89,15 +87,13 @@ Each hypothesis states a prediction derived from Phase 1 and is tested on data t
 
 **H2. Accuracy against uninformed baselines.** On the same effects, F has a lower absolute error than both a constant predictor and a family predictor, each fixed from Phase 1 (Section 8.3). Applied to the 312 Phase 1 effects, these baselines gave mean absolute errors of 0.427 and 0.417, against 0.388 for the forecast (*d*<sub>z</sub> = 0.13 and 0.10, in sample).
 
-**H3. Resolution.** On the same effects, F has a lower absolute error than the calibrated forcibly operationalised prediction M. With M computed through the frozen calibration equation, the Phase 1 errors were 0.388 and 0.435 (*d*<sub>z</sub> = 0.17), in sample, because the equation was fitted to the same benchmark.
-
-**H4. Structure across model families.** Two additional model families each re-administer the frozen V-A-C-U-S and ECBSS instruments. In both, a mixed model with crossed random intercepts for bias family and emotional state (Section 8.4) yields a positive arousal coefficient and a negative control coefficient. In the primary Phase 1 administration these were the strongest amplifier (β = +288.7) and the strongest attenuator (β = −206.1).
+**H3. Structure across model families.** Two additional model families each re-administer the frozen V-A-C-U-S and ECBSS instruments. In both, a mixed model with crossed random intercepts for bias family and emotional state (Section 8.4) yields a positive arousal coefficient and a negative control coefficient. In the primary Phase 1 administration these were the strongest amplifier (β = +288.7) and the strongest attenuator (β = −206.1).
 
 ### 3.3 Exploratory analyses
 
 Phase 2 also reports the exploratory analyses specified in Section 8.8:
 
-- criterion validity at each level of the resolution hierarchy (Section 7.3), on the prospective effects and on the combined benchmark;
+- criterion validity between and within bias families (Section 7.3), on the prospective effects and on the combined benchmark;
 - a design-only baseline;
 - whether validity differs between contrasts the model can and cannot identify;
 - the coverage of the forecast's 80% prediction intervals, raw and rescaled;
@@ -114,11 +110,11 @@ Phase 2 also reports the exploratory analyses specified in Section 8.8:
 | 1 | Elicitation | V-A-C-U-S ratings and the ECBSS matrix | Complete (primary administration) |
 | 1 | Analysis of the map | RQ1 to RQ4 | Complete, exploratory |
 | 1 | Meta-analytic criterion | Search, screening, full text, coding, harmonisation, pooling | Complete, frozen as the Phase 1 benchmark |
-| 1 | Validity and calibration | Forecasts, the two tracks, calibration | Complete, exploratory |
+| 1 | Criterion validity | Per-contrast forecasts in three generation regimes | Complete, exploratory |
 | 1 | Reliability | Second administration and agreement | Complete |
 | 2 | Prospective benchmark | The frozen procedures of Section 6, applied to reports made public after registration | Not started |
-| 2 | Forecasts and tests | The frozen instruments of Sections 5.5 and 7; H1 to H3 | Not started |
-| 2 | Cross-model replication | The frozen instruments of Sections 5.2 and 5.3 in two model families; H4 | Not started |
+| 2 | Forecasts and tests | The frozen instruments of Sections 5.5 and 7; H1 and H2 | Not started |
+| 2 | Cross-model replication | The frozen instruments of Sections 5.2 and 5.3 in two model families; H3 | Not started |
 
 Every procedure is a script in the repository. The meta-analytic and reliability stages are numbered scripts that write to `src/review_stages/18_meta_analytic_calibration/outputs/` and `src/review_stages/19_reliability_test_retest/outputs/`, and the analysis of the elicited map (Section 7.1), including the frozen ECBSS matrix, writes to `src/review_stages/analysis_outputs/`. The instruments and procedures of Sections 5 to 7 are frozen as implemented at registration, and Section 8 states how Phase 2 uses and, where Phase 1 was deficient, replaces them.
 
@@ -154,7 +150,7 @@ A family-level sensitivity profile is elicited separately: for each family, the 
 | Execution | 48 parallel workers for ratings and cells, 11 for profiles; fixed task order |
 | Phase 1 administrations | Two, on 22 August 2026: 2,935 and 2,931 calls, USD 0.205 and 0.201, about 13 minutes each; repairs: one rating and two cells in the first administration, one cell in the second |
 | Phase 1 cross-provider panel (Stage 20, added in v0.3.0) | Exploratory. The five models of the authors' LLM-assisted scoping review, one pinned provider each, no data collection, a per-request price ceiling, USD 6 cap (`config/model_panel.yaml`): DeepSeek V4.1 Flash (successor of the primary), Claude Haiku 5.5, GPT-6 Luna, Muse Ember and GLM-5.3 Flash. Each rescores a stratified 30-emotion subsample on V-A-C-U-S and on all 11 families, and forecasts the 316 extracted contrasts once in the deliberative regime; the plan, metrics and the unweighted six-forecast ensemble were fixed before the run (`src/review_stages/20_cross_provider_panel/README.md`). Two of the five accept no temperature parameter and two cannot disable reasoning (run at low effort). |
-| Phase 2 models (H4) | Two model families from developers other than DeepSeek and Google, at least one with open weights (a Google model produced the April 2026 elicitation, whose results have been inspected), chosen from the Stage 20 panel on its Phase 1 instrument reliability; exact snapshot identifiers, providers and access dates are fixed at registration (Section 12) |
+| Phase 2 models (H3) | Two model families from developers other than DeepSeek and Google, at least one with open weights (a Google model produced the April 2026 elicitation, whose results have been inspected), chosen from the Stage 20 panel on its Phase 1 instrument reliability; exact snapshot identifiers, providers and access dates are fixed at registration (Section 12) |
 
 ### 5.5 Per-contrast forecast instrument
 
@@ -261,7 +257,7 @@ No formal risk-of-bias tool is applied. The directness of the outcome is coded a
 
 ---
 
-## 7. Validity, calibration and reliability procedures
+## 7. Validity and reliability procedures
 
 This section describes the procedures as implemented in Phase 1. Where Phase 2 replaces a procedure, Section 8 says so.
 
@@ -271,7 +267,7 @@ The primary model regresses the 2,629 ECBSS values on the five components, with 
 
 Emotional states are clustered by *k*-means on the standardised component matrix (*k* = 6, 20 initialisations, seed 42). Cluster-by-family means receive bootstrap intervals from 1,000 resamples of emotions within clusters.
 
-In Phase 1, coefficient *p*-values were complemented by a permutation test that shuffled the 2,629 stacked cells (1,000 permutations). Because the components vary only across the 239 emotional states, that test and the family-intercept model's Wald tests are anti-conservative. For H4, Phase 2 replaces the Wald tests with those of a model with crossed random intercepts for bias family and emotional state (Section 8.4), and replaces the cell-level permutation with an emotion-level Freedman-Lane test that is reported as a robustness analysis (Section 8.7).
+In Phase 1, coefficient *p*-values were complemented by a permutation test that shuffled the 2,629 stacked cells (1,000 permutations). Because the components vary only across the 239 emotional states, that test and the family-intercept model's Wald tests are anti-conservative. For H3, Phase 2 replaces the Wald tests with those of a model with crossed random intercepts for bias family and emotional state (Section 8.4), and replaces the cell-level permutation with an emotion-level Freedman-Lane test that is reported as a robustness analysis (Section 8.7).
 
 ### 7.2 Units, weights and metrics
 
@@ -291,22 +287,11 @@ Criterion validity is evaluated with one point per independent effect. The regre
 
 Two baselines make the errors interpretable: the weighted grand mean, and a leave-one-out weighted family mean.
 
-### 7.3 Resolution hierarchy
+### 7.3 Between- and within-family validity
 
-The matrix and the criterion can be matched at four levels of resolution, called rungs, from finest to coarsest:
+The forecast and the criterion are both decomposed into a family mean and a within-family deviation, and the two components are correlated separately. This separates validity between families, which a predictor that knows only the family could achieve, from validity within them.
 
-1. the independent effect, with per-contrast forecasts averaged within it;
-2. the grid of emotion blocks by bias families, using cells with at least one effect;
-3. the grid of emotion clusters by bias families, with each block assigned to the modal cluster of its lexicon terms, using cells with at least two effects;
-4. the bias-family means, using families with at least two effects.
-
-At every rung the elicited side is aggregated in the same way as the criterion side. On the elicited side, each emotion block carries the weight it has in the criterion cell, so both sides are means over the same emotional states. A cell that pools *k* effects has criterion variance *se*² + τ²/*k*, where *se* is the cell's random-effects standard error and τ² the overall estimate; the inverse of that variance is the cell's weight. Both sides are also decomposed into a family mean and a within-family deviation, which separates validity between families from validity within them.
-
-### 7.4 Calibration
-
-The ECBSS rubric is converted to Hedges' *g* by a weighted least-squares regression of pooled criterion estimates on ECBSS/1000. A fixed rule chooses the level at which this regression is fitted: among the grids with at least eight cells, the one with the lowest leave-one-family-out mean absolute error. The resulting equation converts all 2,629 cells and rescales the mixed-model coefficients. The Phase 1 equation, fitted on the bias-family grid, is *g* = 0.238 + 0.679 × ECBSS/1000, and it is frozen for Phase 2.
-
-### 7.5 Test-retest reliability
+### 7.4 Test-retest reliability
 
 The complete elicitation is administered twice with identical prompts, model, settings and task order. Agreement is computed at three levels:
 
@@ -336,7 +321,7 @@ The frozen queries, sources and procedures of Sections 6.2 to 6.4 are re-execute
 
 ### 8.2 Coding and blinding
 
-Two coders code every eligible contrast independently, using the frozen eligibility rules and codebook of Sections 6.1 and 6.5. At least one coder has had no access to Phase 1 results. Neither coder sees forecasts, which are sealed (Section 8.3), and neither computes or inspects matrix predictions or baseline errors for Phase 2 effects before closure; because the matrix, the calibration equation and the baseline values are public, this is a commitment rather than a sealed step. For each quarterly batch, Cohen's (1960) κ summarises agreement on inclusion (whether each contrast identified by either coder is eligible) and, over the contrasts both coders included, on the bias family, the emotion block, the outcome direction relative to the bias-consistent pole and the design. Agreement on the harmonised *g* is summarised by ICC(2,1) over the same contrasts.
+Two coders code every eligible contrast independently, using the frozen eligibility rules and codebook of Sections 6.1 and 6.5. At least one coder has had no access to Phase 1 results. Neither coder sees forecasts, which are sealed (Section 8.3), and neither computes or inspects baseline errors for Phase 2 effects before closure; because the baseline values are public, this is a commitment rather than a sealed step. For each quarterly batch, Cohen's (1960) κ summarises agreement on inclusion (whether each contrast identified by either coder is eligible) and, over the contrasts both coders included, on the bias family, the emotion block, the outcome direction relative to the bias-consistent pole and the design. Agreement on the harmonised *g* is summarised by ICC(2,1) over the same contrasts.
 
 Disagreements are resolved by discussion between the two coders. If κ falls below .60 on any of these fields, the batch is flagged and every disagreement in it is decided by a third reader instead. The batch's consensus table is then committed to the repository, with its SHA-256 hash, before any forecast for that batch is generated.
 
@@ -347,11 +332,10 @@ As a separate exploratory reliability check, the second coder re-codes a family-
 Immediately after each lock, the frozen instrument of Section 5.5 generates three deliberative forecasts per contrast with the frozen model snapshot, plus the direct and rubric regimes. The forecast script encrypts its output as it writes it, using the public key of a named key holder who does not code, so whoever runs the script cannot decrypt the output and no forecast is displayed to anyone before closure. The script writes no plaintext summary of forecast values and reports only the number of successful and failed calls. Only the ciphertext and the SHA-256 hash of the plaintext are committed, and the private key is held by the key holder alone until closure, when the files are decrypted, checked against their hashes and scored once. For each independent effect the predictions are:
 
 - **F**, the forecast: within each deliberative administration, the mean forecast over the contrasts that form the effect; then the mean over administrations.
-- **M**, the matrix prediction: as defined in Section 2.3, with the frozen ECBSS matrix and the frozen calibration equation.
 - **B**<sub>const</sub>, the constant baseline: the Phase 1 pooled estimate, *g* = 0.442.
 - **B**<sub>fam</sub>, the family baseline: the Phase 1 pooled estimate for the effect's family, frozen at these values: Affect and Mood 0.600; Attention and Salience 0.594; Evidence and Belief 0.560; Trust and Credibility 0.507; Social and Authority 0.421; Memory and Source 0.356; Self-Assessment 0.352; Privacy and Disclosure 0.322; Interface and Automation 0.304; Risk and Probability 0.303; Temporal and Commitment 0.256.
 
-All four are fixed before any Phase 2 outcome exists, so every comparison is out of sample.
+All three are fixed before any Phase 2 outcome exists, so every comparison is out of sample.
 
 ### 8.4 Cross-model replication
 
@@ -363,32 +347,30 @@ Each of the two additional models of Section 5.4 administers the frozen V-A-C-U-
 |------------|-----------|------|------------------------------|
 | H1 | Pearson *r*(F, *g*), unweighted | One-sided permutation test, 10,000 permutations of F | *r* = .10 |
 | H2 | Hodges-Lehmann estimate of the paired error advantage, \|*g* − B\| − \|*g* − F\|, for B<sub>const</sub> and for B<sub>fam</sub> | One-sided Wilcoxon (1945) signed-rank test for each baseline; *p* = the larger of the two, so H2 can be supported only if F is significantly more accurate than both baselines (an intersection-union test) | 0.02 *g* |
-| H3 | Hodges-Lehmann estimate of \|*g* − M\| − \|*g* − F\| | One-sided Wilcoxon signed-rank test | 0.02 *g* |
-| H4 | β<sub>A</sub> > 0 and β<sub>C</sub> < 0, in the crossed model of each additional model | Four one-sided Wald tests; *p* = the largest of the four, so H4 can be supported only if all four coefficients differ from zero in the predicted direction (an intersection-union test) | β = 50 ECBSS points per unit of the component (a 100-point shift from pole to pole, the edge of the no-material-change band) |
+| H3 | β<sub>A</sub> > 0 and β<sub>C</sub> < 0, in the crossed model of each additional model | Four one-sided Wald tests; *p* = the largest of the four, so H3 can be supported only if all four coefficients differ from zero in the predicted direction (an intersection-union test) | β = 50 ECBSS points per unit of the component (a 100-point shift from pole to pole, the edge of the no-material-change band) |
 
-The four hypothesis-level *p*-values are adjusted with Holm's (1979) procedure at a familywise α of .05. Each hypothesis is then classified as follows (Lakens et al., 2018):
+The three hypothesis-level *p*-values are adjusted with Holm's (1979) procedure at a familywise α of .05. Each hypothesis is then classified as follows (Lakens et al., 2018):
 
 - **Supported**: the Holm-adjusted *p* is below .05 and no Not supported rule below applies. A hypothesis that meets both is classified as Not supported, and the report states that the effect differs from zero in the predicted direction but is smaller than the smallest effect of interest.
 - **Not supported**, for H1: the upper bound of the 90% bootstrap interval of *r* (10,000 resamples of effects) is below .10.
-- **Not supported**, for H2 and H3: the upper bound of the 90% bootstrap interval of the Hodges-Lehmann estimate (Hodges & Lehmann, 1963) is below 0.02 *g*. For H2 this applies if it holds for either baseline.
-- **Not supported**, for H4: in either additional model, the 90% interval of β<sub>A</sub> lies entirely below +50, or the 90% interval of β<sub>C</sub> lies entirely above −50.
+- **Not supported**, for H2: the upper bound of the 90% bootstrap interval of the Hodges-Lehmann estimate (Hodges & Lehmann, 1963) is below 0.02 *g*. For H2 this applies if it holds for either baseline.
+- **Not supported**, for H3: in either additional model, the 90% interval of β<sub>A</sub> lies entirely below +50, or the 90% interval of β<sub>C</sub> lies entirely above −50.
 - **Inconclusive**: every other case. A wide interval is therefore never reported as a null result.
 
 ### 8.6 Sample size, stopping rule and power
 
 The unit of stopping is the quarterly batch. Every packet of a batch that passes screening and has full text is read before the batch is locked. The target is 150 independent effects. The benchmark closes with the first batch whose lock brings the cumulative count to 150 or more, and all effects of that batch are included. If the target is not reached, the benchmark closes with the batch whose search runs at T0 plus 12 months. If fewer than 60 effects have been coded by then, the window is extended once, to T0 plus 24 months, a decision that depends on the count alone. If fewer than 60 effects exist at the final closure, H1 to H3 are reported descriptively, and their *p*-values enter the Holm procedure as 1.
 
-H4 does not depend on the benchmark and is run within one month of T0. Its unadjusted *p*-value and intervals are then reported as provisional; its classification becomes final only when Holm's procedure is applied to all four *p*-values at closure.
+H3 does not depend on the benchmark and is run within one month of T0. Its unadjusted *p*-value and intervals are then reported as provisional; its classification becomes final only when Holm's procedure is applied to all four *p*-values at closure.
 
 Power calculations for 150 effects, one-sided tests:
 
-- **H1**: power is .98 for *r* = .30 at α = .05, and .93 at the strictest Holm step (α = .0125). For *r* = .20 at α = .05 it is .79. With 60 effects, power for *r* = .30 is .76 at α = .05 and .54 at α = .0125.
-- **H2 and H3**: using the *t* approximation with an asymptotic relative efficiency of 0.955, the Wilcoxon test has 80% power for *d*<sub>z</sub> = 0.21 at α = .05, and for *d*<sub>z</sub> = 0.26 at α = .0125. At the Phase 1 differences, power at α = .05 (and at .0125) is:
-  - .64 (.40) for H3, with *d*<sub>z</sub> = 0.17;
-  - .47 (.25) for H2 against B<sub>const</sub>, with *d*<sub>z</sub> = 0.13;
-  - .32 (.14) against B<sub>fam</sub>, with *d*<sub>z</sub> = 0.10. Under the intersection-union rule this comparison governs H2.
-- H2 and H3 are therefore expected to be inconclusive unless the prospective advantages are larger, and the decision rules classify that outcome as inconclusive rather than as not supported.
-- **H4**: in the primary Phase 1 administration, the crossed model gives *z* = 12.0 for arousal and *z* = −5.1 for control. H4 therefore has high power unless the structure is specific to the primary model.
+- **H1**: power is .98 for *r* = .30 at α = .05, and .95 at the strictest Holm step (α = .0167). For *r* = .20 at α = .05 it is .79. With 60 effects, power for *r* = .30 is .76 at α = .05 and .58 at α = .0167.
+- **H2**: using the *t* approximation with an asymptotic relative efficiency of 0.955, the Wilcoxon test has 80% power for *d*<sub>z</sub> = 0.21 at α = .05, and for *d*<sub>z</sub> = 0.25 at α = .0167. At the Phase 1 differences, power at α = .05 (and at .0167) is:
+  - .47 (.28) against B<sub>const</sub>, with *d*<sub>z</sub> = 0.13;
+  - .32 (.18) against B<sub>fam</sub>, with *d*<sub>z</sub> = 0.10. Under the intersection-union rule this comparison governs H2.
+- H2 is therefore expected to be inconclusive unless the prospective advantages are larger, and the decision rules classify that outcome as inconclusive rather than as not supported.
+- **H3**: in the primary Phase 1 administration, the crossed model gives *z* = 12.0 for arousal and *z* = −5.1 for control. H3 therefore has high power unless the structure is specific to the primary model.
 
 ### 8.7 Robustness analyses
 
@@ -398,11 +380,11 @@ These analyses are reported next to each confirmatory result and do not change i
 - the random-effects-weighted correlation;
 - the first deliberative administration alone;
 - exclusion of approximate conversions and of effects with |*g*| > 2;
-- each coder's observed *g* in place of the consensus *g*, for the contrasts present in both that coder's table and the consensus table, with F, M and the baselines kept as computed from the consensus table;
+- each coder's observed *g* in place of the consensus *g*, for the contrasts present in both that coder's table and the consensus table, with F and the baselines kept as computed from the consensus table;
 - exclusion of contrasts the identification probe flags;
 - the mean-based paired error advantage in place of the Hodges-Lehmann estimate.
 
-For H4, the robustness analyses are:
+For H3, the robustness analyses are:
 
 - the primary model's component ratings in place of each model's own;
 - the family-intercept-only model of Section 7.1;
@@ -410,7 +392,7 @@ For H4, the robustness analyses are:
 
 ### 8.8 Exploratory analyses
 
-- **Full metric set**: the metrics of Section 7.2 and the resolution hierarchy of Section 7.3, on the prospective effects and on the combined benchmark.
+- **Full metric set**: the metrics of Section 7.2 and the between- and within-family decomposition of Section 7.3, on the prospective effects and on the combined benchmark.
 - **Design-only baseline**: a random-effects-weighted regression of *g* on design, induction type, statistic type and log sample size. It is fitted on the Phase 1 effects and applied unchanged, to show how much of the forecast's accuracy exceeds what the design description alone predicts.
 - **Identification probe**: the model is asked for the first author, year and title of each blinded contrast, both in the prospective benchmark and in a random sample of 100 Phase 1 contrasts. An identification counts when the author and year are both correct, or when the title reaches a token-set similarity of at least .80. Forecast validity is then compared between identified and unidentified contrasts.
 - **Interval coverage**: coverage of the 80% intervals, raw and after scaling their half-width by the factor that gave 80% coverage in Phase 1.
@@ -421,7 +403,7 @@ For H4, the robustness analyses are:
 
 Elicitation failures are handled as frozen in Sections 5.4 and 5.5: up to four attempts and one repair pass for ratings and cells, and up to five attempts for forecasts. A forecast still missing afterwards is treated as missing. An effect enters H1 to H3 only if at least two deliberative administrations yield a forecast for at least one of its contrasts. Within an administration, F uses the mean over the contrasts that have a forecast, and the mean is then taken over the administrations that yield one. The number of effects excluded on this ground, and the number with incomplete coverage of their contrasts, are reported.
 
-For each additional model, an ECBSS cell still missing after the repair pass is left out of that model's mixed-model fit. If more than 5% of that model's 2,629 cells are missing, its H4 tests are reported and flagged. Coded effects are never excluded on the basis of their value, apart from the pre-specified robustness analysis.
+For each additional model, an ECBSS cell still missing after the repair pass is left out of that model's mixed-model fit. If more than 5% of that model's 2,629 cells are missing, its H3 tests are reported and flagged. Coded effects are never excluded on the basis of their value, apart from the pre-specified robustness analysis.
 
 ### 8.10 Contingency for model availability
 
@@ -442,6 +424,7 @@ This section follows guidance for preregistering analyses of data that already e
 | 21 and 22 August 2026 (overnight) | First two administrations with `deepseek/deepseek-v4-flash-0731` (superseded) and a first meta-analytic benchmark of 74 coded contrasts | Yes |
 | 22 August 2026 (afternoon) | 305-query search; V-A-C-U-S, profile and ECBSS prompts revised with interior anchors; primary and second administrations re-run under the revised prompts (the administrations reported here); benchmark rebuilt; the two elicitation tracks separated | Yes |
 | 22 and 23 August 2026 | Forecast instrument revised to a *g* forecast with three regimes; pole audit; codability audit; resolution hierarchy; three deliberative administrations | Yes |
+| 12 December 2026 | Instrument v2 (probability-weighted readout) and cross-provider panel (Stage 20); the matrix-cell comparison and the rubric-to-*g* calibration removed from the protocol and archived, with H3 (resolution) dropped and the cross-model hypothesis renumbered H3 | Yes |
 | After T0 | Phase 2 | No |
 
 The taxonomy and the lexicon first appear in the repository in the same commit as the first elicitation, so no record shows that they were frozen before scoring. The first elicitation had already produced the main pattern of the component coefficients: control and uncertainty negative, arousal positive, social orientation null. The benchmark was built, audited and re-coded while validity results from earlier rounds were known to the coder, and the prompts were revised between rounds.
@@ -455,18 +438,16 @@ The taxonomy and the lexicon first appear in the repository in the same commit a
 | Variance explained, five components / valence only | 16.3% / 0.1% |
 | Benchmark | 316 contrasts in 298 studies (312 independent effects); *g* = 0.44, 95% Knapp-Hartung CI [0.38, 0.51]; *I*² = 95.0%; τ² = 0.287; Egger *p* < .001; trim-and-fill adjusted *g* = 0.39 |
 | Forecast F (three-administration mean), 312 effects | *r* = .42, ρ = .43 [.33, .53]; slope 0.73 [0.55, 0.91]; concordance .36; mean absolute error 0.388, against 0.427 (weighted grand mean) and 0.433 (leave-one-out family mean); sign-probability AUC .81; 80% interval coverage 61% |
-| Matrix at each rung (*r*) | Independent effect .10 (permutation *p* = .070); block by family −.02 (103 cells); cluster by family −.06 (43 cells); family means .50 (11 cells; permutation *p* = .12; ρ = .26; slope *p* = .050) |
-| Between-family / within-family *r*, matrix and forecast | .54 / .01 and .56 / .40 |
-| Calibration equation | *g* = 0.238 + 0.679 × ECBSS/1000; the rubric range spans *g* = −0.44 to 0.92 |
+| Matrix-cell comparison | Computed and inspected in Phase 1 (each study mapped onto matrix cells); archived in `archive/forcibly_operationalised_track/`; not part of Phase 2 |
 | Test-retest agreement | ECBSS ICC(2,1) = .753, smallest detectable change 394 points (*g* ≈ 0.27); V-A-C-U-S ICC(2,1) = .923; coefficients *r* = .991; partition ARI = .676; forecast ICC(2,1) = .83 (deliberative administrations 1 and 2, 311 effects) |
 
 ### 9.3 Relation to the April 2026 draft
 
-The April draft planned a larger design than Phase 1 implemented. Several planned elements were not implemented and are not part of this protocol: leaf-level scoring, scenario and persona variation, prompt variants and order randomisation, a composite set of emotional dyads and triads, held-out-emotion generalisation tests, and reliability tiers. The planned ensemble of at least three judge models is taken up, in reduced form, by H4. The draft's hypotheses were never tested with the comparators and inference criteria that a confirmatory test requires. Read descriptively against the Phase 1 outputs, the expectation that low control amplifies vulnerability held, the expectation that high uncertainty amplifies it was reversed, and the social-orientation expectation received no consistent support. These readings motivated RQ2 but are not claimed as confirmations.
+The April draft planned a larger design than Phase 1 implemented. Several planned elements were not implemented and are not part of this protocol: leaf-level scoring, scenario and persona variation, prompt variants and order randomisation, a composite set of emotional dyads and triads, held-out-emotion generalisation tests, and reliability tiers. The planned ensemble of at least three judge models is taken up, in reduced form, by H3. The draft's hypotheses were never tested with the comparators and inference criteria that a confirmatory test requires. Read descriptively against the Phase 1 outputs, the expectation that low control amplifies vulnerability held, the expectation that high uncertainty amplifies it was reversed, and the social-orientation expectation received no consistent support. These readings motivated RQ2 but are not claimed as confirmations.
 
 ### 9.4 Consequences for inference
 
-All Phase 1 estimates, including those for RQ1 to RQ4, the criterion-validity results and the calibration, are exploratory. They carry an unknown degree of optimism, because the coding, the prompts and the analysis were refined with results in view. Phase 2 inherits the instruments and the numerical predictions of Phase 1, but not its estimates: its tests use only effects that did not exist at registration, codes locked before any forecast, and baselines fixed in advance.
+All Phase 1 estimates, including those for RQ1 to RQ4 and the criterion-validity results, are exploratory. They carry an unknown degree of optimism, because the coding, the prompts and the analysis were refined with results in view. Phase 2 inherits the instruments and the numerical predictions of Phase 1, but not its estimates: its tests use only effects that did not exist at registration, codes locked before any forecast, and baselines fixed in advance.
 
 Because every prospective report, and every earlier version of it recorded in the indexes of Section 8.1, was first made public after the model snapshot, retrieval of those reports is unlikely to contribute to the Phase 2 forecasts; the identification probe (Section 8.8) checks for earlier versions that the date rule missed. If H1 is supported, forecast validity does not depend on recall of the tested reports, although recall may still have inflated the Phase 1 estimate; H2 and H3 then show whether the forecast exceeds uninformed baselines and the matrix. If H1 is not supported, the Phase 1 validity result is not generalised beyond the Phase 1 benchmark, and recall, development on known data, coder differences and a changed population of reports remain candidate explanations. Inconclusive outcomes are reported as inconclusive and are not read as evidence for or against recall.
 

@@ -231,10 +231,15 @@ def run_pipeline(force: bool = False, skip_figures: bool = False) -> None:
         "rq4_comparison": regression_results.get("rq4_comparison", {}),
         "elapsed_seconds": round(time.time() - t0, 1),
     }
-    for extra, key in [("08_meta_results.json", "meta_analysis"),
-                       ("10_calibration_results.json", "calibration")]:
-        if (META_OUT / extra).exists():
-            results[key] = json.loads((META_OUT / extra).read_text())
+    if (META_OUT / "08_meta_results.json").exists():
+        results["meta_analysis"] = json.loads((META_OUT / "08_meta_results.json").read_text())
+    if (META_OUT / "10_calibration_results.json").exists():
+        # The matrix-cell comparison is archived, not reported (see archived_track.py).
+        from analysis.archived_track import split_calibration, write_archive
+
+        cal = json.loads((META_OUT / "10_calibration_results.json").read_text())
+        results["calibration"] = split_calibration(cal)[0]
+        write_archive(cal)
     rel = REL_OUT / "test_retest_metrics.json"
     if rel.exists():
         results["reliability"] = json.loads(rel.read_text())

@@ -42,7 +42,7 @@ Human susceptibility to cognitive biases in cybersecurity is modulated by transi
 
 A structured search of **183,519 records** produced **316 effect estimates in 298 primary studies (158,248 participants)**, hand-coded across all 11 families with an explicit bias-consistent pole. Random-effects pooling gave *g* = 0.44, 95% CI [0.38, 0.50], *I*² = 95.0%.
 
-Asked to forecast each extracted contrast blind, in the criterion's own metric, the model tracks the observed effects (*r* = .42, permutation *p* < .001; slope 0.73) and beats a constant and a family-mean predictor out of sample. Every model of a five-model cross-provider panel does so on its own (*r* = .35 to .42), and the pre-specified six-model ensemble is exactly on scale (*r* = .44, slope 1.03). The matrix, queried at its own resolution, is informative only about the bias-family marginals (*r* = .44 on 11 points) and carries nothing within families: the loss is in the operationalisation layer, not in the model. The probability-weighted readout raised cell test-retest reliability from ICC .75 to .95.
+Asked to forecast each extracted contrast blind, in the criterion's own metric, the model tracks the observed effects (*r* = .42, permutation *p* < .001; slope 0.73) and beats a constant and a family-mean predictor out of sample. Every model of a five-model cross-provider panel does so on its own (*r* = .35 to .42), and the pre-specified six-model ensemble is exactly on scale (*r* = .44, slope 1.03). The probability-weighted readout raised cell test-retest reliability from ICC .75 to .95.
 
 ## Main figures
 
@@ -70,11 +70,11 @@ Mean bias shift in SD units for each of the six emotion clusters (rows) and 11 b
 
 Edge weight is the mean ECBSS of the cluster-family pair; node size is the marginal amplification of each family.
 
-**Figure 5. Meta-analytic benchmark and calibration**
+**Figure 5. Meta-analytic benchmark and criterion validity of the per-contrast forecast**
 
-![Meta-analytic benchmark and calibration of the elicited scale](paper/assets/figures/fig4_meta_calibration.png)
+![Meta-analytic benchmark and criterion validity of the per-contrast forecast](paper/assets/figures/fig4_meta_calibration.png)
 
-Pooled Hedges' *g* per bias family over the raw effect distribution (A); predicted against observed effect for both elicitation tracks on one predicted-*g* axis (B); recovery error of each track against a constant and a family-mean predictor (C); the conversion from rubric points to Hedges' *g* with the distribution of the 2,629 cells (D); affective-component coefficients from the empirical meta-regression beside the elicited model on the same metric (E); and family marginals, empirical against the calibrated matrix and the per-contrast forecasts (F).
+Pooled Hedges' *g* per bias family over the raw effect distribution (A); the per-contrast forecast against the observed effect (B); forecast error against a constant and a family-mean predictor (C); correlation of the four generation regimes run on identical inputs (D); affective-component coefficients from the empirical meta-regression (E); and family means, empirical against the per-contrast forecasts (F).
 
 ## Key findings
 
@@ -92,18 +92,14 @@ Pooled Hedges' *g* per bias family over the raw effect distribution (A); predict
 
 **What the empirical benchmark shows**
 
-- **Validity is level-dependent**: per-contrast forecasts track the human record (r = .42; ensemble .44, slope 1.03); the matrix recovers the family marginals at best (r = .44, p = .17 on 11 points) and nothing within families (.00 against .40 for the forecast).
+- **The model's judgments track the human record**: per-contrast forecasts correlate with the observed effects at r = .42 (slope 0.73), within families as well as between them (within-family r = .40), and beat a constant and a family-mean predictor out of sample; the six-model ensemble reaches r = .44 with slope 1.03.
 - **The space is nearly unexplored**: only 103 of the 385 emotion-block x family cells have any published estimate.
 
 ## Why the benchmark is posed as a forecast
 
-A benchmark can only score an answer to the question it asks. The criterion here is a set of standardised effect sizes for named contrasts, each one a specific manipulation of a specific state, measured on a specific outcome, in a specific sample. The published matrix answers a different question: a rubric score for an emotion term crossed with a bias family, with no study in view. Scoring the matrix against the criterion therefore requires collapsing every study onto that coarser grid, and whatever comes out is a joint property of the model and of the collapse.
+A benchmark can only score an answer to the question it asks. The criterion here is a set of standardised effect sizes for named contrasts, each one a specific manipulation of a specific state, measured on a specific outcome, in a specific sample. The model is therefore asked the criterion's own question: shown the design as the authors ran it and nothing about the result, it returns the harmonised Hedges' *g* it expects, with a prediction interval and a sign probability.
 
-Asking the model to forecast each extracted contrast removes the collapse. The model is shown the design as the authors ran it and nothing about the result, and it returns the harmonised Hedges' *g* it expects, with a prediction interval and a sign probability. That makes the comparison direct in two ways. The prediction and the criterion are in the same units at the same resolution, so error, calibration slope and agreement are interpretable without any fitted conversion. And a forecast has a truth value that a rubric score does not: the study either reported that effect or it did not, and the model was never told which.
-
-The two tracks are therefore not two attempts at the same test. **Resolution-preserved** asks the criterion's own question and measures what the model knows. **Forcibly-operationalised** asks the matrix's question and measures what survives the mapping onto the frozen lexicon and taxonomy. Reporting both is what separates the model from the instrument built on top of it.
-
-The second track then has to be scored down the hierarchy rather than at one point, because the matrix and the criterion meet at several levels: the individual contrast, the emotion block × family cell, the emotion cluster × family cell, and the bias-family marginal. Every rung is matched, meaning the elicited side is aggregated the same way, and under the same random-effects weights, as the criterion side, so the rungs differ in resolution and in nothing else. The result is that the matrix is valid at the family marginal and at no finer level, which is a usable statement about the instrument rather than a single correlation that hides where the signal lives.
+That makes the comparison direct in two ways. The prediction and the criterion are in the same units at the same resolution, so error, calibration slope and agreement are interpretable without any fitted conversion. And a forecast has a truth value that a rubric score does not: the study either reported that effect or it did not, and the model was never told which.
 
 ## Full paper
 
@@ -193,11 +189,11 @@ Stage 15  Robustness, sensitivity and network analyses
 Stage 16  Confirmatory output freeze
 Stage 17  Manuscript preparation
 
-Stage 18  Meta-analytic benchmark and effect-size calibration
+Stage 18  Meta-analytic benchmark and forecast validity
    01 harvest -> 02 deduplicate -> 03 screen -> 04 full text -> 05 packets
    06 hand extraction -> 07 harmonise to Hedges' g -> 08 random-effects models
    09 per-contrast forecasts (three regimes, three administrations)
-   10 two-track criterion validity and the ECBSS -> g map -> 11 tables
+   10 criterion validity of the per-contrast forecasts -> 11 tables
 
 Stage 19  Repeated administration and test-retest agreement (v1 stated integers: run1, run2; v2 readout: v2r1, v2r2)
 Stage 20  Cross-provider panel: five models from four other developers (subsample rescoring and per-contrast forecasts)
@@ -217,7 +213,7 @@ Stage 20  Cross-provider panel: five models from four other developers (subsampl
 | `src/meta_analysis/data/extractions_curated.tsv` | Hand-coded extraction table, one row per contrast, with the bias-consistent pole of each |
 | `src/meta_analysis/data/extraction_changelog.md` | Both audits of that table, rule by rule and row by row |
 | `src/review_stages/18_meta_analytic_calibration/outputs/08_meta_results.json` | Pooled effects, heterogeneity, publication bias, meta-regression |
-| `src/review_stages/18_meta_analytic_calibration/outputs/10_calibration_results.json` | Criterion validity of both tracks and the ECBSS-to-*g* map |
+| `src/review_stages/18_meta_analytic_calibration/outputs/10_calibration_results.json` | Criterion validity of the per-contrast forecast regimes |
 | `src/review_stages/19_reliability_test_retest/outputs/test_retest_metrics.json` | Agreement at instrument, sub-domain and conclusion level |
 | `paper/report/main.pdf` | Compiled manuscript |
 

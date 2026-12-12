@@ -1,9 +1,8 @@
-# Stage 18: Meta-analytic benchmark and effect-size calibration
+# Stage 18: Meta-analytic benchmark and forecast validity
 
 Builds an independent benchmark of human experimental effect sizes for the
-emotion-by-cognitive-bias space, and uses it to (a) test the criterion validity
-of the LLM-elicited ECBSS matrix and (b) calibrate the arbitrary `-1000/+1000`
-rubric onto Hedges' *g*.
+emotion-by-cognitive-bias space, and uses it to test the criterion validity of
+the model's blinded per-contrast forecasts.
 
 Scripts execute strictly in order. Each writes to
 `src/review_stages/18_meta_analytic_calibration/outputs/` under its own stage
@@ -20,7 +19,7 @@ prefix.
 | `07_harmonize_effect_sizes.py` | Converts every statistic to a signed Hedges' *g* with a design-appropriate variance, and composites dependent effects within study. |
 | `08_meta_models.py` | Random-effects pooling, subgroup models, heterogeneity, small-study effects, and the V-A-C-U-S meta-regression. |
 | `09_elicit_resolution_preserved.py` | Asks the model the criterion's own question: one blinded forecast of the harmonised Hedges' *g* per extracted contrast (manipulation, comparison, outcome, bias-consistent pole, design, sample, reported-statistic type), with an 80% prediction interval and a sign probability. Three generation regimes on identical inputs (`--mode rubric`, `direct`, `deliberative`) separate what resolution, metric and deliberation each add; the deliberative regime is administered three times (`--run r1|r2|r3`) and the mean of the three is the primary resolution-preserved prediction. |
-| `10_calibrate_ecbss.py` | Builds the criterion grids and the effect-level set, validates the forcibly-operationalised track and every forecast regime on identical random-effects-weighted units (raw and calibrated error, rank agreement with a bootstrap interval, Lin's concordance, disattenuated *r*, ICC, sign AUC and Brier, interval coverage, constant and family-mean baselines, design subsets, paired track tests, agreement across administrations), and writes the calibrated matrix. |
+| `10_calibrate_ecbss.py` | Builds the effect-level set and validates every forecast regime on identical random-effects-weighted units (raw and recalibrated error, rank agreement with a bootstrap interval, Lin's concordance, disattenuated *r*, ICC, sign AUC and Brier, interval coverage, constant and family-mean baselines, design subsets, agreement across administrations). It also computes a matrix-cell comparison, which is archived in `archive/forcibly_operationalised_track/` and not reported. |
 | `11_generate_tables.py` | LaTeX tables for the manuscript and supplementary materials. |
 
 `_lib.py` holds shared paths, the effect-size conversion algebra and the

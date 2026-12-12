@@ -298,20 +298,6 @@ def _core_hull(pts: np.ndarray, keep: float = 0.80, min_pts: int = 4) -> Optiona
     return core[np.append(hull.vertices, hull.vertices[0])]
 
 
-def _calibration_map() -> Optional[tuple[float, float]]:
-    """Return (intercept, slope) of the fitted ECBSS-to-Hedges'-g calibration."""
-    path = (ROOT / "src/review_stages/18_meta_analytic_calibration/outputs"
-            / "10_calibration_results.json")
-    if not path.exists():
-        return None
-    try:
-        import json as _json
-        applied = _json.loads(path.read_text())["calibration_applied"]
-        return float(applied["intercept"]), float(applied["slope_d_per_1000_ecbss"])
-    except Exception:  # noqa: BLE001
-        return None
-
-
 def _ordered_families(df_columns) -> list[str]:
     """Return family keys present in df_columns in canonical order."""
     return [f for f in FAMILY_SHORT if f in df_columns]

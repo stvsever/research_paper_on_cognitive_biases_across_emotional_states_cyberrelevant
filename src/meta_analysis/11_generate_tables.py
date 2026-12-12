@@ -2,8 +2,7 @@
 
 Writes into paper/assets/tables/:
   tableM1_meta_family.tex        pooled empirical effect per bias family (main body)
-  tableM2_track_validity.tex     criterion validity of the elicitation tracks (main body)
-  tableS_meta_calibration.tex    calibration and recovery metrics by criterion level
+  tableM2_track_validity.tex     criterion validity of the per-contrast forecast regimes (main body)
   tableS_meta_studies.tex        full inventory of contributing studies (longtable)
   tableS_test_retest.tex         test-retest agreement by measurement sub-domain
 
@@ -73,8 +72,11 @@ def _r(x, nd=2) -> str:
 
 
 def table_track_validity(cal: dict) -> None:
-    """Both tracks and the three per-contrast regimes on the same effect-level units."""
-    cols = [("effect_forced", "Forcibly-op."), ("effect_rp_rubric", "Rubric"),
+    """The per-contrast generation regimes on the same effect-level units.
+
+    The matrix-cell comparison is archived (src/analysis/archived_track.py).
+    """
+    cols = [("effect_rp_rubric", "Rubric"),
             ("effect_rp_direct", "$g$ direct"), ("effect_rp_deliberative", "$g$ delib."),
             ("effect_rp_composite", "$g$ composite")]
     cols = [(k, lab) for k, lab in cols if k in cal]
@@ -100,7 +102,7 @@ def table_track_validity(cal: dict) -> None:
         ("MAE, family-mean predictor", lambda s: _r(s.get("family_mean_loo_mae"), 3)),
         ("Distinct predicted values", lambda s: f"{int(s['n_distinct_predictions'])}"),
     ]
-    out = ["% Criterion validity of the elicitation tracks on identical effect-level units",
+    out = ["% Criterion validity of the per-contrast forecast regimes on identical effect-level units",
            r"\begin{tabular}{@{}l" + "l" * len(cols) + "@{}}", r"\toprule",
            "Metric & " + " & ".join(lab for _, lab in cols) + r" \\", r"\midrule"]
     for name, fn in rows:
@@ -113,51 +115,6 @@ def table_track_validity(cal: dict) -> None:
         out.append(f"{name} & " + " & ".join(cells) + r" \\")
     out += [r"\bottomrule", r"\end{tabular}"]
     (TABLES / "tableM2_track_validity.tex").write_text("\n".join(out) + "\n")
-
-
-def table_calibration(cal: dict) -> None:
-    """Validity as a function of the resolution at which the comparison is made.
-
-    One column per rung of the hierarchy, from a single extracted contrast up to
-    the bias-family marginal. Every rung is matched: the elicited side is
-    aggregated the same way, and under the same random-effects weights, as the
-    criterion side, so the columns differ in resolution and in nothing else.
-    """
-    ladder = cal.get("validity_by_resolution", [])
-    labels = {
-        "resolution-preserved forecast": r"Forecast, per contrast",
-        "forcibly-operationalised, effect": r"Matrix, per contrast",
-        "forcibly-operationalised, emotion block x family": r"Matrix, block $\times$ fam.",
-        "forcibly-operationalised, emotion cluster x family": r"Matrix, cluster $\times$ fam.",
-        "forcibly-operationalised, bias-family marginal": r"Matrix, family marg.",
-    }
-    cols = [(r, labels.get(r["level"], r["level"])) for r in ladder]
-    metrics = [
-        ("Units compared", lambda r: f"{int(r['n'])}"),
-        ("Pearson $r$ (permutation $p$)", lambda r: f"{r['pearson_r']:.2f} ({_p(r['pearson_perm_p'])})"),
-        ("Spearman $\\rho$ [95\\% CI]", lambda r: (
-            f"{r['spearman_rho']:.2f} [{r['spearman_ci'][0]:.2f}, {r['spearman_ci'][1]:.2f}]"
-            if r.get("spearman_ci") else f"{r['spearman_rho']:.2f}")),
-        ("Lin's CCC", lambda r: _r(r["lins_ccc"])),
-        ("Slope on the criterion ($p$)", lambda r: f"{r['slope']:.2f} ({_p(r['slope_p'])})"),
-        ("ICC(2,1), as given", lambda r: _r(r["icc21_raw"])),
-        ("MAE, as given", lambda r: _r(r["mae_as_given"], 3)),
-        ("MAE, calibrated", lambda r: _r(r["mae_calibrated"], 3)),
-        ("MAE, constant predictor", lambda r: _r(r["constant_predictor_mae"], 3)),
-    ]
-    out = ["% Criterion validity as a function of resolution",
-           r"\begin{tabular}{@{}l" + "c" * len(cols) + "@{}}", r"\toprule",
-           "Metric & " + " & ".join(lab for _, lab in cols) + r" \\", r"\midrule"]
-    for name, fn in metrics:
-        cells = []
-        for r, _ in cols:
-            try:
-                cells.append(fn(r))
-            except (KeyError, TypeError, IndexError):
-                cells.append("n/a")
-        out.append(f"{name} & " + " & ".join(cells) + r" \\")
-    out += [r"\bottomrule", r"\end{tabular}"]
-    (TABLES / "tableS_meta_calibration.tex").write_text("\n".join(out) + "\n")
 
 
 # Reporting order of the bias families in the study inventory: the families are
@@ -284,7 +241,6 @@ def main() -> None:
 
     table_meta_family(meta)
     table_track_validity(cal)
-    table_calibration(cal)
     table_studies(agg, raw)
 
     rel_path = REL / "test_retest_metrics.json"
