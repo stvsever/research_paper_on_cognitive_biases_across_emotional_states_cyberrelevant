@@ -321,6 +321,95 @@ def _ordered_clusters(cluster_ecbss: pd.DataFrame) -> list[int]:
     return sorted(cluster_ecbss.index.tolist())
 
 
+# ── Shared style of the restyled figures (1, 3, 6 and the two PRISMA flows) ──
+# One sans-serif face, thin rules, and TrueType-embedded (editable) PDF text.
+_SANS_RC = {
+    "font.family": "sans-serif",
+    "font.sans-serif": ["Arial", "Helvetica", "Helvetica Neue", "DejaVu Sans"],
+    "mathtext.fontset": "custom",
+    "mathtext.rm": "Arial",
+    "mathtext.it": "Arial:italic",
+    "mathtext.bf": "Arial:bold",
+    "mathtext.sf": "Arial",
+    "mathtext.cal": "Arial:italic",
+    "pdf.fonttype": 42,
+    "ps.fonttype": 42,
+    "font.size": 7,
+    "axes.labelsize": 7.5,
+    "axes.titlesize": 7.5,
+    "xtick.labelsize": 7,
+    "ytick.labelsize": 7,
+    "legend.fontsize": 7,
+    "axes.linewidth": 0.6,
+    "xtick.major.width": 0.6,
+    "ytick.major.width": 0.6,
+    "xtick.major.size": 2.5,
+    "ytick.major.size": 2.5,
+    "xtick.major.pad": 2.0,
+    "ytick.major.pad": 2.0,
+    "lines.linewidth": 0.8,
+}
+
+INK_DARK = "#1f1f1f"
+INK_MID = "#4d4d4d"
+INK_LIGHT = "#8a8a8a"
+
+# Eleven-colour categorical palette for the bias families in the taxonomy tree.
+# Hues come from the Okabe-Ito and Paul Tol (vibrant, muted) colour-blind-safe
+# sets; the order was chosen so that families adjacent on the circle (the list
+# is read cyclically) stay at least 13 OKLab Delta E x100 apart under simulated
+# protan and deutan vision (Machado et al., 2009) and at least 21 apart under
+# normal vision, and no two of the eleven fall below 12 under normal vision.
+FAMILY_COLORS_CB = [
+    "#E69F00", "#EE3377", "#33BBEE", "#0072B2", "#D55E00", "#AA4499",
+    "#117733", "#CC79A7", "#999933", "#882255", "#009988",
+]
+
+ECBSS_DIRECT_PATH = ROOT / "src/review_stages/analysis_outputs/ecbss_direct.csv"
+
+
+def _sans_figure(func):
+    """Draw and save the decorated figure function inside the sans-serif style."""
+    import functools
+
+    @functools.wraps(func)
+    def wrapper(*args, **kwargs):
+        with plt.rc_context(_SANS_RC):
+            return func(*args, **kwargs)
+    return wrapper
+
+
+def _ecbss_sd(fallback: Optional[pd.DataFrame] = None) -> float:
+    """Sample SD of every elicited ECBSS cell (the stacked emotion x family matrix).
+
+    Read from the frozen direct matrix so that every figure divides by the same
+    constant; ``fallback`` is used only when that file is missing.
+    """
+    if ECBSS_DIRECT_PATH.exists():
+        mat = pd.read_csv(ECBSS_DIRECT_PATH, index_col="emotion")
+    elif fallback is not None:
+        mat = fallback
+    else:
+        raise FileNotFoundError(ECBSS_DIRECT_PATH)
+    vals = mat.select_dtypes("number").to_numpy(dtype=float).ravel()
+    vals = vals[np.isfinite(vals)]
+    return float(np.std(vals, ddof=1))
+
+
+def _text_width_pt(text: str, prop) -> float:
+    """Advance width of a single-line string in points for a FontProperties."""
+    from matplotlib.textpath import text_to_path
+    return float(text_to_path.get_text_width_height_descent(text, prop, ismath=False)[0])
+
+
+def _title_case_key(key: str) -> str:
+    """Turn a snake_case taxonomy key into a Title Case label (minor words lower)."""
+    minor = {"a", "an", "and", "as", "at", "by", "for", "in", "of", "on", "or", "the", "to", "vs"}
+    words = [w for w in key.split("_") if w]
+    return " ".join(w if (i > 0 and w in minor) else w[:1].upper() + w[1:]
+                    for i, w in enumerate(words))
+
+
 # ════════════════════════════════════════════════════════════════════════════
 # MAIN FIGURES
 # ════════════════════════════════════════════════════════════════════════════
@@ -487,6 +576,211 @@ def fig1_taxonomy_sunburst(taxonomy_df: pd.DataFrame) -> None:
     _save(fig, "fig1_taxonomy_sunburst")
 
 
+# ── Figure 1: Radial dendrogram of the three-level taxonomy ─────────────────
+
+def _curved_label(ax: plt.Axes, lines: list[str], prop, r_in: float,
+                  theta: float, color: str, line_gap: float = 1.16) -> None:
+    """Set a (multi-line) label along a circle, centred on angle ``theta``.
+
+    Each line is converted to glyph outlines and bent onto its own baseline
+    circle. On the upper half the text runs clockwise with the glyph tops facing
+    outward; on the lower half it runs counter-clockwise with the tops facing
+    inward, so every label reads left to right. The block occupies the radial
+    band that starts at ``r_in`` (inches, data units) and grows outward.
+    """
+    from matplotlib.textpath import TextPath
+    from matplotlib.path import Path
+    from matplotlib.patches import PathPatch
+
+    fs = prop.get_size_in_points()
+    lh = fs * line_gap / 72.0
+    asc, desc = 0.72 * fs / 72.0, 0.21 * fs / 72.0
+    upper = np.sin(theta) > -0.05
+    n = len(lines)
+    for i, line in enumerate(lines):
+        tp = TextPath((0, 0), line, prop=prop)
+        w = _text_width_pt(line, prop)
+        v = np.asarray(tp.vertices, dtype=float)
+        s = (v[:, 0] - w / 2.0) / 72.0
+        y = v[:, 1] / 72.0
+        if upper:
+            radius = r_in + desc + (n - 1 - i) * lh
+            ang = theta - s / radius
+            rad = radius + y
+        else:
+            radius = r_in + asc + i * lh
+            ang = theta + s / radius
+            rad = radius - y
+        xy = np.column_stack([rad * np.cos(ang), rad * np.sin(ang)])
+        ax.add_patch(PathPatch(Path(xy, tp.codes), facecolor=color, edgecolor="none",
+                               linewidth=0, clip_on=False, zorder=6))
+
+
+def _balanced_lines(words: list[str], n_lines: int, width_fn) -> tuple[float, list[str]]:
+    """Split ``words`` into ``n_lines`` contiguous lines minimising the widest line."""
+    from itertools import combinations
+    if n_lines >= len(words):
+        lines = list(words)
+        return max(width_fn(l) for l in lines), lines
+    best = None
+    for cuts in combinations(range(1, len(words)), n_lines - 1):
+        bounds = (0,) + cuts + (len(words),)
+        lines = [" ".join(words[a:b]) for a, b in zip(bounds[:-1], bounds[1:])]
+        w = max(width_fn(l) for l in lines)
+        if best is None or w < best[0]:
+            best = (w, lines)
+    return best
+
+
+@_sans_figure
+def fig1_taxonomy_tree(taxonomy_df: Optional[pd.DataFrame] = None) -> None:
+    """Figure 1: radial dendrogram of the frozen three-level taxonomy.
+
+    Root (centre) -> bias families -> clusters -> leaf biases. Every leaf is
+    labelled radially; each family is marked by a coloured arc outside the leaf
+    ring and a curved label beyond it. Names, counts and order are read from the
+    taxonomy itself (``load_taxonomy``); nothing about the hierarchy is fixed in
+    this function.
+    """
+    from matplotlib.font_manager import FontProperties
+    from scipy.optimize import minimize
+
+    if taxonomy_df is None:
+        from analysis.data_loader import load_taxonomy
+        _, taxonomy_df = load_taxonomy()
+
+    tax = taxonomy_df[["family", "cluster", "leaf_bias"]].copy()
+    families = list(pd.unique(tax["family"]))
+    clusters_of = {f: list(pd.unique(tax.loc[tax["family"] == f, "cluster"])) for f in families}
+    leaves_of = {(f, c): list(tax.loc[(tax["family"] == f) & (tax["cluster"] == c), "leaf_bias"])
+                 for f in families for c in clusters_of[f]}
+    n_leaf = len(tax)
+    n_clu = sum(len(v) for v in clusters_of.values())
+    n_fam = len(families)
+    if n_fam > len(FAMILY_COLORS_CB):
+        raise ValueError(f"{n_fam} families but only {len(FAMILY_COLORS_CB)} validated colours")
+    fam_color = {f: FAMILY_COLORS_CB[i] for i, f in enumerate(families)}
+
+    # ── geometry (data units are inches; the figure is 7.2 x 7.2 in) ────────
+    size = 7.2
+    leaf_fs, fam_fs = 4.6, 6.5
+    leaf_prop = FontProperties(family="Arial", size=leaf_fs)
+    fam_prop = FontProperties(family="Arial", size=fam_fs, weight="bold")
+    gap = 0.8                                   # empty slots between families
+    n_slots = n_leaf + gap * n_fam
+    slot = 2 * np.pi / n_slots                  # radians per leaf slot
+    r_root, r_fam, r_clu, r_tip = 0.40, 1.02, 1.66, 2.24
+    r_lab = r_tip + 0.035                       # leaf label start
+    branch_kw = dict(color="#9b9b9b", linewidth=0.45, solid_capstyle="butt", zorder=2)
+
+    def theta_at(pos: float) -> float:          # clockwise from 12 o'clock
+        return np.pi / 2 - pos * slot
+
+    fig = plt.figure(figsize=(size, size))
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(-size / 2, size / 2)
+    ax.set_ylim(-size / 2, size / 2)
+    ax.set_aspect("equal")
+    ax.axis("off")
+
+    def arc(r, t0, t1, **kw):
+        t = np.linspace(t0, t1, max(8, int(abs(t1 - t0) / 0.004)))
+        ax.plot(r * np.cos(t), r * np.sin(t), **kw)
+
+    def spoke(r0, r1, t, **kw):
+        ax.plot([r0 * np.cos(t), r1 * np.cos(t)], [r0 * np.sin(t), r1 * np.sin(t)], **kw)
+
+    pos = gap / 2.0
+    fam_theta, fam_span, label_w = {}, {}, 0.0
+    for f in families:
+        clu_thetas, first_leaf = [], None
+        for c in clusters_of[f]:
+            leaf_thetas = []
+            for leaf in leaves_of[(f, c)]:
+                th = theta_at(pos + 0.5)
+                leaf_thetas.append(th)
+                first_leaf = th if first_leaf is None else first_leaf
+                spoke(r_clu, r_tip, th, **branch_kw)
+                deg = np.degrees(th) % 360
+                right = deg <= 90 or deg >= 270
+                lbl = _title_case_key(leaf)
+                label_w = max(label_w, _text_width_pt(lbl, leaf_prop) / 72.0)
+                ax.text(r_lab * np.cos(th), r_lab * np.sin(th), lbl,
+                        rotation=deg if right else deg - 180, rotation_mode="anchor",
+                        ha="left" if right else "right", va="center_baseline",
+                        fontsize=leaf_fs, color=INK_DARK, zorder=5)
+                pos += 1.0
+            th_c = float(np.mean([leaf_thetas[0], leaf_thetas[-1]]))
+            arc(r_clu, leaf_thetas[0], leaf_thetas[-1], **branch_kw)
+            spoke(r_fam, r_clu, th_c, **branch_kw)
+            clu_thetas.append(th_c)
+        th_f = float(np.mean([clu_thetas[0], clu_thetas[-1]]))
+        arc(r_fam, clu_thetas[0], clu_thetas[-1], **branch_kw)
+        spoke(r_root, r_fam, th_f, **branch_kw)
+        fam_theta[f] = th_f
+        fam_span[f] = (first_leaf + 0.42 * slot, theta_at(pos - 0.5) - 0.42 * slot)
+        # nodes: family and cluster dots carry the family colour
+        ax.plot(r_fam * np.cos(th_f), r_fam * np.sin(th_f), "o", ms=3.4, mfc=fam_color[f],
+                mec="white", mew=0.5, zorder=4)
+        for th_c in clu_thetas:
+            ax.plot(r_clu * np.cos(th_c), r_clu * np.sin(th_c), "o", ms=2.4, mfc=fam_color[f],
+                    mec="white", mew=0.4, zorder=4)
+        pos += gap
+
+    # root: the innermost arc joins the family branches; totals sit inside it
+    arc(r_root, fam_theta[families[0]], fam_theta[families[-1]], **branch_kw)
+    ax.text(0, 0, f"{n_leaf} biases\n{n_clu} clusters\n{n_fam} families", ha="center",
+            va="center", fontsize=6.2, color=INK_MID, linespacing=1.35, zorder=5)
+
+    # ── family arcs just beyond the longest leaf label ───────────────────────
+    r_arc = r_lab + label_w + 0.05
+    arc_lw = 2.6
+    for f in families:
+        t0, t1 = fam_span[f]
+        arc(r_arc, t0, t1, color=fam_color[f], linewidth=arc_lw, solid_capstyle="butt", zorder=3)
+
+    # ── family labels: fewest balanced lines that fit the arc, then a small
+    #    circular de-overlap so a long name on a short arc can borrow room ────
+    r_fl = r_arc + arc_lw / 72.0 / 2 + 0.045
+    fam_lines, half_w = {}, {}
+    wfn = lambda s: _text_width_pt(s, fam_prop) / 72.0  # noqa: E731
+    for f in families:
+        words = _title_case_key(f[: -len("_biases")] if f.endswith("_biases") else f).split()
+        t0, t1 = fam_span[f]
+        avail = abs(t0 - t1) * r_fl + gap * slot * r_fl * 0.6
+        chosen = None
+        for n_lines in (1, 2, 3):
+            w, lines = _balanced_lines(words, n_lines, wfn)
+            chosen = (w, lines)
+            if w <= avail:
+                break
+        fam_lines[f] = chosen[1]
+        half_w[f] = (chosen[0] / 2 + 0.05) / (r_fl + 0.08)
+
+    centres = np.array([fam_theta[f] for f in families])
+    half = np.array([half_w[f] for f in families])
+    cons = []
+    for i in range(n_fam):
+        j = (i + 1) % n_fam
+        wrap = 0.0 if j else -2 * np.pi
+        cons.append({"type": "ineq",
+                     "fun": (lambda x, i=i, j=j, wrap=wrap: (x[i] - (x[j] + wrap)) - (half[i] + half[j]))})
+    res = minimize(lambda x: np.sum((x - centres) ** 2), centres, constraints=cons, method="SLSQP")
+    placed = res.x if res.success else centres
+    for f, th in zip(families, placed):
+        _curved_label(ax, fam_lines[f], fam_prop, r_fl, float(th), INK_DARK)
+
+    # trim the canvas to the outermost label block (the page width stays ~7.2 in)
+    lh, block = fam_fs * 1.16 / 72.0, 0.93 * fam_fs / 72.0
+    r_ext = max(max(r_fl + block + (len(fam_lines[f]) - 1) * lh for f in families),
+                r_lab + label_w) + 0.02
+    ax.set_xlim(-r_ext, r_ext)
+    ax.set_ylim(-r_ext, r_ext)
+    fig.set_size_inches(2 * r_ext, 2 * r_ext)
+
+    _save(fig, "fig1_taxonomy_tree")
+
+
 # ── Figure 2: Emotion Dimensional Landscape (UMAP) ──────────────────────────
 
 def fig2_emotion_landscape(
@@ -515,6 +809,8 @@ def fig2_emotion_landscape(
         mean_ecbss_series = ecbss_df.loc[shared].mean(axis=1)
         # Align to emotion order
         mean_ecbss = np.array([mean_ecbss_series.get(e, np.nan) for e in emotions])
+        # SD units: divide by the SD of all elicited cells (same constant as Figure 3)
+        mean_ecbss = mean_ecbss / _ecbss_sd(ecbss_df)
 
     fig = plt.figure(figsize=(16, 11.4))
     _figure_title(fig, "Figure 2",
@@ -583,7 +879,7 @@ def fig2_emotion_landscape(
                                 s=22, alpha=0.80, linewidths=0, rasterized=True)
                 cbar = plt.colorbar(sc, ax=ax, fraction=0.036, pad=0.02,
                                     aspect=22, shrink=0.85)
-                cbar.set_label("Mean ECBSS  (all 11 families)", fontsize=7)
+                cbar.set_label("Mean bias shift (SD units)", fontsize=7)
                 cbar.ax.tick_params(labelsize=6.5)
                 # Annotate top/bottom 10 by mean ECBSS
                 _annotate_top_bottom(ax, mean_ecbss, emotions, coords, n=10)
@@ -656,133 +952,129 @@ def fig2_emotion_landscape(
 
 # ── Figure 3: ECBSS Heatmap with Dendrogram + Violins ───────────────────────
 
+@_sans_figure
 def fig3_ecbss_heatmap(
     cluster_ecbss: pd.DataFrame,
     ecbss_df: pd.DataFrame,
     cluster_labels: pd.Series,
     bootstrap_cis: Optional[dict] = None,
 ) -> None:
-    """Cluster-level heatmap with aligned top/right dendrograms."""
+    """Cluster-by-family mean bias shift in SD units, with aligned dendrograms.
+
+    Each cell is the cluster mean ECBSS divided by the sample SD of all
+    elicited cells (the stacked emotion x family matrix), so 0 is still "no
+    shift" and 1 is one SD of the elicited distribution. Rows and columns are
+    ordered by Ward clustering (optimal leaf order); an asterisk marks a cell
+    whose bootstrap 95% interval excludes zero.
+    """
+    sd = _ecbss_sd(ecbss_df)
     families = _ordered_families(cluster_ecbss.columns)
     cluster_ids = _ordered_clusters(cluster_ecbss)
-
-    heat_data = cluster_ecbss.loc[cluster_ids, families].copy()
+    heat_data = cluster_ecbss.loc[cluster_ids, families].astype(float) / sd
     row_labels = [CLUSTER_LABELS.get(cid, f"C{cid}") for cid in cluster_ids]
-
-    fig = plt.figure(figsize=(12.0, 7.0))
-    gs = gridspec.GridSpec(
-        3, 2, figure=fig,
-        height_ratios=[0.18, 1.0, 0.16],
-        width_ratios=[1.0, 0.18],
-        left=0.12, right=0.96, top=0.96, bottom=0.26,
-        hspace=0.0, wspace=0.0,
-    )
-
-    ax_dend_top = fig.add_subplot(gs[0, 0])
-    ax_heat = fig.add_subplot(gs[1, 0])
-    ax_dend_right = fig.add_subplot(gs[1, 1])
-    ax_cbar = fig.add_axes([0.12, 0.265, 0.712, 0.025])
 
     col_dist = pdist(heat_data.T.values, metric="euclidean")
     Z_col = optimal_leaf_ordering(linkage(col_dist, method="ward"), col_dist)
-    dend_col = dendrogram(
-        Z_col, ax=ax_dend_top, orientation="top",
-        color_threshold=0, above_threshold_color="#8d8d8d",
-        no_labels=True,
-    )
-    col_order_idx = dend_col["leaves"]
-    ax_dend_top.set_axis_off()
+    row_dist = pdist(heat_data.values, metric="euclidean") if len(heat_data) > 2 else None
+    Z_row = (optimal_leaf_ordering(linkage(row_dist, method="ward"), row_dist)
+             if row_dist is not None else None)
 
-    if len(heat_data) > 2:
-        row_dist = pdist(heat_data.values, metric="euclidean")
-        Z_row = optimal_leaf_ordering(linkage(row_dist, method="ward"), row_dist)
-        dend_row = dendrogram(
-            Z_row, ax=ax_dend_right, orientation="right",
-            color_threshold=0, above_threshold_color="#8d8d8d",
-            no_labels=True,
-        )
+    # ── layout in inches ─────────────────────────────────────────────────────
+    n_rows, n_cols = heat_data.shape
+    cell_w, cell_h = 0.40, 0.33
+    W = 6.4
+    x_heat, w_heat = 1.32, n_cols * cell_w
+    w_dend_r = 0.45
+    h_heat, h_dend_t = n_rows * cell_h, 0.40
+    y_cbar, h_cbar = 0.30, 0.075
+    y_heat = y_cbar + h_cbar + 0.88             # room for the rotated family names
+    H = y_heat + h_heat + 0.03 + h_dend_t + 0.02
+    fig = plt.figure(figsize=(W, H))
+
+    def axes_in(x, y, w, h):
+        return fig.add_axes([x / W, y / H, w / W, h / H])
+
+    ax_heat = axes_in(x_heat, y_heat, w_heat, h_heat)
+    ax_dend_top = axes_in(x_heat, y_heat + h_heat + 0.03, w_heat, h_dend_t)
+    ax_dend_right = axes_in(x_heat + w_heat + 0.03, y_heat, w_dend_r, h_heat)
+    cbar_w = 2.4
+    ax_cbar = axes_in(x_heat + (w_heat - cbar_w) / 2, y_cbar, cbar_w, h_cbar)
+
+    dend_col = dendrogram(Z_col, ax=ax_dend_top, orientation="top", color_threshold=0,
+                          above_threshold_color="#8d8d8d", no_labels=True)
+    col_order_idx = dend_col["leaves"]
+    if Z_row is not None:
+        dend_row = dendrogram(Z_row, ax=ax_dend_right, orientation="right", color_threshold=0,
+                              above_threshold_color="#8d8d8d", no_labels=True)
         row_order_idx = dend_row["leaves"]
     else:
-        row_order_idx = list(range(len(heat_data)))
-        ax_dend_right.set_axis_off()
+        row_order_idx = list(range(n_rows))
+    for a in (ax_dend_top, ax_dend_right):
+        for coll in a.collections:
+            coll.set_linewidth(0.6)
+        a.set_axis_off()
 
     ordered = heat_data.iloc[row_order_idx, col_order_idx]
     ordered_rows = [row_labels[i] for i in row_order_idx]
     ordered_row_ids = [cluster_ids[i] for i in row_order_idx]
     ordered_families = [families[i] for i in col_order_idx]
-    ordered_cols = [FAMILY_FULL_LABEL[ordered_families[i]] for i in range(len(ordered_families))]
+    ordered_cols = [FAMILY_SHORT[f] for f in ordered_families]
 
-    n_rows, n_cols = ordered.shape
     x_centers = np.arange(n_cols) * 10 + 5
     y_centers = np.arange(n_rows) * 10 + 5
+    vmax = float(np.ceil(np.abs(ordered.values).max() * 4) / 4)
+    im = ax_heat.imshow(ordered.values, cmap=ECBSS_CMAP,
+                        norm=TwoSlopeNorm(vmin=-vmax, vcenter=0, vmax=vmax),
+                        aspect="auto", interpolation="nearest",
+                        extent=(0, n_cols * 10, n_rows * 10, 0))
+    # thin white rules between cells
+    for xv in np.arange(1, n_cols) * 10:
+        ax_heat.axvline(xv, color="white", linewidth=0.8)
+    for yv in np.arange(1, n_rows) * 10:
+        ax_heat.axhline(yv, color="white", linewidth=0.8)
 
-    vmax = max(650.0, float(np.abs(ordered.values).max()))
-    im = ax_heat.imshow(
-        ordered.values,
-        cmap=ECBSS_CMAP,
-        norm=TwoSlopeNorm(vmin=-vmax, vcenter=0, vmax=vmax),
-        aspect="auto",
-        interpolation="nearest",
-        extent=(0, n_cols * 10, n_rows * 10, 0),
-    )
-
-    for ri in range(ordered.shape[0]):
-        cid = ordered_row_ids[ri]
-        color = CLUSTER_COLORS[cid % len(CLUSTER_COLORS)]
-        ax_heat.add_patch(
-            mpatches.Rectangle(
-                (-3.5, y_centers[ri] - 4.5), 2.8, 9.0,
-                facecolor=color, linewidth=0,
-                transform=ax_heat.transData, clip_on=False,
-            )
-        )
-
-        for ci in range(ordered.shape[1]):
-            fam = ordered_families[ci]
+    units_per_in = 10 / cell_w
+    for ri, cid in enumerate(ordered_row_ids):
+        ax_heat.add_patch(mpatches.Rectangle(
+            (-0.13 * units_per_in, y_centers[ri] - 4.2), 0.07 * units_per_in, 8.4,
+            facecolor=CLUSTER_COLORS[cid % len(CLUSTER_COLORS)], linewidth=0,
+            transform=ax_heat.transData, clip_on=False))
+        for ci, fam in enumerate(ordered_families):
             val = ordered.iat[ri, ci]
             sig = ""
             if bootstrap_cis is not None and (cid, fam) in bootstrap_cis:
                 lo, hi = bootstrap_cis[(cid, fam)]
                 if lo > 0 or hi < 0:
                     sig = "*"
-            txt_color = "white" if abs(val) > 0.58 * vmax else "#1d1d1d"
-            ax_heat.text(
-                x_centers[ci], y_centers[ri], f"{val:.0f}{sig}",
-                ha="center", va="center",
-                fontsize=8.2, color=txt_color, fontweight="bold",
-            )
+            ax_heat.text(x_centers[ci], y_centers[ri], f"{val:.2f}{sig}".replace("-", "−"),
+                         ha="center", va="center", fontsize=7,
+                         color="white" if abs(val) > 0.55 * vmax else INK_DARK)
 
-    ax_heat.set_xlim(-3.8, n_cols * 10)
+    ax_heat.set_xlim(0, n_cols * 10)
+    ax_heat.set_ylim(n_rows * 10, 0)
     ax_heat.set_xticks(x_centers)
-    ax_heat.set_xticklabels(ordered_cols, rotation=0, ha="center", fontsize=7.4, multialignment="center")
+    ax_heat.set_xticklabels(ordered_cols, fontsize=7, rotation=40, ha="right",
+                            rotation_mode="anchor")
     ax_heat.set_yticks(y_centers)
-    ax_heat.set_yticklabels(ordered_rows, fontsize=9.0)
-    ax_heat.tick_params(axis="x", pad=6)
-    ax_heat.tick_params(length=0)
+    ax_heat.set_yticklabels(ordered_rows, fontsize=7.5)
+    ax_heat.tick_params(axis="x", length=0, pad=4)
+    ax_heat.tick_params(axis="y", length=0, pad=0.17 * 72)
     for spine in ax_heat.spines.values():
         spine.set_visible(False)
 
-    # Align right dendrogram exactly to heatmap
-    if len(heat_data) > 2:
-        ax_dend_right.set_ylim(ax_heat.get_ylim())
-        ax_dend_right.set_xlim(left=0)
-        ax_dend_right.margins(x=0, y=0)
-    ax_dend_right.set_axis_off()
-
-    # Align top dendrogram exactly to heatmap x range
-    ax_dend_top.set_xlim(-3.8, n_cols * 10)
-    ax_dend_top.margins(x=0, y=0)
+    ax_dend_top.set_xlim(0, n_cols * 10)
     ax_dend_top.set_ylim(bottom=0)
-    ax_dend_top.set_axis_off()
+    if Z_row is not None:
+        ax_dend_right.set_ylim(n_rows * 10, 0)
+        ax_dend_right.set_xlim(left=0)
 
     cbar = fig.colorbar(im, cax=ax_cbar, orientation="horizontal")
-    cbar.set_label("Mean ECBSS  (Emotion-Conditioned Bias Shift Score)", fontsize=7.2)
-    cbar.ax.tick_params(labelsize=6.5)
-
-    # Ensure dendrograms align flush with heatmap edges
-    ax_dend_top.set_xlim(-3.8, n_cols * 10)
-    if len(heat_data) > 2:
-        ax_dend_right.set_ylim(n_rows * 10, 0)  # match inverted heatmap y-axis
+    ticks = np.arange(-np.floor(vmax), np.floor(vmax) + 1)
+    cbar.set_ticks(ticks)
+    cbar.set_ticklabels([f"{t:.0f}".replace("-", "−") for t in ticks])
+    cbar.set_label("Bias shift (SD units)", fontsize=7.5, labelpad=2)
+    cbar.ax.tick_params(labelsize=7, length=2, width=0.5)
+    cbar.outline.set_linewidth(0.5)
 
     _save(fig, "fig3_ecbss_heatmap")
 
@@ -1133,176 +1425,154 @@ def fig5_network(
 
 # ── Figure 6: Regression Results (Forest + R²) ──────────────────────────────
 
-def fig6_regression(
-    regression_results: dict,
-    permutation_results: Optional[dict] = None,
-) -> None:
-    """
-    Fig 6 (A–B): Mixed-effects regression results.
+def _standardised_vacus_models(ecbss_df: Optional[pd.DataFrame] = None,
+                               emotion_df: Optional[pd.DataFrame] = None):
+    """Fit the V-A-C-U-S models on standardised scales.
 
-    Panel A: Forest plot — beta ± 95% CI per dimension per family,
-             grouped by dimension, permutation p-values as markers.
-    Panel B: R² heatmap (families × dimensions + total), annotated.
+    Long format of the emotion x family matrix joined with the emotion
+    component scores; outcome = ECBSS / SD(all elicited cells); every component
+    z-scored across rows. Returns ``(pooled, per_family)``: ``pooled`` is a
+    DataFrame (rows V..S; beta, lo, hi, p) from a random-intercept mixed model
+    with families as groups (ML), ``per_family`` maps each family to the same
+    table from its own OLS fit, plus its R-squared under key ``"r2"``.
     """
-    per_family = regression_results.get("per_family", {})
-    overall = regression_results.get("overall", {})
+    import statsmodels.formula.api as smf
+    from analysis.data_loader import load_emotion_scores
+
     dims = ["V", "A", "C", "U", "S"]
+    if ecbss_df is None:
+        ecbss_df = pd.read_csv(ECBSS_DIRECT_PATH, index_col="emotion")
+    if emotion_df is None:
+        emotion_df = load_emotion_scores()
+    sd = _ecbss_sd(ecbss_df)
+    common = ecbss_df.index.intersection(emotion_df.index)
+    mat = ecbss_df.loc[common].copy()
+    mat.index.name, mat.columns.name = "emotion", "family"
+    long = mat.stack().rename("ecbss").reset_index().join(emotion_df[dims], on="emotion")
+    long["ecbss"] = long["ecbss"] / sd
+    for d in dims:
+        long[d] = (long[d] - long[d].mean()) / long[d].std(ddof=1)
+
+    def table(fit):
+        ci = fit.conf_int()
+        return pd.DataFrame({"beta": fit.params[dims], "lo": ci.loc[dims, 0],
+                             "hi": ci.loc[dims, 1], "p": fit.pvalues[dims]})
+
+    formula = "ecbss ~ " + " + ".join(dims)
+    pooled = table(smf.mixedlm(formula, long, groups=long["family"]).fit(reml=False))
+    per_family = {}
+    for fam, sub in long.groupby("family"):
+        fit = smf.ols(formula, sub).fit()
+        per_family[fam] = {"table": table(fit), "r2": float(fit.rsquared)}
+    return pooled, per_family
+
+
+@_sans_figure
+def fig6_regression(
+    regression_results: Optional[dict] = None,
+    permutation_results: Optional[dict] = None,
+    ecbss_df: Optional[pd.DataFrame] = None,
+    emotion_df: Optional[pd.DataFrame] = None,
+) -> None:
+    """Standardised V-A-C-U-S coefficients: pooled mixed model and per family.
+
+    Coefficients are computed here (``_standardised_vacus_models``) so the
+    figure does not depend on pipeline keys; ``regression_results`` and
+    ``permutation_results`` are accepted for call compatibility only. Top row:
+    random-intercept mixed model over all families; rows below: one OLS per
+    family on the same scales, with the pooled estimate as a dotted reference.
+    Filled markers: 95% CI excludes zero (red above, blue below); open: CI
+    includes zero. Right column: R-squared of each family model.
+    """
+    from matplotlib.lines import Line2D
+
+    dims = ["V", "A", "C", "U", "S"]
+    pooled, per_family = _standardised_vacus_models(ecbss_df, emotion_df)
     families = [f for f in FAMILY_SHORT if f in per_family]
     n_fam = len(families)
+    c_pos, c_neg, c_ns = "#c0392b", "#1a6fa3", "#8a8a8a"
 
-    fig = plt.figure(figsize=(18, 9))
-    _figure_title(fig, "Figure S10",
-                  "Dimensional Regression Analysis: Affective Predictors of ECBSS and Family-Level Variance Explained",
-                  y_num=0.988, y_title=0.972)
+    y_pool, y0 = 0.0, 1.8
+    y_fam = y0 + np.arange(n_fam)
+    lim = max(float(pooled[["lo", "hi"]].abs().to_numpy().max()),
+              max(float(per_family[f]["table"][["lo", "hi"]].abs().to_numpy().max()) for f in families))
+    lim = float(np.ceil(lim * 4) / 4)
 
-    gs = gridspec.GridSpec(1, 2, figure=fig,
-                           width_ratios=[1.55, 1],
-                           left=0.05, right=0.98,
-                           top=0.91, bottom=0.09,
-                           wspace=0.24)
+    W, row_h = 7.2, 0.19
+    x_lab, col_w, col_gap, r2_gap, r2_w = 1.42, 0.92, 0.08, 0.18, 0.58
+    plot_h = (y_fam[-1] + 0.6 - (y_pool - 0.6)) * row_h
+    bottom, top = 0.62, 0.26
+    H = bottom + plot_h + top
+    fig = plt.figure(figsize=(W, H))
 
-    # ── Panel A: Forest plot ──────────────────────────────────────────────────
-    ax_forest = fig.add_subplot(gs[0])
-    _panel_label(ax_forest, "A", x=-0.06, y=1.04)
+    def axes_in(x, w):
+        return fig.add_axes([x / W, bottom / H, w / W, plot_h / H])
 
-    y_spacing = len(dims) + 2.0
-    y_fam_centers = np.arange(n_fam) * y_spacing
-    dim_offsets = np.linspace(-((len(dims) - 1) * 0.72 / 2),
-                               ((len(dims) - 1) * 0.72 / 2), len(dims))
-
-    for di, dim in enumerate(dims):
-        color = DIM_COLORS[dim]
-        for fi, fam in enumerate(families):
-            fres = per_family.get(fam, {})
-            beta = fres.get("params", {}).get(dim, 0)
-            se = fres.get("bse", {}).get(dim, 5)
-            pval = fres.get("pvalues", {}).get(dim, 1.0)
-
-            # Permutation p if available
-            perm_p = pval
-            if permutation_results is not None:
-                perm_p = permutation_results.get(fam, {}).get(dim, pval)
-
-            y_val = y_fam_centers[fi] + dim_offsets[di]
-            alpha_val = 0.92 if pval < 0.05 else 0.28
-            ms = 6.5 if pval < 0.05 else 4.5
-            marker = "o" if pval < 0.05 else "D"
-
-            ax_forest.errorbar(beta, y_val, xerr=1.96 * se,
-                               fmt=marker, color=color,
-                               markersize=ms, linewidth=0.9,
-                               capsize=2.8, alpha=alpha_val,
-                               elinewidth=0.75, markeredgewidth=0)
-
-            # Significance marker
-            sig = _sig_marker(perm_p)
-            if sig:
-                ax_forest.text(beta + 1.96 * se + 2.0, y_val, sig,
-                               fontsize=6.5, color=color, va="center",
-                               fontweight="bold")
-
-        # Dimension legend strip on right
-        ax_forest.text(ax_forest.get_xlim()[1] if ax_forest.get_xlim()[1] != 0 else 80,
-                       y_fam_centers.mean() + dim_offsets[di], dim,
-                       fontsize=7, color=color, va="center",
-                       fontweight="bold")
-
-    ax_forest.axvline(0, color="#333333", linewidth=0.9,
-                      linestyle="--", alpha=0.55)
-    ax_forest.set_yticks(y_fam_centers)
-    ax_forest.set_yticklabels([FAMILY_SHORT[f] for f in families], fontsize=7.5)
-    ax_forest.set_xlabel("Regression coefficient β  (95% CI)", fontsize=8.5)
-    ax_forest.set_title(
-        "Fixed-Effects Dimensional Predictors of ECBSS\n"
-        "Filled marker: p < .05; hollow: n.s. | * p<.05  ** p<.01  *** p<.001",
-        loc="left", fontsize=8)
-
-    # Background alternating family bands
-    for fi in range(n_fam):
-        if fi % 2 == 0:
-            ax_forest.axhspan(y_fam_centers[fi] - y_spacing / 2,
-                              y_fam_centers[fi] + y_spacing / 2,
-                              color="#f0f0f0", alpha=0.45, linewidth=0)
-
-    dim_handles = [mpatches.Patch(color=DIM_COLORS[d],
-                                  label=f"{d}: {DIM_LABELS[d]}")
-                   for d in dims]
-    ax_forest.legend(handles=dim_handles, title="Dimension",
-                     fontsize=7, title_fontsize=7.5,
-                     loc="lower right", framealpha=0.9)
-    _despine(ax_forest)
-
-    # ── Panel B: R² heatmap ───────────────────────────────────────────────────
-    ax_r2 = fig.add_subplot(gs[1])
-    _panel_label(ax_r2, "B", x=-0.09, y=1.04)
-
-    r2_rows = []
-    for fam in families:
-        fres = per_family.get(fam, {})
-        r2_total = fres.get("rsquared", np.nan)
-        params = fres.get("params", {})
-        total_abs_beta = sum(abs(params.get(d, 0)) for d in dims)
-        if total_abs_beta > 1e-9 and not np.isnan(r2_total):
-            row = [abs(params.get(d, 0)) / total_abs_beta * r2_total
-                   for d in dims] + [r2_total]
+    def style(ax, first):
+        ax.set_ylim(y_fam[-1] + 0.6, y_pool - 0.6)
+        for side in ("top", "right", "left"):
+            ax.spines[side].set_visible(False)
+        ax.spines["bottom"].set_linewidth(0.6)
+        for yv in y_fam:
+            ax.axhline(yv, color="#eeeeee", linewidth=0.5, zorder=0)
+        ax.axhline((y_pool + y0) / 2 + 0.05, color="#cfcfcf", linewidth=0.5, zorder=0)
+        if first:
+            ax.set_yticks([y_pool] + list(y_fam))
+            ax.set_yticklabels(["All families (mixed model)"] + [FAMILY_SHORT[f] for f in families],
+                               fontsize=7)
+            ax.get_yticklabels()[0].set_fontweight("bold")
+            ax.tick_params(axis="y", length=0, pad=4)
         else:
-            row = [np.nan] * len(dims) + [r2_total if not np.isnan(r2_total) else 0]
-        r2_rows.append(row)
+            ax.set_yticks([])
 
-    r2_array = np.array(r2_rows)
-    col_labs = [DIM_LABELS[d] for d in dims] + ["R² Total"]
+    def point(ax, y, row, marker, ms):
+        lo, hi, b = row["lo"], row["hi"], row["beta"]
+        sig = lo > 0 or hi < 0
+        col = (c_pos if b > 0 else c_neg) if sig else c_ns
+        ax.plot([lo, hi], [y, y], color=col, linewidth=0.9, solid_capstyle="butt", zorder=3)
+        ax.plot(b, y, marker, ms=ms, mfc=col if sig else "white", mec=col, mew=0.8, zorder=4)
 
-    vmax_r2 = float(np.nanmax(r2_array)) if not np.all(np.isnan(r2_array)) else 0.5
-    im_r2 = ax_r2.imshow(r2_array, cmap="Blues", aspect="auto",
-                          vmin=0, vmax=max(vmax_r2, 0.01))
-    plt.colorbar(im_r2, ax=ax_r2, fraction=0.042, pad=0.03,
-                 label="R²  (proportion of variance)", shrink=0.85)
-    im_r2.axes.tick_params(length=0)
+    col_axes = []
+    for k, d in enumerate(dims):
+        ax = axes_in(x_lab + k * (col_w + col_gap), col_w)
+        col_axes.append(ax)
+        style(ax, k == 0)
+        ax.set_xlim(-lim, lim)
+        ax.set_xticks([-0.5, 0, 0.5] if lim < 1.5 else [-1, 0, 1])
+        ax.xaxis.set_major_formatter(mticker.FuncFormatter(
+            lambda v, _: ("0" if abs(v) < 1e-9 else f"{v:g}").replace("-", "−")))
+        ax.axvline(0, color="#b5b5b5", linewidth=0.6, zorder=1)
+        pb = pooled.loc[d, "beta"]
+        ax.plot([pb, pb], [y0 - 0.45, y_fam[-1] + 0.45], color=INK_LIGHT, linewidth=0.6,
+                linestyle=(0, (1.2, 1.6)), zorder=2)
+        point(ax, y_pool, pooled.loc[d], "D", 4.0)
+        for yv, f in zip(y_fam, families):
+            point(ax, yv, per_family[f]["table"].loc[d], "o", 3.4)
+        ax.set_title(f"{DIM_LABELS[d]} ({d})", fontsize=7.5, pad=5)
 
-    for ri in range(len(families)):
-        for ci in range(len(col_labs)):
-            v = r2_array[ri, ci]
-            if np.isnan(v):
-                continue
-            tc = "white" if v > 0.5 * vmax_r2 else "#111111"
-            ax_r2.text(ci, ri, f"{v:.3f}",
-                       ha="center", va="center", fontsize=6.5,
-                       color=tc, fontweight="bold")
+    ax_r2 = axes_in(x_lab + 5 * col_w + 4 * col_gap + r2_gap, r2_w)
+    style(ax_r2, False)
+    r2 = [per_family[f]["r2"] for f in families]
+    ax_r2.barh(y_fam, r2, height=0.58, color="#b9c3ce", linewidth=0, zorder=2)
+    for yv, v in zip(y_fam, r2):
+        ax_r2.text(v + 0.015, yv, f"{v:.2f}".lstrip("0"), va="center", ha="left",
+                   fontsize=7, color=INK_MID)
+    ax_r2.set_xlim(0, max(r2) * 1.55)
+    ax_r2.set_xticks([0, 0.5] if max(r2) >= 0.5 else [0, 0.2, 0.4])
+    ax_r2.xaxis.set_major_formatter(mticker.FuncFormatter(lambda v, _: f"{v:g}".lstrip("0") or "0"))
+    ax_r2.set_title("$R^2$", fontsize=7.5, pad=5)
 
-    ax_r2.set_xticks(range(len(col_labs)))
-    ax_r2.set_xticklabels(col_labs, fontsize=7.5, rotation=35, ha="right")
-    ax_r2.set_yticks(range(len(families)))
-    ax_r2.set_yticklabels([FAMILY_SHORT[f] for f in families], fontsize=7.5)
-    ax_r2.set_title("Variance Explained (R²) by Dimension and Family",
-                    loc="left", fontsize=8)
-    for spine in ax_r2.spines.values():
-        spine.set_visible(False)
-    ax_r2.tick_params(length=0)
-
-    # Overall model summary strip
-    if overall:
-        ovr_params = overall.get("params", {})
-        ovr_pvals = overall.get("pvalues", {})
-        summary_parts = []
-        for d in dims:
-            b = ovr_params.get(d, 0)
-            p = ovr_pvals.get(d, 1)
-            sig = _sig_marker(p)
-            summary_parts.append(f"{d}: β={b:.1f}{sig}")
-        _maybe_figtext(fig, 0.015, 0.055,
-                 "Overall mixed-effects model:  " + "  ".join(summary_parts),
-                 fontsize=6.5, color="#333333", ha="left", va="bottom",
-                 fontstyle="italic")
-
-    _note(fig,
-          "Panel A: Per-family fixed-effect regression beta coefficients (with 95% CI bars) "
-          "for each affective dimension as predictor of ECBSS. "
-          "Filled circles (p < .05) vs. hollow diamonds (n.s.); significance markers based on "
-          "permutation p-values where available. Alternating grey bands aid row readability. "
-          "Panel B: Proportion of total R² attributable to each dimension per bias family "
-          "(proportional decomposition by absolute beta weight). Last column = total R². "
-          "Models fit ECBSS ∼ V + A + C + U + S with random intercepts per emotion.",
-          y=0.025)
+    x_mid = (x_lab + (x_lab + 5 * col_w + 4 * col_gap)) / 2 / W
+    fig.text(x_mid, 0.30 / H, "Standardised coefficient (SD of bias shift per SD of component)",
+             ha="center", va="center", fontsize=7.5)
+    handles = [
+        Line2D([], [], marker="o", ls="", ms=3.4, mfc=c_pos, mec=c_pos, label="95% CI above 0"),
+        Line2D([], [], marker="o", ls="", ms=3.4, mfc=c_neg, mec=c_neg, label="95% CI below 0"),
+        Line2D([], [], marker="o", ls="", ms=3.4, mfc="white", mec=c_ns, mew=0.8, label="95% CI includes 0"),
+        Line2D([], [], color=INK_LIGHT, lw=0.6, ls=(0, (1.2, 1.6)), label="Pooled estimate"),
+    ]
+    fig.legend(handles=handles, loc="center", bbox_to_anchor=(x_mid, 0.09 / H), ncol=4,
+               frameon=False, fontsize=7, handletextpad=0.3, columnspacing=1.4, handlelength=1.4)
 
     _save(fig, "fig6_regression")
 
@@ -1541,156 +1811,225 @@ def fig7_hypothesis_evaluation(
 
 # ── S1: PRISMA-informed Review Workflow ─────────────────────────────────────
 
-def figSPRISMA_review_flow() -> None:
-    """Top-down PRISMA-informed review workflow schematic without internal title text."""
-    fig, ax = plt.subplots(figsize=(13.0, 15.0))
-    ax.set_xlim(0, 1)
-    ax.set_ylim(0, 1)
+# ── PRISMA 2020 flow diagrams (shared renderer) ─────────────────────────────
+
+PRISMA_BAND = "#dfe5ec"        # one muted blue-grey for the stage bands
+PRISMA_BAND_INK = "#2b3a4b"
+PRISMA_EDGE = "#4a4a4a"
+PRISMA_HIGHLIGHT = "#edf2f7"   # the only fill: the final included box
+
+
+def _wrap_pt(text: str, width_pt: float, prop, indent_pt: float = 0.0) -> list[str]:
+    """Greedy word wrap of ``text`` to ``width_pt``; continuation lines get ``indent_pt``.
+
+    Counts such as "(n = 1,234)" are kept on one line (non-breaking spaces).
+    """
+    text = text.replace("n = ", "n\u00a0=\u00a0").replace("N = ", "N\u00a0=\u00a0")
+    words, lines, cur = [w for w in text.split(" ") if w], [], ""
+    for w in words:
+        trial = f"{cur} {w}" if cur else w
+        limit = width_pt - (indent_pt if lines else 0.0)
+        if cur and _text_width_pt(trial, prop) > limit:
+            lines.append(cur)
+            cur = w
+        else:
+            cur = trial
+    if cur:
+        lines.append(cur)
+    return lines
+
+
+def _prisma_flow(rows: list[dict], bands: list[tuple[str, int, int]], name: str, *,
+                 width: float = 6.3, side_w: float = 2.35, pct_header: Optional[str] = None,
+                 fs_head: float = 7.5, fs_body: float = 7.0) -> None:
+    """Draw a PRISMA 2020-style flow diagram and save it as ``name``.
+
+    rows   : top-down list; each row is a dict with ``head`` (count statement),
+             optional ``body`` (lines; ``("muted", text)`` for grey text,
+             ``("gap",)`` for a half-line space), optional ``side`` (dict with
+             ``head``, ``body`` and ``kind`` "exclude" (boxed, arrow from the
+             main box) or "note" (unboxed grey text, no arrow)), optional
+             ``highlight`` and optional ``pct`` (string shown left of the box).
+    bands  : (label, first_row, last_row) stage bands drawn on the left.
+    All geometry is in inches; text is wrapped to the box widths by measurement.
+    """
+    from matplotlib.font_manager import FontProperties
+
+    p_head = FontProperties(family="Arial", size=fs_head, weight="bold")
+    p_body = FontProperties(family="Arial", size=fs_body)
+    lh_head, lh_body = fs_head * 1.24 / 72.0, fs_body * 1.24 / 72.0
+    pad_x, pad_y, head_gap = 0.075, 0.06, 0.025
+    band_w, band_gap = 0.22, 0.10
+    pct_w = 0.44 if pct_header else 0.0
+    main_x = band_w + band_gap + pct_w
+    side_x = width - side_w - 0.01          # keep the right outline inside the canvas
+    arrow_gap = 0.30
+    main_w = side_x - arrow_gap - main_x
+    row_gap, top_m, bot_m = 0.24, (0.20 if pct_header else 0.04), 0.04
+
+    def layout(block: Optional[dict], box_w: float):
+        """Wrap a head/body block; return (lines, height)."""
+        if not block:
+            return [], 0.0
+        inner = (box_w - 2 * pad_x) * 72.0
+        out = [("head", l) for l in _wrap_pt(block["head"], inner, p_head)]
+        h = len(out) * lh_head
+        body = block.get("body") or []
+        if body:
+            h += head_gap
+        # hanging indent only where the block is a list (two or more items)
+        hang = sum(1 for it in body if not (isinstance(it, tuple) and it[0] == "gap")) > 1
+        for item in body:
+            if isinstance(item, tuple) and item[0] == "gap":
+                out.append(("gap", ""))
+                h += lh_body * 0.5
+                continue
+            style, text = item if isinstance(item, tuple) else ("body", item)
+            for k, l in enumerate(_wrap_pt(text, inner, p_body, indent_pt=6.0 if hang else 0.0)):
+                out.append((style, ("   " if (k and hang) else "") + l))
+                h += lh_body
+        return out, h + 2 * pad_y
+
+    laid = []
+    for r in rows:
+        m_lines, m_h = layout(r, main_w)
+        s_lines, s_h = layout(r.get("side"), side_w)
+        laid.append((m_lines, m_h, s_lines, s_h, max(m_h, s_h)))
+    height = top_m + bot_m + sum(l[4] for l in laid) + row_gap * (len(rows) - 1)
+
+    fig = plt.figure(figsize=(width, height))
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(0, width)
+    ax.set_ylim(0, height)
     ax.axis("off")
 
-    # Stage data: each row has a yellow left label box and a main + side (exclusion) box
+    def draw_text(lines, x, y_top, ink_body=INK_DARK, ink_head=INK_DARK):
+        y = y_top - pad_y
+        for k, (style, text) in enumerate(lines):
+            if style == "gap":
+                y -= lh_body * 0.5
+                continue
+            if style == "head":
+                ax.text(x + pad_x, y, text, ha="left", va="top", fontsize=fs_head,
+                        fontweight="bold", color=ink_head)
+                y -= lh_head
+                if k + 1 < len(lines) and lines[k + 1][0] != "head":
+                    y -= head_gap
+            else:
+                ax.text(x + pad_x, y, text, ha="left", va="top", fontsize=fs_body,
+                        color="#666666" if style == "muted" else ink_body)
+                y -= lh_body
+
+    def arrow(p0, p1):
+        ax.add_patch(FancyArrowPatch(
+            p0, p1, arrowstyle=mpatches.ArrowStyle("-|>", head_length=0.32, head_width=0.16),
+            mutation_scale=10, shrinkA=0, shrinkB=0, linewidth=0.6,
+            color=PRISMA_EDGE, zorder=3))
+
+    if pct_header:
+        ax.text(main_x - 0.06, height - 0.04, pct_header, ha="right", va="top",
+                fontsize=fs_body, color=INK_LIGHT)
+
+    y_cursor = height - top_m
+    centres, extents = [], []
+    for r, (m_lines, m_h, s_lines, s_h, row_h) in zip(rows, laid):
+        yc = y_cursor - row_h / 2
+        centres.append(yc)
+        extents.append((y_cursor, y_cursor - row_h))
+        ax.add_patch(mpatches.Rectangle((main_x, yc - m_h / 2), main_w, m_h,
+                                        facecolor=PRISMA_HIGHLIGHT if r.get("highlight") else "white",
+                                        edgecolor=PRISMA_EDGE, linewidth=0.6, zorder=2))
+        draw_text(m_lines, main_x, yc + m_h / 2)
+        if r.get("pct"):
+            ax.text(main_x - 0.06, yc, r["pct"], ha="right", va="center",
+                    fontsize=fs_body, color=INK_LIGHT)
+        side = r.get("side")
+        if side:
+            if side.get("kind", "exclude") == "exclude":
+                ax.add_patch(mpatches.Rectangle((side_x, yc - s_h / 2), side_w, s_h,
+                                                facecolor="white", edgecolor=PRISMA_EDGE,
+                                                linewidth=0.6, zorder=2))
+                arrow((main_x + main_w, yc), (side_x, yc))
+                draw_text(s_lines, side_x, yc + s_h / 2)
+            else:
+                draw_text(s_lines, side_x, yc + s_h / 2, ink_body=INK_MID, ink_head=INK_MID)
+        y_cursor -= row_h + row_gap
+
+    xm = main_x + main_w / 2
+    for i in range(len(rows) - 1):
+        arrow((xm, centres[i] - laid[i][1] / 2), (xm, centres[i + 1] + laid[i + 1][1] / 2))
+
+    for label, a, b in bands:
+        top, bottom = extents[a][0], extents[b][1]
+        ax.add_patch(FancyBboxPatch((0, bottom), band_w, top - bottom,
+                                    boxstyle="round,pad=0,rounding_size=0.03",
+                                    facecolor=PRISMA_BAND, edgecolor="none", zorder=1))
+        ax.text(band_w / 2, (top + bottom) / 2, label, rotation=90, ha="center", va="center",
+                fontsize=8, fontweight="bold", color=PRISMA_BAND_INK)
+
+    _save(fig, name)
+
+
+@_sans_figure
+def figSPRISMA_review_flow() -> None:
+    """PRISMA 2020-style flow of the review that curated the taxonomy.
+
+    The counts of this review come from the review record, which is not
+    archived in the repository (no file under src/review_stages/01-10 holds
+    them), so they are fixed here; the final taxonomy counts are read from the
+    taxonomy itself, and every total is checked against its parts.
+    """
+    from analysis.data_loader import load_taxonomy
+
+    n_db, n_cite, n_after_dedup = 716, 63, 712
+    ta_excl = [("Out of scope", 301), ("No bias construct", 141), ("Duplicates", 49)]
+    n_fulltext = 221
+    ft_excl = [("No cyber-relevant decision function", 41),
+               ("Insufficient mechanistic grounding", 35),
+               ("Ambiguous construct boundary", 18)]
+    n_sources = 127
+
+    n_ta_excl = sum(v for _, v in ta_excl)
+    n_ft_excl = sum(v for _, v in ft_excl)
+    n_dupes = n_db + n_cite - n_after_dedup
+    assert n_after_dedup - n_ta_excl == n_fulltext, "screening counts do not add up"
+    assert n_fulltext - n_ft_excl == n_sources, "eligibility counts do not add up"
+
+    _, tax = load_taxonomy()
+    n_leaf, n_clu, n_fam = len(tax), tax["cluster"].nunique(), tax["family"].nunique()
+
+    q1 = ("“cognitive bias*” OR “heuristic*” OR “dual-process”) AND "
+          "(“information security” OR “cybersecurity” OR “security behavior” "
+          "OR “online deception”)")
+    q2 = "(affect* OR emotion* OR mood*) AND (security* OR cyber*) AND (decision* OR judgment* OR susceptibility)"
+
     rows = [
-        {
-            "stage": "Identification",
-            "main_title": "Records identified",
-            "main_body": (
-                "Database searches (PsycINFO, Web of Science,\n"
-                "ACM Digital Library, IEEE Xplore): n = 716\n"
-                "Citation tracing and reference lists: n = 63\n"
-                "After automated deduplication: n = 712 retained"
-            ),
-            "side_title": "Search queries",
-            "side_body": (
-                "Primary: (\"cognitive bias*\" OR \"heuristic*\"\n"
-                "OR \"dual-process\") AND (\"information security\"\n"
-                "OR \"cybersecurity\" OR \"security behavior\"\n"
-                "OR \"online deception\")\n"
-                "Secondary: (affect* OR emotion* OR mood*)\n"
-                "AND (security* OR cyber*) AND (decision*\n"
-                "OR judgment* OR susceptibility)"
-            ),
-        },
-        {
-            "stage": "Screening",
-            "main_title": "Title/abstract screening",
-            "main_body": (
-                "n = 712 records assessed at title/abstract\n"
-                "n = 491 excluded (out of scope, no bias\n"
-                "construct, or duplicates)\n"
-                "n = 221 retained for full-text review"
-            ),
-            "side_title": "Excluded at T/A",
-            "side_body": (
-                "Out of scope: n = 301\n"
-                "No bias construct: n = 141\n"
-                "Duplicates: n = 49\n"
-                "Total excluded: n = 491"
-            ),
-        },
-        {
-            "stage": "Eligibility",
-            "main_title": "Full-text reviewed for eligibility",
-            "main_body": (
-                "n = 221 full texts retrieved and assessed\n"
-                "n = 94 excluded at full-text stage\n"
-                "n = 127 sources included in taxonomy"
-            ),
-            "side_title": "Full-text exclusions",
-            "side_body": (
-                "No cyber-relevant decision function: n = 41\n"
-                "Insufficient mechanistic grounding: n = 35\n"
-                "Ambiguous construct boundary: n = 18\n"
-                "Total full-text excluded: n = 94"
-            ),
-        },
-        {
-            "stage": "Inclusion",
-            "main_title": "Taxonomy construction",
-            "main_body": (
-                "n = 127 sources → concept extraction\n"
-                "GPT-5.4 generative scaffolding +\n"
-                "PRISMA-informed manual curation\n"
-                "Final: 200 leaf biases, 40 clusters, 11 families"
-            ),
-            "side_title": "Normalization",
-            "side_body": (
-                "Synonym consolidation reduced raw\n"
-                "extractions to 200 unique leaf biases;\n"
-                "hierarchy frozen before ECBSS scoring\n"
-                "(See Supp. Tables S6 and S9)"
-            ),
-        },
+        {"head": "Records identified",
+         "body": [f"Database searches (n = {n_db:,}): PsycINFO, Web of Science, ACM Digital Library, IEEE Xplore",
+                  f"Citation tracing and reference lists (n = {n_cite:,})",
+                  ("gap",),
+                  ("muted", f"Primary search: ({q1}"),
+                  ("muted", f"Secondary search: {q2}")],
+         "side": {"head": "Records removed before screening",
+                  "body": [f"Duplicates, automated deduplication (n = {n_dupes:,})"]}},
+        {"head": f"Records screened (n = {n_after_dedup:,})",
+         "body": ["Title and abstract"],
+         "side": {"head": f"Records excluded (n = {n_ta_excl:,})",
+                  "body": [f"{k} (n = {v:,})" for k, v in ta_excl]}},
+        {"head": f"Reports assessed for eligibility (n = {n_fulltext:,})",
+         "body": ["Full texts retrieved and assessed"],
+         "side": {"head": f"Reports excluded (n = {n_ft_excl:,})",
+                  "body": [f"{k} (n = {v:,})" for k, v in ft_excl]}},
+        {"head": f"Sources included (n = {n_sources:,})",
+         "body": ["Concept extraction: GPT-5.4 generative scaffolding and PRISMA-informed manual curation"]},
+        {"head": f"Frozen taxonomy: {n_leaf} leaf biases, {n_clu} clusters, {n_fam} families",
+         "highlight": True,
+         "side": {"kind": "note", "head": "Normalisation",
+                  "body": [f"Synonym consolidation reduced raw extractions to {n_leaf} unique leaf "
+                           "biases; the hierarchy was frozen before ECBSS scoring"]}},
     ]
-
-    # Layout: left yellow stage box (0.03–0.14), main box (0.17–0.70), side box (0.73–0.98)
-    # y_positions: center y of each row
-    y_positions = [0.88, 0.65, 0.41, 0.18]
-    main_h = 0.088   # half-height of main box (full height = 2 * main_h)
-    side_h = 0.078
-    stage_h = 0.088
-
-    for idx, (row, y) in enumerate(zip(rows, y_positions)):
-        # ── Left yellow stage label box ───────────────────────────────────────
-        stage_box = mpatches.FancyBboxPatch(
-            (0.025, y - stage_h), 0.115, stage_h * 2,
-            boxstyle="round,pad=0.005,rounding_size=0.008",
-            facecolor="#e7d26d", edgecolor="#c49900", linewidth=2.2,
-            zorder=2,
-        )
-        ax.add_patch(stage_box)
-        ax.text(0.082, y, row["stage"], rotation=90,
-                ha="center", va="center", fontsize=15,
-                fontweight="bold", color="#4a3d08", zorder=3)
-
-        # ── Main centre box ───────────────────────────────────────────────────
-        main_box = mpatches.FancyBboxPatch(
-            (0.155, y - main_h), 0.535, main_h * 2,
-            boxstyle="round,pad=0.007,rounding_size=0.010",
-            facecolor="#f2f2f2", edgecolor="#888888", linewidth=2.2,
-            zorder=2,
-        )
-        ax.add_patch(main_box)
-        ax.text(0.422, y + main_h * 0.52, row["main_title"],
-                ha="center", va="center", fontsize=12.5,
-                fontweight="bold", color="#1e1e1e", zorder=3)
-        ax.text(0.422, y - main_h * 0.12, row["main_body"],
-                ha="center", va="center", fontsize=10.5,
-                color="#2f2f2f", linespacing=1.30, zorder=3)
-
-        # ── Arrow from main to side box ───────────────────────────────────────
-        ax.annotate(
-            "",
-            xy=(0.720, y), xytext=(0.692, y),
-            arrowprops=dict(arrowstyle="-|>", color="#555555", lw=1.8, mutation_scale=18),
-            zorder=4,
-        )
-
-        # ── Right side (exclusion/detail) box ─────────────────────────────────
-        side_box = mpatches.FancyBboxPatch(
-            (0.722, y - side_h), 0.263, side_h * 2,
-            boxstyle="round,pad=0.007,rounding_size=0.010",
-            facecolor="#fdf5d9", edgecolor="#bea84f", linewidth=2.2,
-            zorder=2,
-        )
-        ax.add_patch(side_box)
-        ax.text(0.853, y + side_h * 0.50, row["side_title"],
-                ha="center", va="center", fontsize=11.0,
-                fontweight="bold", color="#1e1e1e", zorder=3)
-        ax.text(0.853, y - side_h * 0.15, row["side_body"],
-                ha="center", va="center", fontsize=9.2,
-                color="#2f2f2f", linespacing=1.28, zorder=3)
-
-        # ── Downward arrow to next stage ──────────────────────────────────────
-        if idx < len(rows) - 1:
-            y_next = y_positions[idx + 1]
-            ax.annotate(
-                "",
-                xy=(0.422, y_next + main_h), xytext=(0.422, y - main_h),
-                arrowprops=dict(arrowstyle="-|>", color="#555555", lw=2.2, mutation_scale=22),
-                zorder=4,
-            )
-
-    _save(fig, "figSPRISMA_review_flow")
+    bands = [("Identification", 0, 0), ("Screening", 1, 2), ("Included", 3, 4)]
+    _prisma_flow(rows, bands, "figSPRISMA_review_flow")
 
 
 # ── S2: Full 239×11 ECBSS Clustermap ───────────────────────────────────────
@@ -3752,7 +4091,7 @@ def run_all_figures(
 
     # ── Main figures ────────────────────────────────────────────────────────
     print("\n[Main Figures]")
-    fig1_taxonomy_sunburst(taxonomy_df)
+    fig1_taxonomy_tree(taxonomy_df)
     fig2_emotion_landscape(emotion_df, umap_coords, cluster_labels, pca_coords, ecbss_df=ecbss_df)
     fig3_ecbss_heatmap(cluster_ecbss, ecbss_df, cluster_labels, bootstrap_cis)
     fig4_dimensional_profiles(bias_profiles, regression_results, bootstrap_cis)

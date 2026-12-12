@@ -55,17 +55,18 @@ def cluster_emotions(
     km = KMeans(n_clusters=n_clusters, n_init=20, random_state=random_state)
     labels_raw = km.fit_predict(X)
 
-    # Assign semantic cluster names: sort clusters by mean Valence then Arousal
-    cluster_chars = []
-    for cid in range(n_clusters):
-        mask = labels_raw == cid
-        mv = emotion_df["V"].values[mask].mean()
-        ma = emotion_df["A"].values[mask].mean()
-        cluster_chars.append((cid, mv, ma))
-
-    # Sort: by valence ascending, then arousal descending
-    sorted_clusters = sorted(cluster_chars, key=lambda x: (round(x[1] / 400), -x[2]))
-    remap = {orig: new for new, (orig, _, _) in enumerate(sorted_clusters)}
+    # Assign the semantic cluster names by optimal one-to-one matching (Hungarian algorithm) of
+    # each centroid to the prototype profile that defines the name (the centroids of the first
+    # administration, CLUSTER_PROTOTYPES). Names therefore follow the affective profile, not the
+    # arbitrary k-means index or a sort order that can flip between administrations.
+    from scipy.optimize import linear_sum_assignment
+    from analysis.data_loader import CLUSTER_PROTOTYPES
+    cols = ["V", "A", "C", "U", "S"]
+    cents = np.array([emotion_df.loc[labels_raw == cid, cols].mean().values for cid in range(n_clusters)])
+    protos = np.array([CLUSTER_PROTOTYPES[k] for k in sorted(CLUSTER_PROTOTYPES)])
+    cost = ((cents[:, None, :] - protos[None, :, :]) ** 2).sum(-1)
+    rows, cols_idx = linear_sum_assignment(cost)
+    remap = {int(r): int(sorted(CLUSTER_PROTOTYPES)[c]) for r, c in zip(rows, cols_idx)}
     labels = pd.Series([remap[l] for l in labels_raw], index=emotion_df.index, name="emotion_cluster")
 
     centers = km.cluster_centers_
@@ -490,7 +491,11 @@ def _score_composite_blends(
     model: str,
 ) -> dict[tuple[str, str], dict[str, float]]:
     """Score blended dyads directly with the configured OpenRouter model."""
-    client = OpenRouterClient(api_key=api_key, model=model, timeout_seconds=120)
+    # Same readout as the primary matrix (instrument v2): stated sign x probability-weighted
+    # magnitude of the value token, provider with logprobs pinned (default Cohere fp8).
+    from cbias.scoring import probability_weighted as pw
+    rclient = pw.ReadoutClient(model, os.getenv("OPENROUTER_PROVIDER", "cohere"),
+                               os.getenv("OPENROUTER_QUANTIZATIONS", "fp8").split(","), api_key=api_key)
     results: dict[tuple[str, str], dict[str, float]] = {}
 
     for e1, e2 in valid_dyads:
@@ -506,8 +511,9 @@ def _score_composite_blends(
                 family_description=BIAS_FAMILY_DESCRIPTIONS.get(family, family)[:700],
             )
             try:
-                payload = client.chat_json(COMPOSITE_SYSTEM_PROMPT, prompt, temperature=0.0)
-                dyad_scores[family] = float(np.clip(int(payload["ecbss"]), -1000, 1000))
+                _, toks = rclient.tokens(COMPOSITE_SYSTEM_PROMPT, prompt, max_tokens=16)
+                vals = pw.read_values(toks, "ecbss")
+                dyad_scores[family] = float(np.clip(vals[0]["value"], -1000, 1000))
             except Exception as exc:
                 print(f"Composite blend scoring failed for {dyad_label} × {family}: {exc}")
                 dyad_scores[family] = np.nan

@@ -411,136 +411,101 @@ def fig4_meta_calibration() -> None:
 # ════════════════════════════════════════════════════════════════════════════
 
 def figS_meta_prisma() -> None:
-    """Evidence flow in the visual grammar of the taxonomy-curation workflow figure.
+    """PRISMA 2020-style evidence flow of the meta-analytic benchmark.
 
-    A log-scaled retention strip runs down the left of the main boxes: its
-    thickness at each stage is log10(n) / log10(n_identified), so the flow from
-    183,519 records to 302 contributing studies stays legible on one page.
+    Every count is read from the stage summaries in ``MA_OUT`` (harvest,
+    deduplication, screening, retrieval, evidence packets, extraction,
+    harmonisation and the emotion-block map); the number of bias families is
+    read from the taxonomy. The share of identified records still retained at
+    each stage is printed in grey beside the stage.
     """
+    from analysis.data_loader import load_taxonomy
+    from analysis.visualizations_v2 import _SANS_RC, _prisma_flow
+
     harvest_parts = [json.loads(f.read_text()) for f in sorted(MA_OUT.glob("01_harvest_summary*.json"))]
     by_source: dict[str, int] = {}
     for h in harvest_parts:
         for k, v in h["by_source"].items():
             by_source[k] = by_source.get(k, 0) + v
-    hv = {"n_raw_records": sum(h["n_raw_records"] for h in harvest_parts),
-          "n_queries": max(h["n_queries"] for h in harvest_parts)}
+    n_queries = max(h["n_queries"] for h in harvest_parts)
+    n_identified = sum(h["n_raw_records"] for h in harvest_parts)
     dd = _load(MA_OUT / "02_dedup_summary.json")
     sc = _load(MA_OUT / "03_screening_summary.json")
     ft = _load(MA_OUT / "04_fulltext_summary.json")
     ev = _load(MA_OUT / "05_evidence_summary.json")
     ex = _load(MA_OUT / "06_extraction_summary.json")
     hm = _load(MA_OUT / "07_harmonisation_summary.json")
+    n_blocks = len(pd.read_csv(MA_OUT / "06_emotion_block_map.csv"))
+    n_families = load_taxonomy()[1]["family"].nunique()
+
     src_names = {"europepmc": "Europe PMC", "crossref": "Crossref", "openalex": "OpenAlex"}
-    src_txt = ", ".join(f"{src_names.get(k, k)} {v:,}" for k, v in sorted(by_source.items(), key=lambda kv: -kv[1]))
-    reasons = sorted(sc.get("exclusion_reason_counts", {}).items(), key=lambda kv: -kv[1])[:4]
-    reason_txt = "\n".join(f"{k.replace('_', ' ').capitalize()}: n = {v:,}" for k, v in reasons)
-    routes = sorted(ft.get("by_route", {}).items(), key=lambda kv: -kv[1])[:4]
-    route_parts = [f"{_ROUTE_LABEL.get(k, k)} {v:,}" for k, v in routes]
-    route_txt = "; ".join(route_parts[:2]) + "\n" + "; ".join(route_parts[2:])
+    route_names = {"europepmc_xml": "Europe PMC XML", "pmc_efetch": "PubMed Central",
+                   "unpaywall_pdf": "Unpaywall PDF", "unpaywall_html": "Unpaywall HTML"}
+    reason_names = {
+        "no_bias_construct": "No bias construct",
+        "no_emotion_construct": "No emotion construct",
+        "non_primary_genre": "Not a primary study",
+        "affect_is_outcome_not_predictor": "Affect is the outcome, not the predictor",
+        "non_human_subjects": "Non-human subjects",
+        "below_score_threshold": "Below the score threshold",
+        "offtarget_bias_sense": "Off-target sense of “bias”",
+        "no_primary_study_signal": "No primary-study signal",
+    }
+
+    def reason(k: str) -> str:
+        return reason_names.get(k, k.replace("_", " ").capitalize())
+
+    sources = sorted(by_source.items(), key=lambda kv: -kv[1])
+    reasons = sorted(sc.get("exclusion_reason_counts", {}).items(), key=lambda kv: -kv[1])
+    routes = sorted(ft.get("by_route", {}).items(), key=lambda kv: -kv[1])
+    n_screened, n_kept = sc["n_screened"], sc["n_included_title_abstract"]
+    n_sought, n_got = ft["n_attempted"], ft["n_retrieved"]
+    n_assessed, n_excl_full = ex["n_records_assessed_full"], ex["n_records_excluded_full"]
+    n_studies = ex["n_studies"]
+
+    def pct(n: int) -> str:
+        p = 100.0 * n / n_identified
+        return f"{p:.0f}%" if p >= 10 else (f"{p:.1f}%" if p >= 1 else f"{p:.2f}%")
 
     rows = [
-        {"stage": "Identification", "n": hv["n_raw_records"],
-         "main_title": "Records identified",
-         "main_body": (f"{hv['n_queries']} structured Boolean queries against three sources\n"
-                       f"{src_txt}\nRecords retrieved: n = {hv['n_raw_records']:,}"),
-         "side_title": "Removed before screening",
-         "side_body": (f"Duplicate records: n = {dd['n_duplicates_removed']:,}\n"
-                       f"No abstract or title: n = {dd['n_dropped_no_abstract_or_title']:,}\n"
-                       f"Unique records: n = {dd['n_unique_records']:,}")},
-        {"stage": "Screening", "n": sc["n_screened"],
-         "main_title": "Title and abstract screened",
-         "main_body": (f"n = {sc['n_screened']:,} unique records screened\n"
-                       f"n = {sc['n_excluded_title_abstract']:,} excluded by the weighted rule set\n"
-                       f"n = {sc['n_included_title_abstract']:,} retained"),
-         "side_title": "Excluded at title/abstract",
-         "side_body": reason_txt},
-        {"stage": "Retrieval", "n": sc["n_included_title_abstract"],
-         "main_title": "Reports sought for retrieval",
-         "main_body": (f"n = {ft['n_attempted']:,} prioritised by paradigm match,\n"
-                       f"statistic presence and construct coverage\n"
-                       f"n = {ft['n_retrieved']:,} open-access full texts obtained ({ft['retrieval_rate']*100:.0f}%)"),
-         "side_title": "Not retrieved",
-         "side_body": (f"No open-access copy: n = {ft['n_attempted'] - ft['n_retrieved']:,}\n"
-                       f"Retrieved by best route:\n{route_txt}")},
-        {"stage": "Eligibility", "n": ft["n_retrieved"],
-         "main_title": "Full records assessed",
-         "main_body": (f"n = {ev['n_packets']:,} evidence packets assembled\n"
-                       f"n = {ex['n_records_assessed_full']:,} read in full, in codability order,\n"
-                       f"each coded by hand from the packet"),
-         "side_title": "Excluded at full record",
-         "side_body": (f"Affect not the predictor, outcome not a\nbias measure, no computable statistic,\n"
-                       f"or no reported direction: n = {ex['n_records_excluded_full']:,}")},
-        {"stage": "Inclusion", "n": ex["n_studies"],
-         "main_title": "Studies contributing effects",
-         "main_body": (f"n = {ex['n_studies']:,} studies\n"
-                       f"n = {hm['n_effects_raw']:,} coded contrasts, {hm['n_effects_aggregated']:,} independent\n"
-                       f"N = {ex['total_participants']:,} participants"),
-         "side_title": "Coverage",
-         "side_body": (f"Bias families: {ex['families_covered']}/11\n"
-                       f"Emotion blocks: {ex['emotion_blocks_covered']}/35\n"
-                       f"Years {ex['year_range'][0]}-{ex['year_range'][1]}")},
+        {"head": f"Records identified (n = {n_identified:,})", "pct": pct(n_identified),
+         "body": [f"{n_queries} structured Boolean queries"]
+                 + [f"{src_names.get(k, k)} (n = {v:,})" for k, v in sources],
+         "side": {"head": "Records removed before screening",
+                  "body": [f"Duplicate records (n = {dd['n_duplicates_removed']:,})",
+                           f"No title or abstract (n = {dd['n_dropped_no_abstract_or_title']:,})"]}},
+        {"head": f"Records screened (n = {n_screened:,})", "pct": pct(n_screened),
+         "body": ["Title and abstract, deterministic weighted rule set"],
+         "side": {"head": f"Records excluded (n = {sc['n_excluded_title_abstract']:,})",
+                  "body": [f"{reason(k)} (n = {v:,})" for k, v in reasons]
+                          + [("muted", "A record can meet several exclusion rules")]}},
+        {"head": f"Reports sought for retrieval (n = {n_sought:,})", "pct": pct(n_sought),
+         "body": [f"Highest-ranked of the {n_kept:,} retained records (paradigm match, "
+                  "statistic presence, construct coverage)"],
+         "side": {"head": f"Reports not sought (n = {n_kept - n_sought:,})",
+                  "body": ["Ranked below the retrieval cut-off"]}},
+        {"head": f"Reports retrieved (n = {n_got:,})", "pct": pct(n_got),
+         "body": [f"{100 * ft['retrieval_rate']:.0f}% of reports sought; best open-access route:"]
+                 + [f"{route_names.get(k, k)} (n = {v:,})" for k, v in routes],
+         "side": {"head": f"Reports not retrieved (n = {n_sought - n_got:,})",
+                  "body": ["No open-access copy"]}},
+        {"head": f"Reports assessed for eligibility (n = {n_assessed:,})", "pct": pct(n_assessed),
+         "body": [f"Read in full in codability order from {ev['n_packets']:,} evidence packets; "
+                  "each coded by hand"],
+         "side": {"head": f"Reports excluded (n = {n_excl_full:,})",
+                  "body": ["Affect not the predictor, outcome not a bias measure, no computable "
+                           "statistic, or no reported direction"]}},
+        {"head": f"Studies included (n = {n_studies:,})", "pct": pct(n_studies), "highlight": True,
+         "body": [f"{hm['n_effects_raw']:,} coded contrasts, {hm['n_effects_aggregated']:,} independent",
+                  f"N = {ex['total_participants']:,} participants"],
+         "side": {"kind": "note", "head": "Coverage",
+                  "body": [f"Bias families: {ex['families_covered']} of {n_families}",
+                           f"Emotion blocks: {ex['emotion_blocks_covered']} of {n_blocks}",
+                           f"Publication years: {ex['year_range'][0]}–{ex['year_range'][1]}"]}},
     ]
-
-    fig, ax = plt.subplots(figsize=(13.0, 15.5))
-    ax.set_xlim(0, 1)
-    ax.set_ylim(0, 1)
-    ax.axis("off")
-
-    y_positions = np.linspace(0.885, 0.115, len(rows))
-    main_h, side_h, stage_h = 0.074, 0.066, 0.074
-    x_stage, w_stage = 0.025, 0.098
-    x_strip_c, w_strip = 0.172, 0.072
-    x_main, w_main = 0.228, 0.470
-    x_side, w_side = 0.722, 0.263
-
-    # Log-scaled retention strip: one polygon whose half-width at each stage is
-    # proportional to log10(n) / log10(n_identified).
-    n0 = rows[0]["n"]
-    widths = [w_strip * math.log10(max(r["n"], 10)) / math.log10(n0) for r in rows]
-    w_end = w_strip * math.log10(max(hm["n_effects_aggregated"], 10)) / math.log10(n0)
-    ys_poly = list(y_positions) + [y_positions[-1] - main_h]
-    ws_poly = widths + [w_end]
-    left = [(x_strip_c - w / 2, yv) for w, yv in zip(ws_poly, ys_poly)]
-    right = [(x_strip_c + w / 2, yv) for w, yv in zip(ws_poly, ys_poly)][::-1]
-    ax.add_patch(Polygon(left + right, closed=True, fc="#dfe7f1", ec="#5b7fa8", lw=1.4, zorder=1))
-    for r, yv, w in zip(rows, y_positions, widths):
-        pct = 100.0 * r["n"] / n0
-        lab = f"{pct:.0f}%" if pct >= 10 else (f"{pct:.1f}%" if pct >= 1 else f"{pct:.2f}%")
-        ax.text(x_strip_c, yv, lab, rotation=90, ha="center", va="center", fontsize=8.2,
-                color="#2f4a6e", fontweight="bold", zorder=3)
-    ax.text(x_strip_c, y_positions[0] + stage_h + 0.012, "retained\n(log scale)", ha="center", va="bottom",
-            fontsize=8.2, color="#2f4a6e", linespacing=1.1)
-
-    for idx, (row, yv) in enumerate(zip(rows, y_positions)):
-        last = idx == len(rows) - 1
-        ax.add_patch(FancyBboxPatch((x_stage, yv - stage_h), w_stage, stage_h * 2,
-                                    boxstyle="round,pad=0.005,rounding_size=0.008",
-                                    facecolor="#e7d26d", edgecolor="#c49900", linewidth=2.2, zorder=2))
-        ax.text(x_stage + w_stage / 2, yv, row["stage"], rotation=90, ha="center", va="center",
-                fontsize=14, fontweight="bold", color="#4a3d08", zorder=3)
-        ax.add_patch(FancyBboxPatch((x_main, yv - main_h), w_main, main_h * 2,
-                                    boxstyle="round,pad=0.007,rounding_size=0.010",
-                                    facecolor="#f7dbd4" if last else "#f2f2f2",
-                                    edgecolor=AMP if last else "#888888", linewidth=2.2, zorder=2))
-        ax.text(x_main + w_main / 2, yv + main_h * 0.58, row["main_title"], ha="center", va="center",
-                fontsize=12.5, fontweight="bold", color="#1e1e1e", zorder=3)
-        ax.text(x_main + w_main / 2, yv - main_h * 0.22, row["main_body"], ha="center", va="center",
-                fontsize=10.2, color="#2f2f2f", linespacing=1.32, zorder=3)
-        ax.annotate("", xy=(x_side - 0.002, yv), xytext=(x_main + w_main + 0.003, yv),
-                    arrowprops=dict(arrowstyle="-|>", color="#555555", lw=1.8, mutation_scale=18), zorder=4)
-        ax.add_patch(FancyBboxPatch((x_side, yv - side_h), w_side, side_h * 2,
-                                    boxstyle="round,pad=0.007,rounding_size=0.010",
-                                    facecolor="#fdf5d9", edgecolor="#bea84f", linewidth=2.2, zorder=2))
-        ax.text(x_side + w_side / 2, yv + side_h * 0.58, row["side_title"], ha="center", va="center",
-                fontsize=11.0, fontweight="bold", color="#1e1e1e", zorder=3)
-        ax.text(x_side + w_side / 2, yv - side_h * 0.22, row["side_body"], ha="center", va="center",
-                fontsize=9.2, color="#2f2f2f", linespacing=1.30, zorder=3)
-        if not last:
-            ax.annotate("", xy=(x_main + w_main / 2, y_positions[idx + 1] + main_h + 0.004),
-                        xytext=(x_main + w_main / 2, yv - main_h - 0.004),
-                        arrowprops=dict(arrowstyle="-|>", color="#555555", lw=2.2, mutation_scale=22), zorder=4)
-
-    _save(fig, "figS_meta_prisma")
+    bands = [("Identification", 0, 0), ("Screening", 1, 4), ("Included", 5, 5)]
+    with plt.rc_context(_SANS_RC):
+        _prisma_flow(rows, bands, "figS_meta_prisma", pct_header="Retained")
 
 
 # ════════════════════════════════════════════════════════════════════════════

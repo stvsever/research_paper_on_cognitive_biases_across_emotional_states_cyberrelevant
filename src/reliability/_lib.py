@@ -41,6 +41,7 @@ from analysis.bias_profiler import (
     USER_PROMPT_TEMPLATE as BIAS_USER_TEMPLATE,
 )
 from analysis.ecbss_scorer import (
+    SYSTEM_PROMPT_SINGLE_POINT as ECBSS_SYSTEM_PROMPT_SINGLE_POINT,
     SYSTEM_PROMPT as ECBSS_SYSTEM_PROMPT,
     USER_PROMPT_TEMPLATE as ECBSS_USER_TEMPLATE,
 )
@@ -52,8 +53,8 @@ MAX_WORKERS = int(os.getenv("OPENROUTER_MAX_WORKERS", "48"))
 
 # ── Emotion V-A-C-U-S prompts (mirrors cbias.scoring.emotion_semantic_scoring) ──
 
-def emotion_system_prompt() -> str:
-    return build_dimension_system_prompt()
+def emotion_system_prompt(single_point: bool = False) -> str:
+    return build_dimension_system_prompt(single_point)
 
 
 def emotion_user_prompt(emotion: str) -> str:
@@ -114,10 +115,18 @@ def _client(timeout: int = 75) -> OpenRouterClient:
     timeout turns a handful of those into tens of minutes of wall clock, whereas
     a short one lets the retry ladder recover them in seconds.
     """
+    # Optional pinned provider (logged with the run): OPENROUTER_PROVIDER, e.g. "deepinfra",
+    # with OPENROUTER_QUANTIZATIONS, e.g. "fp8". Phase 1 v1 runs used default routing.
+    provider = None
+    if os.getenv("OPENROUTER_PROVIDER"):
+        provider = {"only": [os.environ["OPENROUTER_PROVIDER"]], "allow_fallbacks": False, "data_collection": "deny"}
+        if os.getenv("OPENROUTER_QUANTIZATIONS"):
+            provider["quantizations"] = os.environ["OPENROUTER_QUANTIZATIONS"].split(",")
     return OpenRouterClient(
         api_key=os.environ.get("OPENROUTER_API_KEY", ""),
         model=resolve_model(),
         timeout_seconds=timeout,
+        provider=provider,
     )
 
 
@@ -278,6 +287,7 @@ def run_replicate(run_id: str) -> dict:
         "model": model,
         "temperature": 0.0,
         "reasoning": "disabled",
+        "provider": os.getenv("OPENROUTER_PROVIDER", "default routing"),
         "n_emotions": int(len(emotions)),
         "n_families": int(len(family_keys)),
         "n_ecbss_cells": int(ecbss.notna().sum().sum()),

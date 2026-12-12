@@ -1,0 +1,25 @@
+{
+  "run_id": "v2r2",
+  "model": "deepseek/deepseek-v4-flash-0731",
+  "provider": "cohere",
+  "quantizations": "fp8",
+  "instrument": "v2: unchanged v1 prompts and JSON format; probability-weighted readout of the value token",
+  "temperature": 0.0,
+  "reasoning": "disabled",
+  "top_logprobs": 20,
+  "n_ecbss_cells": 2629,
+  "n_emotion_ok": 239,
+  "n_errors": 0,
+  "cost_usd": 0.102669,
+  "elapsed_seconds": 60.3,
+  "diagnostics": {
+    "n_distinct_cells": 2117,
+    "n_distinct_stated": 18,
+    "pct_cells_on_multiple_of_50": 0.3042982122480031,
+    "pct_stated_on_multiple_of_50": 80.2206162038798,
+    "r_readout_vs_stated": 0.9785651469530189,
+    "mean_p_sign": 0.8480703454422955,
+    "median_p_mode": 0.22916155817480852
+  },
+  "timestamp_utc": "2026-12-12T10:38:35Z"
+}

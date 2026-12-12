@@ -1,0 +1,15 @@
+{
+  "key": "luna",
+  "model": "openai/gpt-6-luna",
+  "provider": "openai",
+  "n_vacus_ok": 30,
+  "n_ecbss_ok": 330,
+  "cost_usd": 0.044427,
+  "tokens": {
+    "calls": 360,
+    "prompt_tokens": 239148,
+    "completion_tokens": 41024,
+    "reasoning_tokens": 0
+  },
+  "timestamp_utc": "2026-12-12T10:35:53Z"
+}

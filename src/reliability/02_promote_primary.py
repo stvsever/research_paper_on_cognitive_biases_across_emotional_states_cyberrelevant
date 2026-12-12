@@ -46,8 +46,8 @@ def main() -> None:
                "error": "" if r["status"] == "ok" else str(r["status"]),
                "rationale": str(r.get("rationale", ""))}
         for d in DIMS:
-            signed = int(r[d])
-            right = int((signed + 1000) / 2)
+            signed = round(float(r[d]), 1)   # v2 scores are continuous (probability-weighted)
+            right = round((signed + 1000) / 2, 1)
             conf = float(r.get(f"{d}_conf", 0.5))
             row[f"{d}_right_pole_score_0_1000"] = right
             row[f"{d}_left_pole_score_0_1000"] = 1000 - right
@@ -73,7 +73,9 @@ def main() -> None:
 
     # ── Canonical analysis inputs ───────────────────────────────────────────
     shutil.copy(src / "ecbss_direct.csv", ANALYSIS / "ecbss_direct.csv")
-    shutil.copy(src / "ecbss_direct_raw.jsonl", ANALYSIS / "ecbss_direct_raw.jsonl")
+    for raw in ("ecbss_direct_raw.jsonl", "ecbss_readout_raw.csv"):  # v1 or v2 raw record
+        if (src / raw).exists():
+            shutil.copy(src / raw, ANALYSIS / raw)
     profiles = json.loads((src / "bias_sensitivity_profiles.json").read_text())
     (ANALYSIS / "bias_sensitivity_profiles.json").write_text(json.dumps(profiles, indent=2))
     (ANALYSIS / "primary_run_provenance.json").write_text(json.dumps(meta, indent=2))
@@ -83,7 +85,7 @@ def main() -> None:
         "model": meta["model"],
         "n_emotions": len(wide_rows),
         "n_ecbss_cells": meta["n_ecbss_cells"],
-        "cost_usd": meta["usage"]["cost_usd"],
+        "cost_usd": meta.get("cost_usd", (meta.get("usage") or {}).get("cost_usd")),
         "targets": [str(STAGE12), str(ANALYSIS)],
     }, indent=2))
 

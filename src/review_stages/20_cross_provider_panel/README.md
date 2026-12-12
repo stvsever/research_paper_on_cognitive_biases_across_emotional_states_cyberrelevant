@@ -34,3 +34,15 @@ A model with more than 10% failed calls is reported and kept out of the ensemble
 
 Status. Exploratory, development phase: the 312 effects were already seen when the primary track was
 built, so none of this is a confirmatory test. It informs the choice of models for Phase 2.
+
+## Amendment, 12 Dec 2026 (before any panel call; blind)
+
+The primary instrument moved to v2 (probability-weighted, order-counterbalanced scoring; see
+`src/cbias/scoring/probability_weighted.py`) because v1 heaped on multiples of 50. Probability
+weighting needs token log-probabilities from a reasoning-free answer, which Claude Haiku 5.5 (no
+logprobs), Muse Ember and GLM-5.3 Flash (reasoning cannot be disabled) do not provide. Part A is
+therefore run in the stated-integer form for every rater, with the v2 prompt text (single-point
+resolution instruction), and the primary model is added to the panel in that same form
+(`v4flash`, pinned to DeepInfra fp8), so that six raters share one response format. Agreement of
+each stated-form rater with the v2 probability-weighted primary is reported alongside. Overall cap
+for all paid calls of this revision: USD 8.

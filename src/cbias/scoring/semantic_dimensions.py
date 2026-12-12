@@ -57,7 +57,7 @@ DIMENSIONS: tuple[BinarySemanticDimension, ...] = (
 DIMENSION_BY_CODE = {dimension.code: dimension for dimension in DIMENSIONS}
 
 
-def build_dimension_system_prompt() -> str:
+def build_dimension_system_prompt(single_point: bool = False) -> str:
 	"""Canonical system prompt for affective-component rating.
 
 	The rating scale is unipolar in the response format (0 to 1000) but bipolar in
@@ -88,7 +88,11 @@ def build_dimension_system_prompt() -> str:
 			"  620-799   moderately toward the right pole",
 			"  520-619   slightly toward the right pole",
 			"  480-519   neutral or not applicable to this term",
-			"Use the full range and intermediate values; do not round to multiples of 100.",
+			*([
+				"Report each score at single-point resolution: the scale is continuous, and values",
+				"such as 287, 534 or 913 are ordinary. A round value (a multiple of 10, 50 or 100)",
+				"is correct only when the estimate lies exactly there, never as a default.",
+			] if single_point else ["Use the full range and intermediate values; do not round to multiples of 100."]),
 			"",
 			"Components:",
 			*dimension_lines,

@@ -124,7 +124,7 @@ def instrument() -> None:
                 if over_budget():
                     return {"emotion": e, "status": "budget"}
                 try:
-                    p = cl.chat_json(rl.emotion_system_prompt(), rl.emotion_user_prompt(e), temperature=0.0)
+                    p = cl.chat_json(rl.emotion_system_prompt(single_point=True), rl.emotion_user_prompt(e), temperature=0.0)
                     blob = p.get("scores", {}) or {}
                     row = {"emotion": e, "status": "ok"}
                     for dd in DIMS:
@@ -146,7 +146,7 @@ def instrument() -> None:
                 if over_budget():
                     return {"emotion": e, "family_key": fk, "status": "budget"}
                 try:
-                    res = cl.chat_json(rl.ECBSS_SYSTEM_PROMPT, prompt, temperature=0.0)
+                    res = cl.chat_json(rl.ECBSS_SYSTEM_PROMPT_SINGLE_POINT, prompt, temperature=0.0)
                     return {"emotion": e, "family_key": fk, "ecbss": int(np.clip(int(res["ecbss"]), -1000, 1000)),
                             "confidence": res.get("confidence"), "status": "ok"}
                 except Exception as exc:  # noqa: BLE001
@@ -179,6 +179,8 @@ def forecast() -> None:
     df = pd.read_csv(MA_OUT / "06_extractions_validated.csv")
     short = f09.get_family_short_labels()
     for m in CFG["panel"]:
+        if m["key"] == "v4flash":  # the primary model's forecasts already exist (three administrations)
+            continue
         path = OUT / m["key"] / "forecast_deliberative.csv"
         if path.exists():
             print(f"[{m['key']}] forecasts exist, skipped")
@@ -265,9 +267,10 @@ def analyse() -> None:
     fams = list(rl.BIAS_FAMILY_DESCRIPTIONS.keys())
     ref = pd.read_csv(RUNS / "run1/ecbss_direct.csv", index_col="emotion").reindex(index=emotions, columns=fams)
     rerun = pd.read_csv(RUNS / "run2/ecbss_direct.csv", index_col="emotion").reindex(index=emotions, columns=fams)
-    ref_vac = pd.read_csv(RUNS / "run1/emotion_vacus.csv")
-    raters = {CFG["reference"]["key"]: ref}
-    vacs = {CFG["reference"]["key"]: ref_vac}
+    pw = pd.read_csv(RUNS / "v2r1/ecbss_direct.csv", index_col="emotion").reindex(index=emotions, columns=fams)
+    pw_vac = pd.read_csv(RUNS / "v2r1/emotion_vacus.csv")
+    raters = {}
+    vacs = {}
     meta = {}
     for m in CFG["panel"]:
         d = OUT / m["key"]
@@ -275,28 +278,41 @@ def analyse() -> None:
             raters[m["key"]] = pd.read_csv(d / "ecbss.csv", index_col="emotion").reindex(index=emotions, columns=fams)
             vacs[m["key"]] = pd.read_csv(d / "vacus.csv")
             meta[m["key"]] = json.loads((d / "run_metadata.json").read_text())
-    keys = list(raters)
+    keys = list(raters)  # stated-integer raters, primary model ("v4flash") first
     stack = np.column_stack([raters[k].values.ravel() for k in keys])
-    ok = np.isfinite(stack).all(1)
+    pw_flat = pw.values.ravel()
+    v1_flat = ref.values.ravel()
+    ok = np.isfinite(stack).all(1) & np.isfinite(pw_flat) & np.isfinite(v1_flat)
     X = stack[ok]
+    PW = pw_flat[ok]
+    V1 = v1_flat[ok]
     res: dict = {"n_cells": int(ok.sum()), "n_emotions": len(emotions), "raters": keys}
     res["icc21_all"], res["icc2k_all"] = icc_2(X)
     res["kripp_alpha_interval_all"] = kripp_interval(X)
-    panel_only = X[:, 1:]
+    panel_only = X[:, 1:]  # the five other models, without the primary model
     res["icc21_panel"], res["icc2k_panel"] = icc_2(panel_only)
     retest = np.column_stack([ref.values.ravel(), rerun.values.ravel()])
     rok = np.isfinite(retest).all(1)
     res["retest_reference"] = {"pearson_r": float(stats.pearsonr(*retest[rok].T)[0]),
                                "icc21": icc_2(retest[rok])[0]}
     per = {}
-    panel_mean = panel_only.mean(1)
+    panel_mean = panel_only.mean(1)  # mean of the five other models
     for j, k in enumerate(keys):
         x = X[:, j]
         per[k] = {"mean": float(x.mean()), "sd": float(x.std(ddof=1)),
                   "pct_amplifying": float((x > 0).mean() * 100),
                   "r_with_reference": float(stats.pearsonr(x, X[:, 0])[0]),
                   "sign_agreement_with_reference": float((np.sign(x) == np.sign(X[:, 0])).mean() * 100),
-                  "r_with_panel_mean": float(stats.pearsonr(x, panel_mean)[0])}
+                  "r_with_panel_mean": float(stats.pearsonr(x, panel_mean)[0]),
+                  "r_with_primary_v2_probability_weighted": float(stats.pearsonr(x, PW)[0]),
+                  "r_with_primary_v1": float(stats.pearsonr(x, V1)[0]),
+                  "n_distinct_values": int(len(np.unique(x))),
+                  "pct_multiple_of_50": float(np.mean(x % 50 == 0) * 100)}
+    per["v4flash_v2_probability_weighted"] = {
+        "mean": float(PW.mean()), "sd": float(PW.std(ddof=1)), "pct_amplifying": float((PW > 0).mean() * 100),
+        "r_with_panel_mean": float(stats.pearsonr(PW, panel_mean)[0]), "r_with_primary_v1": float(stats.pearsonr(PW, V1)[0]),
+        "n_distinct_values": int(len(np.unique(PW))), "pct_multiple_of_50": float(np.mean(PW % 50 == 0) * 100)}
+    res["icc21_panel_plus_pw"], res["icc2k_panel_plus_pw"] = icc_2(np.column_stack([X, PW]))
     res["per_rater"] = per
     res["pairwise_r"] = pd.DataFrame(np.corrcoef(X.T), index=keys, columns=keys).round(3).to_dict()
     # family marginals: does every rater order the families the same way?
@@ -305,6 +321,7 @@ def analyse() -> None:
         k: float(stats.spearmanr(fam_means[k], fam_means[keys[0]])[0]) for k in keys}
     # conclusion level: standardised component coefficients per rater
     coefs = {k: std_coefs(raters[k], vacs[k]) for k in keys}
+    coefs["v4flash_v2_probability_weighted"] = std_coefs(pw, pw_vac)
     res["std_coefficients"] = coefs
     cdf = pd.DataFrame(coefs)
     res["coefficient_sign_agreement_with_reference"] = {
@@ -316,7 +333,7 @@ def analyse() -> None:
     for dd in DIMS:
         cols = []
         for k in keys:
-            v = vacs[k].set_index("emotion").reindex(emotions)[dd].astype(float).values
+            v = vacs[k].set_index("emotion").reindex(emotions)[dd].astype(float).values  # stated raters only
             cols.append(v)
         M = np.column_stack(cols)
         M = M[np.isfinite(M).all(1)]

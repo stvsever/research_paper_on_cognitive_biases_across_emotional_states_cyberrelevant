@@ -1,0 +1,26 @@
+{
+  "run_id": "v2r1",
+  "model": "deepseek/deepseek-v4-flash-0731",
+  "provider": "cohere",
+  "quantizations": "fp8",
+  "instrument": "v2 probability-weighted, order-counterbalanced (A..U both directions)",
+  "temperature": 0.0,
+  "reasoning": "disabled",
+  "max_tokens": 1,
+  "top_logprobs": 20,
+  "n_calls_ok": 7648,
+  "n_calls": 7648,
+  "n_ecbss_cells": 2629,
+  "n_emotion_ok": 239,
+  "cost_usd": 0.294386,
+  "elapsed_seconds": 109.5,
+  "diagnostics": {
+    "order_agreement_ecbss_r": 0.7018622113608625,
+    "order_mean_forward": 452.22985929002476,
+    "order_mean_reverse": 218.3373387204445,
+    "order_agreement_vacus_r": 0.9315601554864785,
+    "n_distinct_cells": 2120,
+    "pct_cells_on_multiple_of_50": 0.1901863826550019
+  },
+  "timestamp_utc": "2026-12-12T10:33:18Z"
+}

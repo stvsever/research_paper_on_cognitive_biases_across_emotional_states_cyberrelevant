@@ -137,6 +137,17 @@ def get_family_keys() -> list[str]:
 # Derived from the k = 6 solution on the frozen V-A-C-U-S matrix (Stage 12).
 # Labels describe the cluster centroid; a small number of terms sit near a
 # cluster boundary and are placed by their non-valence components.
+# Prototype V-A-C-U-S profiles (centroids of the first administration, 22 Aug 2026) that define
+# the six cluster names; later administrations are named by nearest-prototype matching.
+CLUSTER_PROTOTYPES: dict[int, list[float]] = {
+    0: [-691.5, -288.5, -578.5, -153.0, -275.0],   # Withdrawn & Depleted
+    1: [-559.5, 501.9, -492.4, 432.4, -203.2],     # Alarmed & Uncertain
+    2: [-585.8, 206.2, -407.6, -26.7, 376.0],      # Socially Vulnerable
+    3: [511.5, -107.7, 126.9, -334.6, 565.4],      # Affiliative & Warm
+    4: [603.5, 519.4, 292.4, -190.0, -141.8],      # High-Arousal Positive
+    5: [627.0, -403.0, 395.0, -435.0, -130.0],     # Calm Positive
+}
+
 CLUSTER_LABELS: dict[int, str] = {
     0: "Withdrawn & Depleted",
     1: "Alarmed & Uncertain",

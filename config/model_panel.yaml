@@ -4,15 +4,16 @@
 # ceiling, reasoning off where the model allows it. Prices are USD per million tokens,
 # read from https://openrouter.ai/api/v1/models/<id>/endpoints on 12 Dec 2026.
 reference:
-  key: v4flash
+  key: v4flash_v1
   model: deepseek/deepseek-v4-flash-0731   # primary instrument of the development phase
 panel:
+  - {key: v4flash, model: deepseek/deepseek-v4-flash-0731, developer: DeepSeek, provider: deepinfra, quantizations: [fp8], prompt_usd_m: 0.06, completion_usd_m: 0.18, temperature: true, reasoning: {enabled: false}}   # primary model, stated-integer form, as the reference of the panel
   - {key: v41flash, model: deepseek/deepseek-v4.1-flash, developer: DeepSeek, provider: baidu, quantizations: [bf16, fp16, fp8], prompt_usd_m: 0.1029, completion_usd_m: 0.4116, temperature: true, reasoning: {enabled: false}}
   - {key: haiku, model: anthropic/claude-haiku-5.5, developer: Anthropic, provider: anthropic, prompt_usd_m: 0.10, completion_usd_m: 0.50, temperature: false, reasoning: {enabled: false}}
   - {key: luna, model: openai/gpt-6-luna, developer: OpenAI, provider: openai, prompt_usd_m: 0.10, completion_usd_m: 0.50, temperature: false, reasoning: {enabled: false}}
   - {key: muse, model: meta/muse-ember, developer: Meta, provider: meta, prompt_usd_m: 0.10, completion_usd_m: 0.50, temperature: true, reasoning: {effort: low}, max_tokens: 3000}
   - {key: glm, model: z-ai/glm-5.3-flash, developer: Z.ai, provider: z-ai, quantizations: [bf16, fp16, fp8], prompt_usd_m: 0.15, completion_usd_m: 0.50, temperature: true, reasoning: {effort: low}, max_tokens: 3000}
-budget_usd: 6.0
+budget_usd: 6.0   # within the overall cap of USD 8 for all paid calls of 12 Dec 2026 (Stijn: at most USD 10)
 subsample:
   per_cluster: 5        # emotions drawn per k-means emotion cluster (6 clusters -> 30 emotions)
   seed: 20261212

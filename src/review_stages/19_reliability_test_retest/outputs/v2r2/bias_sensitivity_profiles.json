@@ -1,0 +1,123 @@
+{
+  "risk_probability_uncertainty_and_outcome_valuation_biases": {
+    "V": -35,
+    "A": 55,
+    "C": -20,
+    "U": 70,
+    "S": 10,
+    "family_key": "risk_probability_uncertainty_and_outcome_valuation_biases",
+    "family_name": "Risk Probability Uncertainty And Outcome Valuation Biases",
+    "rationale": "Positive valence reduces perceived threat severity, attenuating biases like loss aversion and probability neglect, while negative valence heightens threat sensitivity. High arousal amplifies heuristic processing and urgency-driven probability overestimation, increasing susceptibility. Low control fosters helplessness and overestimation of risks, whereas high control reduces vigilance. Uncertainty is a dominant driver, as ambiguous cues exacerbate probability distortion and outcome valuation errors. Social orientation has a modest effect, as other-focused contexts may increase conformity or tru",
+    "status": "ok"
+  },
+  "trust_source_credibility_and_truth_judgment_biases": {
+    "V": -25,
+    "A": 15,
+    "C": -40,
+    "U": 30,
+    "S": 20,
+    "family_key": "trust_source_credibility_and_truth_judgment_biases",
+    "family_name": "Trust Source Credibility And Truth Judgment Biases",
+    "rationale": "Positive valence increases trust in surface cues (e.g., friendly emails), but negative valence can also heighten vigilance, yielding a modest attenuating effect overall. Higher arousal amplifies reliance on heuristic cues due to reduced cognitive capacity, slightly increasing susceptibility. Increased control reduces susceptibility because users feel empowered to scrutinize sources, while low control fosters blind trust. Uncertainty heightens reliance on authority and familiarity signals, substantially increasing susceptibility. Other-focused orientation (e.g., social proof, authority) amplifi",
+    "status": "ok"
+  },
+  "memory_familiarity_and_source_monitoring_biases": {
+    "V": -20,
+    "A": 55,
+    "C": -35,
+    "U": 70,
+    "S": 10,
+    "family_key": "memory_familiarity_and_source_monitoring_biases",
+    "family_name": "Memory Familiarity And Source Monitoring Biases",
+    "rationale": "High arousal amplifies reliance on heuristic memory retrieval, making source confusion and availability errors more likely under time pressure. Uncertainty increases the need for rapid pattern matching, which heightens hindsight and familiarity biases. Low control reduces systematic processing, increasing susceptibility to false familiarity. Positive valence slightly reduces vigilance, but its effect is modest. Social orientation has a minor influence, as other-focused contexts may increase trust in familiar cues.",
+    "status": "ok"
+  },
+  "attention_salience_and_signal_detection_biases": {
+    "V": -15,
+    "A": 70,
+    "C": -20,
+    "U": 55,
+    "S": 10,
+    "family_key": "attention_salience_and_signal_detection_biases",
+    "family_name": "Attention Salience And Signal Detection Biases",
+    "rationale": "High arousal amplifies threat detection and vigilance, making salient cues (e.g., urgent language) more likely to capture attention, thus increasing susceptibility to salience and alarm fatigue. Uncertainty also heightens reliance on heuristics and vivid signals, as ambiguous contexts make threat cues more diagnostic. Positive valence reduces vigilance and can lead to overlooking warning signs, while high control may reduce hypervigilance but also increase overconfidence in filtering alerts. Social orientation has a modest effect, as other-focused attention can distract from technical cues but",
+    "status": "ok"
+  },
+  "self_assessment_attribution_and_metacognitive_biases": {
+    "V": -35,
+    "A": 20,
+    "C": 60,
+    "U": 15,
+    "S": -25,
+    "family_key": "self_assessment_attribution_and_metacognitive_biases",
+    "family_name": "Self Assessment Attribution And Metacognitive Biases",
+    "rationale": "Positive valence (e.g., feeling good about a familiar email or a trusted interface) reduces vigilance and inflates self-assessed competence, thereby increasing overconfidence and attribution errors. High arousal (e.g., urgency in a security alert) can amplify reliance on heuristics, modestly increasing susceptibility. Perceived control is a dominant driver: high control fosters overconfidence and the Dunning-Kruger effect, as users overestimate their ability to detect threats. Uncertainty has a small positive effect because it can trigger defensive attribution but also reduces overconfidence. ",
+    "status": "ok"
+  },
+  "temporal_choice_default_action_and_commitment_biases": {
+    "V": -30,
+    "A": 55,
+    "C": -40,
+    "U": 20,
+    "S": -10,
+    "family_key": "temporal_choice_default_action_and_commitment_biases",
+    "family_name": "Temporal Choice Default Action And Commitment Biases",
+    "rationale": "Positive valence reduces susceptibility by promoting a more optimistic outlook that encourages proactive security behaviors, while negative valence increases present bias and inertia. High arousal amplifies susceptibility by driving impulsive, immediate responses that favor default actions and neglect long-term consequences. Low perceived control increases susceptibility by fostering helplessness and reliance on defaults, whereas high control reduces it by enabling deliberate choice. Uncertainty modestly increases susceptibility by making decisions more difficult, leading to procrastination an",
+    "status": "ok"
+  },
+  "privacy_disclosure_and_self_presentation_biases": {
+    "V": 40,
+    "A": 25,
+    "C": -60,
+    "U": 30,
+    "S": 55,
+    "family_key": "privacy_disclosure_and_self_presentation_biases",
+    "family_name": "Privacy Disclosure And Self Presentation Biases",
+    "rationale": "Positive valence increases susceptibility as individuals in good moods are more optimistic about outcomes and less likely to perceive risks, leading to greater disclosure. Arousal has a modest amplifying effect because high arousal can impair deliberative processing, making impulsive sharing more likely. Perceived control strongly attenuates susceptibility: when people feel in control, they are more cautious and deliberate about privacy, whereas low control fosters a sense of inevitability and reduces protective behavior. Uncertainty amplifies susceptibility by increasing reliance on heuristic",
+    "status": "ok"
+  },
+  "evidence_search_hypothesis_testing_and_belief_updating_biases": {
+    "V": -20,
+    "A": 35,
+    "C": -30,
+    "U": 60,
+    "S": 10,
+    "family_key": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+    "family_name": "Evidence Search Hypothesis Testing And Belief Updating Biases",
+    "rationale": "Negative affect (low V) can increase vigilance and reduce overconfidence, slightly attenuating confirmatory bias, but positive affect may also reduce systematic processing. High arousal (A) narrows attention, promoting reliance on heuristics and anchoring, thus amplifying bias. Low perceived control (C) increases helplessness and reliance on default judgments, enhancing bias. High uncertainty (U) strongly drives confirmatory search and anchoring as individuals seek cognitive closure, making it the dominant amplifier. Social orientation (S) has a modest effect, as social validation pressures ca",
+    "status": "ok"
+  },
+  "interface_choice_architecture_automation_and_warning_response_biases": {
+    "V": -30,
+    "A": 20,
+    "C": -50,
+    "U": 40,
+    "S": -10,
+    "family_key": "interface_choice_architecture_automation_and_warning_response_biases",
+    "family_name": "Interface Choice Architecture Automation And Warning Response Biases",
+    "rationale": "Negative valence increases vigilance and reduces over-reliance on automation, so higher positive valence amplifies susceptibility by promoting complacency. Moderate arousal can enhance attention to warnings, but high arousal may cause panic-driven errors, yielding a slight positive effect. Low perceived control (negative C) strongly increases susceptibility as users defer to automated cues; higher control reduces it. High uncertainty (positive U) makes users more dependent on heuristics and interface prompts, amplifying bias. Social orientation has a weak negative effect because self-focus red",
+    "status": "ok"
+  },
+  "social_influence_authority_affiliation_and_identity_biases": {
+    "V": 25,
+    "A": 60,
+    "C": -40,
+    "U": 70,
+    "S": 55,
+    "family_key": "social_influence_authority_affiliation_and_identity_biases",
+    "family_name": "Social Influence Authority Affiliation And Identity Biases",
+    "rationale": "Positive valence increases susceptibility by making phishing emails or social engineering appeals seem more rewarding or less threatening, but its effect is moderate compared to urgency and uncertainty. High arousal amplifies impulsive compliance, especially under time pressure, overriding careful evaluation. Low perceived control (negative C) heightens vulnerability as individuals feel less able to resist or verify, while high uncertainty (U) strongly drives reliance on authority or social proof to reduce ambiguity. Social orientation (S) increases susceptibility because conformity and defere",
+    "status": "ok"
+  },
+  "affective_evaluation_and_mood_congruent_judgment_biases": {
+    "V": 55,
+    "A": 70,
+    "C": -40,
+    "U": 30,
+    "S": -20,
+    "family_key": "affective_evaluation_and_mood_congruent_judgment_biases",
+    "family_name": "Affective Evaluation And Mood Congruent Judgment Biases",
+    "rationale": "Positive valence intensifies mood-congruent judgments: a user in a good mood is more likely to trust a phishing email or ignore security warnings, aligning with the affect heuristic. Arousal is a key amplifier because high agitation (e.g., from an urgent notification) shifts processing to intuitive, affect-driven modes, increasing susceptibility. Low control heightens vulnerability to affect-driven decisions, as helplessness amplifies reliance on current feelings. Uncertainty moderately increases bias by enhancing reliance on mood as a guide, while social orientation has a modest dampening eff",
+    "status": "ok"
+  }
+}

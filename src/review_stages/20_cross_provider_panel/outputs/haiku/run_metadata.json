@@ -1,0 +1,15 @@
+{
+  "key": "haiku",
+  "model": "anthropic/claude-haiku-5.5",
+  "provider": "anthropic",
+  "n_vacus_ok": 30,
+  "n_ecbss_ok": 330,
+  "cost_usd": 0.079559,
+  "tokens": {
+    "calls": 360,
+    "prompt_tokens": 382664,
+    "completion_tokens": 82585,
+    "reasoning_tokens": 0
+  },
+  "timestamp_utc": "2026-12-12T10:35:19Z"
+}

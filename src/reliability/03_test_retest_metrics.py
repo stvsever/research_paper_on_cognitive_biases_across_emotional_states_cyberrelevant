@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import os
 import math
 import sys
 from pathlib import Path
@@ -95,7 +96,9 @@ def agreement(x, y, tol_bands=(0, 50, 100, 200)) -> dict:
 
 
 def main() -> None:
-    r1, r2 = OUT / "run1", OUT / "run2"
+    # Instrument v2 (probability-weighted) administrations when present, else the v1 pair.
+    pair = os.getenv("RETEST_RUNS") or ("v2r1,v2r2" if (OUT / "v2r2" / "ecbss_direct.csv").exists() else "run1,run2")
+    r1, r2 = (OUT / x.strip() for x in pair.split(","))
     e1 = pd.read_csv(r1 / "emotion_vacus.csv", index_col="emotion")
     e2 = pd.read_csv(r2 / "emotion_vacus.csv", index_col="emotion")
     m1 = pd.read_csv(r1 / "ecbss_direct.csv", index_col="emotion")

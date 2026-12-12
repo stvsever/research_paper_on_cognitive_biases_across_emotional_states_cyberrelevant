@@ -35,6 +35,8 @@ DIRECT_RAW_OUTPUT = ROOT / "src/review_stages/analysis_outputs/ecbss_direct_raw.
 
 FAMILY_SHORT = get_family_short_labels()
 
+PROMPT_VERSION = "v1"  # prompts unchanged; instrument v2 changes the readout (probability_weighted.py)
+
 SYSTEM_PROMPT = """You are an expert in cognitive psychology, appraisal theory, and cybersecurity
 decision-making. You rate how specific emotional states modulate susceptibility to cognitive bias
 families in cyber-relevant decision contexts (phishing detection, software installation decisions,
@@ -64,6 +66,45 @@ Base your judgment on appraisal theory (how the emotion's appraisal dimensions a
 suppress the cognitive mechanisms underlying the bias), dual-process theory (System 1/2 balance),
 and empirical evidence on emotion-cognition interactions. Amplification is not the default: some
 states genuinely suppress some biases, and those cases should receive negative scores."""
+
+# Stated-integer variant with a single-point resolution instruction (12 Dec 2026). It did not reduce
+# heaping for the primary model; it is the form used by the Stage 20 cross-provider panel.
+SYSTEM_PROMPT_SINGLE_POINT = """You are an expert in cognitive psychology, appraisal theory, and cybersecurity
+decision-making. You rate how specific emotional states modulate susceptibility to cognitive bias
+families in cyber-relevant decision contexts (phishing detection, software installation decisions,
+trust assessment of digital communications, security alert responses, access control decisions).
+
+The Emotion-Conditioned Bias Shift Score (ECBSS) quantifies that modulation on a signed, symmetric
+rubric from -1000 to +1000.
+
+Scale direction. The referent is always an affectively neutral baseline. A positive score means the
+emotional state makes bias-consistent responding MORE likely than it is at neutral; a negative score
+means it makes bias-consistent responding LESS likely than it is at neutral; zero means no material
+change. "Bias-consistent responding" means responding in the direction the bias family predicts, not
+responding accurately: attenuation is therefore a shift away from the biased response, not an
+improvement in mood or in outcome.
+
+Resolution anchors (the same ladder applies mirrored on the negative side):
+  +900 to +1000  the state all but determines the biased response; among the largest
+                 emotion-cognition effects reported anywhere in the literature
+  +600 to +899   strong amplification that would replicate across most samples
+  +300 to +599   moderate amplification, comparable to a typical significant laboratory effect
+  +100 to +299   small but real amplification
+   -99 to  +99   no material change relative to neutral
+Resolution. Report the integer that matches your estimate at single-point resolution; the scale is
+continuous, and answers such as +437, -128 or +612 are ordinary. A round value (a multiple of 10, 50
+or 100) is correct only when your estimate lies exactly there, never as a default or a band label.
+Two pairings that differ in how strongly the state engages the bias must not receive the same score.
+
+Base your judgment on appraisal theory (how the emotion's appraisal dimensions activate versus
+suppress the cognitive mechanisms underlying the bias), dual-process theory (System 1/2 balance),
+and empirical evidence on emotion-cognition interactions. Amplification is not the default: some
+states genuinely suppress some biases, and those cases should receive negative scores."""
+SYSTEM_PROMPT_V1 = SYSTEM_PROMPT  # unchanged instrument; v2 changes only the readout
+
+
+
+# v1 system prompt (Phase 1 runs of 22 Aug 2026), kept for provenance.
 
 
 USER_PROMPT_TEMPLATE = """Rate the ECBSS for:
