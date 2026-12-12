@@ -1,0 +1,47 @@
+{
+  "k": 7,
+  "seed": 42,
+  "adjusted_rand_index_with_k6": 0.8240646828157546,
+  "separating_cluster": {
+    "n": 21,
+    "members": [
+      "angry",
+      "annoyed",
+      "antagonistic",
+      "aroused",
+      "contemptuous",
+      "defensive",
+      "defiant",
+      "disgusted",
+      "furious",
+      "hateful",
+      "hostile",
+      "indignant",
+      "irate",
+      "irked",
+      "irritated",
+      "outraged",
+      "scornful",
+      "spiteful",
+      "vengeful",
+      "vindictive",
+      "wrathful"
+    ],
+    "mean_shift_sd": 0.7812077276989892,
+    "centroid_rubric": {
+      "V": -648.7,
+      "A": 412.0,
+      "C": 99.7,
+      "U": -166.0,
+      "S": 184.8
+    },
+    "k6_membership": {
+      "Socially Vulnerable": 9,
+      "Alarmed & Uncertain": 5,
+      "Withdrawn & Depleted": 4,
+      "High-Arousal Positive": 2,
+      "Calm Positive": 1
+    },
+    "n_k6_clusters_spanned": 5
+  }
+}

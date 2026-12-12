@@ -1,4 +1,31 @@
 {
+  "emotion_level": {
+    "shares_of_total_ss": {
+      "bias_family": 0.16077027697707405,
+      "emotion_cluster": 0.05596788845096527,
+      "emotion_identity": 0.3749328761126684,
+      "emotion_within_cluster": 0.3189649876617031,
+      "emotion_by_family_interaction": 0.46429684691025763
+    },
+    "SS": {
+      "emotion": 76353594.84421453,
+      "emotion_within_cluster": 64955956.089839086,
+      "interaction": 94552213.46281478
+    },
+    "cluster_test_on_emotion_means": {
+      "F": 8.176770814046705,
+      "df1": 5,
+      "df2": 233,
+      "p": 3.939567520208113e-07
+    },
+    "family_test_against_interaction": {
+      "F": 82.41134131143349,
+      "df1": 10,
+      "df2": 2380,
+      "p": 8.038261657717235e-146
+    },
+    "note": "emotion + family + interaction = total; emotion = cluster + emotion within cluster. The cell-level cluster and family F tests below are kept for reference only."
+  },
   "emotion_cluster": {
     "SS": 11397638.754375443,
     "df": 5,

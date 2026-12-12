@@ -83,7 +83,11 @@
       "residual_variance": 0.7279538199727735,
       "tau2_over_residual": 0.21667043640550426,
       "se_tau2_over_residual": 0.09440719737700995,
-      "wald_p": 0.021729531853254314
+      "wald_p": 0.021729531853254314,
+      "lrt_chi2": 471.7829977352467,
+      "lrt_df": 1,
+      "lrt_p_boundary": 6.557630258326156e-105,
+      "lrt_note": "ML family-intercept model against OLS; halved chi-square(1) p for the boundary"
     },
     "ecbss_sd_points": 278.3718415161744,
     "component_sd_units": {
@@ -93,7 +97,542 @@
       "U": 0.32585419786963965,
       "S": 0.30543210525036185
     },
-    "note": "outcome in SD units of all cells (zero = no shift); predictors z-scored"
+    "note": "outcome in SD units of all cells (zero = no shift); predictors z-scored. Family-intercept model (ML): Wald tests treat the 11 cells of an emotion as independent; inference is taken from crossed_standardised."
+  },
+  "crossed_standardised": {
+    "params": {
+      "Intercept": 0.5442087522941961,
+      "V": 0.12071832268482538,
+      "A": 0.3652442741720992,
+      "C": -0.26770644472628186,
+      "U": -0.2123400137367628,
+      "S": 0.04341283964497984
+    },
+    "bse": {
+      "Intercept": 0.13035548615691203,
+      "V": 0.060554427626609696,
+      "A": 0.03777268750033636,
+      "C": 0.07104233700822733,
+      "U": 0.04979263188135203,
+      "S": 0.03452733916584981
+    },
+    "z": {
+      "Intercept": 4.174805129713674,
+      "V": 1.9935507181935215,
+      "A": 9.669533685387007,
+      "C": -3.7682663042923132,
+      "U": -4.264486646191659,
+      "S": 1.257346806727536
+    },
+    "pvalues": {
+      "Intercept": 2.9824123585559014e-05,
+      "V": 0.04620117562886311,
+      "A": 4.062247910553999e-22,
+      "C": 0.0001643852814431322,
+      "U": 2.0036232611597135e-05,
+      "S": 0.208628081850604
+    },
+    "ci_low": {
+      "Intercept": 0.2887166942394389,
+      "V": 0.0020338254322331134,
+      "A": 0.29121116707215366,
+      "C": -0.40694686663996443,
+      "U": -0.30993177891967366,
+      "S": -0.024259501602085023
+    },
+    "ci_high": {
+      "Intercept": 0.7997008103489532,
+      "V": 0.23940281993741763,
+      "A": 0.43927738127204474,
+      "C": -0.12846602281259928,
+      "U": -0.11474824855385196,
+      "S": 0.11108518089204471
+    },
+    "variance_components": {
+      "emotion": 0.22088606482506776,
+      "family": 0.17460667244976047
+    },
+    "residual_variance": 0.5126798067427959,
+    "method": "REML; crossed random intercepts for emotion and family (variance components)",
+    "converged": true,
+    "cov_fe": {
+      "Intercept": {
+        "Intercept": 0.016992552771204882,
+        "V": 2.1022630187684738e-16,
+        "A": -3.898661492008636e-17,
+        "C": -1.6237927197558233e-16,
+        "U": -1.527427709447522e-18,
+        "S": 3.5949830334432167e-17
+      },
+      "V": {
+        "Intercept": 1.0820690758940006e-17,
+        "V": 0.0036668387051863116,
+        "A": 0.00021252003839267479,
+        "C": -0.003327425240588989,
+        "U": -0.0006220070341568511,
+        "S": -0.0003154131329664621
+      },
+      "A": {
+        "Intercept": 6.1635247181754516e-18,
+        "V": 0.00021252003839267639,
+        "A": 0.0014267759209980666,
+        "C": -0.0005604186984536051,
+        "U": -0.0008542745907193005,
+        "S": -6.0394928093233184e-05
+      },
+      "C": {
+        "Intercept": -1.3042003294341168e-17,
+        "V": -0.0033274252405890003,
+        "A": -0.0005604186984536091,
+        "C": 0.005047013647590547,
+        "U": 0.0019862006138062823,
+        "S": 0.00010063875570498184
+      },
+      "U": {
+        "Intercept": 3.2696625933951313e-19,
+        "V": -0.000622007034156852,
+        "A": -0.0008542745907193069,
+        "C": 0.001986200613806273,
+        "U": 0.002479306189671835,
+        "S": 0.00012096329458023624
+      },
+      "S": {
+        "Intercept": 8.104269634772052e-18,
+        "V": -0.00031541313296645773,
+        "A": -6.0394928093237494e-05,
+        "C": 0.00010063875570497159,
+        "U": 0.0001209632945802355,
+        "S": 0.0011921371498736261
+      }
+    },
+    "rank_contrasts": {
+      "|A|-|C|": {
+        "estimate": 0.09753782944581735,
+        "se": 0.07316387203860525,
+        "ci_low": -0.04586072585045556,
+        "ci_high": 0.24093638474209025,
+        "p": 0.18248521425838604
+      },
+      "|A|-|U|": {
+        "estimate": 0.1529042604353364,
+        "se": 0.04687785115842342,
+        "ci_low": 0.06102535976746819,
+        "ci_high": 0.24478316110320458,
+        "p": 0.0011072317045947788
+      },
+      "|A|-|V|": {
+        "estimate": 0.24452595148727382,
+        "se": 0.06832696795116132,
+        "ci_low": 0.11060755407384387,
+        "ci_high": 0.3784443489007038,
+        "p": 0.00034522576783414994
+      },
+      "|C|-|U|": {
+        "estimate": 0.055366430989519044,
+        "se": 0.05961475161107204,
+        "ci_low": -0.06147633603712416,
+        "ci_high": 0.17220919801616225,
+        "p": 0.35302535362869236
+      },
+      "|C|-|V|": {
+        "estimate": 0.14698812204145648,
+        "se": 0.04537622584128011,
+        "ci_low": 0.05805235293667775,
+        "ci_high": 0.2359238911462352,
+        "p": 0.0011981500887876435
+      },
+      "|U|-|V|": {
+        "estimate": 0.09162169105193743,
+        "se": 0.07001521853529019,
+        "ci_low": -0.045605616729364085,
+        "ci_high": 0.22884899883323895,
+        "p": 0.19067096485380308
+      }
+    },
+    "note": "outcome in SD units of all cells; predictors z-scored"
+  },
+  "crossed_rubric": {
+    "params": {
+      "Intercept": 85.97143059828383,
+      "V": 53.917489779825715,
+      "A": 257.9647030868695,
+      "C": -162.66164821905716,
+      "U": -181.39855505289083,
+      "S": 39.56660714339029
+    },
+    "bse": {
+      "Intercept": 37.30605460053532,
+      "V": 27.045958393609574,
+      "A": 26.67809136201144,
+      "C": 43.16617645460309,
+      "U": 42.53702030344997,
+      "S": 31.468332310285767
+    },
+    "z": {
+      "Intercept": 2.3044900222992273,
+      "V": 1.9935507181940113,
+      "A": 9.669533685389547,
+      "C": -3.7682663042932423,
+      "U": -4.264486646192716,
+      "S": 1.2573468067279026
+    },
+    "pvalues": {
+      "Intercept": 0.021195151807029914,
+      "V": 0.04620117562880953,
+      "A": 4.062247910453142e-22,
+      "C": 0.00016438528144252065,
+      "U": 2.0036232611502315e-05,
+      "S": 0.20862808185047121
+    },
+    "ci_low": {
+      "Intercept": 12.85290717594981,
+      "V": 0.9083854009821763,
+      "A": 205.67660484105798,
+      "C": -247.2657994203801,
+      "U": -264.7695828573018,
+      "S": -22.110190838307922
+    },
+    "ci_high": {
+      "Intercept": 159.08995402061785,
+      "V": 106.92659415866925,
+      "A": 310.2528013326811,
+      "C": -78.05749701773422,
+      "U": -98.02752724847984,
+      "S": 101.24340512508851
+    },
+    "variance_components": {
+      "emotion": 17116.656017728033,
+      "family": 13530.425077203545
+    },
+    "residual_variance": 39728.010484535065,
+    "method": "REML; crossed random intercepts for emotion and family (variance components)",
+    "converged": true,
+    "cov_fe": {
+      "Intercept": {
+        "Intercept": 1391.7417098581222,
+        "V": 3.0211066915314664,
+        "A": -138.55110500250473,
+        "C": 160.07300239756847,
+        "U": 184.38908166637435,
+        "S": -162.77757320567278
+      },
+      "V": {
+        "Intercept": 3.021106691565272,
+        "V": 731.4838654288601,
+        "A": 67.03987991326606,
+        "C": -903.0070084571323,
+        "U": -237.33060724249026,
+        "S": -128.39463032631494
+      },
+      "A": {
+        "Intercept": -138.55110500260005,
+        "V": 67.03987991326015,
+        "A": 711.7205587198293,
+        "C": -240.50041445969703,
+        "U": -515.4378906662722,
+        "S": -38.87657126533773
+      },
+      "C": {
+        "Intercept": 160.07300239766954,
+        "V": -903.0070084571299,
+        "A": -240.50041445970413,
+        "C": 1863.31878970993,
+        "U": 1030.9828383788554,
+        "S": 55.73169060950128
+      },
+      "U": {
+        "Intercept": 184.38908166655176,
+        "V": -237.33060724247557,
+        "A": -515.4378906662746,
+        "C": 1030.9828383788404,
+        "U": 1809.398096296115,
+        "S": 94.18163073002947
+      },
+      "S": {
+        "Intercept": -162.7775732057996,
+        "V": -128.39463032631153,
+        "A": -38.87657126533905,
+        "C": 55.73169060949691,
+        "U": 94.18163073003207,
+        "S": 990.2559383905752
+      }
+    },
+    "note": "ECBSS points; components on the [-1, +1] scale"
+  },
+  "conditional_effects": {
+    "unit": "emotion means (n = 239), SD units of all cells; components z-scored",
+    "nested_coefficients": {
+      "U": {
+        "U": {
+          "held_constant": [],
+          "beta": 0.04778487204118341,
+          "ci_low": -0.030482459941111067,
+          "ci_high": 0.1260522040234779,
+          "p": 0.2302667964947645
+        },
+        "U+A": {
+          "held_constant": [
+            "A"
+          ],
+          "beta": -0.08789218548685615,
+          "ci_low": -0.1624360948973602,
+          "ci_high": -0.013348276076352111,
+          "p": 0.021039031706489814
+        },
+        "U+C": {
+          "held_constant": [
+            "C"
+          ],
+          "beta": 0.01301124167711075,
+          "ci_low": -0.0888961610163128,
+          "ci_high": 0.1149186443705343,
+          "p": 0.8016213867261481
+        },
+        "U+A+C": {
+          "held_constant": [
+            "A",
+            "C"
+          ],
+          "beta": -0.19534965031731588,
+          "ci_low": -0.2923497793063612,
+          "ci_high": -0.09834952132827056,
+          "p": 9.644692323117551e-05
+        },
+        "U+V+A+C": {
+          "held_constant": [
+            "V",
+            "A",
+            "C"
+          ],
+          "beta": -0.21715856732134092,
+          "ci_low": -0.3153249596395714,
+          "ci_high": -0.11899217500311046,
+          "p": 1.963669562066841e-05
+        },
+        "V+A+C+U+S": {
+          "held_constant": [
+            "V",
+            "A",
+            "C",
+            "S"
+          ],
+          "beta": -0.21274516581997913,
+          "ci_low": -0.3110357300599741,
+          "ci_high": -0.11445460157998417,
+          "p": 2.9141359208238754e-05
+        }
+      },
+      "C": {
+        "C": {
+          "held_constant": [],
+          "beta": -0.06261807838149455,
+          "ci_low": -0.14071390568448766,
+          "ci_high": 0.015477748921498571,
+          "p": 0.11553527904488821
+        },
+        "C+U": {
+          "held_constant": [
+            "U"
+          ],
+          "beta": -0.05428310775489771,
+          "ci_low": -0.15619051044832125,
+          "ci_high": 0.047624294938525824,
+          "p": 0.2950687497733675
+        },
+        "C+A": {
+          "held_constant": [
+            "A"
+          ],
+          "beta": -0.0317960892679149,
+          "ci_low": -0.1008999593414,
+          "ci_high": 0.037307780805570206,
+          "p": 0.36561295585231696
+        },
+        "C+A+U": {
+          "held_constant": [
+            "A",
+            "U"
+          ],
+          "beta": -0.1498780802399814,
+          "ci_low": -0.23894339189964064,
+          "ci_high": -0.06081276858032213,
+          "p": 0.0010603853821666348
+        },
+        "C+V": {
+          "held_constant": [
+            "V"
+          ],
+          "beta": -0.13010173937361633,
+          "ci_low": -0.26692274907350755,
+          "ci_high": 0.006719270326274895,
+          "p": 0.06226066215751462
+        },
+        "C+V+A+U": {
+          "held_constant": [
+            "V",
+            "A",
+            "U"
+          ],
+          "beta": -0.27188908921479416,
+          "ci_low": -0.4121791199770013,
+          "ci_high": -0.13159905845258701,
+          "p": 0.000172158728823056
+        },
+        "V+A+C+U+S": {
+          "held_constant": [
+            "V",
+            "A",
+            "U",
+            "S"
+          ],
+          "beta": -0.26821723787290713,
+          "ci_low": -0.4084546811577977,
+          "ci_high": -0.1279797945880166,
+          "p": 0.00020837777299831552
+        }
+      },
+      "V": {
+        "V": {
+          "held_constant": [],
+          "beta": -0.024713826266330514,
+          "ci_low": -0.10315594037031744,
+          "ci_high": 0.05372828783765642,
+          "p": 0.5354118038421734
+        },
+        "V+C": {
+          "held_constant": [
+            "C"
+          ],
+          "beta": 0.08215464688229049,
+          "ci_low": -0.05466636281760079,
+          "ci_high": 0.21897565658218177,
+          "p": 0.23802584665301899
+        },
+        "V+A+C+U+S": {
+          "held_constant": [
+            "A",
+            "C",
+            "U",
+            "S"
+          ],
+          "beta": 0.12094865741570021,
+          "ci_low": 0.001414328062877293,
+          "ci_high": 0.24048298676852314,
+          "p": 0.04737184953082003
+        }
+      }
+    },
+    "simple_r_with_emotion_mean": {
+      "V": -0.04028425796223957,
+      "A": 0.4840732624947701,
+      "C": -0.10206929495399422,
+      "U": 0.07789073578712408,
+      "S": 0.08116644192502404
+    },
+    "per_family_simple_r": {
+      "V": {
+        "affective_evaluation_and_mood_congruent_judgment_biases": -0.15173511982470608,
+        "attention_salience_and_signal_detection_biases": -0.486045420039647,
+        "evidence_search_hypothesis_testing_and_belief_updating_biases": -0.36446244668691485,
+        "interface_choice_architecture_automation_and_warning_response_biases": -0.04115588808131902,
+        "memory_familiarity_and_source_monitoring_biases": -0.2537659369906933,
+        "privacy_disclosure_and_self_presentation_biases": 0.49776520786465056,
+        "risk_probability_uncertainty_and_outcome_valuation_biases": -0.4824484651173001,
+        "self_assessment_attribution_and_metacognitive_biases": 0.19578927465761337,
+        "social_influence_authority_affiliation_and_identity_biases": 0.20832175131823177,
+        "temporal_choice_default_action_and_commitment_biases": -0.3444988939532694,
+        "trust_source_credibility_and_truth_judgment_biases": 0.5565252812380924
+      },
+      "A": {
+        "affective_evaluation_and_mood_congruent_judgment_biases": 0.48063683201085017,
+        "attention_salience_and_signal_detection_biases": 0.6505097211918435,
+        "evidence_search_hypothesis_testing_and_belief_updating_biases": 0.39173988047877695,
+        "interface_choice_architecture_automation_and_warning_response_biases": 0.11492843631476302,
+        "memory_familiarity_and_source_monitoring_biases": 0.3537049000025422,
+        "privacy_disclosure_and_self_presentation_biases": 0.23334502731285858,
+        "risk_probability_uncertainty_and_outcome_valuation_biases": 0.5101685926530859,
+        "self_assessment_attribution_and_metacognitive_biases": 0.3323217198648611,
+        "social_influence_authority_affiliation_and_identity_biases": 0.30014152106678677,
+        "temporal_choice_default_action_and_commitment_biases": 0.11593956131286542,
+        "trust_source_credibility_and_truth_judgment_biases": 0.13557147915703993
+      },
+      "C": {
+        "affective_evaluation_and_mood_congruent_judgment_biases": -0.15056412439467592,
+        "attention_salience_and_signal_detection_biases": -0.4416468954439693,
+        "evidence_search_hypothesis_testing_and_belief_updating_biases": -0.31305450079229763,
+        "interface_choice_architecture_automation_and_warning_response_biases": -0.10047892981785658,
+        "memory_familiarity_and_source_monitoring_biases": -0.327482022206518,
+        "privacy_disclosure_and_self_presentation_biases": 0.446948145577596,
+        "risk_probability_uncertainty_and_outcome_valuation_biases": -0.4675871865112672,
+        "self_assessment_attribution_and_metacognitive_biases": 0.2801539490064814,
+        "social_influence_authority_affiliation_and_identity_biases": 0.021529383916179354,
+        "temporal_choice_default_action_and_commitment_biases": -0.4375185573753556,
+        "trust_source_credibility_and_truth_judgment_biases": 0.39446273697352296
+      },
+      "U": {
+        "affective_evaluation_and_mood_congruent_judgment_biases": -0.0028003885524559707,
+        "attention_salience_and_signal_detection_biases": 0.4921606025901133,
+        "evidence_search_hypothesis_testing_and_belief_updating_biases": 0.19864802914354934,
+        "interface_choice_architecture_automation_and_warning_response_biases": 0.036205871070378814,
+        "memory_familiarity_and_source_monitoring_biases": 0.1895054251924828,
+        "privacy_disclosure_and_self_presentation_biases": -0.31958517348233706,
+        "risk_probability_uncertainty_and_outcome_valuation_biases": 0.3236965444473674,
+        "self_assessment_attribution_and_metacognitive_biases": -0.19041469050479118,
+        "social_influence_authority_affiliation_and_identity_biases": 0.05817610794067799,
+        "temporal_choice_default_action_and_commitment_biases": 0.20357135593650133,
+        "trust_source_credibility_and_truth_judgment_biases": -0.22248932031188579
+      },
+      "S": {
+        "affective_evaluation_and_mood_congruent_judgment_biases": 0.11658690776942655,
+        "attention_salience_and_signal_detection_biases": -0.0863247303401313,
+        "evidence_search_hypothesis_testing_and_belief_updating_biases": -0.12288109652133117,
+        "interface_choice_architecture_automation_and_warning_response_biases": -0.1636788142721717,
+        "memory_familiarity_and_source_monitoring_biases": -0.03771335740091712,
+        "privacy_disclosure_and_self_presentation_biases": 0.3864464931445937,
+        "risk_probability_uncertainty_and_outcome_valuation_biases": -0.25027597625961967,
+        "self_assessment_attribution_and_metacognitive_biases": 0.18710232112474617,
+        "social_influence_authority_affiliation_and_identity_biases": 0.27259573993093844,
+        "temporal_choice_default_action_and_commitment_biases": -0.24016303282108442,
+        "trust_source_credibility_and_truth_judgment_biases": 0.2921382317105123
+      }
+    },
+    "component_correlations": {
+      "V": {
+        "V": 1.0,
+        "A": -0.0844,
+        "C": 0.8214,
+        "U": -0.4478,
+        "S": 0.2364
+      },
+      "A": {
+        "V": -0.0844,
+        "A": 1.0,
+        "C": -0.105,
+        "U": 0.4077,
+        "S": -0.0042
+      },
+      "C": {
+        "V": 0.8214,
+        "A": -0.105,
+        "C": 1.0,
+        "U": -0.6406,
+        "S": 0.1926
+      },
+      "U": {
+        "V": -0.4478,
+        "A": 0.4077,
+        "C": -0.6406,
+        "U": 1.0,
+        "S": -0.1452
+      },
+      "S": {
+        "V": 0.2364,
+        "A": -0.0042,
+        "C": 0.1926,
+        "U": -0.1452,
+        "S": 1.0
+      }
+    }
   },
   "per_family_standardised": {
     "attention_salience_and_signal_detection_biases": {
@@ -616,7 +1155,119 @@
       "n": 239
     }
   },
+  "component_collinearity": {
+    "correlations": {
+      "V": {
+        "V": 1.0,
+        "A": -0.0844,
+        "C": 0.8214,
+        "U": -0.4478,
+        "S": 0.2364
+      },
+      "A": {
+        "V": -0.0844,
+        "A": 1.0,
+        "C": -0.105,
+        "U": 0.4077,
+        "S": -0.0042
+      },
+      "C": {
+        "V": 0.8214,
+        "A": -0.105,
+        "C": 1.0,
+        "U": -0.6406,
+        "S": 0.1926
+      },
+      "U": {
+        "V": -0.4478,
+        "A": 0.4077,
+        "C": -0.6406,
+        "U": 1.0,
+        "S": -0.1452
+      },
+      "S": {
+        "V": 0.2364,
+        "A": -0.0042,
+        "C": 0.1926,
+        "U": -0.1452,
+        "S": 1.0
+      }
+    },
+    "vif": {
+      "V": 3.2750017892796786,
+      "A": 1.274311217333027,
+      "C": 4.507691789933298,
+      "U": 2.214368522908591,
+      "S": 1.0647458513462167
+    }
+  },
   "rq4_comparison": {
+    "family_specific": {
+      "within_r2_valence": 0.14149980499807302,
+      "within_r2_five": 0.3578748665058171,
+      "cv_within_r2_valence": 0.1288785986406159,
+      "cv_within_r2_five": 0.3248218752260593,
+      "total_r2_valence": 0.2795211191334048,
+      "total_r2_five": 0.4611095020716175,
+      "f_test": {
+        "F": 19.628335156795842,
+        "df1": 44,
+        "df2": 2563,
+        "p": 2.8857940597976315e-129
+      },
+      "cv": "10 folds over emotions (seed 1); each emotion's cells held out together",
+      "mean_family_cv_r2_valence": 0.11857627785489333,
+      "mean_family_cv_r2_five": 0.3084258186991428,
+      "cv_r2_by_family": {
+        "attention_salience_and_signal_detection_biases": {
+          "valence": 0.21757040253661486,
+          "five": 0.5952365440008194
+        },
+        "trust_source_credibility_and_truth_judgment_biases": {
+          "valence": 0.3005206283895575,
+          "five": 0.3605246272089997
+        },
+        "evidence_search_hypothesis_testing_and_belief_updating_biases": {
+          "valence": 0.11590303265075652,
+          "five": 0.2523637763839027
+        },
+        "memory_familiarity_and_source_monitoring_biases": {
+          "valence": 0.05133540537648984,
+          "five": 0.21204438581976548
+        },
+        "risk_probability_uncertainty_and_outcome_valuation_biases": {
+          "valence": 0.2181580774920815,
+          "five": 0.4973632323360152
+        },
+        "temporal_choice_default_action_and_commitment_biases": {
+          "valence": 0.10798672651595176,
+          "five": 0.21726238550370336
+        },
+        "social_influence_authority_affiliation_and_identity_biases": {
+          "valence": 0.0302648127495605,
+          "five": 0.22263052112175263
+        },
+        "self_assessment_attribution_and_metacognitive_biases": {
+          "valence": 0.028065217321001756,
+          "five": 0.23367583361454358
+        },
+        "interface_choice_architecture_automation_and_warning_response_biases": {
+          "valence": -0.018801333999176162,
+          "five": 0.007787972082761163
+        },
+        "privacy_disclosure_and_self_presentation_biases": {
+          "valence": 0.2397210990434525,
+          "five": 0.4266220511491592
+        },
+        "affective_evaluation_and_mood_congruent_judgment_biases": {
+          "valence": 0.01361498832753616,
+          "five": 0.36717267646914786
+        }
+      }
+    },
+    "mean_family_r2_adj_full": 0.32821820094685294,
+    "mean_family_r2_adj_valence_only": 0.12804957203649137,
+    "pooled_note": "overall_ols_* fit one common slope over all families and are kept for reference only: they understate valence, whose effects differ in sign between families. RQ4 is answered by family_specific.",
     "overall_ols_full": {
       "rsquared": 0.11404470494332941,
       "rsquared_adj": 0.11235588432751409,

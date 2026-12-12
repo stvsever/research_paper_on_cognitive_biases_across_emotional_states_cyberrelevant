@@ -19,9 +19,12 @@ def build_bipartite_network(
     """Build bipartite graph: emotion clusters ↔ bias families.
 
     Nodes: emotion clusters (type='emotion') and bias families (type='bias')
-    Edges: if |mean ECBSS| > threshold, with weight = |ECBSS| and sign attribute.
+    Edges: if |mean ECBSS| > threshold, with weight = |ECBSS|, distance = 1 / weight (for
+    path-based metrics, so that stronger links are shorter) and a sign attribute.
     """
     G = nx.Graph()
+    G.graph["ecbss_threshold"] = float(ecbss_threshold)
+    G.graph["n_possible_links"] = int(len(cluster_ecbss.index) * len(cluster_ecbss.columns))
 
     # Add emotion cluster nodes
     for cluster_id in cluster_ecbss.index:
@@ -41,6 +44,7 @@ def build_bipartite_network(
                     f"ec_{cluster_id}",
                     f"bf_{family}",
                     weight=abs(ecbss),
+                    distance=1.0 / abs(ecbss),
                     ecbss=float(ecbss),
                     direction="amplify" if ecbss > 0 else "attenuate",
                 )
@@ -86,13 +90,17 @@ def compute_network_metrics(G: nx.Graph) -> dict:
     """Compute centrality and connectivity metrics."""
     metrics = {}
 
-    # Degree centrality
+    # Degree centrality, and the raw degree (number of supra-threshold links of a node)
     dc = nx.degree_centrality(G)
     metrics["degree_centrality"] = {n: float(v) for n, v in dc.items()}
+    metrics["degree"] = {n: int(v) for n, v in G.degree()}
 
-    # Betweenness centrality
-    bc = nx.betweenness_centrality(G, weight="weight")
+    # Betweenness centrality on path lengths: NetworkX treats the weight argument as a
+    # distance, so the inverse link strength is used (stronger links are shorter).
+    has_distance = all("distance" in d for _, _, d in G.edges(data=True))
+    bc = nx.betweenness_centrality(G, weight="distance" if has_distance else None)
     metrics["betweenness_centrality"] = {n: float(v) for n, v in bc.items()}
+    metrics["betweenness_distance"] = "1 / |mean ECBSS|" if has_distance else "unweighted"
 
     # Connected components
     if not G.is_directed():
@@ -102,8 +110,16 @@ def compute_network_metrics(G: nx.Graph) -> dict:
     else:
         metrics["n_components"] = nx.number_weakly_connected_components(G)
 
-    # Density
-    metrics["density"] = float(nx.density(G))
+    # Density. For a bipartite graph the possible links are the cluster x family pairs, not
+    # all node pairs, so density is links / (n_clusters x n_families).
+    n_em = sum(1 for _, d in G.nodes(data=True) if d.get("node_type") == "emotion")
+    n_bi = sum(1 for _, d in G.nodes(data=True) if d.get("node_type") == "bias")
+    possible = n_em * n_bi if n_em and n_bi else None
+    metrics["n_possible_links"] = possible
+    metrics["density"] = float(G.number_of_edges() / possible) if possible else float(nx.density(G))
+    metrics["density_definition"] = "bipartite: links / (n_clusters x n_families)" if possible else "networkx"
+    if "ecbss_threshold" in G.graph:
+        metrics["ecbss_threshold"] = G.graph["ecbss_threshold"]
 
     # Separate emotion and bias node rankings
     emotion_nodes = [n for n, d in G.nodes(data=True) if d.get("node_type") == "emotion"]

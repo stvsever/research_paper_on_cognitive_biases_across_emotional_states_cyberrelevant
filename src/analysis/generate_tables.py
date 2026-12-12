@@ -79,6 +79,55 @@ def make_cluster_matrix(cluster_ecbss: pd.DataFrame, families: list[str]) -> str
     return "\n".join(lines)
 
 
+def _fmt_p(p: float) -> str:
+    return "$<.001$" if p < 0.001 else "$" + f"{p:.3f}".lstrip("0") + "$"
+
+
+def make_mixed_effects_table(reg: dict, perm: dict) -> str:
+    """Table 1: standardised and rubric coefficients from the crossed random-intercepts model.
+
+    Intervals and p-values come from the model with crossed random intercepts for emotion
+    and family (REML). The Freedman-Lane p is the preregistered emotion-level permutation
+    test; the profile permutation shuffles whole component profiles across emotions. The
+    family random-intercept variance is from the family-intercept model (ML) with its
+    boundary-corrected likelihood-ratio test against OLS.
+    """
+    cs, cr = reg["crossed_standardised"], reg["crossed_rubric"]
+    fl = perm.get("freedman_lane", {}).get("p_values", {})
+    pp = perm.get("p_values", {})
+    names = {"V": "Valence (V)", "A": "Arousal (A)", "C": "Control (C)", "U": "Uncertainty (U)",
+             "S": "Social orientation (S)"}
+    lines = [
+        r"\begin{tabular}{@{}lrrrrrr@{}}",
+        r"\toprule",
+        r"Predictor & $\beta^{*}$ [95\% CI] & $p$ & Freedman--Lane $p$ & Profile perm.\ $p$ & $\beta$ (rubric) & $SE$ \\",
+        r"\midrule",
+        (rf"Intercept\textsuperscript{{a}} & ${cs['params']['Intercept']:+.2f}$ "
+         rf"$[{cs['ci_low']['Intercept']:+.2f}, {cs['ci_high']['Intercept']:+.2f}]$ & "
+         rf"{_fmt_p(cs['pvalues']['Intercept'])} & n/a & n/a & ${cr['params']['Intercept']:+.1f}$ & "
+         rf"{cr['bse']['Intercept']:.1f} \\"),
+    ]
+    for d in DIMS:
+        lines.append(
+            rf"{names[d]} & ${cs['params'][d]:+.2f}$ $[{cs['ci_low'][d]:+.2f}, {cs['ci_high'][d]:+.2f}]$ & "
+            rf"{_fmt_p(cs['pvalues'][d])} & {_fmt_p(fl[d]) if d in fl else 'n/a'} & "
+            rf"{_fmt_p(pp[d]) if d in pp else 'n/a'} & ${cr['params'][d]:+.1f}$ & {cr['bse'][d]:.1f} \\"
+        )
+    ri = reg["standardised"]["random_intercept"]
+    vc = cs["variance_components"]
+    lrt_p = "p < .001" if ri["lrt_p_boundary"] < 0.001 else f"p = {ri['lrt_p_boundary']:.3f}".replace("0.", ".")
+    lines += [
+        r"\midrule",
+        (rf"Random intercept (family) & \multicolumn{{6}}{{l}}{{$\hat{{\tau}}^2 = {ri['tau2']:.3f}$; "
+         rf"likelihood-ratio $\chi^2(1) = {ri['lrt_chi2']:.1f}$, ${lrt_p}$}} \\"),
+        (rf"Random intercepts (crossed) & \multicolumn{{6}}{{l}}{{emotion ${vc['emotion']:.3f}$; family "
+         rf"${vc['family']:.3f}$; residual ${cs['residual_variance']:.3f}$}} \\"),
+        r"\bottomrule",
+        r"\end{tabular}",
+    ]
+    return "\n".join(lines)
+
+
 def make_longtable(
     name: str,
     caption: str,
@@ -213,6 +262,12 @@ def main() -> None:
         )
     lines += [r"\bottomrule", r"\end{tabularx}"]
     write_table("table3_regression.tex", "\n".join(lines))
+
+    # Main Table 1: component model with crossed random intercepts for emotion and family
+    perm_path = OUTPUTS / "permutation_test_regression.json"
+    if "crossed_standardised" in regression_results and perm_path.exists():
+        write_table("table_mixed_effects.tex", make_mixed_effects_table(
+            regression_results, json.loads(perm_path.read_text())))
 
     # Table 4 / Supplementary Table S8: dimensional sensitivity profiles
     lines = [

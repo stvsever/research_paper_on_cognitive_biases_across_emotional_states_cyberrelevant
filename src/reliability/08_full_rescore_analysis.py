@@ -71,6 +71,19 @@ def std_coefs(ecb: pd.DataFrame, vac: pd.DataFrame) -> dict[str, float]:
     return {d: float(b) for d, b in zip(DIMS, beta[1:6])}
 
 
+def rl_wls(x: np.ndarray, y: np.ndarray, w: np.ndarray) -> dict:
+    """Weighted least-squares slope of y on x with its 95% interval (t reference, n - 2 df)."""
+    X = np.column_stack([np.ones(len(x)), x])
+    W = w / w.sum() * len(w)
+    XtWX_inv = np.linalg.inv(X.T @ (X * W[:, None]))
+    beta = XtWX_inv @ X.T @ (W * y)
+    resid = y - X @ beta
+    s2 = float((W * resid ** 2).sum() / (len(x) - 2))
+    se = float(np.sqrt(s2 * XtWX_inv[1, 1]))
+    tc = float(stats.t.ppf(0.975, len(x) - 2))
+    return {"slope": float(beta[1]), "se": se, "ci": [float(beta[1] - tc * se), float(beta[1] + tc * se)]}
+
+
 def _boot_r(x: np.ndarray, y: np.ndarray, rng, n: int = 2000) -> list[float]:
     rs = []
     for _ in range(n):
@@ -204,13 +217,42 @@ def main() -> None:
     if len(eligible) > 1:
         F["ensemble"] = F[eligible].mean(1, skipna=False)
     rng = np.random.default_rng(20261212)
+    # Random-effects weights 1/(v_i + tau^2), as for the primary forecast (protocol Section 7.2):
+    # the slope of observed on forecast is reported weighted, so that the panel slopes are on
+    # the same footing as the primary composite's; r, rho and MAE stay unweighted.
+    wts = 1.0 / (crit["var_obs"] + crit["tau2_level"])
     val = {}
     for c in F.columns:
-        d = pd.concat([F[c], y], axis=1).dropna()
-        x, yy = d.iloc[:, 0].values, d.iloc[:, 1].values
+        d = pd.concat([F[c], y, wts.rename("w")], axis=1).dropna()
+        x, yy, ww = d.iloc[:, 0].values, d.iloc[:, 1].values, d["w"].values
+        wfit = rl_wls(x, yy, ww)
         val[c] = {"n": int(len(d)), "pearson_r": float(stats.pearsonr(x, yy)[0]), "r_ci95": _boot_r(x, yy, rng),
                   "spearman_rho": float(stats.spearmanr(x, yy)[0]), "mae": float(np.abs(x - yy).mean()),
-                  "slope_obs_on_pred": float(np.polyfit(x, yy, 1)[0]), "mean_pred": float(x.mean())}
+                  "slope_obs_on_pred": float(np.polyfit(x, yy, 1)[0]),
+                  "slope_obs_on_pred_weighted": wfit["slope"], "slope_weighted_ci95": wfit["ci"],
+                  "mean_pred": float(x.mean()), "sd_pred": float(x.std(ddof=1)),
+                  "mean_obs": float(yy.mean()), "sd_obs": float(yy.std(ddof=1))}
+    # Ensemble against the primary composite on the same effects: paired bootstrap of the
+    # differences in r, weighted slope and MAE (4,000 resamples of effects).
+    if "ensemble" in F.columns:
+        d = pd.concat([F[prim], F["ensemble"], y, wts.rename("w")], axis=1).dropna()
+        xp, xe, yy, ww = (d.iloc[:, i].values for i in range(4))
+        rng_b = np.random.default_rng(3)
+        dr, ds, dm = [], [], []
+        for _ in range(4000):
+            i = rng_b.integers(0, len(d), len(d))
+            dr.append(stats.pearsonr(xe[i], yy[i])[0] - stats.pearsonr(xp[i], yy[i])[0])
+            ds.append(rl_wls(xe[i], yy[i], ww[i])["slope"] - rl_wls(xp[i], yy[i], ww[i])["slope"])
+            dm.append(np.abs(xe[i] - yy[i]).mean() - np.abs(xp[i] - yy[i]).mean())
+        pct = lambda a: [float(np.percentile(a, 2.5)), float(np.percentile(a, 97.5))]  # noqa: E731
+        res["ensemble_vs_primary"] = {
+            "n": int(len(d)),
+            "r_difference": float(stats.pearsonr(xe, yy)[0] - stats.pearsonr(xp, yy)[0]), "r_difference_ci95": pct(dr),
+            "weighted_slope_difference": float(rl_wls(xe, yy, ww)["slope"] - rl_wls(xp, yy, ww)["slope"]),
+            "weighted_slope_difference_ci95": pct(ds),
+            "mae_difference": float(np.abs(xe - yy).mean() - np.abs(xp - yy).mean()), "mae_difference_ci95": pct(dm),
+            "sd_pred": {"primary": float(xp.std(ddof=1)), "ensemble": float(xe.std(ddof=1))},
+            "note": "ensemble minus primary composite; paired bootstrap over effects (4,000 resamples, seed 3)"}
     if "g_delib_mean" in crit:
         d = pd.concat([F[prim], crit["g_delib_mean"]], axis=1).dropna()
         res["primary_composite_matches_criterion_file"] = float(np.abs(d.iloc[:, 0] - d.iloc[:, 1]).max())
@@ -253,7 +295,12 @@ def main() -> None:
     print(json.dumps({k: res[k] for k in ["n_cells", "raters", "icc21_all", "icc2k_all", "kripp_alpha_interval_all"]}, indent=2))
     print("per rater r with primary:", {k: round(v["r_with_primary"], 3) for k, v in per.items()})
     print("coefficients:", pd.DataFrame(coefs).round(3).to_string())
-    print("forecast validity:", {k: (round(v["pearson_r"], 3), [round(x, 2) for x in v["r_ci95"]], round(v["slope_obs_on_pred"], 2)) for k, v in val.items()})
+    print("forecast validity (r, r CI, unweighted slope, weighted slope [CI]):",
+          {k: (round(v["pearson_r"], 3), [round(x, 2) for x in v["r_ci95"]], round(v["slope_obs_on_pred"], 2),
+               round(v["slope_obs_on_pred_weighted"], 2), [round(x, 2) for x in v["slope_weighted_ci95"]])
+           for k, v in val.items()})
+    if "ensemble_vs_primary" in res:
+        print("ensemble vs primary:", res["ensemble_vs_primary"])
     if "estimator_check" in res:
         print("estimator check:", {k: (round(v, 3) if isinstance(v, float) else v) for k, v in res["estimator_check"].items()})
 

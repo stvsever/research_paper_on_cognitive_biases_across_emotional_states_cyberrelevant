@@ -49,6 +49,80 @@ def _banner(step: str, total: int, text: str) -> None:
     print(f"\n[{step}/{total}] {text}", flush=True)
 
 
+def _network_summary(G, net_metrics: dict, ecbss_sd: float) -> dict:
+    """Threshold, density and link counts of the bipartite cluster-family network."""
+    thr = float(net_metrics.get("ecbss_threshold", G.graph.get("ecbss_threshold", float("nan"))))
+    deg = net_metrics.get("degree", {})
+    return {
+        "ecbss_threshold_points": thr,
+        "ecbss_threshold_sd": thr / ecbss_sd,
+        "n_links": int(G.number_of_edges()),
+        "n_possible_links": net_metrics.get("n_possible_links"),
+        "density": float(net_metrics["density"]),
+        "density_definition": net_metrics.get("density_definition"),
+        "n_amplifying_links": net_metrics.get("n_amplifying_edges"),
+        "n_attenuating_links": net_metrics.get("n_attenuating_edges"),
+        "mean_link_weight_points": net_metrics.get("mean_edge_weight"),
+        "mean_link_weight_sd": (net_metrics.get("mean_edge_weight") or float("nan")) / ecbss_sd,
+        "family_degree": {k[3:]: v for k, v in deg.items() if k.startswith("bf_")},
+        "cluster_degree": {k[3:]: v for k, v in deg.items() if k.startswith("ec_")},
+        "betweenness_distance": net_metrics.get("betweenness_distance"),
+    }
+
+
+def _meta_subgroup_contrasts(meta: dict) -> dict:
+    """Tests of the meta-analytic subgroup differences reported in the text.
+
+    Two-subgroup contrasts use z = (g1 - g2) / sqrt(se1^2 + se2^2); the emotion-cluster
+    subgroups are compared with the fixed-effect Q_between over the subgroup estimates.
+    """
+    from scipy import stats
+
+    def _z(a: dict, b: dict) -> dict:
+        z = (a["estimate"] - b["estimate"]) / np.sqrt(a["se"] ** 2 + b["se"] ** 2)
+        return {"difference": float(a["estimate"] - b["estimate"]), "z": float(z),
+                "p": float(2 * stats.norm.sf(abs(z))), "k": [int(a["k"]), int(b["k"])]}
+
+    def _qb(groups: dict) -> dict:
+        est = np.array([v["estimate"] for v in groups.values()])
+        se = np.array([v["se"] for v in groups.values()])
+        w = 1 / se ** 2
+        mu = float((w * est).sum() / w.sum())
+        q = float((w * (est - mu) ** 2).sum())
+        return {"Q_between": q, "df": int(len(est) - 1), "p": float(stats.chi2.sf(q, len(est) - 1))}
+
+    out = {}
+    if "within" in meta.get("by_design", {}) and "between" in meta.get("by_design", {}):
+        out["within_vs_between_design"] = _z(meta["by_design"]["within"], meta["by_design"]["between"])
+    if {"yes", "no"} <= set(meta.get("by_cyber_context", {})):
+        out["cyber_vs_other"] = _z(meta["by_cyber_context"]["yes"], meta["by_cyber_context"]["no"])
+    if meta.get("by_emotion_cluster"):
+        out["emotion_clusters"] = _qb(meta["by_emotion_cluster"])
+    if meta.get("by_bias_family"):
+        out["bias_families"] = _qb(meta["by_bias_family"])
+    return out
+
+
+def _criterion_summary(cal: dict) -> dict:
+    """Criterion shares and the significance of the between-family correlation (n = 11 means)."""
+    from scipy import stats
+
+    out = {}
+    comp = cal.get("effect_rp_composite", {})
+    if comp.get("n_cells"):
+        out["n_independent_effects"] = int(comp["n_cells"])
+        out["pct_positive_independent_effects"] = 100.0 * comp["n_positive_cells"] / comp["n_cells"]
+    dec = cal.get("variance_decomposition", {}).get("resolution_preserved", {})
+    if "between_family_r" in dec:
+        r, n = float(dec["between_family_r"]), int(dec["n_families"])
+        t = r * np.sqrt(n - 2) / np.sqrt(1 - r ** 2)
+        out["between_family_r"] = r
+        out["between_family_p"] = float(2 * stats.t.sf(abs(t), n - 2))
+        out["between_family_n"] = n
+        out["within_family_r"] = float(dec.get("within_family_r", float("nan")))
+    return out
+
+
 def run_pipeline(force: bool = False, skip_figures: bool = False) -> None:
     t0 = time.time()
     N = 10
@@ -230,10 +304,23 @@ def run_pipeline(force: bool = False, skip_figures: bool = False) -> None:
         "family_means_sd_units": {short.get(k, k): float(v / primary.stack().std()) for k, v in family_means.items()},
         "cluster_means_sd_units": {int(k): float(v / primary.stack().std()) for k, v in cluster_means.items()},
         "rq4_comparison": regression_results.get("rq4_comparison", {}),
+        "component_collinearity": regression_results.get("component_collinearity", {}),
+        # Primary inference: crossed random intercepts for emotion and family.
+        "crossed_regression": regression_results.get("crossed_standardised", {}),
+        "crossed_regression_rubric": regression_results.get("crossed_rubric", {}),
+        "conditional_effects": regression_results.get("conditional_effects", {}),
+        "profile_permutation_p": advanced.get("permutation_test_regression", {}).get("p_values", {}),
+        "freedman_lane": advanced.get("permutation_test_regression", {}).get("freedman_lane", {}),
+        "variance_decomposition": advanced.get("variance_decomposition", {}),
+        "silhouette_scores": advanced.get("silhouette_analysis", {}).get("scores", {}),
+        "cluster_contrasts": advanced.get("cluster_contrasts", {}),
+        "cluster_k7_comparison": advanced.get("cluster_k7_comparison", {}),
+        "network": _network_summary(G, net_metrics, float(primary.stack().std())),
         "elapsed_seconds": round(time.time() - t0, 1),
     }
     if (META_OUT / "08_meta_results.json").exists():
         results["meta_analysis"] = json.loads((META_OUT / "08_meta_results.json").read_text())
+        results["meta_subgroup_contrasts"] = _meta_subgroup_contrasts(results["meta_analysis"])
     if (META_OUT / "10_calibration_results.json").exists():
         # The matrix-cell comparison is archived, not reported (see archived_track.py).
         from analysis.archived_track import split_calibration, write_archive
@@ -241,6 +328,7 @@ def run_pipeline(force: bool = False, skip_figures: bool = False) -> None:
         cal = json.loads((META_OUT / "10_calibration_results.json").read_text())
         results["calibration"] = split_calibration(cal)[0]
         write_archive(cal)
+        results["criterion_summary"] = _criterion_summary(results["calibration"])
     rel = REL_OUT / "test_retest_metrics.json"
     if rel.exists():
         results["reliability"] = json.loads(rel.read_text())

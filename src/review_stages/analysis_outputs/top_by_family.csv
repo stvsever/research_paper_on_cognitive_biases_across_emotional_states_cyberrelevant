@@ -1,0 +1,45 @@
+emotion,family,sd,family_label,sd_second_administration,sd_five_model_panel,group,rank_in_family,panel_same_sign
+hysterical,affective_evaluation_and_mood_congruent_judgment_biases,3.087,Affect & Mood,3.058,2.658,most amplifying,1,True
+enraged,affective_evaluation_and_mood_congruent_judgment_biases,3.009,Affect & Mood,2.915,3.289,most amplifying,2,True
+terrified,affective_evaluation_and_mood_congruent_judgment_biases,3.002,Affect & Mood,3.027,3.09,most amplifying,3,True
+numb,affective_evaluation_and_mood_congruent_judgment_biases,-1.679,Affect & Mood,-1.74,-1.513,most attenuating,1,True
+panicked,risk_probability_uncertainty_and_outcome_valuation_biases,2.682,Risk & Probability,2.593,2.514,most amplifying,1,True
+hysterical,risk_probability_uncertainty_and_outcome_valuation_biases,2.645,Risk & Probability,2.63,2.134,most amplifying,2,True
+desperate,risk_probability_uncertainty_and_outcome_valuation_biases,2.483,Risk & Probability,2.502,2.148,most amplifying,3,True
+suspicious,risk_probability_uncertainty_and_outcome_valuation_biases,-1.16,Risk & Probability,-1.066,0.461,most attenuating,1,False
+hysterical,attention_salience_and_signal_detection_biases,2.574,Attention & Salience,2.402,2.148,most amplifying,1,True
+panicked,attention_salience_and_signal_detection_biases,2.486,Attention & Salience,2.493,2.283,most amplifying,2,True
+terrified,attention_salience_and_signal_detection_biases,2.4,Attention & Salience,2.482,2.27,most amplifying,3,True
+distrustful,attention_salience_and_signal_detection_biases,-1.095,Attention & Salience,1.215,0.861,most attenuating,1,False
+intimidated,social_influence_authority_affiliation_and_identity_biases,2.517,Social & Authority,2.51,2.111,most amplifying,1,True
+desperate,social_influence_authority_affiliation_and_identity_biases,2.409,Social & Authority,2.373,2.048,most amplifying,2,True
+hysterical,social_influence_authority_affiliation_and_identity_biases,2.394,Social & Authority,2.33,2.024,most amplifying,3,True
+distrustful,social_influence_authority_affiliation_and_identity_biases,-2.133,Social & Authority,-1.918,-1.654,most attenuating,1,True
+infatuated,privacy_disclosure_and_self_presentation_biases,2.364,Privacy & Disclosure,2.401,2.188,most amplifying,1,True
+lovestruck,privacy_disclosure_and_self_presentation_biases,2.274,Privacy & Disclosure,2.34,2.113,most amplifying,2,True
+euphoric,privacy_disclosure_and_self_presentation_biases,2.247,Privacy & Disclosure,2.171,2.131,most amplifying,3,True
+mistrustful,privacy_disclosure_and_self_presentation_biases,-1.669,Privacy & Disclosure,-1.55,-1.602,most attenuating,1,True
+hysterical,memory_familiarity_and_source_monitoring_biases,2.325,Memory & Source,2.282,1.666,most amplifying,1,True
+panicked,memory_familiarity_and_source_monitoring_biases,2.128,Memory & Source,2.236,1.694,most amplifying,2,True
+terrified,memory_familiarity_and_source_monitoring_biases,1.62,Memory & Source,1.702,1.51,most amplifying,3,True
+horrified,memory_familiarity_and_source_monitoring_biases,-1.266,Memory & Source,1.366,0.768,most attenuating,1,False
+hysterical,interface_choice_architecture_automation_and_warning_response_biases,2.319,Interface & Automation,2.003,1.631,most amplifying,1,True
+panicked,interface_choice_architecture_automation_and_warning_response_biases,2.081,Interface & Automation,1.885,1.935,most amplifying,2,True
+enthralled,interface_choice_architecture_automation_and_warning_response_biases,1.834,Interface & Automation,1.804,1.423,most amplifying,3,True
+horrified,interface_choice_architecture_automation_and_warning_response_biases,-1.536,Interface & Automation,-1.356,-1.301,most attenuating,1,True
+infatuated,trust_source_credibility_and_truth_judgment_biases,2.231,Trust & Credibility,2.347,2.057,most amplifying,1,True
+enthralled,trust_source_credibility_and_truth_judgment_biases,2.189,Trust & Credibility,2.084,1.727,most amplifying,2,True
+trusting,trust_source_credibility_and_truth_judgment_biases,2.048,Trust & Credibility,2.138,2.005,most amplifying,3,True
+mistrustful,trust_source_credibility_and_truth_judgment_biases,-1.615,Trust & Credibility,-1.603,-1.513,most attenuating,1,True
+hysterical,evidence_search_hypothesis_testing_and_belief_updating_biases,2.218,Evidence & Belief,2.286,1.99,most amplifying,1,True
+panicked,evidence_search_hypothesis_testing_and_belief_updating_biases,2.019,Evidence & Belief,1.749,1.938,most amplifying,2,True
+paranoid,evidence_search_hypothesis_testing_and_belief_updating_biases,1.866,Evidence & Belief,1.874,2.254,most amplifying,3,True
+reflective,evidence_search_hypothesis_testing_and_belief_updating_biases,-1.318,Evidence & Belief,-1.212,-1.161,most attenuating,1,True
+panicked,temporal_choice_default_action_and_commitment_biases,2.19,Temporal & Commitment,1.83,1.961,most amplifying,1,True
+desperate,temporal_choice_default_action_and_commitment_biases,2.179,Temporal & Commitment,2.292,1.944,most amplifying,2,True
+hysterical,temporal_choice_default_action_and_commitment_biases,2.038,Temporal & Commitment,1.883,1.715,most amplifying,3,True
+horrified,temporal_choice_default_action_and_commitment_biases,-1.352,Temporal & Commitment,-1.324,-0.153,most attenuating,1,True
+euphoric,self_assessment_attribution_and_metacognitive_biases,2.137,Self-Assessment,2.026,2.27,most amplifying,1,True
+hysterical,self_assessment_attribution_and_metacognitive_biases,2.092,Self-Assessment,1.864,1.52,most amplifying,2,True
+triumphant,self_assessment_attribution_and_metacognitive_biases,1.876,Self-Assessment,1.781,2.083,most amplifying,3,True
+self-doubting,self_assessment_attribution_and_metacognitive_biases,-1.478,Self-Assessment,-1.488,-1.519,most attenuating,1,True

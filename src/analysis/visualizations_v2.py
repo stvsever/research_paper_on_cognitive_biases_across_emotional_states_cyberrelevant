@@ -3631,20 +3631,28 @@ def figS9_combined(
 
     if variance_results is not None:
         try:
-            ss_cluster = float(variance_results["emotion_cluster"]["SS"])
-            ss_family = float(variance_results["bias_family"]["SS"])
-            ss_residual = float(variance_results["residual"]["SS"])
-            ss_total = float(variance_results["total"]["SS"])
-            shares = np.array([ss_cluster, ss_family, ss_residual]) / ss_total * 100
-
-            colors_ef = ["#2c7fb8", "#f28e2b", "#c9c9c9"]
-            labels_ef = ["Emotion cluster", "Bias family", "Residual"]
+            # Exact split of the total sum of squares (one cell per emotion x family):
+            # cluster + emotion within cluster (= emotion identity) + family + interaction.
+            sh = variance_results.get("emotion_level", {}).get("shares_of_total_ss")
+            if sh:
+                shares = np.array([sh["emotion_cluster"], sh["emotion_within_cluster"], sh["bias_family"],
+                                   sh["emotion_by_family_interaction"]]) * 100
+                colors_ef = ["#2c7fb8", "#9ecae1", "#f28e2b", "#c9c9c9"]
+                labels_ef = ["Emotion cluster", "Emotion within cluster", "Bias family", "Emotion x family"]
+            else:
+                ss_cluster = float(variance_results["emotion_cluster"]["SS"])
+                ss_family = float(variance_results["bias_family"]["SS"])
+                ss_residual = float(variance_results["residual"]["SS"])
+                ss_total = float(variance_results["total"]["SS"])
+                shares = np.array([ss_cluster, ss_family, ss_residual]) / ss_total * 100
+                colors_ef = ["#2c7fb8", "#f28e2b", "#c9c9c9"]
+                labels_ef = ["Emotion cluster", "Bias family", "Residual"]
             left_e = 0.0
             for share, color, label in zip(shares, colors_ef, labels_ef):
                 ax_var.barh([0], [share], left=left_e, color=color, height=0.42, edgecolor="white")
                 ax_var.text(left_e + share / 2, 0, f"{share:.1f}%", ha="center", va="center",
                             fontsize=8.5, fontweight="bold",
-                            color="white" if share > 14 else "#1b1b1b")
+                            color="white" if color in ("#2c7fb8", "#f28e2b") and share > 14 else "#1b1b1b")
                 left_e += share
             ax_var.set_xlim(0, 100)
             ax_var.set_yticks([])
@@ -3652,7 +3660,7 @@ def figS9_combined(
             ax_var.set_title("Variance Share Decomposition", loc="left", fontsize=9)
             ax_var.legend(
                 handles=[mpatches.Patch(facecolor=c, label=l) for c, l in zip(colors_ef, labels_ef)],
-                loc="lower center", bbox_to_anchor=(0.5, -0.32), ncol=3,
+                loc="lower center", bbox_to_anchor=(0.5, -0.30), ncol=2,
                 fontsize=7.2, framealpha=0.92, edgecolor="#cccccc",
             )
             for spine in ax_var.spines.values():
@@ -3676,7 +3684,8 @@ def figS9_combined(
              "filled circles = p < .05. "
              "Panel C: Variance explained (R²) decomposition by component and family; columns show proportional R² per "
              "component plus total R². "
-             "Panel D: Share of total ECBSS variance attributable to emotion cluster, bias family, and residual pair-specific effects.",
+             "Panel D: Share of the total ECBSS sum of squares attributable to emotion cluster, emotion within cluster, "
+             "bias family and the emotion-by-family interaction.",
              fontsize=7.2, ha="left", va="bottom")
 
     _save(fig, "figS9_combined")

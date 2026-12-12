@@ -154,11 +154,103 @@ def _random_intercept(fit, units: str) -> dict:
     }
 
 
+_DIMS = ["V", "A", "C", "U", "S"]
+
+
+def _fit_crossed(df: pd.DataFrame) -> dict:
+    """Crossed random intercepts for emotion and bias family (REML), the primary inference model.
+
+    The components vary only between emotions, so the 11 cells of one emotion share its
+    component values; an emotion intercept makes the coefficient tests respect that
+    clustering. statsmodels fits crossed effects as variance components within a single
+    group. The column C is renamed (Ctl) because it collides with patsy's C() operator.
+    """
+    d = df.rename(columns={"C": "Ctl"}).copy()
+    d["one"] = 1
+    vc = {"emotion": "0 + C(emotion)", "family": "0 + C(family)"}
+    fit = smf.mixedlm("ecbss ~ V + A + Ctl + U + S", d, groups=d["one"], vc_formula=vc).fit(reml=True)
+    ren = {"Ctl": "C"}
+    names = list(fit.fe_params.index)
+    ci = fit.conf_int().loc[names]
+    cov = fit.cov_params().loc[names, names]
+    out = {
+        "params": {ren.get(k, k): float(fit.fe_params[k]) for k in names},
+        "bse": {ren.get(k, k): float(fit.bse_fe[k]) for k in names},
+        "z": {ren.get(k, k): float(fit.fe_params[k] / fit.bse_fe[k]) for k in names},
+        "pvalues": {ren.get(k, k): float(fit.pvalues[k]) for k in names},
+        "ci_low": {ren.get(k, k): float(ci.loc[k, 0]) for k in names},
+        "ci_high": {ren.get(k, k): float(ci.loc[k, 1]) for k in names},
+        "variance_components": {n: float(v) for n, v in zip(fit.model.exog_vc.names, fit.vcomp)},
+        "residual_variance": float(fit.scale),
+        "method": "REML; crossed random intercepts for emotion and family (variance components)",
+        "converged": bool(fit.converged),
+    }
+    out["cov_fe"] = {ren.get(a, a): {ren.get(b, b): float(cov.loc[a, b]) for b in names} for a in names}
+    return out
+
+
+def _rank_contrasts(crossed: dict, dims=("A", "C", "U", "V")) -> dict:
+    """Differences in absolute magnitude between coefficient pairs, with Wald intervals.
+
+    |b1| - |b2| = s1*b1 - s2*b2 for the observed signs s; its variance follows from the
+    fixed-effect covariance matrix of the crossed model.
+    """
+    from scipy import stats as _st
+    b, V = crossed["params"], crossed["cov_fe"]
+    out = {}
+    for i, d1 in enumerate(dims):
+        for d2 in dims[i + 1:]:
+            s1, s2 = np.sign(b[d1]), np.sign(b[d2])
+            est = s1 * b[d1] - s2 * b[d2]
+            var = V[d1][d1] + V[d2][d2] - 2 * s1 * s2 * V[d1][d2]
+            se = float(np.sqrt(var))
+            out[f"|{d1}|-|{d2}|"] = {"estimate": float(est), "se": se,
+                                     "ci_low": float(est - 1.959964 * se), "ci_high": float(est + 1.959964 * se),
+                                     "p": float(2 * _st.norm.sf(abs(est / se)))}
+    return out
+
+
+def _conditional_effects(ecbss_df: pd.DataFrame, emotion_df: pd.DataFrame, ecbss_sd: float) -> dict:
+    """Simple and partial associations of uncertainty and control with the emotion-mean shift.
+
+    In this balanced design the coefficients of the cell-level model equal those of an OLS
+    regression of each emotion's mean shift (SD units of all cells) on its z-scored
+    components, so nested emotion-level regressions show how each coefficient depends on
+    what is held constant. Per-family correlations give the simple association by family.
+    """
+    import statsmodels.api as sm
+    em = ecbss_df.mean(axis=1) / ecbss_sd
+    Z = emotion_df.loc[em.index, _DIMS].astype(float)
+    Z = (Z - Z.mean()) / Z.std(ddof=1)
+
+    def _coef(target: str, cols: list[str]) -> dict:
+        fit = sm.OLS(em.values, sm.add_constant(Z[cols].values)).fit()
+        j = cols.index(target) + 1
+        lo, hi = fit.conf_int()[j]
+        return {"held_constant": [c for c in cols if c != target], "beta": float(fit.params[j]),
+                "ci_low": float(lo), "ci_high": float(hi), "p": float(fit.pvalues[j])}
+
+    sets = {"U": [["U"], ["U", "A"], ["U", "C"], ["U", "A", "C"], ["U", "V", "A", "C"], list(_DIMS)],
+            "C": [["C"], ["C", "U"], ["C", "A"], ["C", "A", "U"], ["C", "V"], ["C", "V", "A", "U"], list(_DIMS)],
+            "V": [["V"], ["V", "C"], list(_DIMS)]}
+    nested = {t: {"+".join(cols): _coef(t, cols) for cols in lists} for t, lists in sets.items()}
+    per_family_r = {
+        d: {fam: float(pearsonr(Z[d].values, ecbss_df.loc[em.index, fam].values)[0]) for fam in ecbss_df.columns}
+        for d in _DIMS
+    }
+    simple_r = {d: float(pearsonr(Z[d].values, em.values)[0]) for d in _DIMS}
+    return {"unit": "emotion means (n = %d), SD units of all cells; components z-scored" % len(em),
+            "nested_coefficients": nested, "simple_r_with_emotion_mean": simple_r,
+            "per_family_simple_r": per_family_r,
+            "component_correlations": Z.corr().round(4).to_dict()}
+
+
 def run_mixed_effects_regression(
     ecbss_df: pd.DataFrame,
     emotion_df: pd.DataFrame,
 ) -> dict:
-    """Run mixed-effects model: ECBSS ~ V + A + C + U + S with random intercepts by family.
+    """Run mixed-effects models: ECBSS ~ V + A + C + U + S with crossed random intercepts for
+    emotion and family (primary inference) and with family intercepts only.
 
     Returns dict with overall model results, per-family OLS betas, and
     matched valence-only baseline comparisons for RQ4 reporting.
@@ -263,6 +355,69 @@ def run_mixed_effects_regression(
         except Exception:
             pass
 
+    # Family-specific comparison (the RQ4 test). Valence effects differ in sign between
+    # families, so a single slope pooled over families cancels them; every model below
+    # gives each family its own intercept and slopes (equivalent to the per-family OLS
+    # fits stacked). Fit is reported within families (variance around each family mean),
+    # in total, and out of sample with folds over emotions, and the nested models are
+    # compared with an F test (44 = 4 extra slopes x 11 families).
+    from sklearn.model_selection import KFold
+    emotions_all = np.array(sorted(long_df["emotion"].unique()))
+    folds = list(KFold(n_splits=10, shuffle=True, random_state=1).split(emotions_all))
+    ssr = {"valence": 0.0, "five": 0.0}
+    press = {"valence": 0.0, "five": 0.0}
+    sst_within = 0.0
+    cv_by_family = {}
+    for family in ecbss_df.columns:
+        fam_df = long_df[long_df["family"] == family].dropna().set_index("emotion")
+        if len(fam_df) < 10:
+            continue
+        y_f = fam_df["ecbss"]
+        sst_f = float(((y_f - y_f.mean()) ** 2).sum())
+        sst_within += sst_f
+        cv_by_family[family] = {}
+        for name, cols in (("valence", ["V"]), ("five", dims)):
+            fit_f = sm.OLS(y_f.values, sm.add_constant(fam_df[cols].values)).fit()
+            ssr[name] += float(fit_f.ssr)
+            pred = pd.Series(np.nan, index=fam_df.index)
+            for tr, te in folds:
+                tr_e = [e for e in emotions_all[tr] if e in fam_df.index]
+                te_e = [e for e in emotions_all[te] if e in fam_df.index]
+                if not te_e:
+                    continue
+                fit_cv = sm.OLS(fam_df.loc[tr_e, "ecbss"].values,
+                                sm.add_constant(fam_df.loc[tr_e, cols].values)).fit()
+                pred[te_e] = fit_cv.predict(sm.add_constant(fam_df.loc[te_e, cols].values,
+                                                            has_constant="add"))
+            press_f = float(((y_f - pred) ** 2).sum())
+            press[name] += press_f
+            cv_by_family[family][name] = 1.0 - press_f / sst_f
+    sst_total = float(((long_df["ecbss"] - long_df["ecbss"].mean()) ** 2).sum())
+    n_cells = int(long_df["ecbss"].notna().sum())
+    n_fam = len(cv_by_family)
+    df1 = 4 * n_fam
+    df2 = n_cells - n_fam * (len(dims) + 1)
+    f_stat = ((ssr["valence"] - ssr["five"]) / df1) / (ssr["five"] / df2)
+    from scipy import stats as _st
+    comp = long_df.drop_duplicates("emotion")[dims]
+    corr = comp.corr()
+    vif = dict(zip(dims, np.diag(np.linalg.inv(corr.values)).tolist()))
+    family_specific = {
+        "within_r2_valence": 1.0 - ssr["valence"] / sst_within,
+        "within_r2_five": 1.0 - ssr["five"] / sst_within,
+        "cv_within_r2_valence": 1.0 - press["valence"] / sst_within,
+        "cv_within_r2_five": 1.0 - press["five"] / sst_within,
+        "total_r2_valence": 1.0 - ssr["valence"] / sst_total,
+        "total_r2_five": 1.0 - ssr["five"] / sst_total,
+        "f_test": {"F": float(f_stat), "df1": df1, "df2": df2,
+                   "p": float(_st.f.sf(f_stat, df1, df2))},
+        "cv": "10 folds over emotions (seed 1); each emotion's cells held out together",
+        "mean_family_cv_r2_valence": float(np.mean([v["valence"] for v in cv_by_family.values()])),
+        "mean_family_cv_r2_five": float(np.mean([v["five"] for v in cv_by_family.values()])),
+        "cv_r2_by_family": cv_by_family,
+    }
+    component_collinearity = {"correlations": corr.round(4).to_dict(), "vif": vif}
+
     full_r2 = [res["rsquared"] for res in per_family.values()]
     valence_r2 = [
         per_family_valence[f]["rsquared"]
@@ -289,16 +444,45 @@ def run_mixed_effects_regression(
     try:
         smd = smf.mixedlm("ecbss ~ V + A + C + U + S", std_df, groups=std_df["family"]).fit(reml=False)
         ci = smd.conf_int()
+        # Likelihood-ratio test of the family random intercept against OLS (both ML). The null
+        # value tau^2 = 0 lies on the boundary, so the p-value is half the chi-square(1) tail.
+        from scipy import stats as _st2
+        ols_std = sm.OLS(std_df["ecbss"].values, sm.add_constant(std_df[dims].values)).fit()
+        lr = float(2 * (smd.llf - ols_std.llf))
+        ri = _random_intercept(smd, "SD squared")
+        ri["lrt_chi2"] = lr
+        ri["lrt_df"] = 1
+        ri["lrt_p_boundary"] = float(0.5 * _st2.chi2.sf(lr, 1))
+        ri["lrt_note"] = "ML family-intercept model against OLS; halved chi-square(1) p for the boundary"
         standardised = {
             "params": _fixed_effects(smd.params), "pvalues": _fixed_effects(smd.pvalues),
             "bse": _fixed_effects(smd.bse),
             "ci_low": _fixed_effects(ci[0]), "ci_high": _fixed_effects(ci[1]),
-            "random_intercept": _random_intercept(smd, "SD squared"),
+            "random_intercept": ri,
             "ecbss_sd_points": ecbss_sd, "component_sd_units": comp_sd,
-            "note": "outcome in SD units of all cells (zero = no shift); predictors z-scored",
+            "note": ("outcome in SD units of all cells (zero = no shift); predictors z-scored. "
+                     "Family-intercept model (ML): Wald tests treat the 11 cells of an emotion as "
+                     "independent; inference is taken from crossed_standardised."),
         }
     except Exception as e:  # noqa: BLE001
         standardised = {"error": str(e)}
+    # Primary inference: crossed random intercepts for emotion and family, standardised and on
+    # the rubric. Fixed-effect estimates equal those of the family-intercept model in this
+    # balanced design; the standard errors respect the clustering of cells within emotions.
+    try:
+        crossed_std = _fit_crossed(std_df)
+        crossed_std["rank_contrasts"] = _rank_contrasts(crossed_std)
+        crossed_std["note"] = "outcome in SD units of all cells; predictors z-scored"
+    except Exception as e:  # noqa: BLE001
+        crossed_std = {"error": str(e)}
+    try:
+        crossed_rubric = _fit_crossed(long_df)
+        crossed_rubric["note"] = "ECBSS points; components on the [-1, +1] scale"
+    except Exception as e:  # noqa: BLE001
+        crossed_rubric = {"error": str(e)}
+    wide = long_df.pivot(index="emotion", columns="family", values="ecbss")
+    comp_by_emotion = long_df.drop_duplicates("emotion").set_index("emotion")[dims]
+    conditional = _conditional_effects(wide, comp_by_emotion, ecbss_sd)
     per_family_std = {}
     for family in ecbss_df.columns:
         fam_df = std_df[std_df["family"] == family].dropna()
@@ -311,9 +495,19 @@ def run_mixed_effects_regression(
     results = {
         "overall": overall_params,
         "standardised": standardised,
+        "crossed_standardised": crossed_std,
+        "crossed_rubric": crossed_rubric,
+        "conditional_effects": conditional,
         "per_family_standardised": per_family_std,
         "per_family": per_family,
+        "component_collinearity": component_collinearity,
         "rq4_comparison": {
+            "family_specific": family_specific,
+            "mean_family_r2_adj_full": float(np.mean([r["rsquared_adj"] for r in per_family.values()])),
+            "mean_family_r2_adj_valence_only": float(np.mean([r["rsquared_adj"] for r in per_family_valence.values()])),
+            "pooled_note": ("overall_ols_* fit one common slope over all families and are kept "
+                            "for reference only: they understate valence, whose effects differ "
+                            "in sign between families. RQ4 is answered by family_specific."),
             "overall_ols_full": {
                 "rsquared": float(overall_ols_full.rsquared),
                 "rsquared_adj": float(overall_ols_full.rsquared_adj),

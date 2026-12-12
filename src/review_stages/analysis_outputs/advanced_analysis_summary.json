@@ -69,5 +69,13 @@
     "analytical_path": "/Users/stijnvanseveren/PythonProjects/research_paper_on_cognitive_biases_across_emotional_states/src/review_stages/analysis_outputs/ecbss_analytical.csv",
     "n_common_emotions": 239,
     "n_common_families": 11
+  },
+  "cluster_contrasts": {
+    "unit": "emotion means in SD units of all cells"
+  },
+  "cluster_k7_comparison": {
+    "k": 7,
+    "seed": 42,
+    "adjusted_rand_index_with_k6": 0.8240646828157546
   }
 }

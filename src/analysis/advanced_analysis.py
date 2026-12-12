@@ -546,10 +546,63 @@ def run_permutation_test_regression(
         "permutation_unit": "emotion (component vectors shuffled across emotions; cells stay with their emotion)",
         "seed": seed,
         "dim_cols": dim_cols,
+        "freedman_lane": run_freedman_lane_test(ecbss_df, emotion_df),
     }
 
     _save_json(result, "permutation_test_regression.json")
     return result
+
+
+def run_freedman_lane_test(
+    ecbss_df: pd.DataFrame,
+    emotion_df: pd.DataFrame,
+    n_permutations: int = 10000,
+    seed: int = 42,
+) -> dict:
+    """Freedman-Lane permutation test of each component coefficient at the emotion level.
+
+    The preregistered robustness test (protocol Sections 7.1 and 8.7; Freedman & Lane, 1983).
+    With 11 cells per emotion and no missing cells, the coefficients of the cell-level model
+    with family intercepts equal those of an OLS regression of each emotion's mean shift on
+    its components, so the test is run on the 239 emotion means. For component d the reduced
+    model without d is fitted, its residuals are permuted across emotions and added back to
+    its fitted values, the full model is refitted, and the t statistic of d is recorded. The
+    p-value is (number of permuted |t| >= observed |t| + 1) / (n_permutations + 1).
+    """
+    rng = np.random.default_rng(seed)
+    dim_cols = [c for c in ["V", "A", "C", "U", "S"] if c in emotion_df.columns]
+    common_idx = emotion_df.index.intersection(ecbss_df.index)
+    Y = ecbss_df.loc[common_idx].astype(float)
+    keep = Y.notna().all(axis=1)
+    y = Y.loc[keep].mean(axis=1).values
+    Xc = emotion_df.loc[Y.index[keep], dim_cols].astype(float)
+    Xc = ((Xc - Xc.mean()) / Xc.std(ddof=1)).values
+    n = len(y)
+    X = np.column_stack([np.ones(n), Xc])
+    p = X.shape[1]
+    XtX_inv = np.linalg.inv(X.T @ X)
+
+    def _t_stats(Ymat: np.ndarray) -> np.ndarray:
+        B = XtX_inv @ X.T @ Ymat
+        R = Ymat - X @ B
+        s2 = (R ** 2).sum(axis=0) / (n - p)
+        return B / np.sqrt(np.outer(np.diag(XtX_inv), s2))
+
+    t_obs = _t_stats(y[:, None])[:, 0]
+    out: dict = {"n_emotions": int(n), "n_permutations": int(n_permutations), "seed": seed,
+                 "statistic": "t of the component in the full emotion-level model",
+                 "observed_t": {}, "p_values": {}}
+    for j, d in enumerate(dim_cols, start=1):
+        Xr = np.delete(X, j, axis=1)
+        br, *_ = np.linalg.lstsq(Xr, y, rcond=None)
+        fitted = Xr @ br
+        resid = y - fitted
+        perm = np.array([rng.permutation(n) for _ in range(n_permutations)]).T  # (n, B)
+        Ystar = fitted[:, None] + resid[perm]
+        t_null = _t_stats(Ystar)[j]
+        out["observed_t"][d] = float(t_obs[j])
+        out["p_values"][d] = float((np.sum(np.abs(t_null) >= abs(t_obs[j])) + 1) / (n_permutations + 1))
+    return out
 
 
 # ---------------------------------------------------------------------------
@@ -641,7 +694,46 @@ def compute_variance_decomposition(
     eta2_cluster = float(ss_cluster / (ss_cluster + ss_residual)) if (ss_cluster + ss_residual) > 0 else 0.0
     eta2_family = float(ss_family / (ss_family + ss_residual)) if (ss_family + ss_residual) > 0 else 0.0
 
+    # Emotion identity. The cluster-plus-family residual above still contains the differences
+    # between emotions of the same cluster, and its F tests treat the 11 cells of an emotion
+    # as independent. With one cell per emotion x family, the total sum of squares splits
+    # exactly into emotion, family and emotion-by-family interaction, and the emotion sum of
+    # squares into cluster and emotion-within-cluster parts. Cluster is tested at the level at
+    # which it varies (the emotion means, F(k - 1, n_emotions - k)); family is tested against
+    # the emotion-by-family interaction, with emotions as blocks.
+    emotion_means = clean.mean(axis=1).values.astype(float)
+    ss_emotion = float(n_fam * np.sum((emotion_means - grand_mean) ** 2))
+    ss_emotion_within = ss_emotion - ss_cluster
+    ss_interaction = ss_total - ss_emotion - ss_family
+    k_cl = int(len(np.unique(cluster_vec)))
+    df_emotion_within = int(n_emo - k_cl)
+    df_interaction = int((n_emo - 1) * (n_fam - 1))
+    f_cluster_emo = float((ss_cluster / df_cluster) / (ss_emotion_within / df_emotion_within))
+    f_family_blk = float((ss_family / df_family) / (ss_interaction / df_interaction))
+    emotion_level = {
+        "shares_of_total_ss": {
+            "bias_family": ss_family / ss_total,
+            "emotion_cluster": ss_cluster / ss_total,
+            "emotion_identity": ss_emotion / ss_total,
+            "emotion_within_cluster": ss_emotion_within / ss_total,
+            "emotion_by_family_interaction": ss_interaction / ss_total,
+        },
+        "SS": {"emotion": ss_emotion, "emotion_within_cluster": ss_emotion_within,
+               "interaction": ss_interaction},
+        "cluster_test_on_emotion_means": {
+            "F": f_cluster_emo, "df1": df_cluster, "df2": df_emotion_within,
+            "p": float(f_dist.sf(f_cluster_emo, df_cluster, df_emotion_within)),
+        },
+        "family_test_against_interaction": {
+            "F": f_family_blk, "df1": df_family, "df2": df_interaction,
+            "p": float(f_dist.sf(f_family_blk, df_family, df_interaction)),
+        },
+        "note": ("emotion + family + interaction = total; emotion = cluster + emotion within cluster. "
+                 "The cell-level cluster and family F tests below are kept for reference only."),
+    }
+
     result: dict = {
+        "emotion_level": emotion_level,
         "emotion_cluster": {
             "SS": ss_cluster,
             "df": df_cluster,
@@ -1004,7 +1096,130 @@ def compute_icc_across_models(
 
 
 # ---------------------------------------------------------------------------
-# 10. Orchestrator: run_all_advanced
+# 10. Cluster-level contrasts and an alternative partition
+# ---------------------------------------------------------------------------
+
+def compute_cluster_contrasts(
+    ecbss_df: pd.DataFrame,
+    cluster_labels: pd.Series,
+    bootstrap: dict,
+) -> dict:
+    """Comparisons between emotion clusters at the level at which clusters vary.
+
+    Cluster means are compared on the emotion means (SD units of all cells): a one-way
+    ANOVA over the clusters and Welch contrasts between pairs, with Welch-Satterthwaite
+    intervals. For the 66 cluster-by-family cells, the number of cells whose mean differs
+    from zero is counted uncorrected (bootstrap interval and one-sample t test) and after
+    Holm and Benjamini-Hochberg correction of the t-test p-values, and each cluster's count of
+    families with a bootstrap interval entirely above (or below) zero is recorded.
+    """
+    from statsmodels.stats.multitest import multipletests
+    from analysis.data_loader import CLUSTER_LABELS
+
+    clean = _drop_na_rows(ecbss_df)
+    labels = cluster_labels.loc[cluster_labels.index.intersection(clean.index)]
+    clean = clean.loc[labels.index]
+    sd = float(np.std(clean.values.ravel(), ddof=1))
+    em = clean.mean(axis=1) / sd
+    cids = sorted(int(c) for c in labels.unique())
+    groups = {c: em[labels == c].values for c in cids}
+    f_res = stats.f_oneway(*[groups[c] for c in cids])
+
+    def _welch(a: np.ndarray, b: np.ndarray) -> dict:
+        va, vb = a.var(ddof=1) / len(a), b.var(ddof=1) / len(b)
+        se = float(np.sqrt(va + vb))
+        df = float((va + vb) ** 2 / (va ** 2 / (len(a) - 1) + vb ** 2 / (len(b) - 1)))
+        diff = float(a.mean() - b.mean())
+        tc = float(stats.t.ppf(0.975, df))
+        return {"difference_sd": diff, "ci_low": diff - tc * se, "ci_high": diff + tc * se,
+                "t": diff / se, "df": df, "p": float(2 * stats.t.sf(abs(diff / se), df))}
+
+    pairs = {}
+    for i, a in enumerate(cids):
+        for b in cids[i + 1:]:
+            pairs[f"{CLUSTER_LABELS[a]} - {CLUSTER_LABELS[b]}"] = _welch(groups[a], groups[b])
+
+    ps, n_boot = [], 0
+    per_cluster = {}
+    for c in cids:
+        amp, att = [], []
+        for fam in clean.columns:
+            vals = clean.loc[labels == c, fam].values
+            ps.append(float(stats.ttest_1samp(vals, 0.0).pvalue))
+            b = bootstrap[str(c)][fam]
+            if b["ci_lower"] > 0:
+                amp.append(fam)
+            elif b["ci_upper"] < 0:
+                att.append(fam)
+        n_boot += len(amp) + len(att)
+        per_cluster[CLUSTER_LABELS[c]] = {
+            "n_emotions": int((labels == c).sum()), "mean_sd": float(em[labels == c].mean()),
+            "n_families_amplified_ci_above_zero": len(amp), "n_families_attenuated_ci_below_zero": len(att),
+            "families_amplified": amp, "families_attenuated": att,
+            "cell_means_sd": {fam: float(bootstrap[str(c)][fam]["mean"] / sd) for fam in clean.columns},
+            "cell_ci_sd": {fam: [float(bootstrap[str(c)][fam]["ci_lower"] / sd),
+                                 float(bootstrap[str(c)][fam]["ci_upper"] / sd)] for fam in clean.columns},
+        }
+    ps = np.array(ps)
+    result = {
+        "unit": "emotion means in SD units of all cells",
+        "anova_on_emotion_means": {"F": float(f_res.statistic), "df1": len(cids) - 1,
+                                   "df2": int(len(em) - len(cids)), "p": float(f_res.pvalue)},
+        "pairwise_welch": pairs,
+        "cells": {"n_cells": int(len(ps)), "bootstrap_ci_excludes_zero": int(n_boot),
+                  "t_test_p_below_05": int((ps < 0.05).sum()),
+                  "holm_significant": int(multipletests(ps, method="holm")[0].sum()),
+                  "bh_significant": int(multipletests(ps, method="fdr_bh")[0].sum())},
+        "per_cluster": per_cluster,
+    }
+    _save_json(result, "cluster_contrasts.json")
+    return result
+
+
+def compare_alternative_partition(
+    emotion_df: pd.DataFrame,
+    ecbss_df: pd.DataFrame,
+    cluster_labels: pd.Series,
+    k: int = 7,
+    seed: int = 42,
+) -> dict:
+    """The k-means partition at k = 7 (highest silhouette) against the preregistered k = 6.
+
+    The k = 7 cluster that overlaps least with any k = 6 cluster is the one that separates;
+    its members, size, centroid, mean shift (SD units of all cells) and the k = 6 clusters its
+    members belong to are recorded.
+    """
+    from analysis.data_loader import CLUSTER_LABELS
+    from sklearn.metrics import adjusted_rand_score
+
+    dims = ["V", "A", "C", "U", "S"]
+    common = emotion_df.index.intersection(ecbss_df.index)
+    X = StandardScaler().fit_transform(emotion_df.loc[common, dims].values.astype(float))
+    lab_k = pd.Series(KMeans(n_clusters=k, n_init=20, random_state=seed).fit_predict(X), index=common)
+    base = cluster_labels.loc[common]
+    ct = pd.crosstab(lab_k, base)
+    overlap = (ct.max(axis=1) / ct.sum(axis=1))
+    new = int(overlap.idxmin())
+    members = list(lab_k[lab_k == new].index)
+    sd = float(np.std(ecbss_df.loc[common].values.ravel(), ddof=1))
+    from_k6 = base.loc[members].map(CLUSTER_LABELS).value_counts().to_dict()
+    result = {
+        "k": k, "seed": seed,
+        "adjusted_rand_index_with_k6": float(adjusted_rand_score(base.values, lab_k.values)),
+        "separating_cluster": {
+            "n": len(members), "members": members,
+            "mean_shift_sd": float(ecbss_df.loc[members].values.mean() / sd),
+            "centroid_rubric": emotion_df.loc[members, dims].mean().round(1).to_dict(),
+            "k6_membership": {str(kk): int(v) for kk, v in from_k6.items()},
+            "n_k6_clusters_spanned": int(len(from_k6)),
+        },
+    }
+    _save_json(result, "cluster_k7_comparison.json")
+    return result
+
+
+# ---------------------------------------------------------------------------
+# 11. Orchestrator: run_all_advanced
 # ---------------------------------------------------------------------------
 
 def run_all_advanced(force: bool = False) -> dict:
@@ -1179,6 +1394,16 @@ def run_all_advanced(force: bool = False) -> dict:
     else:
         print("icc_across_models: skipped (analytical ECBSS not found)")
         combined["icc_across_models"] = {}
+
+    # ── 10. Cluster contrasts and the k = 7 partition ──────────────────────
+    print("Running cluster_contrasts …")
+    combined["cluster_contrasts"] = compute_cluster_contrasts(
+        ecbss_df, cluster_labels, combined["bootstrap_cluster_means"]
+    )
+    print("Running alternative partition (k = 7) …")
+    combined["cluster_k7_comparison"] = compare_alternative_partition(
+        emotion_df_aligned, ecbss_df, cluster_labels
+    )
 
     # ── Save combined summary ──────────────────────────────────────────────
     summary: dict = {}
