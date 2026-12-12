@@ -1958,64 +1958,25 @@ def _prisma_flow(rows: list[dict], bands: list[tuple[str, int, int]], name: str,
 
 @_sans_figure
 def figSPRISMA_review_flow() -> None:
-    """PRISMA 2020-style flow of the review that curated the taxonomy.
+    """PRISMA 2020 flow of the systematic review that curated the taxonomy (one review).
 
-    The counts of this review come from the review record, which is not
-    archived in the repository (no file under src/review_stages/01-10 holds
-    them), so they are fixed here; the final taxonomy counts are read from the
-    taxonomy itself, and every total is checked against its parts.
+    Counts, merged exclusion categories and box text come from
+    src/taxonomy_review/review_flow.py: the open-database counts from
+    src/review_stages/21_taxonomy_review_round2/outputs/prisma_counts.json, the counts of the
+    PsycINFO, Web of Science, ACM Digital Library, IEEE Xplore and citation-tracing records from
+    the review record kept there. Every total is checked against its parts; the taxonomy counts
+    are read from the taxonomy itself.
     """
     from analysis.data_loader import load_taxonomy
-
-    n_db, n_cite, n_after_dedup = 716, 63, 712
-    ta_excl = [("Out of scope", 301), ("No bias construct", 141), ("Duplicates", 49)]
-    n_fulltext = 221
-    ft_excl = [("No cyber-relevant decision function", 41),
-               ("Insufficient mechanistic grounding", 35),
-               ("Ambiguous construct boundary", 18)]
-    n_sources = 127
-
-    n_ta_excl = sum(v for _, v in ta_excl)
-    n_ft_excl = sum(v for _, v in ft_excl)
-    n_dupes = n_db + n_cite - n_after_dedup
-    assert n_after_dedup - n_ta_excl == n_fulltext, "screening counts do not add up"
-    assert n_fulltext - n_ft_excl == n_sources, "eligibility counts do not add up"
+    from taxonomy_review import review_flow as rf
 
     _, tax = load_taxonomy()
-    n_leaf, n_clu, n_fam = len(tax), tax["cluster"].nunique(), tax["family"].nunique()
-
-    q1 = ("“cognitive bias*” OR “heuristic*” OR “dual-process”) AND "
-          "(“information security” OR “cybersecurity” OR “security behavior” "
-          "OR “online deception”)")
-    q2 = "(affect* OR emotion* OR mood*) AND (security* OR cyber*) AND (decision* OR judgment* OR susceptibility)"
-
-    rows = [
-        {"head": "Records identified",
-         "body": [f"Database searches (n = {n_db:,}): PsycINFO, Web of Science, ACM Digital Library, IEEE Xplore",
-                  f"Citation tracing and reference lists (n = {n_cite:,})",
-                  ("gap",),
-                  ("muted", f"Primary search: ({q1}"),
-                  ("muted", f"Secondary search: {q2}")],
-         "side": {"head": "Records removed before screening",
-                  "body": [f"Duplicates, automated deduplication (n = {n_dupes:,})"]}},
-        {"head": f"Records screened (n = {n_after_dedup:,})",
-         "body": ["Title and abstract"],
-         "side": {"head": f"Records excluded (n = {n_ta_excl:,})",
-                  "body": [f"{k} (n = {v:,})" for k, v in ta_excl]}},
-        {"head": f"Reports assessed for eligibility (n = {n_fulltext:,})",
-         "body": ["Full texts retrieved and assessed"],
-         "side": {"head": f"Reports excluded (n = {n_ft_excl:,})",
-                  "body": [f"{k} (n = {v:,})" for k, v in ft_excl]}},
-        {"head": f"Sources included (n = {n_sources:,})",
-         "body": ["Concept extraction and manual curation against the draft hierarchy"]},
-        {"head": f"Frozen taxonomy: {n_leaf} leaf biases, {n_clu} clusters, {n_fam} families",
-         "highlight": True,
-         "side": {"kind": "note", "head": "Normalisation",
-                  "body": [f"Synonym consolidation reduced raw extractions to {n_leaf} unique leaf "
-                           "biases; the hierarchy was frozen before ECBSS scoring"]}},
-    ]
-    bands = [("Identification", 0, 0), ("Screening", 1, 2), ("Included", 3, 4)]
-    _prisma_flow(rows, bands, "figSPRISMA_review_flow")
+    counts = rf.combined_flow()
+    rows = rf.flow_rows(counts, len(tax), tax["cluster"].nunique(), tax["family"].nunique())
+    _prisma_flow(rows, rf.BANDS, "figSPRISMA_review_flow", **rf.LAYOUT)
+    pt = rf.effective_body_pt(FIG_DIR / "figSPRISMA_review_flow.png")
+    if pt < rf.MIN_EFFECTIVE_PT:
+        print(f"  WARNING: Figure S1 body text is {pt:.2f} pt at text width (minimum {rf.MIN_EFFECTIVE_PT})")
 
 
 # ── S2: Full 239×11 ECBSS Clustermap ───────────────────────────────────────

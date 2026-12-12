@@ -1,0 +1,20 @@
+{
+ "included_records": 13159,
+ "verified_mentions": 20587,
+ "mentions_by_relation": {
+  "exact": 9985,
+  "not_a_bias": 3512,
+  "alias": 2817,
+  "distinct": 2093,
+  "synonym": 1614,
+  "subvariant": 425,
+  "umbrella": 118,
+  "unclassified": 19,
+  "alias_span": 4
+ },
+ "unique_unmatched_names": 2460,
+ "mentions_with_curated_override": 328,
+ "existing_leaves_with_support": 186,
+ "distinct_candidates": 501,
+ "distinct_candidates_2plus_independent": 158
+}

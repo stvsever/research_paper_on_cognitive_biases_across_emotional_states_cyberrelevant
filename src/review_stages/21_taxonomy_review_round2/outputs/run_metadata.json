@@ -1,0 +1,155 @@
+{
+ "generated": "2026-12-12T16:18:13+0100",
+ "run_dates": "2026-12-12",
+ "user_agent": "cbias-taxonomy-review/1.0",
+ "databases": {
+  "openalex": "api.openalex.org (no API key; shared free daily budget per IP address; keyword and topic filters, title_and_abstract text search)",
+  "europepmc": "ebi.ac.uk/europepmc REST search, TITLE_ABS fields",
+  "crossref": "api.crossref.org works, query.bibliographic, has-abstract:true",
+  "semanticscholar": "api.semanticscholar.org bulk search (unauthenticated shared pool)",
+  "not_used": "PsycINFO, Web of Science, Scopus, ACM DL and IEEE Xplore were not searched directly (no access); OpenAlex indexes most of their journal and proceedings content"
+ },
+ "queries": {
+  "europepmc": {
+   "queries_in_grid": 4268,
+   "queries_executed_ok": 934,
+   "by_part": {
+    "per_context": {
+     "planned": 3880,
+     "executed_ok": 546
+    },
+    "combined_contexts": {
+     "planned": 388,
+     "executed_ok": 388
+    }
+   },
+   "queries_failed_last_attempt": 0,
+   "records_returned": 8139,
+   "hits_reported_sum": 8139
+  },
+  "crossref": {
+   "queries_in_grid": 3880,
+   "queries_executed_ok": 2220,
+   "by_part": {
+    "generic_and_leaf_terms": {
+     "planned": 2220,
+     "executed_ok": 2220
+    },
+    "catalogue_terms_omitted_by_design": {
+     "planned": 1660,
+     "executed_ok": 0
+    }
+   },
+   "queries_failed_last_attempt": 0,
+   "records_returned": 31000
+  },
+  "semanticscholar": {
+   "queries_in_grid": 160,
+   "queries_executed_ok": 160,
+   "by_part": {
+    "all": {
+     "planned": 160,
+     "executed_ok": 160
+    }
+   },
+   "queries_failed_last_attempt": 0,
+   "records_returned": 29307,
+   "hits_reported_sum": 37877
+  },
+  "openalex": {
+   "queries_executed_by_kind": {
+    "A_keyword_x_keyword": 60,
+    "B_keyword_x_topic": 6,
+    "C_text_search": 65
+   },
+   "text_search_pages_skipped_for_credit_reserve": 1,
+   "records_returned": 52210,
+   "credits_used_last_run": 877,
+   "credits_remaining_after": 67
+  }
+ },
+ "openalex_vocabulary": {
+  "resolved_on": "2026-12-12T13:42:41+0100",
+  "bias_terms_resolved": 279,
+  "bias_terms_total": 638,
+  "topics": {
+   "T11644": "Spam and Phishing Detection",
+   "T10734": "Information and Cyber Security",
+   "T12221": "Cybersecurity and Cyber Warfare Studies",
+   "T14403": "Information Security Education",
+   "T13983": "Cybersecurity and Information Systems",
+   "T13475": "Digital Transformation in Law",
+   "T14282": "Security, Politics, and Digital Transformation",
+   "T12519": "Cybercrime and Law Enforcement Studies",
+   "T10764": "Privacy-Preserving Technologies in Data",
+   "T11045": "Privacy, Security, and Data Protection",
+   "T13048": "Patient Dignity and Privacy",
+   "T14234": "Data Privacy and Cybersecurity",
+   "T13364": "Digitalization, Law, and Regulation",
+   "T11147": "Misinformation and Its Impacts",
+   "T11504": "Advanced Authentication Protocols Security",
+   "T11800": "User Authentication and Security Systems",
+   "T10525": "Human-Automation Interaction and Safety",
+   "T12026": "Explainable Artificial Intelligence (XAI)",
+   "T10609": "Digital Marketing and Social Media",
+   "T10557": "Social Media and Politics",
+   "T13745": "Media and Digital Communication"
+  }
+ },
+ "llm": {
+  "model": "deepseek/deepseek-v4.1-flash",
+  "temperature": 0,
+  "response_format": "json_object",
+  "reasoning": "disabled",
+  "provider_policy": {
+   "order": [
+    "baidu"
+   ],
+   "quantizations": [
+    "fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny",
+   "max_price_usd_per_million": {
+    "prompt": 0.11,
+    "completion": 0.42
+   }
+  },
+  "live_price_check": {
+   "provider": "Baidu",
+   "tag": "baidu/fp8",
+   "quantization": "fp8",
+   "prompt_usd_m": 0.1029,
+   "completion_usd_m": 0.4116
+  },
+  "price_checked_at": "2026-12-12T15:58:54+0100",
+  "providers_seen": {
+   "Baidu": 19719
+  },
+  "calls": 19719,
+  "prompt_tokens": 18680772,
+  "completion_tokens": 1937470,
+  "total_spend_usd": 1.731686,
+  "spend_by_stage": {
+   "extraction_pilot_discarded": {
+    "calls": 12,
+    "cost_usd": 0.00139066
+   },
+   "extraction": {
+    "calls": 19645,
+    "cost_usd": 1.65107001
+   },
+   "consolidation": {
+    "calls": 62,
+    "cost_usd": 0.07922571
+   }
+  },
+  "stop_rule_usd": 1.8,
+  "hard_cap_usd": 2.0
+ },
+ "software": {
+  "python": "3.11.8",
+  "pandas": "3.1.2"
+ }
+}

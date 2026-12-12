@@ -17,7 +17,9 @@
         "attentional_narrowing": {},
         "divided_attention_effect": {},
         "goal_shielding": {},
-        "vigilance_decrement": {}
+        "vigilance_decrement": {},
+        "satisfaction_of_search": {},
+        "attentional_blink": {}
       },
       "threat_and_warning_signal_processing": {
         "negativity_bias": {},
@@ -25,7 +27,8 @@
         "alarm_fatigue": {},
         "warning_habituation": {},
         "cry_wolf_effect": {},
-        "banner_blindness": {}
+        "banner_blindness": {},
+        "low_prevalence_effect": {}
       }
     },
     "trust_source_credibility_and_truth_judgment_biases": {
@@ -34,7 +37,9 @@
         "horn_effect": {},
         "prestige_bias": {},
         "reputation_heuristic": {},
-        "expertise_heuristic": {}
+        "expertise_heuristic": {},
+        "effort_heuristic": {},
+        "fairness_heuristic": {}
       },
       "familiarity_fluency_and_repetition": {
         "truth_bias": {},
@@ -43,11 +48,15 @@
         "processing_fluency_effect": {},
         "familiarity_heuristic": {},
         "recognition_heuristic": {},
-        "mere_exposure_effect": {}
+        "mere_exposure_effect": {},
+        "lie_bias": {}
       },
       "first_impression_and_surface_inference": {
         "first_impression_bias": {},
-        "primacy_effect": {}
+        "primacy_effect": {},
+        "barnum_effect": {},
+        "realism_heuristic": {},
+        "implied_truth_effect": {}
       }
     },
     "evidence_search_hypothesis_testing_and_belief_updating_biases": {
@@ -59,7 +68,9 @@
         "selective_exposure": {},
         "selective_scrutiny": {},
         "biased_assimilation": {},
-        "attitude_polarization": {}
+        "attitude_polarization": {},
+        "information_avoidance": {},
+        "belief_bias": {}
       },
       "anchoring_and_framing": {
         "anchoring_effect": {},
@@ -67,7 +78,8 @@
         "framing_effect": {},
         "attribute_substitution": {},
         "attribute_framing": {},
-        "goal_framing": {}
+        "goal_framing": {},
+        "contrast_effect": {}
       },
       "representativeness_and_diagnosticity_errors": {
         "representativeness_heuristic": {},
@@ -78,7 +90,8 @@
         "insensitivity_to_sample_size": {},
         "ratio_bias": {},
         "denominator_neglect": {},
-        "regression_fallacy": {}
+        "regression_fallacy": {},
+        "survivorship_bias": {}
       },
       "causal_pattern_and_story_completion": {
         "narrative_fallacy": {},
@@ -88,7 +101,8 @@
         "proportionality_bias": {},
         "intentionality_bias": {},
         "teleological_bias": {},
-        "causal_oversimplification": {}
+        "causal_oversimplification": {},
+        "illusory_correlation": {}
       },
       "updating_failures": {
         "conservatism_bias": {},
@@ -97,14 +111,24 @@
         "continued_influence_effect": {},
         "misinformation_effect": {},
         "belief_echo_effect": {},
-        "premature_closure": {}
+        "premature_closure": {},
+        "backfire_effect": {},
+        "overcorrection_effect": {},
+        "functional_fixedness": {}
+      },
+      "bounded_search_and_stopping_heuristics": {
+        "satisficing": {},
+        "take_the_best_heuristic": {},
+        "tallying_heuristic": {}
       }
     },
     "memory_familiarity_and_source_monitoring_biases": {
       "availability_and_retrievability": {
         "availability_heuristic": {},
         "availability_cascade": {},
-        "retrievability_bias": {}
+        "retrievability_bias": {},
+        "google_effect": {},
+        "zeigarnik_effect": {}
       },
       "source_monitoring_and_attribution_errors": {
         "source_monitoring_error": {},
@@ -119,7 +143,9 @@
         "consistency_bias": {},
         "rosy_retrospection": {},
         "telescoping_effect": {},
-        "peak_end_rule": {}
+        "peak_end_rule": {},
+        "imagination_inflation": {},
+        "memory_conformity": {}
       }
     },
     "risk_probability_uncertainty_and_outcome_valuation_biases": {
@@ -129,7 +155,9 @@
         "endowment_effect": {},
         "status_quo_bias": {},
         "omission_bias": {},
-        "reference_dependence": {}
+        "reference_dependence": {},
+        "mental_accounting": {},
+        "betrayal_aversion": {}
       },
       "certainty_ambiguity_and_probability_weighting": {
         "probability_neglect": {},
@@ -139,16 +167,16 @@
         "zero_risk_bias": {},
         "ambiguity_aversion": {},
         "probability_weighting": {},
-        "scope_insensitivity": {},
-        "denominator_insensitivity": {}
+        "scope_insensitivity": {}
       },
       "vulnerability_and_severity_estimation": {
         "optimism_bias": {},
-        "unrealistic_optimism": {},
         "normalcy_bias": {},
         "invulnerability_bias": {},
         "pessimism_bias": {},
-        "dread_risk_effect": {}
+        "dread_risk_effect": {},
+        "exponential_growth_bias": {},
+        "normalization_of_deviance": {}
       },
       "randomness_frequency_and_small_sample_inference": {
         "gambler_fallacy": {},
@@ -162,13 +190,15 @@
         "hyperbolic_discounting": {},
         "immediacy_effect": {},
         "delay_discounting": {},
-        "myopic_loss_aversion": {}
+        "myopic_loss_aversion": {},
+        "urgency_bias": {}
       },
       "inertia_delay_and_nonaction": {
         "default_effect": {},
         "inertia_bias": {},
         "procrastination": {},
-        "inaction_inertia": {}
+        "inaction_inertia": {},
+        "decision_fatigue": {}
       },
       "escalation_and_commitment": {
         "sunk_cost_fallacy": {},
@@ -190,12 +220,14 @@
         "conformity_bias": {},
         "false_consensus_effect": {},
         "pluralistic_ignorance": {},
-        "groupthink": {}
+        "groupthink": {},
+        "group_polarization": {}
       },
       "authority_deference_and_compliance": {
         "authority_bias": {},
         "obedience_to_authority": {},
-        "psychological_reactance": {}
+        "psychological_reactance": {},
+        "commitment_consistency_effect": {}
       },
       "liking_similarity_reciprocity_and_scarcity": {
         "liking_bias": {},
@@ -210,7 +242,8 @@
         "stereotype_bias": {},
         "identity_protective_cognition": {},
         "hostile_media_effect": {},
-        "reactive_devaluation": {}
+        "reactive_devaluation": {},
+        "system_justification": {}
       },
       "responsibility_distribution_and_public_self": {
         "diffusion_of_responsibility": {},
@@ -226,27 +259,32 @@
         "overplacement": {},
         "overprecision": {},
         "dunning_kruger_effect": {},
-        "overclaiming_bias": {}
+        "overclaiming_bias": {},
+        "underconfidence": {}
       },
       "explanatory_forecasting_and_projection_illusions": {
         "illusion_of_explanatory_depth": {},
         "planning_fallacy": {},
         "projection_bias": {},
-        "affective_forecasting_error": {}
+        "affective_forecasting_error": {},
+        "curse_of_knowledge": {}
       },
       "attribution_biases": {
         "fundamental_attribution_error": {},
         "correspondence_bias": {},
         "actor_observer_bias": {},
         "self_serving_bias": {},
-        "defensive_attribution": {}
+        "defensive_attribution": {},
+        "just_world_belief": {},
+        "hostile_attribution_bias": {}
       },
       "reflective_blind_spots_and_closure": {
         "bias_blind_spot": {},
         "naive_realism": {},
         "cognitive_miserliness": {},
         "need_for_closure": {},
-        "outcome_bias": {}
+        "outcome_bias": {},
+        "choice_blindness": {}
       },
       "moral_self_regulation_distortions": {
         "moral_licensing": {},
@@ -267,24 +305,28 @@
         "automation_complacency": {},
         "algorithm_appreciation": {},
         "algorithm_aversion": {},
-        "machine_heuristic": {}
+        "machine_heuristic": {},
+        "eliza_effect": {}
       },
       "routine_interaction_and_alert_response": {
         "habituation": {},
         "capture_error": {},
-        "post_completion_error": {}
+        "post_completion_error": {},
+        "mode_error": {}
       }
     },
     "privacy_disclosure_and_self_presentation_biases": {
       "privacy_and_disclosure_tradeoffs": {
         "privacy_paradox": {},
-        "third_person_effect": {}
+        "third_person_effect": {},
+        "transparency_heuristic": {}
       },
       "self_presentation_visibility_and_audience_misperception": {
         "online_disinhibition_effect": {},
         "spotlight_effect": {},
         "illusion_of_transparency": {},
-        "false_uniqueness_effect": {}
+        "false_uniqueness_effect": {},
+        "spiral_of_silence": {}
       }
     },
     "affective_evaluation_and_mood_congruent_judgment_biases": {
@@ -295,7 +337,8 @@
       "mood_congruence_and_state_dependence": {
         "mood_congruent_judgment": {},
         "mood_congruent_memory": {},
-        "state_dependent_memory": {}
+        "state_dependent_memory": {},
+        "interpretation_bias": {}
       },
       "hot_cold_gaps_and_state_projection": {
         "hot_cold_empathy_gap": {},

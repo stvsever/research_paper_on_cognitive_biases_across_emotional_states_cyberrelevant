@@ -36,7 +36,7 @@
 
 ## Abstract
 
-Human susceptibility to cognitive biases in cybersecurity is modulated by transient emotional states, yet no unified framework maps the full cross-domain interaction, and none has asked whether such a map recovers what the empirical literature reports. This study combines a hierarchical systematic-review taxonomy (200 leaf biases, 40 clusters, 11 families) with LLM-as-judge elicitation, then benchmarks the result against a meta-analysis of human experimental work.
+Human susceptibility to cognitive biases in cybersecurity is modulated by transient emotional states, yet no unified framework maps the full cross-domain interaction, and none has asked whether such a map recovers what the empirical literature reports. This study combines a hierarchical systematic-review taxonomy (241 leaf biases, 41 clusters, 11 families) with LLM-as-judge elicitation, then benchmarks the result against a meta-analysis of human experimental work.
 
 **2,629 Emotion-Conditioned Bias Shift Scores (ECBSS)** were elicited across 239 emotions and 11 bias families with *deepseek/deepseek-v4.1-flash* at temperature 0, and each answer is read as a **probability-weighted value** (stated sign times the probability-weighted magnitude of the value token) instead of a rounded integer. Emotions were characterised on five appraisal components (Valence, Arousal, Control, Uncertainty, Social orientation; **V-A-C-U-S**). In standardised units, **arousal** is the dominant amplifier (beta* = 0.37 SD per SD) and **control** (-0.27) and **uncertainty** (-0.21) the strongest attenuators; four models from four other developers reproduce this structure on the complete matrix.
 
@@ -50,7 +50,7 @@ Asked to forecast each extracted contrast blind, in the criterion's own metric, 
 
 ![Taxonomy of cyber-relevant cognitive biases](paper/assets/figures/fig1_taxonomy_tree.png)
 
-Circular dendrogram of the three-level taxonomy: 11 families (coloured arcs), 40 mechanistic clusters (inner nodes) and 200 leaf biases (labelled). Built through a PRISMA-informed systematic review with generative scaffolding.
+Circular dendrogram of the three-level taxonomy: 11 families (coloured arcs), 41 mechanistic clusters (inner nodes) and 241 leaf biases (labelled). Curated through one PRISMA-informed systematic review: searches of eight bibliographic databases (PsycINFO, Web of Science, ACM Digital Library, IEEE Xplore, OpenAlex, Semantic Scholar, Crossref and Europe PMC) and citation tracing, title-and-abstract screening, eligibility judged on the title and abstract with the full text where retrieved, and manual curation of the constructs from 13,286 included sources (Supplementary Figure S1).
 
 **Figure 2. Emotion landscape in affective component space**
 
@@ -195,6 +195,8 @@ Stage 18  Meta-analytic benchmark and forecast validity
 
 Stage 19  Test-retest metrics (computed on the two primary administrations of Stage 22)
 Stage 20  Development cross-provider panel on a subsample (superseded by Stage 22)
+Stage 21  Taxonomy review: open-database searches, screening, construct extraction and curation
+          (src/taxonomy_review; one PRISMA flow with the other searches in review_flow.py)
 Stage 22  Full rescore with the five-model set: primary (two administrations, all forecasts) and four cross-provider coders on the complete instrument
 
 [Confirmatory analysis: src/analysis/run_pipeline.py]

@@ -1,0 +1,1157 @@
+{
+ "mapped_sources": 11837,
+ "mapped_mentions": 15782,
+ "unmapped_mentions": 4805,
+ "function_totals": {
+  "trust_credibility": 1256,
+  "urgency_time_pressure": 439,
+  "search_evidence_evaluation": 8942,
+  "privacy_disclosure_self_presentation": 1338,
+  "compliance_exception_management": 1412,
+  "authority_social_influence": 1940,
+  "other": 455
+ },
+ "families": {
+  "attention_salience_and_signal_detection_biases": {
+   "leaves_v3": 23,
+   "leaves_with_round2_support": 22,
+   "leaves_without_support": [
+    "goal_shielding"
+   ],
+   "sources": 1233,
+   "share_of_mapped_sources": 0.104,
+   "mentions": 1277,
+   "share_sources_cyber_context_studied": 0.552,
+   "function_profile": {
+    "trust_credibility": 29,
+    "urgency_time_pressure": 148,
+    "search_evidence_evaluation": 574,
+    "privacy_disclosure_self_presentation": 0,
+    "compliance_exception_management": 498,
+    "authority_social_influence": 0,
+    "other": 28
+   },
+   "dominant_function": "search_evidence_evaluation",
+   "top_leaves": {
+    "alarm_fatigue": 645,
+    "negativity_bias": 191,
+    "attentional_bias": 70,
+    "inattentional_blindness": 69,
+    "banner_blindness": 60,
+    "cognitive_tunneling": 50
+   },
+   "cluster_sources": {
+    "attentional_selection_under_load": 252,
+    "salience_prominence_and_vividness": 69,
+    "threat_and_warning_signal_processing": 919
+   }
+  },
+  "trust_source_credibility_and_truth_judgment_biases": {
+   "leaves_v3": 20,
+   "leaves_with_round2_support": 20,
+   "leaves_without_support": [],
+   "sources": 675,
+   "share_of_mapped_sources": 0.057,
+   "mentions": 768,
+   "share_sources_cyber_context_studied": 0.542,
+   "function_profile": {
+    "trust_credibility": 330,
+    "urgency_time_pressure": 0,
+    "search_evidence_evaluation": 404,
+    "privacy_disclosure_self_presentation": 2,
+    "compliance_exception_management": 1,
+    "authority_social_influence": 16,
+    "other": 15
+   },
+   "dominant_function": "search_evidence_evaluation",
+   "top_leaves": {
+    "truth_bias": 162,
+    "illusory_truth_effect": 128,
+    "processing_fluency_effect": 121,
+    "halo_effect": 90,
+    "mere_exposure_effect": 59,
+    "primacy_effect": 35
+   },
+   "cluster_sources": {
+    "familiarity_fluency_and_repetition": 490,
+    "first_impression_and_surface_inference": 54,
+    "source_credibility_shortcuts": 143
+   }
+  },
+  "evidence_search_hypothesis_testing_and_belief_updating_biases": {
+   "leaves_v3": 49,
+   "leaves_with_round2_support": 49,
+   "leaves_without_support": [],
+   "sources": 3024,
+   "share_of_mapped_sources": 0.255,
+   "mentions": 3625,
+   "share_sources_cyber_context_studied": 0.564,
+   "function_profile": {
+    "trust_credibility": 17,
+    "urgency_time_pressure": 2,
+    "search_evidence_evaluation": 3556,
+    "privacy_disclosure_self_presentation": 19,
+    "compliance_exception_management": 15,
+    "authority_social_influence": 3,
+    "other": 13
+   },
+   "dominant_function": "search_evidence_evaluation",
+   "top_leaves": {
+    "confirmation_bias": 883,
+    "selective_exposure": 461,
+    "motivated_reasoning": 375,
+    "anchoring_effect": 337,
+    "misinformation_effect": 322,
+    "framing_effect": 245
+   },
+   "cluster_sources": {
+    "anchoring_and_framing": 575,
+    "bounded_search_and_stopping_heuristics": 75,
+    "causal_pattern_and_story_completion": 66,
+    "confirmatory_processing": 1736,
+    "representativeness_and_diagnosticity_errors": 107,
+    "updating_failures": 673
+   }
+  },
+  "memory_familiarity_and_source_monitoring_biases": {
+   "leaves_v3": 18,
+   "leaves_with_round2_support": 16,
+   "leaves_without_support": [
+    "cryptomnesia",
+    "telescoping_effect"
+   ],
+   "sources": 336,
+   "share_of_mapped_sources": 0.028,
+   "mentions": 358,
+   "share_sources_cyber_context_studied": 0.414,
+   "function_profile": {
+    "trust_credibility": 15,
+    "urgency_time_pressure": 0,
+    "search_evidence_evaluation": 331,
+    "privacy_disclosure_self_presentation": 1,
+    "compliance_exception_management": 4,
+    "authority_social_influence": 3,
+    "other": 4
+   },
+   "dominant_function": "search_evidence_evaluation",
+   "top_leaves": {
+    "availability_heuristic": 168,
+    "source_monitoring_error": 36,
+    "hindsight_bias": 28,
+    "google_effect": 18,
+    "misattribution": 18,
+    "peak_end_rule": 14
+   },
+   "cluster_sources": {
+    "availability_and_retrievability": 196,
+    "reconstructive_memory_distortions": 72,
+    "source_monitoring_and_attribution_errors": 75
+   }
+  },
+  "risk_probability_uncertainty_and_outcome_valuation_biases": {
+   "leaves_v3": 26,
+   "leaves_with_round2_support": 23,
+   "leaves_without_support": [
+    "possibility_effect",
+    "pseudo_certainty_effect",
+    "scope_insensitivity"
+   ],
+   "sources": 797,
+   "share_of_mapped_sources": 0.067,
+   "mentions": 907,
+   "share_sources_cyber_context_studied": 0.383,
+   "function_profile": {
+    "trust_credibility": 15,
+    "urgency_time_pressure": 21,
+    "search_evidence_evaluation": 585,
+    "privacy_disclosure_self_presentation": 37,
+    "compliance_exception_management": 117,
+    "authority_social_influence": 0,
+    "other": 132
+   },
+   "dominant_function": "search_evidence_evaluation",
+   "top_leaves": {
+    "loss_aversion": 284,
+    "optimism_bias": 155,
+    "risk_aversion": 144,
+    "status_quo_bias": 94,
+    "ambiguity_aversion": 34,
+    "mental_accounting": 31
+   },
+   "cluster_sources": {
+    "certainty_ambiguity_and_probability_weighting": 63,
+    "randomness_frequency_and_small_sample_inference": 10,
+    "reference_dependence_and_risk_attitude": 572,
+    "vulnerability_and_severity_estimation": 178
+   }
+  },
+  "temporal_choice_default_action_and_commitment_biases": {
+   "leaves_v3": 19,
+   "leaves_with_round2_support": 18,
+   "leaves_without_support": [
+    "inaction_inertia"
+   ],
+   "sources": 438,
+   "share_of_mapped_sources": 0.037,
+   "mentions": 462,
+   "share_sources_cyber_context_studied": 0.429,
+   "function_profile": {
+    "trust_credibility": 3,
+    "urgency_time_pressure": 104,
+    "search_evidence_evaluation": 139,
+    "privacy_disclosure_self_presentation": 33,
+    "compliance_exception_management": 129,
+    "authority_social_influence": 2,
+    "other": 52
+   },
+   "dominant_function": "search_evidence_evaluation",
+   "top_leaves": {
+    "illusion_of_control": 85,
+    "decision_fatigue": 79,
+    "present_bias": 54,
+    "risk_compensation": 43,
+    "sunk_cost_fallacy": 42,
+    "default_effect": 35
+   },
+   "cluster_sources": {
+    "control_and_protective_action": 132,
+    "escalation_and_commitment": 82,
+    "inertia_delay_and_nonaction": 129,
+    "present_oriented_choice": 103
+   }
+  },
+  "social_influence_authority_affiliation_and_identity_biases": {
+   "leaves_v3": 27,
+   "leaves_with_round2_support": 26,
+   "leaves_without_support": [
+    "reactive_devaluation"
+   ],
+   "sources": 2689,
+   "share_of_mapped_sources": 0.227,
+   "mentions": 3288,
+   "share_sources_cyber_context_studied": 0.249,
+   "function_profile": {
+    "trust_credibility": 188,
+    "urgency_time_pressure": 161,
+    "search_evidence_evaluation": 347,
+    "privacy_disclosure_self_presentation": 232,
+    "compliance_exception_management": 483,
+    "authority_social_influence": 1811,
+    "other": 66
+   },
+   "dominant_function": "authority_social_influence",
+   "top_leaves": {
+    "social_proof": 960,
+    "bandwagon_effect": 323,
+    "psychological_reactance": 317,
+    "conformity_bias": 229,
+    "social_desirability_bias": 200,
+    "authority_bias": 183
+   },
+   "cluster_sources": {
+    "authority_deference_and_compliance": 541,
+    "conformity_and_consensus": 1665,
+    "group_identity_and_intergroup_judgment": 219,
+    "liking_similarity_reciprocity_and_scarcity": 255,
+    "responsibility_distribution_and_public_self": 318
+   }
+  },
+  "self_assessment_attribution_and_metacognitive_biases": {
+   "leaves_v3": 27,
+   "leaves_with_round2_support": 26,
+   "leaves_without_support": [
+    "self_licensing_effect"
+   ],
+   "sources": 883,
+   "share_of_mapped_sources": 0.075,
+   "mentions": 985,
+   "share_sources_cyber_context_studied": 0.516,
+   "function_profile": {
+    "trust_credibility": 47,
+    "urgency_time_pressure": 0,
+    "search_evidence_evaluation": 841,
+    "privacy_disclosure_self_presentation": 14,
+    "compliance_exception_management": 29,
+    "authority_social_influence": 1,
+    "other": 53
+   },
+   "dominant_function": "search_evidence_evaluation",
+   "top_leaves": {
+    "overconfidence_effect": 455,
+    "illusion_of_explanatory_depth": 89,
+    "dunning_kruger_effect": 71,
+    "cognitive_miserliness": 50,
+    "need_for_closure": 46,
+    "self_serving_bias": 39
+   },
+   "cluster_sources": {
+    "attribution_biases": 89,
+    "confidence_calibration_errors": 545,
+    "explanatory_forecasting_and_projection_illusions": 123,
+    "moral_self_regulation_distortions": 20,
+    "reflective_blind_spots_and_closure": 135
+   }
+  },
+  "interface_choice_architecture_automation_and_warning_response_biases": {
+   "leaves_v3": 16,
+   "leaves_with_round2_support": 15,
+   "leaves_without_support": [
+    "capture_error"
+   ],
+   "sources": 2390,
+   "share_of_mapped_sources": 0.202,
+   "mentions": 2721,
+   "share_sources_cyber_context_studied": 0.649,
+   "function_profile": {
+    "trust_credibility": 592,
+    "urgency_time_pressure": 3,
+    "search_evidence_evaluation": 1929,
+    "privacy_disclosure_self_presentation": 7,
+    "compliance_exception_management": 52,
+    "authority_social_influence": 77,
+    "other": 61
+   },
+   "dominant_function": "search_evidence_evaluation",
+   "top_leaves": {
+    "automation_bias": 1660,
+    "algorithm_aversion": 413,
+    "automation_complacency": 198,
+    "choice_overload": 72,
+    "algorithm_appreciation": 63,
+    "machine_heuristic": 59
+   },
+   "cluster_sources": {
+    "automation_and_algorithm_reliance": 2211,
+    "option_structure_and_order_effects": 132,
+    "routine_interaction_and_alert_response": 55
+   }
+  },
+  "privacy_disclosure_and_self_presentation_biases": {
+   "leaves_v3": 8,
+   "leaves_with_round2_support": 7,
+   "leaves_without_support": [
+    "false_uniqueness_effect"
+   ],
+   "sources": 1263,
+   "share_of_mapped_sources": 0.107,
+   "mentions": 1321,
+   "share_sources_cyber_context_studied": 0.614,
+   "function_profile": {
+    "trust_credibility": 14,
+    "urgency_time_pressure": 0,
+    "search_evidence_evaluation": 179,
+    "privacy_disclosure_self_presentation": 990,
+    "compliance_exception_management": 84,
+    "authority_social_influence": 27,
+    "other": 27
+   },
+   "dominant_function": "privacy_disclosure_self_presentation",
+   "top_leaves": {
+    "privacy_paradox": 739,
+    "spiral_of_silence": 233,
+    "third_person_effect": 162,
+    "online_disinhibition_effect": 111,
+    "illusion_of_transparency": 15,
+    "spotlight_effect": 3
+   },
+   "cluster_sources": {
+    "privacy_and_disclosure_tradeoffs": 903,
+    "self_presentation_visibility_and_audience_misperception": 362
+   }
+  },
+  "affective_evaluation_and_mood_congruent_judgment_biases": {
+   "leaves_v3": 8,
+   "leaves_with_round2_support": 6,
+   "leaves_without_support": [
+    "state_dependent_memory",
+    "visceral_bias"
+   ],
+   "sources": 70,
+   "share_of_mapped_sources": 0.006,
+   "mentions": 70,
+   "share_sources_cyber_context_studied": 0.457,
+   "function_profile": {
+    "trust_credibility": 6,
+    "urgency_time_pressure": 0,
+    "search_evidence_evaluation": 57,
+    "privacy_disclosure_self_presentation": 3,
+    "compliance_exception_management": 0,
+    "authority_social_influence": 0,
+    "other": 4
+   },
+   "dominant_function": "search_evidence_evaluation",
+   "top_leaves": {
+    "affect_heuristic": 48,
+    "interpretation_bias": 7,
+    "mood_congruent_judgment": 5,
+    "misattribution_of_affect": 4,
+    "mood_congruent_memory": 4,
+    "hot_cold_empathy_gap": 2
+   },
+   "cluster_sources": {
+    "hot_cold_gaps_and_state_projection": 2,
+    "incidental_affect_and_valuation": 52,
+    "mood_congruence_and_state_dependence": 16
+   }
+  }
+ },
+ "function_profile_similarity_top": [
+  {
+   "a": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+   "b": "memory_familiarity_and_source_monitoring_biases",
+   "cosine_function_profile": 0.999
+  },
+  {
+   "a": "memory_familiarity_and_source_monitoring_biases",
+   "b": "self_assessment_attribution_and_metacognitive_biases",
+   "cosine_function_profile": 0.998
+  },
+  {
+   "a": "self_assessment_attribution_and_metacognitive_biases",
+   "b": "affective_evaluation_and_mood_congruent_judgment_biases",
+   "cosine_function_profile": 0.998
+  },
+  {
+   "a": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+   "b": "self_assessment_attribution_and_metacognitive_biases",
+   "cosine_function_profile": 0.996
+  },
+  {
+   "a": "memory_familiarity_and_source_monitoring_biases",
+   "b": "affective_evaluation_and_mood_congruent_judgment_biases",
+   "cosine_function_profile": 0.995
+  },
+  {
+   "a": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+   "b": "affective_evaluation_and_mood_congruent_judgment_biases",
+   "cosine_function_profile": 0.992
+  },
+  {
+   "a": "interface_choice_architecture_automation_and_warning_response_biases",
+   "b": "affective_evaluation_and_mood_congruent_judgment_biases",
+   "cosine_function_profile": 0.979
+  },
+  {
+   "a": "risk_probability_uncertainty_and_outcome_valuation_biases",
+   "b": "self_assessment_attribution_and_metacognitive_biases",
+   "cosine_function_profile": 0.973
+  }
+ ],
+ "source_overlap_top": [
+  {
+   "a": "risk_probability_uncertainty_and_outcome_valuation_biases",
+   "b": "self_assessment_attribution_and_metacognitive_biases",
+   "jaccard_sources": 0.08,
+   "shared_sources": 125
+  },
+  {
+   "a": "risk_probability_uncertainty_and_outcome_valuation_biases",
+   "b": "temporal_choice_default_action_and_commitment_biases",
+   "jaccard_sources": 0.056,
+   "shared_sources": 65
+  },
+  {
+   "a": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+   "b": "self_assessment_attribution_and_metacognitive_biases",
+   "jaccard_sources": 0.051,
+   "shared_sources": 189
+  },
+  {
+   "a": "memory_familiarity_and_source_monitoring_biases",
+   "b": "affective_evaluation_and_mood_congruent_judgment_biases",
+   "jaccard_sources": 0.049,
+   "shared_sources": 19
+  },
+  {
+   "a": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+   "b": "social_influence_authority_affiliation_and_identity_biases",
+   "jaccard_sources": 0.047,
+   "shared_sources": 256
+  },
+  {
+   "a": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+   "b": "memory_familiarity_and_source_monitoring_biases",
+   "jaccard_sources": 0.046,
+   "shared_sources": 147
+  },
+  {
+   "a": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+   "b": "risk_probability_uncertainty_and_outcome_valuation_biases",
+   "jaccard_sources": 0.046,
+   "shared_sources": 167
+  },
+  {
+   "a": "risk_probability_uncertainty_and_outcome_valuation_biases",
+   "b": "social_influence_authority_affiliation_and_identity_biases",
+   "jaccard_sources": 0.037,
+   "shared_sources": 125
+  }
+ ],
+ "orphans_not_a_bias_top": {
+  "cognitive dissonance": 304,
+  "fear of missing out": 131,
+  "heuristic processing": 117,
+  "bounded rationality": 102,
+  "echo chamber": 97,
+  "false memory": 83,
+  "cognitive bias": 70,
+  "emotional contagion": 68,
+  "heuristic": 64,
+  "social influence": 61,
+  "cognitive offloading": 57,
+  "algorithmic bias": 54,
+  "persuasion knowledge": 45,
+  "heuristics": 45,
+  "cognitive biases": 42
+ },
+ "rejected_candidates": [
+  {
+   "canonical": "filter bubble",
+   "n_records": 90,
+   "n_independent": "86",
+   "reason": "algorithmic or network-structural exposure phenomenon, not an individual judgment bias"
+  },
+  {
+   "canonical": "conspiracy mentality",
+   "n_records": 91,
+   "n_independent": "52",
+   "reason": "individual-difference disposition (trait), not a judgment bias"
+  },
+  {
+   "canonical": "positivity bias",
+   "n_records": 44,
+   "n_independent": "36",
+   "reason": "ambiguous construct boundary: sources use the label for learning asymmetries, positive self-expression and rating skew"
+  },
+  {
+   "canonical": "conspiracy belief",
+   "n_records": 33,
+   "n_independent": "27",
+   "reason": "belief content, not a bias construct"
+  },
+  {
+   "canonical": "homophily",
+   "n_records": 26,
+   "n_independent": "26",
+   "reason": "network tie-formation tendency; the judgment component is the similarity-attraction effect"
+  },
+  {
+   "canonical": "disposition effect",
+   "n_records": 22,
+   "n_independent": "21",
+   "reason": "investment-specific; no cyber-relevant decision function documented"
+  },
+  {
+   "canonical": "information cascade",
+   "n_records": 21,
+   "n_independent": "21",
+   "reason": "sub-variant of the bandwagon effect (herding on predecessors' choices)"
+  },
+  {
+   "canonical": "bullshit receptivity",
+   "n_records": 22,
+   "n_independent": "17",
+   "reason": "individual-difference measure (trait)"
+  },
+  {
+   "canonical": "implicit bias",
+   "n_records": 16,
+   "n_independent": "16",
+   "reason": "umbrella over stereotype and intergroup biases"
+  },
+  {
+   "canonical": "sycophancy",
+   "n_records": 16,
+   "n_independent": "16",
+   "reason": "behaviour of language models in the included sources, not human judgment"
+  },
+  {
+   "canonical": "regret aversion",
+   "n_records": 15,
+   "n_independent": "15",
+   "reason": "investment-specific in the included sources; no cyber-relevant decision function documented"
+  },
+  {
+   "canonical": "automation surprise",
+   "n_records": 15,
+   "n_independent": "13",
+   "reason": "system-induced event in human-automation interaction, not a judgment bias"
+  },
+  {
+   "canonical": "affective polarization",
+   "n_records": 13,
+   "n_independent": "13",
+   "reason": "intergroup attitude outcome; a form of in-group bias"
+  },
+  {
+   "canonical": "deindividuation",
+   "n_records": 12,
+   "n_independent": "12",
+   "reason": "psychological state and mechanism of the online disinhibition effect"
+  },
+  {
+   "canonical": "undertrust",
+   "n_records": 12,
+   "n_independent": "11",
+   "reason": "sub-variant of algorithm aversion (disuse of automation)"
+  },
+  {
+   "canonical": "first person effect",
+   "n_records": 9,
+   "n_independent": "9",
+   "reason": "sub-variant of third-person perception (same self-other asymmetry)"
+  },
+  {
+   "canonical": "egocentric bias",
+   "n_records": 8,
+   "n_independent": "8",
+   "reason": "umbrella label: the sources use it for advice discounting, perspective-taking failures and self-other misperception, covered by curse of knowledge, false consensus and self-serving bias"
+  },
+  {
+   "canonical": "impulse buying",
+   "n_records": 8,
+   "n_independent": "8",
+   "reason": "behaviour, not a bias construct"
+  },
+  {
+   "canonical": "information cocoon",
+   "n_records": 8,
+   "n_independent": "8",
+   "reason": "as filter bubble (structural exposure phenomenon)"
+  },
+  {
+   "canonical": "ikea effect",
+   "n_records": 9,
+   "n_independent": "7",
+   "reason": "sub-variant of effort justification and the endowment effect; no cyber function documented"
+  },
+  {
+   "canonical": "acquiescence bias",
+   "n_records": 7,
+   "n_independent": "7",
+   "reason": "survey response style (method bias)"
+  },
+  {
+   "canonical": "preference reversal",
+   "n_records": 7,
+   "n_independent": "7",
+   "reason": "consequence of hyperbolic discounting and elicitation effects, not a separate bias"
+  },
+  {
+   "canonical": "trust bias",
+   "n_records": 7,
+   "n_independent": "7",
+   "reason": "ambiguous label: used for truth bias and for position-based trust in rankings"
+  },
+  {
+   "canonical": "self censorship",
+   "n_records": 6,
+   "n_independent": "6",
+   "reason": "behaviour; its bias component is the spiral of silence"
+  },
+  {
+   "canonical": "self deception",
+   "n_records": 6,
+   "n_independent": "6",
+   "reason": "umbrella motivational construct"
+  },
+  {
+   "canonical": "self fulfilling prophecy",
+   "n_records": 6,
+   "n_independent": "6",
+   "reason": "social process, not an individual judgment bias"
+  },
+  {
+   "canonical": "demand characteristics",
+   "n_records": 6,
+   "n_independent": "5",
+   "reason": "experimental artefact (method bias)"
+  },
+  {
+   "canonical": "interrogative suggestibility",
+   "n_records": 6,
+   "n_independent": "5",
+   "reason": "individual-difference measure (trait)"
+  },
+  {
+   "canonical": "social loafing",
+   "n_records": 6,
+   "n_independent": "5",
+   "reason": "group effort reduction; related to diffusion of responsibility, not a judgment bias"
+  },
+  {
+   "canonical": "chilling effect",
+   "n_records": 5,
+   "n_independent": "5",
+   "reason": "behavioural deterrence under surveillance, not a judgment bias"
+  },
+  {
+   "canonical": "liars dividend",
+   "n_records": 5,
+   "n_independent": "5",
+   "reason": "strategic exploitation of scepticism by a communicator, not an individual judgment bias"
+  },
+  {
+   "canonical": "narrative transportation",
+   "n_records": 5,
+   "n_independent": "5",
+   "reason": "persuasion process (absorption in a story), not a bias"
+  },
+  {
+   "canonical": "selective sharing",
+   "n_records": 5,
+   "n_independent": "5",
+   "reason": "behaviour, not a bias construct"
+  },
+  {
+   "canonical": "self reference effect",
+   "n_records": 5,
+   "n_independent": "5",
+   "reason": "memory encoding advantage, not a judgment bias"
+  },
+  {
+   "canonical": "search engine manipulation effect",
+   "n_records": 6,
+   "n_independent": "4",
+   "reason": "domain instance of position bias in ranked results"
+  },
+  {
+   "canonical": "influence of presumed influence",
+   "n_records": 5,
+   "n_independent": "4",
+   "reason": "media-effects model extending third-person perception"
+  },
+  {
+   "canonical": "retrieval enhanced suggestibility",
+   "n_records": 5,
+   "n_independent": "4",
+   "reason": "sub-variant of the misinformation effect"
+  },
+  {
+   "canonical": "diminishing sensitivity",
+   "n_records": 4,
+   "n_independent": "4",
+   "reason": "component of reference-dependent valuation (prospect theory value function)"
+  },
+  {
+   "canonical": "drm effect",
+   "n_records": 4,
+   "n_independent": "4",
+   "reason": "laboratory false-memory paradigm"
+  },
+  {
+   "canonical": "mandela effect",
+   "n_records": 4,
+   "n_independent": "4",
+   "reason": "popular label for shared false memories"
+  },
+  {
+   "canonical": "news finds me perception",
+   "n_records": 4,
+   "n_independent": "4",
+   "reason": "media-use belief, not a judgment bias"
+  },
+  {
+   "canonical": "snob effect",
+   "n_records": 4,
+   "n_independent": "4",
+   "reason": "consumer demand effect; no cyber-relevant decision function documented"
+  },
+  {
+   "canonical": "word of mouth effect",
+   "n_records": 4,
+   "n_independent": "4",
+   "reason": "marketing phenomenon; the judgment component is social proof"
+  },
+  {
+   "canonical": "boomerang effect",
+   "n_records": 4,
+   "n_independent": "3",
+   "reason": "persuasion analogue of the backfire effect; mechanism covered by psychological reactance"
+  },
+  {
+   "canonical": "conspiracist ideation",
+   "n_records": 3,
+   "n_independent": "3",
+   "reason": "individual-difference disposition (trait)"
+  },
+  {
+   "canonical": "design fixation",
+   "n_records": 3,
+   "n_independent": "3",
+   "reason": "sub-variant of functional fixedness"
+  },
+  {
+   "canonical": "epistemic bubble",
+   "n_records": 3,
+   "n_independent": "3",
+   "reason": "information-environment structure, not an individual judgment bias"
+  },
+  {
+   "canonical": "false balance",
+   "n_records": 3,
+   "n_independent": "3",
+   "reason": "communication practice, not an individual judgment bias"
+  },
+  {
+   "canonical": "false dichotomy",
+   "n_records": 3,
+   "n_independent": "3",
+   "reason": "argumentation fallacy committed by a communicator, not a cognitive bias"
+  },
+  {
+   "canonical": "filter bubble effect",
+   "n_records": 3,
+   "n_independent": "3",
+   "reason": "as filter bubble (structural exposure phenomenon)"
+  },
+  {
+   "canonical": "hypothetical bias",
+   "n_records": 3,
+   "n_independent": "3",
+   "reason": "elicitation-method bias (stated versus revealed preferences)"
+  },
+  {
+   "canonical": "identifiable victim effect",
+   "n_records": 3,
+   "n_independent": "3",
+   "reason": "charitable-giving context only; no cyber-relevant decision function documented"
+  },
+  {
+   "canonical": "irony of automation",
+   "n_records": 3,
+   "n_independent": "3",
+   "reason": "system-design paradox, not a judgment bias"
+  },
+  {
+   "canonical": "presumed influence",
+   "n_records": 3,
+   "n_independent": "3",
+   "reason": "media-effects model extending third-person perception"
+  },
+  {
+   "canonical": "pseudo profound bullshit receptivity",
+   "n_records": 3,
+   "n_independent": "3",
+   "reason": "individual-difference measure (trait)"
+  },
+  {
+   "canonical": "psychic numbing",
+   "n_records": 3,
+   "n_independent": "3",
+   "reason": "sub-variant of scope insensitivity"
+  },
+  {
+   "canonical": "reflection effect",
+   "n_records": 3,
+   "n_independent": "3",
+   "reason": "component of reference-dependent risk attitude (prospect theory)"
+  },
+  {
+   "canonical": "selective retention",
+   "n_records": 3,
+   "n_independent": "3",
+   "reason": "memory form of confirmatory processing (selective exposure, biased assimilation)"
+  },
+  {
+   "canonical": "transparency paradox",
+   "n_records": 3,
+   "n_independent": "3",
+   "reason": "policy argument about notice and consent, not a judgment bias"
+  },
+  {
+   "canonical": "under trust",
+   "n_records": 3,
+   "n_independent": "3",
+   "reason": "sub-variant of algorithm aversion (disuse of automation)"
+  },
+  {
+   "canonical": "compassion fade",
+   "n_records": 3,
+   "n_independent": "2",
+   "reason": "charitable-giving context only; no cyber-relevant decision function documented"
+  },
+  {
+   "canonical": "conspiracy thinking",
+   "n_records": 3,
+   "n_independent": "2",
+   "reason": "individual-difference disposition (trait)"
+  },
+  {
+   "canonical": "false negative bias",
+   "n_records": 3,
+   "n_independent": "2",
+   "reason": "label for a detection criterion shift, not a named construct"
+  },
+  {
+   "canonical": "false positive bias",
+   "n_records": 3,
+   "n_independent": "2",
+   "reason": "label for a detection criterion shift, not a named construct"
+  },
+  {
+   "canonical": "moral wiggle room",
+   "n_records": 3,
+   "n_independent": "2",
+   "reason": "strategic use of uncertainty; a form of information avoidance"
+  },
+  {
+   "canonical": "ontological confusions",
+   "n_records": 3,
+   "n_independent": "2",
+   "reason": "thinking-style disposition (trait)"
+  },
+  {
+   "canonical": "aesthetic usability effect",
+   "n_records": 2,
+   "n_independent": "2",
+   "reason": "sub-variant of the halo effect"
+  },
+  {
+   "canonical": "attitude behavior gap",
+   "n_records": 2,
+   "n_independent": "2",
+   "reason": "behavioural gap, not a bias; its privacy form is the privacy paradox"
+  },
+  {
+   "canonical": "authenticity heuristic",
+   "n_records": 2,
+   "n_independent": "2",
+   "reason": "not an established named construct; overlaps the realism and reputation heuristics"
+  },
+  {
+   "canonical": "clinical inertia",
+   "n_records": 2,
+   "n_independent": "2",
+   "reason": "clinical-practice form of status quo bias"
+  },
+  {
+   "canonical": "diagnostic momentum",
+   "n_records": 2,
+   "n_independent": "2",
+   "reason": "clinical-reasoning form of anchoring and premature closure"
+  },
+  {
+   "canonical": "distractor devaluation",
+   "n_records": 2,
+   "n_independent": "2",
+   "reason": "attention-evaluation effect; no cyber-relevant decision function documented"
+  },
+  {
+   "canonical": "downward comparison",
+   "n_records": 2,
+   "n_independent": "2",
+   "reason": "social comparison process, not a bias"
+  },
+  {
+   "canonical": "effort aversion",
+   "n_records": 2,
+   "n_independent": "2",
+   "reason": "sub-variant of cognitive miserliness"
+  },
+  {
+   "canonical": "endorsement heuristic",
+   "n_records": 2,
+   "n_independent": "2",
+   "reason": "sub-variant of social proof (credibility from others' endorsement)"
+  },
+  {
+   "canonical": "ethnocentrism",
+   "n_records": 2,
+   "n_independent": "2",
+   "reason": "attitude; umbrella of in-group bias"
+  },
+  {
+   "canonical": "euphemistic labeling",
+   "n_records": 2,
+   "n_independent": "2",
+   "reason": "moral disengagement mechanism, not a judgment bias"
+  },
+  {
+   "canonical": "evaluation bias",
+   "n_records": 2,
+   "n_independent": "2",
+   "reason": "unspecific label"
+  },
+  {
+   "canonical": "expectancy violation bias",
+   "n_records": 2,
+   "n_independent": "2",
+   "reason": "unspecific label; overlaps expectancy violation in credibility research"
+  },
+  {
+   "canonical": "expectation bias",
+   "n_records": 2,
+   "n_independent": "2",
+   "reason": "perceptual form of confirmation bias"
+  },
+  {
+   "canonical": "expressive responding",
+   "n_records": 2,
+   "n_independent": "2",
+   "reason": "survey response behaviour, not a judgment bias"
+  },
+  {
+   "canonical": "false polarization",
+   "n_records": 2,
+   "n_independent": "2",
+   "reason": "consequence of naive realism"
+  },
+  {
+   "canonical": "funding bias",
+   "n_records": 2,
+   "n_independent": "2",
+   "reason": "research sponsorship bias (method)"
+  },
+  {
+   "canonical": "generalized communicative suspicion",
+   "n_records": 2,
+   "n_independent": "2",
+   "reason": "individual-difference disposition (trait)"
+  },
+  {
+   "canonical": "generation effect",
+   "n_records": 2,
+   "n_independent": "2",
+   "reason": "memory encoding advantage, not a judgment bias; no cyber decision function documented"
+  },
+  {
+   "canonical": "hawthorne effect",
+   "n_records": 2,
+   "n_independent": "2",
+   "reason": "observation artefact (method)"
+  },
+  {
+   "canonical": "heuristic acceptance",
+   "n_records": 2,
+   "n_independent": "2",
+   "reason": "unspecific label"
+  },
+  {
+   "canonical": "human favoritism",
+   "n_records": 2,
+   "n_independent": "2",
+   "reason": "sub-variant of algorithm aversion"
+  },
+  {
+   "canonical": "illusion of learning",
+   "n_records": 2,
+   "n_independent": "2",
+   "reason": "sub-variant of overestimation and fluency-based metacognitive error"
+  },
+  {
+   "canonical": "illusion of objectivity",
+   "n_records": 2,
+   "n_independent": "2",
+   "reason": "sub-variant of naive realism and the bias blind spot"
+  },
+  {
+   "canonical": "interpretive bias",
+   "n_records": 2,
+   "n_independent": "2",
+   "reason": "label used for two unrelated interpretation errors in the sources"
+  },
+  {
+   "canonical": "interviewer bias",
+   "n_records": 2,
+   "n_independent": "2",
+   "reason": "method bias"
+  },
+  {
+   "canonical": "majority illusion",
+   "n_records": 2,
+   "n_independent": "2",
+   "reason": "network-structural artefact of perceived prevalence"
+  },
+  {
+   "canonical": "momentum effect",
+   "n_records": 2,
+   "n_independent": "2",
+   "reason": "investment-specific; no cyber-relevant decision function documented"
+  },
+  {
+   "canonical": "nocebo effect",
+   "n_records": 2,
+   "n_independent": "2",
+   "reason": "expectation-induced symptom effect, not a judgment bias"
+  },
+  {
+   "canonical": "not invented here",
+   "n_records": 2,
+   "n_independent": "2",
+   "reason": "sub-variant of reactive devaluation (devaluing proposals by their origin)"
+  },
+  {
+   "canonical": "pain of paying",
+   "n_records": 2,
+   "n_independent": "2",
+   "reason": "consumer-payment effect; no cyber-relevant decision function documented"
+  },
+  {
+   "canonical": "post purchase dissonance",
+   "n_records": 2,
+   "n_independent": "2",
+   "reason": "dissonance state after purchase, not a bias"
+  },
+  {
+   "canonical": "proteus effect",
+   "n_records": 2,
+   "n_independent": "2",
+   "reason": "behavioural effect of avatars, not a judgment bias"
+  },
+  {
+   "canonical": "second person effect",
+   "n_records": 2,
+   "n_independent": "2",
+   "reason": "variant of third-person perception"
+  },
+  {
+   "canonical": "silencing effect",
+   "n_records": 2,
+   "n_independent": "2",
+   "reason": "behavioural outcome; its bias component is the spiral of silence"
+  },
+  {
+   "canonical": "stereotype threat",
+   "n_records": 2,
+   "n_independent": "2",
+   "reason": "performance effect of stereotypes, not a judgment bias"
+  },
+  {
+   "canonical": "straw man fallacy",
+   "n_records": 2,
+   "n_independent": "2",
+   "reason": "argumentation fallacy committed by a communicator, not a cognitive bias"
+  },
+  {
+   "canonical": "testimonial injustice",
+   "n_records": 2,
+   "n_independent": "2",
+   "reason": "credibility deficit from prejudice; a form of stereotype bias in source judgments"
+  },
+  {
+   "canonical": "trust miscalibration",
+   "n_records": 2,
+   "n_independent": "2",
+   "reason": "umbrella over automation bias and algorithm aversion"
+  },
+  {
+   "canonical": "underreaction",
+   "n_records": 2,
+   "n_independent": "2",
+   "reason": "investment-specific; sub-variant of conservatism in belief revision"
+  },
+  {
+   "canonical": "uniqueness neglect",
+   "n_records": 2,
+   "n_independent": "2",
+   "reason": "mechanism of algorithm aversion (resistance to AI judging one's unique case)"
+  },
+  {
+   "canonical": "upward social comparison",
+   "n_records": 2,
+   "n_independent": "2",
+   "reason": "social comparison process, not a bias"
+  }
+ ]
+}

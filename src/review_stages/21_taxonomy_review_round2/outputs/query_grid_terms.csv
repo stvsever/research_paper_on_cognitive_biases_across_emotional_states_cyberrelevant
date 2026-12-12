@@ -1,0 +1,389 @@
+bias_id,source,leaf,n_terms,terms
+G:cognitive bias,generic,,1,cognitive bias
+G:cognitive biases,generic,,1,cognitive biases
+G:heuristics and biases,generic,,1,heuristics and biases
+G:judgment bias,generic,,1,judgment bias
+G:judgement bias,generic,,1,judgement bias
+G:decision bias,generic,,1,decision bias
+G:decision-making bias,generic,,1,decision-making bias
+G:reasoning bias,generic,,1,reasoning bias
+G:behavioral bias,generic,,1,behavioral bias
+G:behavioural bias,generic,,1,behavioural bias
+G:cognitive heuristic,generic,,1,cognitive heuristic
+G:cognitive heuristics,generic,,1,cognitive heuristics
+G:judgmental heuristic,generic,,1,judgmental heuristic
+G:mental shortcut,generic,,1,mental shortcut
+G:mental shortcuts,generic,,1,mental shortcuts
+G:bounded rationality,generic,,1,bounded rationality
+G:dual-process,generic,,1,dual-process
+G:heuristic processing,generic,,1,heuristic processing
+G:heuristic-systematic,generic,,1,heuristic-systematic
+G:cognitive illusion,generic,,1,cognitive illusion
+G:decision error,generic,,1,decision error
+G:thinking error,generic,,1,thinking error
+L:salience_bias,leaf,salience_bias,3,salience bias | salience effect | perceptual salience bias
+L:vividness_effect,leaf,vividness_effect,3,vividness effect | vividness bias | vividness
+L:picture_superiority_effect,leaf,picture_superiority_effect,2,picture superiority effect | picture superiority
+L:von_restorff_effect,leaf,von_restorff_effect,3,von restorff effect | isolation effect | von restorff
+L:novelty_effect,leaf,novelty_effect,2,novelty effect | novelty bias
+L:prominence_effect,leaf,prominence_effect,2,prominence effect | prominence bias
+L:attentional_bias,leaf,attentional_bias,3,attentional bias | attention bias | attentional biases
+L:inattentional_blindness,leaf,inattentional_blindness,2,inattentional blindness | inattention blindness
+L:change_blindness,leaf,change_blindness,1,change blindness
+L:cognitive_tunneling,leaf,cognitive_tunneling,5,cognitive tunneling | attentional tunneling | attentional tunnelling | cognitive tunnelling | tunnel vision
+L:attentional_narrowing,leaf,attentional_narrowing,3,attentional narrowing | attention narrowing | narrowing of attention
+L:divided_attention_effect,leaf,divided_attention_effect,2,divided attention effect | divided attention
+L:goal_shielding,leaf,goal_shielding,1,goal shielding
+L:vigilance_decrement,leaf,vigilance_decrement,2,vigilance decrement | vigilance decline
+L:negativity_bias,leaf,negativity_bias,2,negativity bias | negativity effect
+L:threat_superiority_effect,leaf,threat_superiority_effect,3,threat superiority effect | threat superiority | threat detection advantage
+L:alarm_fatigue,leaf,alarm_fatigue,3,alarm fatigue | alert fatigue | warning fatigue
+L:warning_habituation,leaf,warning_habituation,4,warning habituation | habituation to warnings | habituation to security warnings | security warning habituation
+L:cry_wolf_effect,leaf,cry_wolf_effect,2,cry wolf effect | cry wolf
+L:banner_blindness,leaf,banner_blindness,1,banner blindness
+L:halo_effect,leaf,halo_effect,3,halo effect | halo bias | halo error
+L:horn_effect,leaf,horn_effect,4,horn effect | horns effect | reverse halo effect | devil effect
+L:prestige_bias,leaf,prestige_bias,2,prestige bias | prestige heuristic
+L:reputation_heuristic,leaf,reputation_heuristic,2,reputation heuristic | reputation cue
+L:expertise_heuristic,leaf,expertise_heuristic,3,expertise heuristic | expert heuristic | expertise cue
+L:truth_bias,leaf,truth_bias,3,truth bias | truth default | truth default theory
+L:illusory_truth_effect,leaf,illusory_truth_effect,5,illusory truth effect | illusory truth | truth effect | repetition induced truth effect | illusion of truth
+L:fluency_heuristic,leaf,fluency_heuristic,2,fluency heuristic | fluency effect
+L:processing_fluency_effect,leaf,processing_fluency_effect,4,processing fluency effect | processing fluency | cognitive fluency | perceptual fluency
+L:familiarity_heuristic,leaf,familiarity_heuristic,3,familiarity heuristic | familiarity bias | familiarity effect
+L:recognition_heuristic,leaf,recognition_heuristic,1,recognition heuristic
+L:mere_exposure_effect,leaf,mere_exposure_effect,3,mere exposure effect | mere exposure | exposure effect
+L:first_impression_bias,leaf,first_impression_bias,3,first impression bias | first impression effect | first impressions
+L:primacy_effect,leaf,primacy_effect,2,primacy effect | primacy bias
+L:confirmation_bias,leaf,confirmation_bias,3,confirmation bias | confirmatory bias | confirmation biases
+L:myside_bias,leaf,myside_bias,2,myside bias | my side bias
+L:belief_perseverance,leaf,belief_perseverance,3,belief perseverance | belief persistence | belief perseverance effect
+L:motivated_reasoning,leaf,motivated_reasoning,3,motivated reasoning | motivated cognition | motivated reasoning bias
+L:selective_exposure,leaf,selective_exposure,3,selective exposure | selective exposure effect | congeniality bias
+L:selective_scrutiny,leaf,selective_scrutiny,2,selective scrutiny | disconfirmation bias
+L:biased_assimilation,leaf,biased_assimilation,1,biased assimilation
+L:attitude_polarization,leaf,attitude_polarization,4,attitude polarization | attitude polarisation | belief polarization | belief polarisation
+L:anchoring_effect,leaf,anchoring_effect,5,anchoring effect | anchoring bias | anchoring heuristic | anchoring and adjustment | anchoring
+L:insufficient_adjustment,leaf,insufficient_adjustment,2,insufficient adjustment | anchoring and insufficient adjustment
+L:framing_effect,leaf,framing_effect,3,framing effect | framing bias | framing effects
+L:attribute_substitution,leaf,attribute_substitution,2,attribute substitution | substitution heuristic
+L:attribute_framing,leaf,attribute_framing,2,attribute framing | attribute framing effect
+L:goal_framing,leaf,goal_framing,2,goal framing | goal framing effect
+L:representativeness_heuristic,leaf,representativeness_heuristic,3,representativeness heuristic | representativeness bias | representativeness
+L:base_rate_neglect,leaf,base_rate_neglect,4,base rate neglect | base rate fallacy | base rate bias | neglect of base rates
+L:conjunction_fallacy,leaf,conjunction_fallacy,2,conjunction fallacy | conjunction effect
+L:disjunction_fallacy,leaf,disjunction_fallacy,2,disjunction fallacy | disjunction effect
+L:law_of_small_numbers,leaf,law_of_small_numbers,2,law of small numbers | belief in the law of small numbers
+L:insensitivity_to_sample_size,leaf,insensitivity_to_sample_size,3,insensitivity to sample size | sample size neglect | sample size insensitivity
+L:ratio_bias,leaf,ratio_bias,2,ratio bias | ratio bias effect
+L:denominator_neglect,leaf,denominator_neglect,2,denominator neglect | denominator bias
+L:regression_fallacy,leaf,regression_fallacy,2,regression fallacy | regression to the mean fallacy
+L:narrative_fallacy,leaf,narrative_fallacy,2,narrative fallacy | narrative bias
+L:apophenia,leaf,apophenia,2,apophenia | patternicity
+L:clustering_illusion,leaf,clustering_illusion,1,clustering illusion
+L:illusion_of_validity,leaf,illusion_of_validity,1,illusion of validity
+L:proportionality_bias,leaf,proportionality_bias,1,proportionality bias
+L:intentionality_bias,leaf,intentionality_bias,1,intentionality bias
+L:teleological_bias,leaf,teleological_bias,3,teleological bias | teleological thinking | promiscuous teleology
+L:causal_oversimplification,leaf,causal_oversimplification,2,causal oversimplification | single cause fallacy
+L:conservatism_bias,leaf,conservatism_bias,2,conservatism bias | conservatism in belief revision
+L:order_effect,leaf,order_effect,3,order effect | order effects | order bias
+L:recency_bias,leaf,recency_bias,2,recency bias | recency effect
+L:continued_influence_effect,leaf,continued_influence_effect,3,continued influence effect | continued influence | continued influence of misinformation
+L:misinformation_effect,leaf,misinformation_effect,1,misinformation effect
+L:belief_echo_effect,leaf,belief_echo_effect,3,belief echo effect | belief echoes | belief echo
+L:premature_closure,leaf,premature_closure,1,premature closure
+L:availability_heuristic,leaf,availability_heuristic,3,availability heuristic | availability bias | availability effect
+L:availability_cascade,leaf,availability_cascade,1,availability cascade
+L:retrievability_bias,leaf,retrievability_bias,3,retrievability bias | ease of retrieval | retrievability
+L:source_monitoring_error,leaf,source_monitoring_error,4,source monitoring error | source monitoring | source monitoring errors | source memory error
+L:source_confusion,leaf,source_confusion,1,source confusion
+L:misattribution,leaf,misattribution,2,misattribution | memory misattribution
+L:false_attribution,leaf,false_attribution,1,false attribution
+L:cryptomnesia,leaf,cryptomnesia,2,cryptomnesia | inadvertent plagiarism
+L:sleeper_effect,leaf,sleeper_effect,1,sleeper effect
+L:hindsight_bias,leaf,hindsight_bias,4,hindsight bias | knew it all along | creeping determinism | hindsight effect
+L:consistency_bias,leaf,consistency_bias,1,consistency bias
+L:rosy_retrospection,leaf,rosy_retrospection,1,rosy retrospection
+L:telescoping_effect,leaf,telescoping_effect,2,telescoping effect | telescoping
+L:peak_end_rule,leaf,peak_end_rule,2,peak end rule | peak end effect
+L:risk_aversion,leaf,risk_aversion,3,risk aversion | risk averse | risk aversion bias
+L:loss_aversion,leaf,loss_aversion,2,loss aversion | loss aversion bias
+L:endowment_effect,leaf,endowment_effect,1,endowment effect
+L:status_quo_bias,leaf,status_quo_bias,2,status quo bias | status quo effect
+L:omission_bias,leaf,omission_bias,1,omission bias
+L:reference_dependence,leaf,reference_dependence,3,reference dependence | reference point dependence | reference dependent
+L:probability_neglect,leaf,probability_neglect,2,probability neglect | neglect of probability
+L:certainty_effect,leaf,certainty_effect,2,certainty effect | certainty bias
+L:possibility_effect,leaf,possibility_effect,1,possibility effect
+L:pseudo_certainty_effect,leaf,pseudo_certainty_effect,2,pseudocertainty effect | pseudo certainty effect
+L:zero_risk_bias,leaf,zero_risk_bias,1,zero risk bias
+L:ambiguity_aversion,leaf,ambiguity_aversion,3,ambiguity aversion | ambiguity effect | uncertainty aversion
+L:probability_weighting,leaf,probability_weighting,2,probability weighting | nonlinear probability weighting
+L:scope_insensitivity,leaf,scope_insensitivity,3,scope insensitivity | scope neglect | insensitivity to scope
+L:denominator_insensitivity,leaf,denominator_insensitivity,1,denominator insensitivity
+L:optimism_bias,leaf,optimism_bias,3,optimism bias | optimistic bias | comparative optimism
+L:unrealistic_optimism,leaf,unrealistic_optimism,1,unrealistic optimism
+L:normalcy_bias,leaf,normalcy_bias,2,normalcy bias | normality bias
+L:invulnerability_bias,leaf,invulnerability_bias,4,invulnerability bias | illusion of invulnerability | perceived invulnerability | invulnerability illusion
+L:pessimism_bias,leaf,pessimism_bias,2,pessimism bias | pessimistic bias
+L:dread_risk_effect,leaf,dread_risk_effect,2,dread risk effect | dread risk
+L:gambler_fallacy,leaf,gambler_fallacy,2,gamblers fallacy | monte carlo fallacy
+L:hot_hand_fallacy,leaf,hot_hand_fallacy,3,hot hand fallacy | hot hand | hot hand effect
+L:base_rate_dilution,leaf,base_rate_dilution,1,base rate dilution
+L:present_bias,leaf,present_bias,2,present bias | present biased
+L:hyperbolic_discounting,leaf,hyperbolic_discounting,1,hyperbolic discounting
+L:immediacy_effect,leaf,immediacy_effect,2,immediacy effect | immediacy bias
+L:delay_discounting,leaf,delay_discounting,3,delay discounting | temporal discounting | time discounting
+L:myopic_loss_aversion,leaf,myopic_loss_aversion,1,myopic loss aversion
+L:default_effect,leaf,default_effect,4,default effect | default bias | defaults effect | default option effect
+L:inertia_bias,leaf,inertia_bias,3,inertia bias | inertia effect | user inertia
+L:procrastination,leaf,procrastination,1,procrastination
+L:inaction_inertia,leaf,inaction_inertia,1,inaction inertia
+L:sunk_cost_fallacy,leaf,sunk_cost_fallacy,4,sunk cost fallacy | sunk cost effect | sunk cost bias | sunk costs
+L:escalation_of_commitment,leaf,escalation_of_commitment,2,escalation of commitment | commitment escalation
+L:plan_continuation_bias,leaf,plan_continuation_bias,3,plan continuation bias | plan continuation | get there itis
+L:entrapment,leaf,entrapment,2,entrapment | psychological entrapment
+L:effort_justification,leaf,effort_justification,1,effort justification
+L:illusion_of_control,leaf,illusion_of_control,3,illusion of control | control illusion | illusory control
+L:action_bias,leaf,action_bias,1,action bias
+L:risk_compensation,leaf,risk_compensation,3,risk compensation | risk homeostasis | peltzman effect
+L:bandwagon_effect,leaf,bandwagon_effect,6,bandwagon effect | bandwagon heuristic | bandwagon bias | herd behavior | herd behaviour | herding
+L:social_proof,leaf,social_proof,4,social proof | social proof principle | consensus heuristic | social validation
+L:conformity_bias,leaf,conformity_bias,3,conformity bias | conformity | conformity effect
+L:false_consensus_effect,leaf,false_consensus_effect,3,false consensus effect | false consensus | false consensus bias
+L:pluralistic_ignorance,leaf,pluralistic_ignorance,1,pluralistic ignorance
+L:groupthink,leaf,groupthink,2,groupthink | group think
+L:authority_bias,leaf,authority_bias,5,authority bias | authority heuristic | authority principle | authority cue | deference to authority
+L:obedience_to_authority,leaf,obedience_to_authority,2,obedience to authority | obedience
+L:psychological_reactance,leaf,psychological_reactance,2,psychological reactance | reactance
+L:liking_bias,leaf,liking_bias,3,liking bias | liking principle | liking heuristic
+L:similarity_attraction_effect,leaf,similarity_attraction_effect,3,similarity attraction effect | similarity attraction | similarity attraction hypothesis
+L:reciprocity_norm,leaf,reciprocity_norm,3,reciprocity norm | norm of reciprocity | reciprocity principle
+L:scarcity_effect,leaf,scarcity_effect,4,scarcity effect | scarcity heuristic | scarcity principle | scarcity bias
+L:in_group_bias,leaf,in_group_bias,3,ingroup bias | in group bias | intergroup bias
+L:in_group_favoritism,leaf,in_group_favoritism,4,ingroup favoritism | ingroup favouritism | in group favouritism | in group favoritism
+L:out_group_homogeneity_bias,leaf,out_group_homogeneity_bias,3,outgroup homogeneity | out group homogeneity | outgroup homogeneity effect
+L:stereotype_bias,leaf,stereotype_bias,2,stereotype bias | stereotyping
+L:identity_protective_cognition,leaf,identity_protective_cognition,2,identity protective cognition | identity protective reasoning
+L:hostile_media_effect,leaf,hostile_media_effect,3,hostile media effect | hostile media bias | hostile media perception
+L:reactive_devaluation,leaf,reactive_devaluation,1,reactive devaluation
+L:diffusion_of_responsibility,leaf,diffusion_of_responsibility,2,diffusion of responsibility | responsibility diffusion
+L:bystander_effect,leaf,bystander_effect,2,bystander effect | bystander apathy
+L:social_desirability_bias,leaf,social_desirability_bias,2,social desirability bias | social desirability
+L:evaluation_apprehension,leaf,evaluation_apprehension,1,evaluation apprehension
+L:overconfidence_effect,leaf,overconfidence_effect,3,overconfidence effect | overconfidence | overconfidence bias
+L:overestimation,leaf,overestimation,2,overestimation | overestimation bias
+L:overplacement,leaf,overplacement,4,overplacement | better than average effect | illusory superiority | above average effect
+L:overprecision,leaf,overprecision,2,overprecision | overprecision bias
+L:dunning_kruger_effect,leaf,dunning_kruger_effect,2,dunning kruger effect | dunning kruger
+L:overclaiming_bias,leaf,overclaiming_bias,2,overclaiming bias | overclaiming
+L:illusion_of_explanatory_depth,leaf,illusion_of_explanatory_depth,1,illusion of explanatory depth
+L:planning_fallacy,leaf,planning_fallacy,1,planning fallacy
+L:projection_bias,leaf,projection_bias,1,projection bias
+L:affective_forecasting_error,leaf,affective_forecasting_error,3,affective forecasting error | affective forecasting | affective forecasting errors
+L:fundamental_attribution_error,leaf,fundamental_attribution_error,1,fundamental attribution error
+L:correspondence_bias,leaf,correspondence_bias,1,correspondence bias
+L:actor_observer_bias,leaf,actor_observer_bias,3,actor observer bias | actor observer asymmetry | actor observer effect
+L:self_serving_bias,leaf,self_serving_bias,2,self serving bias | self serving attribution
+L:defensive_attribution,leaf,defensive_attribution,2,defensive attribution | defensive attribution hypothesis
+L:bias_blind_spot,leaf,bias_blind_spot,1,bias blind spot
+L:naive_realism,leaf,naive_realism,1,naive realism
+L:cognitive_miserliness,leaf,cognitive_miserliness,4,cognitive miserliness | cognitive miser | cognitive misers | miserly processing
+L:need_for_closure,leaf,need_for_closure,2,need for closure | need for cognitive closure
+L:outcome_bias,leaf,outcome_bias,1,outcome bias
+L:moral_licensing,leaf,moral_licensing,2,moral licensing | moral credentialing
+L:self_licensing_effect,leaf,self_licensing_effect,3,self licensing effect | self licensing | licensing effect
+L:position_bias,leaf,position_bias,3,position bias | position effect | position effects
+L:serial_position_effect,leaf,serial_position_effect,2,serial position effect | serial position
+L:decoy_effect,leaf,decoy_effect,3,decoy effect | attraction effect | asymmetric dominance effect
+L:compromise_effect,leaf,compromise_effect,1,compromise effect
+L:partition_dependence,leaf,partition_dependence,1,partition dependence
+L:choice_overload,leaf,choice_overload,3,choice overload | overchoice | too much choice
+L:automation_bias,leaf,automation_bias,1,automation bias
+L:automation_complacency,leaf,automation_complacency,2,automation complacency | complacency
+L:algorithm_appreciation,leaf,algorithm_appreciation,1,algorithm appreciation
+L:algorithm_aversion,leaf,algorithm_aversion,1,algorithm aversion
+L:machine_heuristic,leaf,machine_heuristic,1,machine heuristic
+L:habituation,leaf,habituation,1,habituation
+L:capture_error,leaf,capture_error,2,capture error | capture slip
+L:post_completion_error,leaf,post_completion_error,1,post completion error
+L:privacy_paradox,leaf,privacy_paradox,1,privacy paradox
+L:third_person_effect,leaf,third_person_effect,2,third person effect | third person perception
+L:online_disinhibition_effect,leaf,online_disinhibition_effect,2,online disinhibition effect | online disinhibition
+L:spotlight_effect,leaf,spotlight_effect,1,spotlight effect
+L:illusion_of_transparency,leaf,illusion_of_transparency,1,illusion of transparency
+L:false_uniqueness_effect,leaf,false_uniqueness_effect,2,false uniqueness effect | false uniqueness
+L:affect_heuristic,leaf,affect_heuristic,1,affect heuristic
+L:misattribution_of_affect,leaf,misattribution_of_affect,3,misattribution of affect | affect misattribution | misattribution of arousal
+L:mood_congruent_judgment,leaf,mood_congruent_judgment,4,mood congruent judgment | mood congruent judgement | mood congruence | mood congruency effect
+L:mood_congruent_memory,leaf,mood_congruent_memory,2,mood congruent memory | mood congruent recall
+L:state_dependent_memory,leaf,state_dependent_memory,3,state dependent memory | state dependent learning | state dependent recall
+L:hot_cold_empathy_gap,leaf,hot_cold_empathy_gap,2,hot cold empathy gap | empathy gap
+L:visceral_bias,leaf,visceral_bias,3,visceral bias | visceral factors | visceral influences
+C:curse of knowledge,catalogue,,1,curse of knowledge
+C:ostrich effect,catalogue,,1,ostrich effect
+C:information avoidance,catalogue,,1,information avoidance
+C:ikea effect,catalogue,,1,ikea effect
+C:zero price effect,catalogue,,1,zero price effect
+C:information bias,catalogue,,1,information bias
+C:pro innovation bias,catalogue,,1,pro innovation bias
+C:choice supportive bias,catalogue,,1,choice supportive bias
+C:semmelweis reflex,catalogue,,1,semmelweis reflex
+C:functional fixedness,catalogue,,1,functional fixedness
+C:illusory correlation,catalogue,,1,illusory correlation
+C:illusion of asymmetric insight,catalogue,,1,illusion of asymmetric insight
+C:impact bias,catalogue,,1,impact bias
+C:ben franklin effect,catalogue,,1,ben franklin effect
+C:barnum effect,catalogue,,1,barnum effect
+C:forer effect,catalogue,,1,forer effect
+C:backfire effect,catalogue,,1,backfire effect
+C:belief bias,catalogue,,1,belief bias
+C:distinction bias,catalogue,,1,distinction bias
+C:focusing effect,catalogue,,1,focusing effect
+C:focalism,catalogue,,1,focalism
+C:frequency illusion,catalogue,,1,frequency illusion
+C:hard easy effect,catalogue,,1,hard easy effect
+C:hostile attribution bias,catalogue,,1,hostile attribution bias
+C:identifiable victim effect,catalogue,,1,identifiable victim effect
+C:less is better effect,catalogue,,1,less is better effect
+C:mere ownership effect,catalogue,,1,mere ownership effect
+C:naive cynicism,catalogue,,1,naive cynicism
+C:not invented here,catalogue,,1,not invented here
+C:observer expectancy effect,catalogue,,1,observer expectancy effect
+C:post purchase rationalization,catalogue,,1,post purchase rationalization
+C:restraint bias,catalogue,,1,restraint bias
+C:rhyme as reason effect,catalogue,,1,rhyme as reason effect
+C:selective perception,catalogue,,1,selective perception
+C:social comparison bias,catalogue,,1,social comparison bias
+C:subadditivity effect,catalogue,,1,subadditivity effect
+C:subjective validation,catalogue,,1,subjective validation
+C:survivorship bias,catalogue,,1,survivorship bias
+C:system justification,catalogue,,1,system justification
+C:time saving bias,catalogue,,1,time saving bias
+C:unit bias,catalogue,,1,unit bias
+C:zero sum bias,catalogue,,1,zero sum bias
+C:zeigarnik effect,catalogue,,1,zeigarnik effect
+C:worse than average effect,catalogue,,1,worse than average effect
+C:egocentric bias,catalogue,,1,egocentric bias
+C:false memory,catalogue,,1,false memory
+C:google effect,catalogue,,1,google effect
+C:just world hypothesis,catalogue,,1,just world hypothesis
+C:belief in a just world,catalogue,,1,belief in a just world
+C:mental accounting,catalogue,,1,mental accounting
+C:money illusion,catalogue,,1,money illusion
+C:contrast effect,catalogue,,1,contrast effect
+C:decoy,catalogue,,1,decoy
+C:cognitive dissonance,catalogue,,1,cognitive dissonance
+C:choice blindness,catalogue,,1,choice blindness
+C:satisficing,catalogue,,1,satisficing
+C:illusion of knowledge,catalogue,,1,illusion of knowledge
+C:positivity bias,catalogue,,1,positivity bias
+C:familiarity backfire,catalogue,,1,familiarity backfire
+C:implied truth effect,catalogue,,1,implied truth effect
+C:worldview backfire effect,catalogue,,1,worldview backfire effect
+C:fading affect bias,catalogue,,1,fading affect bias
+C:risk as feelings,catalogue,,1,risk as feelings
+C:description experience gap,catalogue,,1,description experience gap
+C:single action bias,catalogue,,1,single action bias
+C:group polarization,catalogue,,1,group polarization
+C:information cascade,catalogue,,1,information cascade
+C:spiral of silence,catalogue,,1,spiral of silence
+C:foot in the door,catalogue,,1,foot in the door
+C:door in the face,catalogue,,1,door in the face
+C:commitment and consistency,catalogue,,1,commitment and consistency
+C:consistency principle,catalogue,,1,consistency principle
+C:unity principle,catalogue,,1,unity principle
+C:low prevalence effect,catalogue,,1,low prevalence effect
+C:prevalence effect,catalogue,,1,prevalence effect
+C:satisfaction of search,catalogue,,1,satisfaction of search
+C:mode error,catalogue,,1,mode error
+C:aesthetic usability effect,catalogue,,1,aesthetic usability effect
+C:eliza effect,catalogue,,1,eliza effect
+C:anthropomorphism bias,catalogue,,1,anthropomorphism bias
+C:veracity effect,catalogue,,1,veracity effect
+C:othello error,catalogue,,1,othello error
+C:lie bias,catalogue,,1,lie bias
+C:mere urgency effect,catalogue,,1,mere urgency effect
+C:urgency bias,catalogue,,1,urgency bias
+C:urgency effect,catalogue,,1,urgency effect
+C:time pressure bias,catalogue,,1,time pressure bias
+C:deadline effect,catalogue,,1,deadline effect
+C:scarcity mindset,catalogue,,1,scarcity mindset
+C:control paradox,catalogue,,1,control paradox
+C:privacy calculus bias,catalogue,,1,privacy calculus bias
+C:hyperbolic discounting of privacy,catalogue,,1,hyperbolic discounting of privacy
+C:optimistic bias in security,catalogue,,1,optimistic bias in security
+C:security fatigue,catalogue,,1,security fatigue
+C:decision fatigue,catalogue,,1,decision fatigue
+C:ego depletion,catalogue,,1,ego depletion
+C:pseudo inefficacy,catalogue,,1,pseudo inefficacy
+C:psychic numbing,catalogue,,1,psychic numbing
+C:compassion fade,catalogue,,1,compassion fade
+C:default trust,catalogue,,1,default trust
+C:trust bias,catalogue,,1,trust bias
+C:overtrust,catalogue,,1,overtrust
+C:overreliance,catalogue,,1,overreliance
+C:automation surprise,catalogue,,1,automation surprise
+C:out of the loop,catalogue,,1,out of the loop
+C:complacency bias,catalogue,,1,complacency bias
+C:effort heuristic,catalogue,,1,effort heuristic
+C:price quality heuristic,catalogue,,1,price quality heuristic
+C:brand heuristic,catalogue,,1,brand heuristic
+C:beauty is good,catalogue,,1,beauty is good
+C:attractiveness halo,catalogue,,1,attractiveness halo
+C:liking gap,catalogue,,1,liking gap
+C:authority gradient,catalogue,,1,authority gradient
+C:status bias,catalogue,,1,status bias
+C:uniform effect,catalogue,,1,uniform effect
+C:credential heuristic,catalogue,,1,credential heuristic
+C:inattentional deafness,catalogue,,1,inattentional deafness
+C:attentional blink,catalogue,,1,attentional blink
+C:visual heuristic,catalogue,,1,visual heuristic
+C:illusion of skill,catalogue,,1,illusion of skill
+C:illusion of control in security,catalogue,,1,illusion of control in security
+C:planning bias,catalogue,,1,planning bias
+C:projection heuristic,catalogue,,1,projection heuristic
+C:consistency heuristic,catalogue,,1,consistency heuristic
+C:endorsement heuristic,catalogue,,1,endorsement heuristic
+C:expectancy violation heuristic,catalogue,,1,expectancy violation heuristic
+C:persuasive intent heuristic,catalogue,,1,persuasive intent heuristic
+C:self confirmation heuristic,catalogue,,1,self confirmation heuristic
+C:realism heuristic,catalogue,,1,realism heuristic
+C:novelty heuristic,catalogue,,1,novelty heuristic
+C:coolness heuristic,catalogue,,1,coolness heuristic
+C:intrusiveness heuristic,catalogue,,1,intrusiveness heuristic
+C:publicness heuristic,catalogue,,1,publicness heuristic
+C:transparency heuristic,catalogue,,1,transparency heuristic
+C:benefit heuristic,catalogue,,1,benefit heuristic
+C:ephemerality heuristic,catalogue,,1,ephemerality heuristic
+C:instant gratification heuristic,catalogue,,1,instant gratification heuristic
+C:security heuristic,catalogue,,1,security heuristic
+C:sense of community heuristic,catalogue,,1,sense of community heuristic
+C:fuzzy boundary heuristic,catalogue,,1,fuzzy boundary heuristic
+C:bubble heuristic,catalogue,,1,bubble heuristic
+C:reciprocity heuristic,catalogue,,1,reciprocity heuristic
+C:online security cue,catalogue,,1,online security cue
+C:take the best heuristic,catalogue,,1,take the best heuristic
+C:fast and frugal heuristics,catalogue,,1,fast and frugal heuristics
+C:affect infusion,catalogue,,1,affect infusion
+C:emotional contagion,catalogue,,1,emotional contagion
+C:negativity dominance,catalogue,,1,negativity dominance
+C:loss framing,catalogue,,1,loss framing
+C:gain loss framing,catalogue,,1,gain loss framing
+C:presentation bias,catalogue,,1,presentation bias
+C:ranking bias,catalogue,,1,ranking bias
+C:search engine manipulation effect,catalogue,,1,search engine manipulation effect
+C:position effect in search,catalogue,,1,position effect in search
+C:trust in search rankings,catalogue,,1,trust in search rankings
+C:clickbait susceptibility,catalogue,,1,clickbait susceptibility
+C:bullshit receptivity,catalogue,,1,bullshit receptivity
+C:illusion of understanding,catalogue,,1,illusion of understanding
+C:naive scepticism,catalogue,,1,naive scepticism
+C:lazy thinking,catalogue,,1,lazy thinking
+C:intuitive thinking,catalogue,,1,intuitive thinking
+C:reflexive open mindedness,catalogue,,1,reflexive open mindedness
+C:illusory pattern perception,catalogue,,1,illusory pattern perception
+C:conspiracy mentality,catalogue,,1,conspiracy mentality
+C:jumping to conclusions,catalogue,,1,jumping to conclusions
+C:need for cognition,catalogue,,1,need for cognition

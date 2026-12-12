@@ -1,0 +1,130 @@
+{
+ "review": "Taxonomy review round 2 (open databases), 12 Dec 2026",
+ "identification": {
+  "records_identified_by_database": {
+   "openalex": 37320,
+   "europepmc": 5831,
+   "semanticscholar": 25097,
+   "crossref": 7297
+  },
+  "records_identified_total": 75545,
+  "query_hits_retrieved_including_within_database_repeats": {
+   "openalex": 52210,
+   "europepmc": 8139,
+   "semanticscholar": 29307,
+   "crossref": 31000
+  },
+  "duplicates_removed_across_databases": 11942,
+  "duplicate_links": {
+   "doi": 10828,
+   "normalised_title": 1114
+  }
+ },
+ "record_management": {
+  "abstract_enrichment": {
+   "records_without_abstract_before": 13174,
+   "missing_with_doi": 8837,
+   "filled_by_source": {
+    "openalex": 1630,
+    "europepmc": 519,
+    "semanticscholar": 256
+   },
+   "records_with_abstract_after": 52834,
+   "records_without_abstract_after": 10769
+  }
+ },
+ "screening_title_abstract": {
+  "records_screened": 63603,
+  "records_excluded": 39444,
+  "excluded_by_reason": {
+   "S1 non-research record type": 1714,
+   "S2 not in English": 4783,
+   "S3 no title": 4,
+   "S4 outside the review context (no security, online or automation decision term)": 10211,
+   "S4 outside the review context (no security, online or automation decision term) [title only]": 5619,
+   "S5 no bias, heuristic or effect construct named": 9081,
+   "S5 no bias, heuristic or effect construct named [title only]": 2748,
+   "S6 technical or statistical sense of bias or heuristic only": 223,
+   "S6 technical or statistical sense of bias or heuristic only [title only]": 19,
+   "S7 no human judgment or decision context": 4152,
+   "S7 no human judgment or decision context [title only]": 890
+  },
+  "records_passed": 24159,
+  "passed_by_tier": {
+   "1": 13796,
+   "2": 1930,
+   "3": 6465,
+   "4": 1968
+  }
+ },
+ "retrieval": {
+  "reports_sought_abstract_level": 24159,
+  "reports_not_retrieved": 125,
+  "not_retrieved_reason": "R1 abstract not retrievable (title-only record)",
+  "reports_not_assessed": 4432,
+  "not_assessed_reason": "E1 LLM cost cap reached (assessment in priority order; see stage 09)",
+  "not_assessed_by_screening_tier": {
+   "3": 2475,
+   "4": 1957
+  }
+ },
+ "eligibility_abstract_level": {
+  "reports_assessed": 19602,
+  "reports_excluded": 6443,
+  "excluded_by_reason": {
+   "E2 no human judgment or decision study": 2142,
+   "E3 outside the review context (offline decisions only)": 968,
+   "E4 no named bias construct verified in the title or abstract": 3333
+  },
+  "assessment": "LLM-assisted extraction with verbatim verification of every construct name in the title or abstract"
+ },
+ "included": {
+  "sources_included_abstract_level": 13159,
+  "sources_included_full_text_level": 0,
+  "full_text_note": "No full texts were retrieved or assessed in this round; every inclusion is at abstract level.",
+  "included_by_context": {
+   "other_online": 5391,
+   "misinformation": 2534,
+   "human_automation": 3374,
+   "privacy": 998,
+   "security": 670,
+   "fraud_scam": 192
+  },
+  "construct_mentions_returned_for_assessed_records": 22177,
+  "construct_mentions_dropped_unverified": 43,
+  "verified_construct_mentions_in_included_sources": 20587
+ },
+ "consolidation": {
+  "included_records": 13159,
+  "verified_mentions": 20587,
+  "mentions_by_relation": {
+   "exact": 9985,
+   "not_a_bias": 3512,
+   "alias": 2817,
+   "distinct": 2093,
+   "synonym": 1614,
+   "subvariant": 425,
+   "umbrella": 118,
+   "unclassified": 19,
+   "alias_span": 4
+  },
+  "unique_unmatched_names": 2460,
+  "mentions_with_curated_override": 328,
+  "existing_leaves_with_support": 186,
+  "distinct_candidates": 501,
+  "distinct_candidates_2plus_independent": 158
+ },
+ "taxonomy": {
+  "v2": {
+   "leaves": 200,
+   "clusters": 40,
+   "families": 11
+  },
+  "v3": {
+   "leaves": 241,
+   "clusters": 41,
+   "families": 11
+  }
+ },
+ "checks": "identified - duplicates = screened; screened = excluded + passed; passed = not retrieved + not assessed + assessed; assessed = excluded + included"
+}

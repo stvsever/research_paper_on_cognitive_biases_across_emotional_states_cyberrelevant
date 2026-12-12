@@ -1,0 +1,28 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "cost_usd": 1.731686,
+ "calls": 19719,
+ "prompt_tokens": 18680772,
+ "completion_tokens": 1937470,
+ "by_stage": {
+  "extraction_pilot_discarded": {
+   "calls": 12,
+   "cost_usd": 0.00139066
+  },
+  "extraction": {
+   "calls": 19645,
+   "cost_usd": 1.65107001
+  },
+  "consolidation": {
+   "calls": 62,
+   "cost_usd": 0.07922571
+  }
+ },
+ "providers_seen": {
+  "Baidu": 19719
+ },
+ "stop_at_usd": 1.8,
+ "hard_cap_usd": 2.0,
+ "updated": "2026-12-12T16:13:12+0100",
+ "source": "rebuilt from llm_calls.jsonl"
+}

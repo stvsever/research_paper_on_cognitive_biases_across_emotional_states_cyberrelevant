@@ -1,0 +1,32 @@
+{
+ "records_screened": 63603,
+ "excluded": 39444,
+ "excluded_by_reason": {
+  "S1 non-research record type": 1714,
+  "S2 not in English": 4783,
+  "S3 no title": 4,
+  "S4 outside the review context (no security, online or automation decision term)": 10211,
+  "S4 outside the review context (no security, online or automation decision term) [title only]": 5619,
+  "S5 no bias, heuristic or effect construct named": 9081,
+  "S5 no bias, heuristic or effect construct named [title only]": 2748,
+  "S6 technical or statistical sense of bias or heuristic only": 223,
+  "S6 technical or statistical sense of bias or heuristic only [title only]": 19,
+  "S7 no human judgment or decision context": 4152,
+  "S7 no human judgment or decision context [title only]": 890
+ },
+ "passed_screening": 24159,
+ "passed_with_abstract": 24034,
+ "passed_title_only": 125,
+ "passed_by_tier": {
+  "1": 13796,
+  "2": 1930,
+  "3": 6465,
+  "4": 1968
+ },
+ "passed_with_abstract_by_tier": {
+  "1": 13717,
+  "2": 1923,
+  "3": 6437,
+  "4": 1957
+ }
+}

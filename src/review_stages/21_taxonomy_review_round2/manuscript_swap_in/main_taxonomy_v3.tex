@@ -1,0 +1,859 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[a4paper,margin=2.54cm,top=2.8cm,bottom=2.8cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext}
+\usepackage{newtxmath}
+\usepackage{microtype}
+\usepackage{setspace}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{needspace}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage[section]{placeins}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{pdflscape}
+\usepackage[round,authoryear]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+% DOIs in the reference list print as working links (plainnat emits \doi{...}; the .bbl only \providecommand's it)
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\,\nolinkurl{#1}}}
+\usepackage{nameref}
+\usepackage{tikz}
+
+%% Official ORCID iD mark, drawn inline at text size and hyperlinked to the record,
+%% so each author carries their identifier the way a journal byline does.
+\definecolor{orcidgreen}{HTML}{A6CE39}
+\newcommand{\orcidmark}{%
+  \begin{tikzpicture}[baseline=-0.25ex]
+    \fill[orcidgreen] (0,0) circle (0.46ex);
+    \node[white, font=\fontsize{2.6}{2.6}\selectfont\bfseries] at (0,-0.02ex) {iD};
+  \end{tikzpicture}}
+\newcommand{\orcid}[1]{\href{https://orcid.org/#1}{\orcidmark}}
+
+\setstretch{1.15}
+\setlength{\parindent}{0.5in}
+\setlength{\parskip}{0pt}
+\setlength{\headheight}{14.5pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+
+%% Float placement: let floats fill more of a page and let short pages end short
+%% rather than stretching interparagraph space to reach the bottom margin.
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.78}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.72}
+%% Floats promoted to a page of their own sit at the top of that page rather
+%% than being centred in it, so every supplementary table starts at the top.
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{12pt plus 1fil}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
+\setlist[itemize]{leftmargin=1.6em, itemsep=2pt, topsep=4pt}
+\setlist[enumerate]{leftmargin=1.8em, itemsep=2pt, topsep=4pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textit{Cognitive Bias Vulnerability in Cyber Context}}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\fancypagestyle{titlepagestyle}{%
+  \fancyhf{}%
+  \fancyhead[L]{\small\textit{Cognitive Bias Vulnerability in Cyber Context}}%
+  \renewcommand{\headrulewidth}{0.4pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+}
+
+\DeclareCaptionLabelSeparator{apasep}{\\}
+\captionsetup{
+  font=small,
+  labelfont=bf,
+  textfont=it,
+  labelsep=apasep,
+  justification=raggedright,
+  singlelinecheck=false,
+  skip=6pt
+}
+\captionsetup[table]{position=above}
+\captionsetup[figure]{position=above}
+\captionsetup[longtable]{
+  font=small,
+  labelfont=bf,
+  textfont=it,
+  labelsep=apasep,
+  justification=raggedright,
+  singlelinecheck=false,
+  width=\textwidth
+}
+\setlength{\LTcapwidth}{\textwidth}
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt}
+
+\newcommand{\fittable}[1]{\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{#1}}
+\newcommand{\ecbss}{\textsc{ECBSS}}
+%% Model identifier with break opportunities, so the long slug does not overfill a line.
+\newcommand{\modelid}{\textit{deepseek\slash\allowbreak deepseek-\allowbreak v4.1-\allowbreak flash}}
+\newcommand{\vacus}{V-A-C-U-S}
+\newcommand{\fignote}[1]{%
+  \par\vspace{3pt}\noindent%
+  \begin{minipage}{0.96\linewidth}\footnotesize\raggedright\textit{Note.}~#1\end{minipage}%
+}
+\newcommand{\tabnote}[1]{%
+  \par\vspace{3pt}\noindent%
+  \begin{minipage}{0.96\linewidth}\footnotesize\raggedright\textit{Note.}~#1\end{minipage}%
+}
+
+\begin{document}
+\emergencystretch=2em
+\raggedbottom
+
+\begin{titlepage}
+\thispagestyle{titlepagestyle}
+\vspace*{0.7cm}
+\begin{center}
+{\fontsize{18}{22}\selectfont\bfseries Cognitive Bias Vulnerability Across Emotional States\\[2pt] in Cyber-Relevant Decision Contexts\par}
+\vspace{1.2cm}
+{\large Stijn Van Severen\,\orcid{0009-0003-9181-966X}\textsuperscript{1,*} \quad Salvatore Lo Bue\,\orcid{0000-0001-7521-3404}\textsuperscript{2}\par}
+\vspace{0.34cm}
+{\normalsize \textsuperscript{1} Ghent University, Ghent, Belgium\par}
+\vspace{0.08cm}
+{\normalsize \textsuperscript{2} Royal Military Academy, Brussels, Belgium\par}
+\vspace{0.24cm}
+{\normalsize \textsuperscript{*}Corresponding author: \href{mailto:stijn.vanseveren@ugent.be}{stijn.vanseveren@ugent.be}\par}
+\end{center}
+\vspace{0.7cm}
+\begin{center}
+\textbf{Abstract}
+\end{center}
+\begin{center}
+\begin{minipage}{0.92\textwidth}
+\small
+Human-centered cybersecurity failures are increasingly traced to transient emotional states, yet no framework maps how those states shift cognitive-bias vulnerability across the full space of cyber-relevant biases, and none has tested such elicited judgments against the empirical record. We introduce a three-level taxonomy of 241 biases in 41 clusters and 11 families, score all 2,629 emotion-by-family pairings by zero-temperature large-language-model judging, and test the model's judgments against a meta-analysis of human experiments. Most pairings amplified susceptibility (70.5\%); arousal was the strongest amplifier ($\beta^{*} = 0.37$ $SD$ per $SD$) and perceived control ($-0.27$) and uncertainty ($-0.21$) the strongest attenuators, a structure that four models from four other developers reproduced on the complete matrix. A search of 183,519 records yielded 316 effects in 298 studies (158,248 participants), each hand-coded with an explicit bias-consistent pole; pooling gave $g = 0.44$, 95\% CI $[0.38, 0.50]$, $I^2 = 95.0\%$. Given each extracted contrast as a blinded forecasting problem in the criterion's own metric, the model's estimates tracked the observed effects ($r = .42$, permutation $p < .001$; slope $b = 0.66$), within as well as between bias families, and beat a constant and a family-mean predictor out of sample; each of the five models did so on its own ($r = .34$ to $.43$), and their pre-specified ensemble came closest to the criterion's scale ($r = .43$, slope $0.94$). A complete re-administration reproduced the cells (ICC $= .89$) and the conclusions. The map is therefore a reliable, cross-model description of how emotional states shift bias susceptibility in the model's judgment, and its forecasts carry information about human behavior, most when averaged across developers. For the design of interfaces, warnings and training in cyber-relevant decision contexts, it identifies activated states, pleasant ones included, as the conditions under which scrutiny is most likely to lapse, and perceived control at the moment of decision as the lever most likely to restore it.
+\end{minipage}
+\end{center}
+\end{titlepage}
+
+\clearpage
+\setcounter{page}{1}
+
+%% ============================================================
+\section{Introduction}
+%% ============================================================
+
+\subsection{The Human Element in Cybersecurity}
+
+Cybersecurity capabilities have improved rapidly across governance, architecture, and detection engineering \citep{verizon2025dbir, nistcsf2024}. Yet this progress does not eliminate the human-decision layer as a persistent attack surface: unlike software vulnerabilities, moment-to-moment judgment under pressure cannot be patched or updated in a single deployment cycle. Adversaries exploit predictable cognitive shortcuts in authority evaluation, urgency response, and social-cue processing under conditions that are rarely emotionally neutral \citep{workman2008wisecrackers, heartfield2016semantic, stajano2011scam, pfleeger2012leveraging}. The cybersecurity-behavior literature confirms that phishing susceptibility, risk-perception calibration, and compliance behavior vary with psychological and contextual factors \citep{alsharida2023human, althobaiti2024phishing, hadlington2017human}, but there is still no comprehensive map linking the full emotional-state space to the full taxonomy of cyber-relevant cognitive biases.
+
+\subsection{Emotional Differentiation in Cyber Environments}
+
+Dual-process accounts of judgment and decision-making distinguish fast, associative, heuristic processing (System~1) from slower, deliberative, rule-governed reasoning (System~2) \citep{kahneman2011thinking, evans2008dual, stanovich2000individual}. Cognitive biases represent predictable misfirings of System~1 heuristics when those heuristics are applied to contexts for which they are poorly calibrated \citep{tversky1974judgment}. The balance between processing modes is not fixed: it shifts with time pressure, cognitive load, and activation states, exactly the conditions adversaries manufacture in cyber interactions \citep{buckley2023employee, frank2022contextual, hadlington2017human}.
+
+Component-theoretic and cyberpsychology evidence indicates that outcomes depend on differentiated emotional profiles rather than valence alone \citep{lazarus1984stress, smith1985patterns, lerner2000beyond, renaud2021emotions}. Fear and anger are both negatively valenced but produce different risk signatures: fear trends toward risk aversion, whereas anger trends toward certainty-based risk taking \citep{lerner2000beyond, lerner2015emotion}. The affect-infusion model \citep{forgas1995mood}, risk-as-feelings \citep{loewenstein2001risk}, and affect-heuristic framework \citep{slovic2007affect} converge on a common implication for cybersecurity: manipulations that increase activation and reduce perceived coping capacity can shift decision mode toward heuristic shortcuts that social-engineering tactics are designed to exploit.
+
+\subsection{Cybersecurity Emotion Research: State and Gaps}
+
+Empirical cyber-behavior research has begun to engage with emotion \citep{renaud2021emotions, vanSchaik2020risk}, and multiple studies show that phishing susceptibility varies with impulsivity, attention control, and emotional processing differences \citep{vishwanath2011people, buckley2023employee, frank2022contextual, beltz2025gambit}. Risk perception in security contexts is affect-laden, consistent with emotion-informed judgment models \citep{vanSchaik2020risk}. However, current evidence remains fragmented: constructs are operationalized inconsistently, induction paradigms vary across labs, and no prior study maps emotional modulation across a full cyber-relevant bias taxonomy \citep{alsharida2023human, althobaiti2024phishing, renaud2021emotions}. The key unresolved gap is structural: the field lacks a shared, theory-grounded representation that connects the complete emotion lexicon to the complete cognitive-bias taxonomy in one coherent analytical framework.
+
+\subsection{The Present Study and Research Questions}
+
+This study addresses that gap through an end-to-end structured knowledge-elicitation pipeline combining taxonomy construction, affective-dimension emotion modeling, structured large-language-model (\textsc{LLM}) scoring, and robustness analyses. Large-language models are increasingly used as population-level simulators for psychologically structured inference tasks \citep{argyle2023out, grossmann2023ai}. That use is, however, contested on both methodological and epistemological grounds: elicited outputs reflect a model's internalised representation of a literature rather than sampled behavior, they are sensitive to prompt phrasing, and they can misportray the populations they are taken to stand for \citep{abdurahman2024perils, bisbee2024synthetic, harding2024cannot, wang2025flatten, wang2025unreliable, schroeder2025notsimulate}. \citet{hullman2025validating} argue that the decisive question is not whether such outputs look plausible but whether they are validated against an external criterion on the quantity of interest.
+
+We therefore treat the elicitation as a measurement instrument and subject it to the two tests any instrument must pass. The first is \emph{criterion validity}: we assemble a meta-analytic benchmark of human experimental effects drawn from the published literature, harmonised onto the standardized mean-difference metric, and ask how far the model, queried about each extracted contrast in that metric, recovers it. The second test is \emph{reliability}: because the elicitation is a stochastic generative process even at zero temperature, we re-administer the entire protocol independently and quantify agreement at the level of individual cells, of measurement sub-domains, and of the substantive conclusions the study draws.
+
+Five research questions (RQs) guided the analyses. RQ1--RQ4 concern the structure of the elicited map and are answered in this development phase as exploratory analyses (the protocol registers the confirmatory tests for Phase 2); RQ5 is the validation question that determines how that map may be read.
+
+\begin{enumerate}[label=RQ\arabic*.,leftmargin=2.8em]
+  \item Do emotional states systematically shift cognitive bias vulnerability in cyber-relevant decision contexts?
+  \item Which affective dimensions (valence, arousal, control/coping, uncertainty, social orientation) are the primary predictors of vulnerability amplification or attenuation?
+  \item Do distinct emotion clusters produce qualitatively different vulnerability profiles across the bias taxonomy?
+  \item Does the dimension-based account outperform a simple valence-based model in explaining vulnerability variance?
+  \item To what extent do the model's elicited estimates recover meta-analytic effect sizes from the human experimental literature?
+\end{enumerate}
+
+%% ============================================================
+\section{Methods}
+%% ============================================================
+
+\subsection{Taxonomy Construction}
+
+A three-level, mechanism-first cognitive-bias taxonomy was constructed in two phases. In the first phase, a draft hierarchy of families, clusters and leaf biases was laid out with mechanism-based grouping as the organizing principle, which keeps the taxonomy from collapsing into an alphabetic catalog or a list of duplicate labels. Eleven bias families were defined at the highest level, each anchored to a distinct cognitive processing domain, with intermediate clusters capturing mechanism-coherent groupings within families and individual leaf biases at the terminal nodes.
+
+In the second phase, this draft was curated through a PRISMA-informed systematic review \citep{page2021prisma} (Supplementary Figure~\ref{fig:s1}). Inclusion required either (a) direct empirical documentation in cyber or security-adjacent literature, or (b) a theoretically defensible structural mapping to a cyber-relevant decision function, specifically: trust and source-credibility assessment, urgency and temporal-pressure responses, information-search and evidence evaluation, privacy-disclosure and self-presentation decisions, compliance and exception-management, or authority and social-influence processing. Umbrella constructs, disputed synonyms, and ambiguous subtype distinctions were resolved by explicit definitional review; only after consolidation were concepts placed into the taxonomy.
+
+Records were identified in eight bibliographic databases and by citation tracing. Concept-sensitive Boolean searches combining cognitive-bias and heuristic terms with security, online and decision terms, spanning the cognitive psychology, behavioral economics, social psychology, and cybersecurity literatures, were run in the subscription databases PsycINFO, Web of Science, the ACM Digital Library, and IEEE Xplore (716 records) and in the open databases OpenAlex, Semantic Scholar, Crossref, and Europe PMC (75,545 records); citation tracing yielded 63 further records. The search strings are given in Supplementary Figure~\ref{fig:s1}. After removal of 12,009 duplicates (within the subscription-database and within the open-database records), 64,315 records were screened on title and abstract against explicit exclusion rules, applied as deterministic text rules to the open-database records. Of these, 39,935 were excluded, chiefly as outside the review scope (21,173) or naming no bias construct (11,970).
+
+Eligibility was judged on the title and abstract, using the full text where it was retrieved, for 19,823 reports taken in order of screening priority (125 records had no retrievable abstract, and 4,432 of the lowest priority were not assessed because the extraction budget was reached). Named bias constructs were extracted from titles and abstracts with a language model (\modelid{}, temperature 0) and retained only if the construct name appeared verbatim in the title or abstract. After 6,537 exclusions, chiefly reports in which no named bias construct could be verified (3,333) or that reported no human judgment or decision study (2,142), 13,286 sources were included, with 20,587 verified construct mentions.
+
+Extracted concepts were curated manually against the draft hierarchy. Construct mentions were mapped onto leaves by name and alias, with model-assisted classification of unmatched names, and every candidate construct named in at least two independent sources (without a shared author; 158 candidates) was reviewed. A construct entered the hierarchy as a leaf only if it was a recognised, named construct that met the inclusion rule and was not a synonym, sub-variant or umbrella term of another leaf; it was placed in the best-fitting family and cluster, and a cluster was formed only when at least three leaves shared a mechanism that no other cluster covered. Leaves that duplicated another construct were merged (denominator insensitivity into denominator neglect; unrealistic optimism into optimism bias). The final taxonomy contained 241 cognitive biases organized into 41 clusters and 11 families (Figure~\ref{fig:taxonomy}; Supplementary Tables~\ref{tab:s1-taxonomy} and~\ref{tab:s6-taxonomy}). Curation operated on clusters and leaves: the 11 families, and the family descriptions that define the scoring units of the elicitation, were held fixed.
+
+\subsection{Emotion Lexicon and Affective Component Scoring}
+
+A lexicon of 239 discrete emotion labels was assembled to span the full five-component affective space. Labels were drawn from established taxonomies and lexical resources, including the Differential Emotions framework \citep{izard2007basic}, the Geneva Emotion Wheel \citep{scherer2005emotions}, Plutchik's wheel \citep{plutchik1980emotion}, and the NRC Emotion Lexicon \citep{mohammad2013crowdsourcing}. The lexicon was supplemented to ensure representation across the full range of each component: high-arousal threat states (e.g., \textit{terrified}, \textit{panicked}), affiliative and socially positive states (e.g., \textit{adoring}, \textit{trusting}), low-arousal withdrawal states (e.g., \textit{numb}, \textit{detached}), antagonistic high-control states (e.g., \textit{contemptuous}, \textit{defiant}), and mixed socially evaluative states (e.g., \textit{envious}, \textit{guilty}). Near-synonyms were retained only when their expected profiles differed on at least one key component. Full label-level values are listed in Supplementary Table~\ref{tab:s8-emotions}.
+
+Each emotion was scored on the \vacus{} component framework: Valence (positive vs.\ negative hedonic tone), Arousal (physiological and attentional activation), Control/coping (perceived ability to manage the situation), Uncertainty (subjective ambiguity about the situation and its outcome), and Social orientation (prosocial approach vs.\ antisocial withdrawal). This five-component representation integrates circumplex and component-evaluation traditions \citep{russell1980circumplex, smith1985patterns, lazarus1984stress, lerner2000beyond} and was operationalized on a symmetric integer scale from $-1000$ to $+1000$.
+
+Scores were generated using structured zero-temperature prompting via \modelid{} \citep{deepseek2026v4flash} through the OpenRouter API. Each prompt presented a single emotion label and required a JSON-schema-compliant response specifying the integer score for each component (0 to 1000 on the right-pole scale, internally normalized to $-1000$ to $+1000$) together with a confidence value and a brief rationale. Temperature was set to 0.0 throughout and chain-of-thought emission was disabled, so that each request returned a single schema-conforming verdict. Each score was read out as described in Section~\ref{sec:readout}. The resulting cluster profiles and individual scores are documented in Supplementary Tables~\ref{tab:s5-clusters} and~\ref{tab:s8-emotions}.
+
+\subsection{Emotion-Conditioned Bias Shift Scores}
+
+The primary outcome measure was the Emotion-Conditioned Bias Shift Score (\ecbss{}), a signed integer from $-1000$ to $+1000$ quantifying whether a given emotional state attenuates ($< 0$) or amplifies ($> 0$) cognitive-bias susceptibility for a given family relative to an emotionally neutral baseline. Scoring was performed at the bias-family level, producing a $239 \times 11$ matrix of 2,629 direct scores. Each cell was obtained via structured zero-temperature prompting specifying the emotion label, the target bias family with a brief mechanistic description, and an explicit cyber-relevant decision context. Here, explicit cyber-relevant context was operationalized as a concrete user decision involving at least one of six functions: source trust assessment, urgency handling, evidence evaluation, privacy/disclosure choice, compliance/exception handling, or authority-response judgment. The prompt required a JSON response containing the signed \ecbss{} integer, a directional label (\textit{amplifies}/\textit{attenuates}/\textit{neutral}), a confidence value (0--100), and a two-sentence mechanism rationale. Scoring anchors at $\pm 250$, $\pm 500$, and $\pm 750$ were provided in the prompt rubric to calibrate the scale. Each call was attempted up to six times with jittered exponential back-off, longer after rate limits and server errors, and items that still failed were retried in up to two further passes; every finished item was cached as soon as it was returned, so an interrupted run resumed without repeating paid calls. No cell required exclusion in either administration.
+
+\paragraph{Probability-weighted readout.}\label{sec:readout} Asked for an integer at temperature 0, the model answers on a coarse grid of round values: its stated answers take only 25 distinct values over the 2,629 cells, so pairings that differ in strength share a score. An explicit instruction to report single-point resolution did not change this in a 60-cell pilot, and a letter-coded answer scale gave full resolution but a label-order artefact (forward and reversed lettering agreed at $r = .70$), so both were rejected. The instrument therefore keeps its prompts, JSON format and decoding unchanged and reads the answer differently. Each call returns the top-20 log-probabilities of every generated token, and the model's tokenizer writes a number of up to three digits as one token, so the token that carries a score carries the model's whole distribution over candidate values. The score is the stated sign times the probability-weighted mean magnitude over the numeric candidates, the probability-weighted rating of G-Eval \citep{liu2023geval}; the probability of the stated sign is kept as a confidence index. Component ratings are read in the same way. The readout reproduces the stated answer of the same call closely ($r = .97$) while restoring resolution (2,139 distinct cell values, none on a multiple of 50). Endpoints that return log-probabilities were required, and the provider was pinned (Cohere, 8-bit) and logged.
+
+An analytical benchmark was also computed by combining each emotion's \vacus{} profile with independently elicited family-level dimensional sensitivity weights $\mathbf{w}_f \in [-100, +100]^5$:
+\begin{equation}
+\hat{E}(e, f) \;=\; \sum_{d \in \{V,A,C,U,S\}} d_{e,d} \;\cdot\; \tilde{w}_{f,d},
+\qquad
+\tilde{w}_{f,d} \;=\; \frac{w_{f,d}}{\sum_{d'} |w_{f,d'}|},
+\label{eq:analytical}
+\end{equation}
+where $d_{e,d} \in [-1000, +1000]$ is the component score for emotion $e$ on component $d$ and $\tilde{w}_{f,d}$ is the L1-normalized sensitivity weight for family $f$ on component $d$. This linear benchmark served for cross-validation rather than as a primary outcome.
+
+\subsection{Reliability of the Elicitation Protocol}
+\label{sec:methods-reliability}
+
+Generation remains stochastic at zero temperature. The complete protocol (affective-component scoring of all 239 emotions, sensitivity profiling of all 11 families, and direct \ecbss{} scoring of all 2,629 pairs) was therefore administered twice, with identical prompts, schema, model and temperature, the two administrations differing only in occasion. The first administration is the primary dataset from which all results are computed; the second supports a test-retest analysis at three levels. At instrument level all 2,629 \ecbss{} cells, all 1,195 component ratings and all 55 sensitivity weights were compared. At sub-domain level agreement was computed separately within each of the 11 bias families, each of the 6 emotion clusters and each of the 5 affective components. At conclusion level we refitted Equation~\ref{eq:mixedeffects} on the second administration and compared coefficients, and re-derived the $k$-means partition and compared it to the first using the adjusted Rand index \citep{hubert1985comparing}, aligning the arbitrary cluster labels by maximum overlap. Reported statistics are Pearson and Spearman coefficients, ICC$(2,1)$ and ICC$(3,1)$, mean and median absolute difference, root-mean-square error, tolerance-band agreement, sign concordance, the standard error of measurement, and the smallest detectable change at 95\% confidence.
+
+\paragraph{Cross-provider panel.} To test whether the instrument and the forecast depend on one model, four current models from four other developers, which together with the primary model are the five used in the authors' LLM-assisted scoping review (Claude Haiku 5.5, Anthropic; GPT-6 Luna, OpenAI; Muse Ember, Meta; GLM-5.3 Flash, Z.ai), rescored the complete instrument: all 239 emotions on the five components and all 2,629 emotion--family cells. Each also forecast all 316 extracted contrasts three times in the deliberative regime, so that every model has its own composite forecast. Each model was served by one pinned provider (8-bit weights or better for open-weight models) with data collection disabled and a per-request price ceiling. None of the four returns token probabilities that the readout can use (three return none, and GLM-5.3 Flash splits some numbers across tokens), so their scores estimate the same expectation by sampling: five independent samples of the same call, scored as the modal sign times the mean magnitude of the samples with that sign, the sampling analogue of the readout. On 132 randomly chosen cells of the primary model the five-sample estimate was compared with the readout (estimator check). The design, the agreement metrics and the unweighted five-model forecast ensemble were fixed before any call (repository Stage~22; details in Supplementary Results~S5). Two models accept no temperature parameter, and two cannot switch reasoning off and run at minimal effort; these differences are part of what the panel tests.
+
+\subsection{Meta-Analytic Benchmark}
+\label{sec:methods-meta}
+
+Elicited values carry no external warrant of their own. We therefore constructed an independent benchmark of human experimental effect sizes for the same construct space and used it as the criterion against which the model's elicited estimates are evaluated (RQ5). The procedure follows PRISMA reporting conventions \citep{page2021prisma} and is implemented as an eleven-stage reproducible pipeline; counts for every stage appear in Supplementary Figure~\ref{fig:s-meta-prisma}.
+
+\subsubsection{Search, coding and pooling}
+
+A grid of 305 Boolean queries (25 emotion-construct groups by 11 bias-family phrase sets, plus cyber-context and paradigm queries) was run against Europe PMC, Crossref and OpenAlex. A deterministic weighted rule set screened titles and abstracts, open-access full texts were retrieved for the highest-ranked records stratified by family and emotion block, and every statistic-bearing sentence of each report was assembled into an extraction packet and coded by hand. A contrast was retained when an emotional state of the person judging was the predictor, the outcome was that person's judgment or bias measure, and a computable statistic with a sample size was reported; non-significant estimates with an unambiguous direction were kept. Each contrast carries an explicit bias-consistent pole, so that a positive Hedges' $g$ always means amplification. Emotion constructs were mapped onto 35 emotion blocks of the frozen lexicon and outcomes onto the 11 families; estimates were harmonised to Hedges' $g$, dependent estimates within a study were aggregated, and the 312 independent estimates were pooled under a random-effects model with REML, Knapp--Hartung intervals, subgroup and moderator models, Egger regression and trim-and-fill. Supplementary Methods~S1 gives every rule, threshold and count.
+
+\subsubsection{Per-contrast forecasts}
+
+A benchmark can only score an answer to the question it asks. The criterion is a set of standardised effect sizes for named contrasts, so the model was asked the criterion's own question, in the criterion's units and at its resolution: what effect would this study report? Framing it as a forecast is what makes the question scorable, because a forecast has a truth value that a rubric score does not, and it is what keeps the test honest, because the description withholds the result. The same model, at the same temperature, was given each extracted contrast as a blinded forecasting problem: the emotional state and how it was established, the comparison condition, the outcome as measured, the family definition, the bias-consistent pole on that outcome, the design, the analysed sample, and the type of statistic the authors reported. It returned a forecast of the harmonised Hedges' $g$ itself, to two decimals, together with an 80\% prediction interval and the probability that the published sign is positive. The prompt defines the metric, including how correlational and within-subject designs are placed on the between-subject scale, states the sign convention, and supplies magnitude anchors for negligible, small, typical, large and implausible effects; the response schema orders a mechanism statement and two design ratings (manipulation strength, outcome directness) before the numerical fields, so that the estimate is conditioned on them. One call per contrast preserves full pair resolution, and because the forecast is already on the criterion metric, no scale conversion stands between prediction and evaluation. The description is blind to identity and to outcome, showing no title, author, year, identifier, statistic value, $p$-value or observed direction, so the model predicts a result rather than recalls a report.
+
+Three generation regimes were run on identical inputs so that the contributions of resolution, metric and deliberation can be separated: the original $\pm 1000$ rubric administered once per contrast with chain-of-thought suppressed (resolution alone), the Hedges' $g$ forecast with chain-of-thought suppressed (resolution and metric, in the same generation regime as the matrix), and the Hedges' $g$ forecast with chain-of-thought enabled, the \emph{deliberative} forecast, designated in advance as the primary regime. The deliberative forecast was administered three times under identical conditions. Each administration is scored on its own, and their mean is the primary forecast, on the same reasoning that makes a composite of several raters the measurement of record in any observational protocol: averaging independent administrations removes generation noise without adding information about the criterion. All regimes are evaluated on identical units, one point per independent effect, so that differences between them are attributable to what was asked of the model rather than to the criterion.
+
+\subsubsection{Criterion validity}
+
+Each forecast was scored against the observed effect of the same independent estimate, with every fit weighted by the random-effects weight. Recovery was summarised by Pearson's $r$, Spearman's $\rho$ with permutation and bootstrap intervals, Lin's concordance, the slope of observed on forecast (ideal value 1), sign agreement, and mean absolute error against a constant and a leave-one-family-out family-mean baseline, in- and out-of-sample. Supplementary Methods~S1 gives the weighting, the metrics and the subset analyses.
+
+\subsection{Statistical Analysis}
+
+\paragraph{Reporting metric.} The $-1000$ to $+1000$ rubric is the elicitation format only and carries no unit of its own. All analyses are therefore reported in standardised form: a bias shift is expressed in standard deviations of the 2,629 elicited cells ($SD = 278.4$ rubric points), with zero kept at ``no shift'', and each affective component is expressed as a $z$-score across the lexicon. A regression coefficient then reads as the change in bias shift, in $SD$ units, per $SD$ of the component, which is the ordinary standardised coefficient $\beta^{*}$. Correlations, $p$-values and agreement indices are unaffected by this rescaling. Rubric-point values are kept in Table~\ref{tab:mixed_effects} and in the supplement for reproducibility.
+
+\subsubsection{Mixed-effects regression}
+
+The primary inferential model regressed the 2,629 direct \ecbss{} values on the five affective components with random intercepts by bias family:
+\begin{equation}
+\text{ECBSS}_{ij} \;=\; \beta_0 + \beta_V V_i + \beta_A A_i + \beta_C C_i + \beta_U U_i + \beta_S S_i \;+\; u_j \;+\; \varepsilon_{ij},
+\label{eq:mixedeffects}
+\end{equation}
+where $i$ indexes emotion states, $j$ indexes bias families, $u_j \sim \mathcal{N}(0, \tau^2)$ is the random family intercept capturing family-level baseline differences in mean \ecbss{}, and $\varepsilon_{ij}$ is the observation-level residual. The model was estimated by maximum likelihood using \texttt{statsmodels.MixedLM}. Per-family ordinary least squares (OLS) models (Supplementary Table~\ref{tab:s3-regression}) were additionally estimated to obtain family-specific $R^2$ values and coefficient profiles.
+
+\subsubsection{Emotion clustering}
+
+Emotions were grouped using $k$-means on the standardized \vacus{} feature matrix. The $k = 6$ solution was designated as the primary summary, selected to balance interpretability and empirical granularity (further described under cluster validation below). The algorithm used $n_{\text{init}} = 20$ random restarts, a maximum of 300 iterations, and a fixed random seed (42) for reproducibility. Supplementary Figure~\ref{fig:s5} reports elbow and silhouette diagnostics.
+
+\subsubsection{Bootstrap confidence intervals}
+
+Cluster-by-family mean \ecbss{} values were bootstrapped with $B = 1{,}000$ resamples with replacement from the emotion lexicon \emph{within} each cluster. The 95\% confidence interval for each of the 66 cells was constructed from the 2.5th and 97.5th empirical percentiles of the bootstrap distribution. Cells whose interval excluded zero are marked with asterisks in Figure~\ref{fig:heatmap}.
+
+\subsubsection{Permutation tests}
+
+Because the components vary only between the 239 emotions, null distributions for each regression coefficient were constructed by permuting the five-component profiles across emotions 1,000 times, each emotion keeping its 11 cells, and refitting an OLS model at each permutation. Permutation $p$-values are the proportion of permuted absolute coefficients at or above the observed magnitude. For the same reason the Wald tests of Equation~\ref{eq:mixedeffects} are anti-conservative, so the coefficients were also checked in a model with crossed random intercepts for emotion and family.
+
+\subsubsection{Supplementary analyses}
+
+Variance decomposition, factor analysis, cosine-similarity clustering of families, the bipartite network, the non-additivity analysis of six composite emotion dyads and the analytical--direct convergence test are described in Supplementary Methods~S2.
+
+\subsection{Code and Data Availability}
+
+The complete analysis codebase, taxonomy, scored emotion lexicon, \ecbss{} matrix, curated meta-analytic extraction table, and both scoring administrations are publicly available at \url{https://github.com/stvsever/research_paper_on_cognitive_biases_across_emotional_states_cyberrelevant} under the MIT Licence. The study preregistration is archived on the Open Science Framework at \url{https://osf.io/46tnm/overview}.
+
+%% ============================================================
+\section{Results}
+%% ============================================================
+
+\subsection{Taxonomy Structure}
+
+The final taxonomy contained 241 cognitive biases organized into 41 clusters and 11 families (Figure~\ref{fig:taxonomy}; Supplementary Tables~\ref{tab:s1-taxonomy}, \ref{tab:s6-taxonomy}, and~\ref{tab:s10-taxonomy}). Family sizes ranged from 8 cognitive biases (affective evaluation and mood-congruent judgment biases; privacy, disclosure and self-presentation biases) to 49 (evidence search and belief-updating biases), reflecting the uneven density of security-relevant empirical literature across processing domains. Of the 241 leaves, 228 were named, directly or through an alias, synonym or sub-variant, in the title or abstract of at least one included source; the remaining 13 rest on the structural-mapping criterion (b). This evidence was uneven across families, from 3,024 sources for evidence search and belief-updating biases to 70 for affective evaluation and mood-congruent judgment biases. Mean bias shifts averaged across all 239 emotions differed widely across families: affect and mood biases showed the highest average amplification ($1.66$ $SD$), followed by risk and probability ($0.82$) and memory and source monitoring ($0.72$), whereas trust and credibility ($0.19$), privacy and disclosure ($0.24$) and temporal commitment ($0.24$) were closest to zero on average, indicating that judgments of others' credibility, disclosure decisions and commitment choices are less uniformly affected by emotional context than other judgment processes (Supplementary Table~\ref{tab:s1-taxonomy}).
+
+\begin{figure}[tb]
+  \raggedright
+  \caption{Taxonomy of cyber-relevant cognitive biases}
+  \label{fig:taxonomy}
+  \includegraphics[width=\textwidth]{assets/figures/fig1_taxonomy_tree.pdf}
+  \fignote{Circular dendrogram of the frozen three-level taxonomy: 11 families (coloured arcs and outer labels), 41 mechanistic clusters (inner nodes) and 241 leaf biases (labelled radially). Counts and names are drawn from the taxonomy file. Full counts and mean \ecbss{} values per family are in Supplementary Table~\ref{tab:s1-taxonomy}; the complete inventory is in Supplementary Table~\ref{tab:s6-taxonomy}.}
+\end{figure}
+
+\subsection{Emotion Space and Cluster Profiles}
+
+$k$-means clustering partitioned the 239-emotion lexicon into six groups with interpretable affective profiles: Withdrawn \& Depleted ($n = 42$), Alarmed \& Uncertain ($n = 66$), Socially Vulnerable ($n = 52$), Affiliative \& Warm ($n = 29$), High-Arousal Positive ($n = 30$), and Calm Positive ($n = 20$) (Figure~\ref{fig:landscape}; Supplementary Tables~\ref{tab:s4-cluster} and~\ref{tab:s5-clusters}). The $k = 6$ solution had a silhouette of 0.358, close to the maximum of 0.367 at $k = 7$ and to the two-cluster split (0.364) that only separates pleasant from unpleasant states, so $k = 6$ was retained for component-theoretic interpretability at little cost in separation. Cluster names were assigned by optimal one-to-one matching of each centroid to the profile that defines the name, so they follow the affective profile rather than an arbitrary cluster index. Within-cluster coherence is visible in both the UMAP projection \citep{mcinnes2018umap} (Figure~\ref{fig:landscape}) and the PCA biplot (Supplementary Figure~\ref{fig:s3}, Panel~B; PC1 48.8\% and PC2 22.2\% of variance), and the within-cluster distributions of every component are shown in Supplementary Figure~\ref{fig:s11}.
+
+The Withdrawn \& Depleted cluster combined strongly negative valence with low arousal, low perceived control and a mildly self-focused orientation ($V = -614$, $A = -250$, $C = -457$, $S = -102$; e.g.\ \textit{dejected}, \textit{gloomy}). The Alarmed \& Uncertain cluster, the largest, was defined by negative valence, high arousal, low control and high uncertainty ($V = -557$, $A = +501$, $C = -502$, $U = +349$), a signature of acute threat without coping resources, directly relevant to phishing and urgency-based social engineering. The Socially Vulnerable cluster combined negative valence and moderate arousal with a strongly other-focused orientation ($V = -637$, $A = +183$, $S = +456$), capturing shame, envy and humiliation. Affiliative \& Warm states combined positive valence with near-neutral arousal, moderate certainty and the strongest prosocial orientation in the lexicon ($V = +588$, $A = +40$, $U = -175$, $S = +639$; e.g.\ \textit{tender}, \textit{affectionate}, \textit{caring}). High-Arousal Positive states showed high valence, high arousal and high control ($V = +665$, $A = +501$, $C = +478$; e.g.\ \textit{amused}, \textit{excited}, \textit{elated}, \textit{thrilled}). Calm Positive states showed positive valence with markedly low arousal, high control and high certainty ($V = +521$, $A = -364$, $C = +499$, $U = -499$; e.g.\ \textit{calm}, \textit{serene}). Cluster labels describe centroids; terms near a boundary are placed by their non-valence components, so individual memberships should not be read as definitional.
+
+\begin{figure}[tb]
+  \raggedright
+  \caption{Emotion landscape in affective component space}
+  \label{fig:landscape}
+  \includegraphics[width=\textwidth]{../../../../paper/assets/figures/fig2_emotion_landscape.pdf}
+  \fignote{UMAP projection of the 239-emotion lexicon ($n_{\mathrm{neighbors}} = 20$, $\mathrm{min\_dist} = 0.3$): emotions close together have similar five-component profiles; the axes themselves carry no meaning (Supplementary Figure~\ref{fig:s3} explains both projections). Panel A is colored by mean bias shift across the 11 families, in $SD$ units, Panel B by arousal and Panel C by valence, each annotating the ten highest and ten lowest states. Panel D shows the $k$-means cluster assignment; each outline encloses the densest 80\% of a cluster's members in the projection, so that a single state placed by UMAP inside another cluster's territory does not stretch the polygon across the map, while every point keeps its cluster color. The projection is used for visualization only; primary inference is based on the original five-dimensional \vacus{} space. Full cluster profiles with centroid-nearest representative emotions are in Supplementary Table~\ref{tab:s5-clusters}.}
+\end{figure}
+
+\subsection{ECBSS Distribution and RQ1}
+
+Across the full $239 \times 11$ matrix, the grand mean \ecbss{} was 151.5 rubric points, or $0.54$ $SD$ ($SD = 278.4$, median $= 218.0$; Supplementary Figure~\ref{fig:s2}), with 70.5\% of cells positive (amplifying) and 29.5\% negative (attenuating); with the probability-weighted readout no cell is exactly zero. This answers \textbf{RQ1}: emotional states systematically shift bias vulnerability, and the dominant direction is amplification, but more than a quarter of the space is attenuating, so the map is not a uniform vulnerability gradient.
+
+The strongest amplification sat in the affect and mood family and came from high-arousal negative states: \textit{hysterical} ($+859$), \textit{enraged} ($+838$), \textit{terrified} ($+836$), \textit{desperate} ($+832$) and \textit{wrathful} ($+822$). The strongest attenuation paired distrustful states with the families their scepticism targets: \textit{distrustful}, \textit{mistrustful}, \textit{paranoid} and \textit{suspicious} with social influence and authority ($-594$ to $-487$), \textit{mistrustful} with privacy and disclosure ($-465$), and \textit{mistrustful} and \textit{distrustful} with trust and credibility ($-450$ and $-449$); the one exception among the eight strongest was \textit{numb} with affect and mood ($-468$; Supplementary Table~\ref{tab:s2-pairs}). Cluster means ranged from $0.10$ $SD$ (Calm Positive) to $0.78$ $SD$ (High-Arousal Positive), so the specific emotional context of a cyber interaction substantially shapes which vulnerability profile is active.
+
+\begin{figure}[tb]
+  \raggedright
+  \caption{Cluster-by-family mean bias shift}
+  \label{fig:heatmap}
+  \includegraphics[width=\textwidth]{../../../../paper/assets/figures/fig3_ecbss_heatmap.pdf}
+  \fignote{Mean bias shift in $SD$ units (the cluster mean \ecbss{} divided by the $SD$ of all 2,629 cells; 0 = no shift) for each of the six emotion clusters (rows) and 11 bias families (columns). Both margins are hierarchically clustered to expose similarity structure. Asterisks mark cells whose 1,000-resample bootstrap interval excludes zero. Red cells indicate amplification; blue cells indicate attenuation relative to neutral. Numeric values are in Supplementary Table~\ref{tab:s4-cluster}.}
+\end{figure}
+
+\subsection{Component Drivers of Vulnerability and RQ2 and RQ4}
+
+The mixed-effects regression (Equation~\ref{eq:mixedeffects}) identified all five affective components as significant predictors, answering \textbf{RQ2} (Table~\ref{tab:mixed_effects}). Arousal was the strongest global amplifier: one $SD$ of additional activation raised the bias shift by $\beta^{*} = 0.37$ $SD$ (95\% CI $[0.33, 0.40]$, $p < .001$), whichever family was targeted. Control/coping was the strongest attenuator ($\beta^{*} = -0.27$, $[-0.34, -0.20]$, $p < .001$), followed closely by uncertainty ($\beta^{*} = -0.21$, $[-0.26, -0.16]$, $p < .001$), whose \textit{attenuating} direction runs counter to the classical expectation. Valence was weakly but positively associated with the bias shift ($\beta^{*} = 0.12$, $[0.06, 0.18]$, $p < .001$; emotion-level permutation $p = .089$; crossed-model $z = 2.0$), and it was positive in all five models (Section~\ref{sec:results-panel}), so more positive states, if anything, also tend toward amplification, which challenges the heuristic that negative emotion is the primary driver of cyber vulnerability. Social orientation was small and positive ($\beta^{*} = 0.04$, $[0.01, 0.08]$, $p = .011$), so more other-oriented states amplify slightly in this model; it replicated in the second administration (Section~\ref{sec:results-reliability}) but not across models, where its sign varied (Section~\ref{sec:results-panel}), and with crossed random intercepts for emotion and family it was not significant ($z = 1.3$, against $z = 9.7$, $-3.8$ and $-4.3$ for arousal, control and uncertainty and $2.0$ for valence), so it is not interpreted further. Regarding \textbf{RQ4}, the random-intercept variance was non-zero ($\hat{\tau}^2 = 0.16$, $p = .022$): the affective components explain a meaningful but incomplete share of variance, with family-level baseline differences beyond the fixed effects.
+
+\begin{table}[tb]
+  \raggedright
+  \footnotesize
+  \caption{Mixed-effects regression of \ecbss{} on affective components}
+  \label{tab:mixed_effects}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+    \toprule
+    Predictor & $\beta^{*}$ [95\% CI] & $\beta$ (rubric) & $SE$ & $p$ & Perm.\ $p$ \\
+    \midrule
+    Intercept                 & $+0.54$ & $+86.0$ & 33.9 & $.011$ & n/a \\
+    Valence (V)               & $+0.12$ $[+0.06, +0.18]$ & $+53.9$ & 13.5 & $<.001$ & $.089$ \\
+    Arousal (A)               & $+0.37$ $[+0.33, +0.40]$ & $+258.0$ & 13.3 & $<.001$ & $<.001$ \\
+    Control (C)               & $-0.27$ $[-0.34, -0.20]$ & $-162.7$ & 21.5 & $<.001$ & $.001$ \\
+    Uncertainty (U)           & $-0.21$ $[-0.26, -0.16]$ & $-181.4$ & 21.2 & $<.001$ & $<.001$ \\
+    Social orientation (S)    & $+0.04$ $[+0.01, +0.08]$ & $+39.6$  & 15.7 & $.011$  & $.289$ \\
+    \midrule
+    Random intercept (family) & \multicolumn{5}{l}{$\hat{\tau}^2 = 0.158$,\; $p = .022$} \\
+    \bottomrule
+  \end{tabular*}
+  \par\raggedright
+  \tabnote{$N = 2{,}629$ emotion-family observations with 11 families in random effects. $\beta^{*}$: standardised coefficient, the change in bias shift in $SD$ units of all cells ($SD = 278.4$ rubric points) per $SD$ of the component, from the same model refitted on standardised variables (the intercept is the mean shift in $SD$ units). $\beta$: the same model on the rubric, with components on the $[-1, +1]$ scale, so each rubric coefficient is the \ecbss{} change per unit of that component. Permutation $p$-values are from 1,000 permutations of the component profiles across the 239 emotions (each emotion keeping its 11 cells), with OLS refitting at each permutation. Per-family OLS coefficients and $R^2$ are in Supplementary Table~\ref{tab:s3-regression}.}
+\end{table}
+
+Permuting the component profiles across emotions confirmed arousal ($p < .001$), control ($p = .001$) and uncertainty ($p < .001$), but not valence ($p = .089$) or social orientation ($p = .289$). Per-family $R^2$ ranged from .067 (interface and warning response) to .614 (attention and salience): component structure accounted for most variance in families whose mechanism is directly activation-driven (attention and salience; risk and probability, .517), and least in interface and warning response, whose susceptibility depends on the design of the interface and the warning rather than on internal state. For \textbf{RQ4} the component-based account outperforms a valence-only model throughout: stacking all 2,629 observations, the five-component model explained 11.4\% of the variance against 0.06\% for valence alone, and across families mean $R^2$ rose from .132 to .342.
+
+Family-level sensitivity profiles and coefficient diagnostics are reported in Supplementary Figure~\ref{fig:s9}.
+
+\subsection{Cluster-Level Profiles and RQ3}
+
+Addressing \textbf{RQ3}, the six emotion clusters produced qualitatively distinct vulnerability profiles (Figure~\ref{fig:heatmap}; Supplementary Table~\ref{tab:s4-cluster}; values in $SD$ units). The High-Arousal Positive cluster ($n = 30$, mean $0.78$, level with Alarmed \& Uncertain) amplified 10 of the 11 families, the exception being a small negative shift for temporal commitment ($-0.13$) whose interval includes zero, and produced the strongest self-assessment amplification in the matrix ($+1.04$), together with strong privacy and disclosure ($+1.33$), trust ($+0.95$) and interface and warning response ($+0.55$) amplification. The Alarmed \& Uncertain cluster ($n = 66$, mean $0.74$) amplified attention and salience ($+1.33$) and risk and probability ($+1.33$) most strongly of any cluster, while leaving trust ($-0.03$), privacy and disclosure ($-0.22$) and self-assessment ($+0.25$) with intervals that include zero, an acute-threat profile that sharpens signal-driven processing without inflating credulity or self-appraisal. The Socially Vulnerable cluster ($n = 52$, mean $0.54$) amplified affect and mood ($+1.69$), risk and probability ($+0.88$) and attention ($+0.78$) and left trust ($-0.16$) indistinguishable from zero. The Withdrawn \& Depleted cluster ($n = 42$, mean $0.20$) had the clearest negative cells, for privacy and disclosure ($-0.58$), trust ($-0.45$) and social influence ($-0.43$), while still amplifying affect and mood ($+1.27$) and risk valuation ($+0.85$).
+
+The two positively valenced clusters without high arousal produced the most selective profiles. Affiliative \& Warm states ($n = 29$, mean $0.67$) amplified most strongly the families that affiliation targets (privacy and disclosure $+1.34$, social influence and authority $+1.30$, trust and credibility $+1.27$, the largest social and trust cells in the matrix and a privacy cell level with High-Arousal Positive, alongside affect and mood $+1.92$) and left attention and salience ($-0.10$), temporal commitment ($-0.06$), risk valuation ($+0.13$) and evidence processing ($+0.17$) indistinguishable from zero. Calm Positive states ($n = 20$, mean $0.10$) were closest to neutral overall and clearly attenuated only attention ($-0.54$), with evidence processing ($-0.15$) and risk valuation ($-0.20$) slightly negative, the profile most consistent with deliberate System~2 engagement. Both clusters are pleasant and lack high arousal, yet one opens the social-trust surface while the other opens it far less (trust $+0.49$; social influence $-0.17$ and privacy and disclosure $+0.21$, both indistinguishable from zero) and dampens attention, which is the clearest demonstration in the matrix that valence alone does not determine vulnerability.
+
+Bootstrap confidence intervals excluded zero for 44 of 66 cluster-by-family cells (66.7\%). Cohen's $d$ for high-arousal fear states (afraid, panicked, alarmed, terrified, horrified) against calm states (calm, serene, content, peaceful, relaxed) on the social influence family was 1.46 (Welch $t(5.2) = 2.31$, $p = .067$): a large difference in the direction of the arousal effect on the family most directly implicated in authority-based social engineering, but with five states per group the contrast is too imprecise to be significant.
+
+\subsection{Variance Structure, Factor Analysis, and Network}
+
+Variance decomposition showed that bias family contributed more than twice the share of emotion cluster (partial $\eta^2_{\text{family}} = .170$, $F(10, 2613) = 53.6$, $p < .001$; partial $\eta^2_{\text{cluster}} = .067$, $F(5, 2613) = 37.3$, $p < .001$; Supplementary Figure~\ref{fig:s9}, Panel~D). 78.3\% of the total sum of squares lies in pair-specific residuals: coarse family labels explain 16\% of the variance and coarse cluster membership 6\%, and the rest reflects specific emotion-by-family interactions.
+
+Factor analysis of the $11 \times 11$ family correlation matrix recovered two correlated factors, one carrying the signal-, evidence- and risk-processing families and one the social-trust families (trust, privacy and disclosure, social influence), a principled reduction of the 11-family space for targeting interventions (Supplementary Results~S3; Section~\ref{sec:discussion-factor}).
+
+The bipartite cluster-to-family network (Figure~\ref{fig:network}) summarises mean-link strength and link-level dispersion. Of the 44 supra-threshold links, 40 are amplifying and 4 attenuating (density $= 0.32$; mean edge weight $= 235$ rubric points, $0.84$ $SD$), so amplification dominates the global structure and attenuation is confined to specific combinations: trust, social influence and privacy under Withdrawn \& Depleted states and attention under Calm Positive states. Affect and mood had the highest degree, followed by memory and source monitoring, social influence and interface and warning response, so these domains bridge otherwise distinct cluster profiles.
+
+\begin{figure}[tb]
+  \raggedright
+  \caption{Bipartite network of emotion clusters and bias families}
+  \label{fig:network}
+  \includegraphics[width=\textwidth]{assets/figures/fig5_network.pdf}
+  \fignote{Panel A shows the coefficient-weighted bipartite structure linking emotion clusters (left) to bias families (right). Panel B shows variance-weighted links for the same topology, capturing within-cell dispersion rather than mean direction alone. Red edges indicate amplification-dominant effects and blue edges attenuation-dominant effects.}
+\end{figure}
+
+
+
+An analytical benchmark built from elicited family sensitivity weights converged only weakly with the direct scores ($r = .27$; Supplementary Results~S4), so the direct elicitation, not the analytical composite, carries the map.
+
+%% ------------------------------------------------------------------
+\subsection{Meta-Analytic Benchmark}
+\label{sec:results-meta}
+
+The search returned 183,519 records from three bibliographic sources; 70,600 remained after deduplication, 14,703 passed title/abstract screening, and 5,200 were prioritised for full-text retrieval, of which 3,711 (71.4\%) were obtained through one of the four open-access routes. Of these, 459 reports were assessed in full; 161 carried no codable contrast and were logged with a reason, and 298 studies contributed 316 codable effect estimates comprising 158,248 unique participants and published between 2006 and 2026 (Supplementary Figure~\ref{fig:s-meta-prisma}). All 11 bias families and 25 emotion blocks were represented, with per-family evidence ranging from 9 of the 316 contrasts (interface and warning response) to 71 (attention and salience). Designs were mixed (120 between-subject, 105 correlational, 83 within-subject and 8 quasi-experimental), and the extracted statistics spanned eight reporting formats, of which 161 required an approximate conversion. Median analysed sample size was 106. The complete inventory of contributing studies, with sample sizes, mapped constructs, designs and harmonised effect sizes, is given in Supplementary Table~\ref{tab:s-meta-studies}, and every contributing estimate is plotted in Supplementary Figure~\ref{fig:s12}.
+
+Random-effects pooling over the 312 independent estimates gave $g = 0.44$, 95\% CI $[0.38, 0.50]$ (Wald interval, as in Table~\ref{tab:meta_family}; Knapp--Hartung $[0.38, 0.51]$), $p < .001$, with very high heterogeneity ($I^2 = 95.0\%$, $\tau^2 = 0.287$) and a 95\% prediction interval of $[-0.61, 1.49]$: the average emotional state amplifies bias-consistent responding by a little over two-fifths of a standard deviation, but individual effects range from moderate attenuation to large amplification. Pooling absolute magnitudes gave $|g| = 0.58$, 95\% CI $[0.54, 0.63]$, so the typical emotion-bias effect in this literature is of moderate size irrespective of direction. Of the 316 extracted contrasts, 85.4\% were amplifying, and every one of the 11 family marginals was positive.
+
+Family-level estimates (Figure~\ref{fig:meta}, Panel~A; Table~\ref{tab:meta_family}) placed affect and mood highest ($g = 0.60$, $k = 27$), followed closely by attention and salience ($g = 0.59$, $k = 71$), evidence processing ($g = 0.56$, $k = 22$) and trust and credibility ($g = 0.51$, $k = 15$). Interface and automation ($g = 0.30$, $k = 8$), risk and probability ($g = 0.30$, $k = 46$) and temporal choice ($g = 0.26$, $k = 25$) sat lowest. Privacy and disclosure was the least certain family ($g = 0.32$, 95\% CI $[-0.28, 0.92]$, $k = 11$, $I^2 = 99\%$): its estimate is positive, but studies in which anxiety, shame and distress \emph{suppressed} rather than amplified disclosure leave its interval wide on both sides of zero. Emotion-cluster subgroups, with each emotion block assigned to the modal cluster of its lexicon members, ranged from $g = 0.73$ (Affiliative \& Warm, $k = 6$) through $0.54$ (Socially Vulnerable, $k = 18$), $0.45$ (Alarmed \& Uncertain, $k = 153$) and $0.43$ (Calm Positive, $k = 34$) to $0.40$ (Withdrawn \& Depleted, $k = 80$, and High-Arousal Positive, $k = 21$), and every cluster estimate excluded zero. Effects were larger in within-subject than between-subject designs ($g = 0.51$ vs.\ $0.37$) and did not rise with coding quality (high $0.48$, moderate $0.40$, low $0.53$ with $k = 10$), and they were smaller in the 41 cyber-context estimates ($g = 0.34$, 95\% CI $[0.14, 0.53]$) than elsewhere ($g = 0.46$).
+
+Egger's regression indicated funnel asymmetry (intercept $= 2.21$, $t = 7.35$, $p < .001$), and Duval--Tweedie trim-and-fill imputed 15 studies, lowering the pooled estimate from $g = 0.44$ to $0.39$ (Supplementary Figure~\ref{fig:s12b}). Small-study effects are therefore present, and the benchmark should be read as a mildly inflated estimate of the true average. A weighted meta-regression of $g$ on the five \vacus{} components explained essentially no heterogeneity ($R^2 = .01$) and returned no significant component (all $p > .30$), a null that the wide confidence intervals in Figure~\ref{fig:meta} (Panel~E) show to be uninformative rather than evidential: with $\tau^2 = 0.29$ and coarse block-level component coordinates, this benchmark cannot resolve component-level structure.
+
+\begin{figure}[p]
+  \raggedright
+  \caption{Meta-analytic benchmark and criterion validity of the per-contrast forecast}
+  \label{fig:meta}
+  \includegraphics[width=\textwidth]{../../../../paper/assets/figures/fig4_meta_calibration.pdf}
+  \fignote{\textbf{A}: pooled Hedges' $g$ per bias family with 95\% confidence intervals, every independent effect behind its row with marker area proportional to precision, the dashed tick the family median and the diamond the overall estimate. \textbf{B}: the composite per-contrast forecast against the observed effect, with the weighted fit and its 95\% band; the dotted diagonal is the identity. \textbf{C}: mean absolute error of the forecast as given, recalibrated and cross-validated, against a constant (dashed) and a leave-one-out family-mean (dotted) predictor. \textbf{D}: correlation with the observed effects for the three generation regimes run on identical inputs and their composite, with 95\% intervals, the number of distinct predicted values and the ceiling implied by the criterion's reliability. \textbf{E}: affective-component coefficients from the weighted meta-regression of the empirical effects. \textbf{F}: bias-family means, empirical against the family means of the forecasts. The evidence flow is in Supplementary Figure~\ref{fig:s-meta-prisma}.}
+\end{figure}
+
+\begin{table}[tb]
+  \raggedright
+  \footnotesize
+  \caption{Pooled empirical effect sizes by bias family}
+  \label{tab:meta_family}
+  \fittable{\input{../../../../paper/assets/tables/tableM1_meta_family.tex}}
+  \tabnote{Random-effects estimates over the 312 independent effect estimates contributed by 298 studies. $k$ = number of estimates; $N$ = participants summed over estimates (a study contributing two estimates is counted twice; the 298 studies comprise 158,248 unique participants); $I^2$ and $\tau^2$ index heterogeneity; Egger $p$ is reported where $k \geq 6$. Positive $g$ indicates that the emotional state amplifies bias-consistent responding.}
+\end{table}
+
+%% ------------------------------------------------------------------
+\subsection{Criterion Validity (RQ5)}
+\label{sec:results-calibration}
+
+Criterion validity was evaluated on the 312 independent effects, with every generation regime scored on the same units (Table~\ref{tab:track_validity}).
+
+The per-contrast forecast recovered the empirical pattern. Across the 312 independent effects, the composite of the three deliberative administrations and the observed Hedges' $g$ correlated at $r = .42$ (permutation $p < .001$; $\rho = .47$, 95\% CI $[.37, .56]$; $\tau = .34$), or $r = .45$ after disattenuation for the criterion's own reliability ($.88$). The forecasts were in the criterion's metric but over-extended: the random-effects-weighted slope of observed on forecast was $b = 0.66$, 95\% CI $[0.50, 0.82]$, below the ideal value of 1, with intercept $0.14$. Lin's concordance coefficient, which unlike $r$ penalises any shift or rescaling of the prediction, was $.38$, and absolute agreement without any fitted map was low (ICC$(2,1) = .38$; Bland--Altman bias $0.01$, limits of agreement $[-1.07, 1.09]$). Raw forecast error (mean absolute error 0.382) was lower than that of a constant predictor assigning every effect the weighted grand mean (0.427) and of a leave-one-out family-mean predictor (0.433); calibrating the forecast did not reduce it further (0.383), and the advantage survived cross-validation (five-fold 0.387; leave-one-family-out 0.388). Sign agreement (87.5\%) barely exceeded the majority-class base rate (85.6\%), which is the weakest possible test when six in seven criterion effects are positive, but the stated probability that the published sign is positive discriminated positive from negative effects (AUC $= .83$, against $.75$ for the sign of the forecast value itself; Brier score 0.099 against a base-rate Brier score of 0.123). The 80\% prediction intervals were too narrow, covering 65\% of the observed effects at a median width of 0.75. Decomposing forecast and criterion into a family mean and a within-family deviation showed that the forecast ordered effects both between families ($r = .58$ over the family means) and within them ($r = .40$ over the deviations), so its validity does not reduce to knowing which family an effect belongs to.
+
+\begin{table}[tb]
+  \raggedright
+  \footnotesize
+  \caption{Criterion validity of the per-contrast generation regimes on identical effect-level units}
+  \label{tab:track_validity}
+  \fittable{\input{../../../../paper/assets/tables/tableM2_track_validity.tex}}
+  \tabnote{All columns are fitted to the same independent effects under random-effects weights $1/(v_i + \tau^2)$. Each column is a generation regime of the per-contrast elicitation; the last, the composite of three deliberative administrations, is the primary forecast. Slopes are of observed on predicted, per 1,000 rubric points for the rubric column and per unit $g$ for the forecasts, so a forecast's ideal slope is 1; ``as given'' applies no fitted map. Lin's concordance, unlike $r$, penalises any shift or rescaling of the prediction. Disattenuated $r$ divides by the square root of the criterion reliability ($.88$). Sign agreement carries the majority-class base rate in parentheses. Errors are unweighted, so a weighted fit can raise the error of an uninformative regime.}
+\end{table}
+
+Validity held within every design subset fixed in advance (Supplementary Figure~\ref{fig:s13}, Panel~B): experimental inductions ($n = 175$, $r = .39$), measured or correlational designs ($n = 137$, $r = .48$), high-directness outcomes ($n = 156$, $r = .54$) and the 41 cyber-context effects ($r = .36$, permutation $p = .022$).
+
+The three generation regimes locate where the gain comes from. Administering the original rubric once per contrast, with the bias-consistent pole stated, gave $r = .32$ but left the prediction on an arbitrary scale (15 distinct values; calibrated error 0.415). Asking for Hedges' $g$ directly, in the same generation regime as the matrix, raised it to $.39$ and produced forecasts that were already on scale, if compressed (slope $1.21$, 95\% CI $[0.89, 1.53]$; raw error 0.394). Enabling deliberation left the correlation unchanged ($.39$) but improved rank agreement ($\rho = .44$ against $.41$), resolution (74 against 39 distinct values), magnitude recovery (ICC$(2,1)$ as given $.35$ against $.22$) and raw error (0.388 against 0.394). Averaging three independent administrations of the deliberative regime, a composite in the ordinary psychometric sense, raised the correlation to $.42$, against $.39$ for the first administration alone, and it is what makes that correlation an estimate rather than a draw: single administrations ranged from $.38$ to $.44$, whereas the composite has ICC$(2,k) = .94$, more than twice the resolution of any single run (169 against 74 distinct values), the best rank agreement of any regime ($\rho = .47$) and the lowest error (0.382). Asking in the criterion's metric therefore carries much of the gain over the rubric; deliberation adds ordering and resolution on top of that, and replication adds stability.
+
+Across the 11 pooled family estimates, the family means of the forecasts agreed with the empirical ordering moderately but not significantly ($\rho = .59$, $p = .056$; Figure~\ref{fig:meta}, Panel~F); with 11 families that ranking cannot be established, so the forecast's demonstrated validity lies in the contrasts; 89.1\% of forecasts were positive against 85.4\% of extracted effects.
+
+The answer to \textbf{RQ5} is therefore positive at the resolution of the criterion. Asked about a specific contrast in the criterion's own metric, the model produces forecasts that correlate with the human experimental record at $r = .42$, that are in its metric though over-extended ($b = 0.66$), and that beat both a constant and a family-informed predictor out of sample without any calibration. Elicitation that is meant to be validated should therefore be conducted at the resolution, and in the metric, at which it will be validated. Diagnostics for the forecast, including Bland--Altman agreement, the design subsets, the calibration of the sign probability and the agreement between administrations, appear in Supplementary Figure~\ref{fig:s13}.
+
+%% ------------------------------------------------------------------
+\subsection{Reliability of the Elicitation Protocol}
+\label{sec:results-reliability}
+
+\paragraph{Test-retest.} An independent re-administration of the complete protocol, with the same model, prompts, provider and readout, reproduced both the measurements and the conclusions (Supplementary Figure~\ref{fig:s14}; Supplementary Table~\ref{tab:s-retest}; Supplementary Results~S5). Across the 2,629 cells ICC$(2,1) = .892$, with a smallest detectable change of 252 rubric points ($0.91$ $SD$); the stated integers of the same calls were as reliable (ICC$(2,1) = .892$, 237 points), so the readout's gain is resolution (2,139 distinct cell values instead of 25), not reliability. Nearly all of the disagreement is in direction: the 7.7\% of cells that changed sign account for 96\% of the squared retest disagreement, and the cells that kept their sign agreed at $r = .996$. Component ratings reached ICC$(2,1) = .997$, the re-elicited sensitivity weights $r = .965$, and every bias family and emotion cluster exceeded .79. Refitting the mixed model on the second administration reproduced the coefficient profile ($r = .999$, all signs preserved), and the re-derived partition matched the first (adjusted Rand index .872). The per-contrast forecast was stable across administrations (ICC$(2,1) = .84$ between the first two; composite ICC$(2,k) = .94$).
+
+\paragraph{Cross-provider robustness.}\label{sec:results-panel} Four models from four other developers rescored the complete instrument and forecast every contrast three times (Section~\ref{sec:methods-reliability}; Supplementary Figure~\ref{fig:s15}; Supplementary Results~S5). Single cells agreed moderately across the five coders (ICC$(2,1) = .58$) and well as a panel (ICC$(2,5) = .87$), and component ratings agreed closely except for social orientation (ICC$(2,1)$ from .89 to .99; social orientation .72). The conclusions replicated: arousal amplified, control and uncertainty attenuated and valence was positive in all five models, while the small social-orientation coefficient changed sign between models ($\beta^{*}$ from $-0.05$ to $0.04$). Every model's forecasts tracked the observed effects on its own ($r = .34$ to $.43$), and the pre-specified five-model ensemble reached $r = .43$ (95\% CI $[.31, .54]$) with a slope of $0.94$, the forecast closest to the criterion's scale.
+
+\section{Discussion}
+%% ============================================================
+
+The discussion moves from the structure of the elicited map to what the empirical benchmark establishes about it. Sections~\ref{sec:discussion-arousal} to~\ref{sec:discussion-factor} read the map on its own terms, in standardized units; Section~\ref{sec:discussion-validation} then asks what the benchmark licenses, and the limitations and directions that follow are written from that answer.
+
+\subsection{Arousal as the Primary Amplifier of Cyber Vulnerability}
+\label{sec:discussion-arousal}
+
+The dominant result, arousal as the strongest positive predictor of vulnerability, with a positive effect in each of the 11 bias families ($\beta^{*} = 0.37$ $SD$ per $SD$ of arousal, permutation $p < .001$), is consistent with two complementary theoretical accounts. The risk-as-feelings model \citep{loewenstein2001risk} predicts that physiological arousal generates visceral reactions that override deliberate evaluation, shifting the decision-maker toward the fast heuristic path. The affect heuristic \citep{slovic2007affect} specifies the mechanism: arousal increases the weight of affective tags on incoming stimuli relative to analytical risk estimates. In the context of phishing and social engineering, this translates directly to a measurable vulnerability window: any manipulation that elevates user arousal, whether through countdown timers, simulated account alerts, urgency language, or personalized threat cues, should be expected to amplify susceptibility across the full range of cyber-relevant bias families, not merely those that are overtly affective. It is worth noting that the empirical benchmark neither confirms nor refutes this component-level claim: its meta-regression on the same components was uninformative ($k = 312$, $\tau^2 = 0.29$, $R^2 = .01$), so the arousal hypothesis remains a hypothesis that the elicited map sharpens rather than a finding it establishes.
+
+Crucially, the amplification is direction-agnostic within high-arousal states: both threat-driven high-arousal states (Alarmed \& Uncertain, mean $0.74$ $SD$) and excited positive high-arousal states (High-Arousal Positive, mean $0.78$ $SD$) showed strong amplification of similar size (a difference far below the smallest detectable change), the latter amplifying 10 of the 11 families, including self-assessment ($+1.04$ $SD$) and privacy disclosure ($+1.33$ $SD$). This is consistent with the broaden-and-build account \citep{fredrickson2001positive}: positive arousal may broaden attentional scope and increase receptivity to new information, a state of exploratory openness that becomes a security liability when the new information includes deceptive cues. Security awareness programs that induce celebratory states at the moment of a decision, by for example delivering a gamified reward immediately after a correct threat-identification decision, may inadvertently place users in one of the most vulnerable zones of the map at the subsequent interaction.
+
+\subsection{Comfortable Activation: Why Amusement and Excitement Lower Defences}
+\label{sec:discussion-comfortable}
+
+The largest mean shifts in the map did not come from threat states alone: High-Arousal Positive (amused, excited, elated, thrilled) shifted susceptibility as much as Alarmed \& Uncertain (mean shift $0.78$ against $0.74$ $SD$, a difference well below the smallest detectable change), and positive valence added to the effect of arousal rather than offsetting it. This is the state that humorous and entertaining content, memes included, is made to produce, and high-arousal content is also the content people share most \citep{berger2012what}. Seen from resilience, resisting manipulation depends on a vigilance system that problem signals switch on: suspicion, counterarguing, checking a sender or a link. Feelings-as-information theory holds that positive affect is itself such a signal, read as ``all is well'', so effortful scrutiny is not recruited \citep{schwarz2012feelings}; emotions that carry certainty favour heuristic processing more generally \citep{tiedens2001judgment}, and people in a good mood avoid processing that would spoil it \citep{wegener1994mood}. Humour and entertainment add a second route: they lower reactance and counterarguing and mask persuasive intent \citep{moyerguse2008toward, strick2012those}, although the average persuasive effect of humour is small \citep{walter2018priest}. Arousal then biases attention towards the salient lure and away from low-priority deception cues \citep{mather2011arousal}. The effect is emotion-specific rather than valence-general: amusement and anticipatory enthusiasm increase acceptance of weak arguments whereas awe and nurturant love reduce it \citep{griskevicius2010influence}, and emotions of low personal control raise trust \citep{dunn2005feeling}, which matches the opening of trust, social and disclosure biases in the warm clusters here. On this account a comfortable state is enough for an intrinsic shift towards susceptibility: no threat has to be detected for defences to drop. Positive emotions build resilience over time \citep{fredrickson2001positive, tugade2004resilient}, so the claim concerns the state at the moment of exposure, not the trait. We found no experiment that induces amusement with memes and then measures phishing or misinformation susceptibility; that test is the most direct way to check the map's most consequential prediction.
+
+\subsection{Perceived Control as the Primary Protective Factor}
+
+The control/coping coefficient ($\beta^{*} = -0.27$) is the largest attenuating effect in the model and carries a clear translational message. Perceived coping capacity, the sense that one has sufficient resources to manage the situation, is the foundational construct of stress-and-coping theory \citep{lazarus1984stress}. High perceived control is associated with problem-focused, deliberate processing rather than emotion-focused heuristic shortcuts; it is the affective component most directly linked to the deliberate System~2 processing that \citet{kahneman2011thinking} and \citet{evans2008dual} identify as the protective counterweight to heuristic vulnerabilities.
+
+The practical implication is concrete, and it converges with what is known about security warnings. Fear appeals that raise perceived threat without a credible course of action produce defensive rather than protective responses \citep{witte1992putting}, whereas the warnings that work interrupt the decision, state the safe action plainly and appear where the risky action is taken: active phishing warnings were heeded far more often than passive ones \citep{egelman2008warned}, an opinionated design that made the safe choice the visually obvious one raised adherence to browser security warnings \citep{felt2015improving}, and warnings placed at the link itself rather than in a banner reduced clicks on phishing links \citep{petelka2019put}. Each of these designs restores perceived control at the moment of decision, the component that attenuated bias in every model tested here. Conversely, designs that create time pressure, remove decision options, or emphasize the user's inability to change the situation (e.g., ``your account will be suspended unless you act now'') erode perceived control, and time pressure is among the principles on which scams are built \citep{stajano2011scam}. The Calm Positive cluster (high control, high certainty, low arousal) is the only cluster whose profile is close to neutral overall ($0.10$ $SD$) and clearly negative for attention ($-0.54$ $SD$), with evidence processing ($-0.15$) and risk valuation ($-0.20$) slightly negative, and it is the state that interface design should be trying to produce at the moment of a security-relevant decision.
+
+\subsection{Uncertainty as Component Attenuator: Cautious Processing}
+
+The significant attenuating effect of uncertainty ($\beta^{*} = -0.21$, permutation $p < .001$) was not predicted a priori and runs counter to the classical finding that ambiguity increases reliance on heuristics \citep{tversky1974judgment, kahneman2011thinking}. Two non-mutually-exclusive interpretations merit empirical follow-up. First, high uncertainty may activate a cautious, exploratory mode in which the perceiver explicitly acknowledges not knowing the correct answer; this metacognitive signal of insufficient information may inhibit confident heuristic responding (``I don't know, so I should be careful'') rather than promoting it through increased schema reliance. Second, the \vacus{} uncertainty component in this study reflects perceived situational ambiguity rather than statistical uncertainty about an outcome; situational ambiguity may promote heightened attention to incoming cues \citep{lerner2015emotion}, which could serve as an error-detection mechanism. Distinguishing these accounts requires targeted experimental designs with separate manipulations of objective and subjective uncertainty. The attenuation concerns the perceiver's state: uncertainty conveyed by a message can work the other way, since phishing messages that are positive and low in certainty raise susceptibility \citep{tian2025influence}.
+
+\subsection{Cluster-Specific Profiles and Implications for Design}
+
+\label{sec:discussion-factor}
+
+The qualitatively distinct cluster profiles established in \textbf{RQ3} have different implications for security intervention design. The factor structure recovered from the family correlation matrix (Supplementary Results~S3) provides a useful organizing principle: a processing factor on which risk valuation, evidence processing, attention and memory load most heavily, and a correlated but distinct \textit{social-trust} factor carried by trust, privacy and disclosure and social influence, with a weaker loading for self-assessment. The practical reading is that interventions aimed at careful processing of signals and evidence and those aimed at source-credibility checking address structurally different vulnerabilities and should not be expected to substitute for one another.
+
+The two positive clusters without high arousal exemplify why valence-based triage fails. Affiliative \& Warm states amplify most strongly the families that affiliation targets (privacy and disclosure, $+1.34$ $SD$; social influence, $+1.30$; trust, $+1.27$) while leaving attention ($-0.10$), evidence processing ($+0.17$) and risk valuation ($+0.13$) close to zero. A user in a warm, trusting state is therefore not uniformly more vulnerable; they are most vulnerable along a specific social-trust surface while their analytic surface is essentially unchanged. Calm Positive states show the mirror pattern, with a much smaller social opening (trust $+0.49$) and the only clear attenuation of attention ($-0.54$). Interventions that treat ``positive mood'' as a single risk category will misallocate protection across both.
+
+The arousal finding adds a timing implication. Because activated states, pleasant ones included, raised predicted susceptibility in nearly every family, protection matters most at the moments that content is designed to activate: urgent requests and alarming notices, but also entertaining and rewarding content. Warnings shown at such moments compete with habituation, which polymorphic warnings that vary their appearance slow down \citep{anderson2016wallpaper}, and with the immediacy of the request, which nudges that change the timing and salience of a choice can counter \citep{acquisti2017nudges}. Training is more effective when it is delivered at the moment of exposure than separately \citep{kumaraguru2010teaching}, which suggests pairing state-aware prompts with embedded training for the states the map flags. These are design hypotheses derived from the model's judgments; each is testable against behavior, and the benchmark reported here is a template for that test.
+
+\subsection{What the Empirical Benchmark Establishes}
+\label{sec:discussion-validation}
+
+The validation reported under \textbf{RQ5} settles a question that LLM-elicited vulnerability maps have so far asserted rather than tested against human effects. Asked to forecast a specific extracted contrast in the criterion's own metric, with the coder's sign convention stated, the model produced estimates that track the human experimental record: $r = .42$ with permutation $p < .001$, a slope of observed on forecast of $0.66$, Lin's concordance of $.38$, and out-of-sample error below both a constant predictor and a predictor that knows each effect's family. The forecast ordered effects inside families ($r = .40$), not only between them, so it carries contrast-specific information rather than a family label. The regime comparison shows where that information is expressed: the original rubric administered per contrast reached $r = .32$, asking in the criterion's metric raised it to $.39$, deliberation kept it at $.39$ while sharpening rank order and resolution, and averaging three administrations raised it to $.42$ with more than twice the resolution. The pattern agrees with evidence that language models forecast the results of social-science experiments about as well as pooled human forecasters while overestimating effect sizes \citep{ashokkumar2026large}; the calibration slope below one here ($b = 0.66$) is the same overestimation. The forecast's validity is also not a property of one model: the five models from five developers each forecast the contrasts at $r = .34$ to $.43$, and their pre-specified average came closest to the criterion's scale (slope $0.94$, $r = .43$), so a multi-developer ensemble is the natural form of the forecast instrument.
+
+Two methodological consequences follow. Elicited quantities should be obtained at the resolution at which they will be validated, and in the metric of the criterion: a rubric score for a lexicon term crossed with a family label has no study-level counterpart, whereas a forecast of a named contrast has a truth value. The correlation of $.42$ should also be read against what the criterion permits. Its reliability places the attainable ceiling at $r = .94$, so the forecast recovers roughly 20\% of the resolvable variance; but the criterion mixes brief inductions with clinical-group contrasts, eight reporting formats with approximate conversions, and a single coder's judgment of what counts as the bias-consistent pole, so a substantial share of the unexplained variance is heterogeneity that no forecaster could anticipate from a design description, and the forecast was most accurate exactly where the criterion is cleanest (high-directness outcomes, $r = .54$).
+
+The matrix itself is a different kind of object. It is a structured, exhaustive and reliable description of how the model judges a 2,629-cell hypothesis space, and its structure replicates across developers. Read as a substitute for behavioral measurement it would fail, exactly as the emerging methodological literature predicts \citep{abdurahman2024perils, bisbee2024synthetic, harding2024cannot, wang2025flatten, schroeder2025notsimulate}. Read as a prior, it does work that no existing resource does. Even after an exhaustive multi-source search that read 459 full reports, the 298 contributing studies populate 103 of the 385 emotion-block $\times$ family cells at all and 59 with more than one estimate; nearly three quarters of the block-level space has never been examined. A reliable prior over that space, produced by a model whose per-contrast judgments track the empirical record, is a legitimate instrument for prioritising which cells to examine first.
+
+Three practical advantages of the approach survive the validation intact. Full coverage of the emotion-by-family space is unattainable behaviorally: most of the 239 states, including \textit{hysterical} and \textit{awestruck}, cannot be induced ethically or reliably in a laboratory, and the 2,629 cells would require thousands of participants. The elicitation is deterministic enough to be re-run and audited, with reliability bounds now quantified (Section~\ref{sec:results-reliability}). And the output is already a decision matrix, so it can be integrated directly into adaptive security systems, provided such systems consult it at the resolution the reliability analysis supports, which is the cluster and family level, not the individual cell.
+
+\subsection{Limitations}
+\label{sec:limitations}
+
+Six substantive limitations constrain the inferential scope of the present results. Two of them, the unknown provenance of elicited scores and the unknown magnitude of the resulting error, are the principal objections to LLM-elicited measures, and the benchmark and reliability analyses reported above are the direct response to them. They are quantified here rather than only acknowledged. Cell-level agreement across developers was moderate (ICC$(2,1) = .58$ over the complete matrix) although every component conclusion except the small social-orientation effect replicated, so individual cells are partly model-specific and the map's claims are made at the level of components, clusters and families. Language models also represent emotions more categorically than people do \citep{bhattacharyya2025too}, so the emotion clusters may be sharper in the elicited space than in human experience.
+
+\emph{The matrix is not a behavioral estimate.} Criterion validity was established for the model's per-contrast forecasts, not for the matrix cells, which average over a frozen lexicon and an eleven-family taxonomy and have no study-level counterpart. Individual cells, that is any statement of the form ``emotion $e$ amplifies family $f$ by amount $x$'', describe the model's structured judgment and must not be cited as findings about human behavior; the claims of this paper are made at the level of components, clusters and families, where the structure is reliable and replicates across developers.
+
+\emph{Scope and heterogeneity of the benchmark.} The 316 extracted effects from 298 studies cover all 11 families and 25 emotion blocks, but unevenly: interface and warning response rests on nine contrasts (eight independent effects) and privacy and disclosure on twelve (eleven), and heterogeneity is extreme throughout ($I^2 = 95.0\%$ overall, exceeding 95\% in three families). Egger's test indicated funnel asymmetry ($p < .001$) and trim-and-fill imputed 15 missing studies, lowering the pooled estimate from $g = 0.44$ to $0.39$, so the criterion is plausibly inflated by small-study effects. Only 41 independent estimates were set in a cyber context, so the criterion is drawn overwhelmingly from general judgment-and-decision research and its transfer to security decisions is assumed rather than demonstrated; within that subset the forecast still correlated at $r = .36$. A further 161 of the 316 conversions to the standardized metric were approximate, and the emotion mapping used for the subgroup analyses aggregates specific constructs into 35 blocks. Extraction was performed by a single coder, so no inter-rater reliability estimate is available for the coding decisions themselves; two audits of the table are released with it, the first correcting three rows against the sign convention and the second removing nine contrasts, reassigning two and correcting three more under stated codability rules, so a residual coding error rate of a few percent should be assumed, and the rejection log and the mechanically parsed statistics make those decisions auditable but not independently replicated.
+
+\emph{Measurement error in the instrument.} Test-retest ICC of .892 with a smallest detectable change of 252 rubric points ($0.91$ $SD$) places a ceiling on cell-level resolution: differences smaller than that are not distinguishable from generation noise, and most of the retest disagreement is a change of sign in cells whose sign probability is low. Retest reliability is good in every sub-domain (lowest: temporal commitment .791, social orientation .988), but test-retest agreement within one model is not agreement across models: across four other developers cell-level agreement was moderate (Section~\ref{sec:results-panel}). Conclusion-level quantities are stable within and across models ($r = .999$ across model coefficients between administrations; adjusted Rand index .872 for the partition; every component sign except that of social orientation replicated in all five models), which is why the substantive claims in this paper are made at that level. The per-contrast forecast is stable across administrations (ICC$(2,1) = .84$) and averaging three administrations raises that to ICC$(2,k) = .94$, but its 80\% prediction intervals covered only 65\% of the observed effects, so the forecast's own uncertainty statements are overconfident and should be widened before any use.
+
+\emph{One primary model.} The reported matrix, its clusters and the mixed model come from one model (\modelid{}). Four models from four other developers rescored the complete matrix and reproduced its component structure and its forecast validity, but agreed only moderately cell by cell (ICC$(2,1) = .58$), and none of the four returns token probabilities that the readout can use, so their cells were estimated from five samples, which adds sign noise. Cell-level patterns are therefore partly model-specific, and claims that need cell resolution should rest on the five-model mean or be restricted to cells whose sign probability is high.
+
+\emph{Family-level aggregation.} The matrix was computed at the bias-family level, aggregating 8--49 biases per family. Within-family heterogeneity is therefore not captured: a family-level score is a weighted average over leaves whose empirical effects may differ in sign.
+
+\emph{Linear modeling assumption.} The inferential pipeline relies on linear and parametric methods. Non-linear approaches may better capture interaction and threshold effects between affective components, potentially explaining part of the 78.3\% of variance currently residing in pair-specific residuals.
+
+\subsection{Future Directions}
+
+Several high-priority extensions follow directly from the validation. First, and most importantly, the elicitation should be moved to the resolution and the metric at which it validates. The per-contrast forecast recovers the empirical ordering at the resolution of the criterion ($r = .42$), so re-eliciting the map as forecasts of concrete, fully specified contrasts in effect-size units, rather than as rubric scores for lexicon terms crossed with family labels, is the single change most likely to convert this artefact from a reliable prior into a predictive instrument; the regime comparison shows that the metric and the explicit sign convention carry most of that gain, and that deliberation adds precision at modest cost. Second, the benchmark should be grown: 103 of the 385 emotion-block $\times$ family cells currently have any empirical estimate and 59 have more than one, and a targeted extraction effort against the families with the thinnest coverage (interface and warning response, privacy, trust) would raise the benchmark to a size at which family-specific forecast validity could be estimated with adequate power. Third, the uncertainty result warrants targeted replication with human participants under independent manipulations of objective ambiguity and subjective uncertainty, since it is the one component effect that reverses the direction the classical literature predicts. Fourth, the five-model panel should be read out in one common format, which requires endpoints that return token probabilities for every model, and its pre-specified ensemble used as the forecasting instrument of the prospective phase, since the five-model average was the forecast closest to the criterion's scale. Fifth, the highest-leverage use of the map is as a sampling frame: the cells it places at the extremes, weighted by the reliability bounds established in Section~\ref{sec:results-reliability}, are the ones behavioral experiments and field phishing simulations should test first, and each such test returns a criterion cell that improves the benchmark. Sixth, leaf-level scoring across all 241 biases would resolve the within-family heterogeneity that a family-level score averages over. Finally, ecological-validity testing in naturalistic digital environments, including red-team cyber-range experiments \citep{beltz2025gambit} and experience-sampling of emotion and security decisions in organizational settings, remains necessary before any component of this map is used to drive an operational system.
+
+%% ============================================================
+\section{Conclusion}
+%% ============================================================
+
+This study provides a large-scale, dimensionally structured characterisation of how discrete emotional states modulate cognitive-bias susceptibility across a comprehensive taxonomy of cyber-relevant decision contexts and, for the first time in this line of work, an empirical account of how far such a characterisation can be trusted. Within the elicited map, vulnerability is organised primarily by physiological activation and perceived coping capacity, with arousal as the dominant amplifier ($\beta^{*} = 0.37$) and control as the dominant attenuator ($\beta^{*} = -0.27$), a structure that reframes valence-focused accounts of affective risk. A meta-analysis of 316 effects from 298 studies shows that the model's judgments carry empirical information: given each extracted contrast as a blinded forecasting problem in the criterion's own metric, its estimates track the empirical record ($r = .42$, $p < .001$; slope $b = 0.66$) and beat a constant and a family-informed predictor out of sample. Reading the model's full answer distribution instead of its rounded stated answer resolved 2,139 distinct cell values instead of 25 at the same reliability, and four models from four other developers reproduced the component structure on the complete matrix and forecast the empirical record on their own, with the five-model average closest to the criterion's scale. The map is therefore best read neither as a substitute for behavioral data nor as an unanchored theoretical exercise, but as a reliability-bounded prior, and the taxonomy, the scored emotion lexicon, the complete \ecbss{} matrix, the extracted benchmark with its sign conventions and audit logs, and the full reproduction pipeline are released as open research infrastructure. For the design of cyber-relevant decision environments the map is directly informative: it identifies the emotional states, activated states above all and pleasant ones among them, under which bias-consistent responding is most likely to rise, and it points to perceived control at the moment of decision as the component that most consistently lowers it, in every model tested, so that warnings, verification steps and security training can be designed around both.
+
+\clearpage
+\bibliographystyle{plainnat}
+\bibliography{other/references}
+
+\clearpage
+\setcounter{figure}{0}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\setcounter{table}{0}
+\renewcommand{\thetable}{S\arabic{table}}
+
+\section*{Supplementary Methods}
+
+\subsection*{S1. Meta-analytic benchmark: search, extraction, harmonisation, pooling and calibration}
+\label{sec:supp-methods-meta}
+
+\paragraph{Search and screening}
+
+Structured Boolean searches combined 25 emotion-construct groups with 11 bias-family phrase sets and added ten cyber-context queries and twenty family-agnostic paradigm queries, giving 305 queries. The paradigm block retrieves the classical emotion-to-judgment literature, which typically names the manipulation and the outcome rather than a bias construct, and which the family grid therefore misses. Each query was executed against Europe PMC \citep{ferguson2020europepmc}, Crossref, and OpenAlex \citep{priem2022openalex}, with OpenAlex additionally sorted by citation count so that canonical work was retrieved alongside recent work. The search returned 183,519 records, reduced to 70,600 unique works after deduplication on DOI and normalised title; records carry content-addressed identifiers, so a work keeps the same identifier when the search is widened.
+
+Title/abstract screening applied a deterministic weighted rule set to every record. Seven axes were scored: the number of distinct emotion-construct blocks detected, the number of distinct bias families detected via a 333-term lexicon of bias constructs and their literature synonyms, primary-study design markers, reported inferential statistics, human-participant markers, cyber context, and citation count. Two exclusion axes penalised non-primary genres, non-human subjects, and off-target senses of the word ``bias'' (e.g.\ algorithmic or estimator bias). A further precision axis distinguished designs in which affect is the \emph{predictor} from intervention trials in which affect is the \emph{outcome}, and ten high-precision regular expressions detected the core emotion-to-judgment paradigm (induction or measurement of an affective state contrasted against a comparison, with a judgment, choice or bias measure as read-out). Records had to register at least one emotion construct, at least one bias construct, and a primary-study signal, and to survive all exclusion axes; 14,703 records passed.
+
+\paragraph{Full-text acquisition}
+
+An abstract almost never carries the statistic, the sample size and the direction of the focal contrast at once, so the size of the evidence base is set by how many report bodies can be retrieved rather than by how many abstracts pass screening. Screened-in records were ranked by paradigm match, presence of an inferential statistic and total score, and stratified so that every bias family and every emotion block was represented; the top 5,200 entered full-text acquisition. Four open-access routes were attempted per record in order of text quality: Europe PMC full-text XML, PubMed Central retrieval by identifier, and the Unpaywall best open-access location as PDF and then as HTML. Full text was obtained for 3,711 of 5,200 reports (71.4\%; 2,659 Europe PMC XML, 485 PubMed Central, 355 Unpaywall PDF, 212 Unpaywall HTML), with a median length of 47,890 characters.
+
+\paragraph{Full-record extraction}
+
+Each retrieved report was assembled into an extraction packet holding the bibliographic header, the provisional construct assignments, the sample-size and design evidence, and every statistic-bearing result sentence located in the body, ranked so that sentences reporting the focal outcome outranked manipulation checks and psychometric reporting. Within each sentence the numbers were parsed mechanically into structured (statistic type, value, degrees of freedom) triples. Parsing the numbers by rule removes transcription error from the most error-prone part of extraction; every judgment (which contrast is focal, which lexicon block and taxonomy family it maps onto, which direction counts as amplification, whether the outcome is a bias measure at all) was made by hand from the packet. Packets were read in descending order of a codability score combining full-text availability, the presence of a directly usable effect-size statistic, and result sentences naming both an affective state and a judgment outcome.
+
+Effects were retained only when an emotional state served as predictor, the outcome was a judgment, choice or bias measure, and a computable statistic with a sample size was reported; non-significant estimates were retained whenever the reported contrast had an unambiguous direction, so that the benchmark is not restricted to positive findings. Records read in full but carrying no codable contrast were logged with a stated reason rather than discarded silently, so the eligibility count in Supplementary Figure~\ref{fig:s-meta-prisma} is auditable line by line. Of 459 reports assessed in full, 161 were excluded at this stage, most often because the affective state was a property of the stimulus rather than of the participant, because affect was the outcome rather than the predictor, or because only manipulation-check statistics were reported. Extraction yielded 316 effect estimates from 298 studies published between 2006 and 2026, together comprising 158,248 participants and covering all 11 bias families and 25 emotion blocks. Two audits of the coded table, both completed before the forecasts described below were elicited, refined it. The first wrote out, for every contrast, the bias-consistent pole, that is, the direction on the outcome measure that counts as amplification (for instance ``steeper delay discounting'' or ``fewer `do not know' responses''), so that the coder and any forecaster share one sign convention, and corrected three rows against that convention. The second applied three codability rules uniformly. The affective state must be a state of the person making the judgment, so a contrast in which the state belongs to a third party is not codable. The outcome must be that same person's judgment or decision and must instantiate the family's own mechanism, so an outcome that is another party's response, or that belongs to a different family's mechanism, is either reassigned or excluded. And the reported statistic must isolate the focal contrast, so a three-way interaction term or an analysis of a classifier's feature attributions is not a usable estimate. The audit removed nine contrasts, reassigned two to the family whose mechanism their outcome instantiates, corrected a byline, corrected one row that had taken the manipulation-check statistic rather than the outcome statistic, and rescaled one latent structural-equation correlation to the observed metric with the reliabilities the authors reported. The rules bear on the disclosure family most heavily, because its mechanism (the privacy paradox, online disinhibition, the illusion of transparency) is defined over public and networked channels, whereas several coded contrasts measured interpersonal disclosure to a confidant, for which the family's pole is not defined. That family was then re-searched on the same direction-blind criteria and eight further contrasts were coded from five reports. The change log and the rejection log are released with the table.
+
+\paragraph{Operationalisation and harmonisation}
+
+Each coded emotion construct was resolved onto the frozen 239-term lexicon through an explicit mapping layer of 35 emotion blocks, each listing the lexicon terms it subsumes; a block inherits the mean \vacus{} profile of its members and the modal $k$-means cluster of those members. Each coded bias construct was mapped to one of the 11 taxonomy families. Every statistic was converted to a standardised mean difference and small-sample corrected to Hedges' $g$ \citep{hedges1981distribution}: correlations and standardised slopes through $d = 2r/\sqrt{1-r^2}$, partial $\eta^2$ through the corresponding correlation, $F(1,\mathit{df})$ through $d = 2\sqrt{F/\mathit{df}}$, independent and paired $t$ statistics through their standard identities \citep{dunlap1996meta}, and odds ratios through the logit transformation \citep{chinn2000simple}. Sign is carried exclusively by the coded direction of the contrast, with positive $g$ meaning that the emotional state \emph{amplifies} bias-consistent responding; magnitudes were coded unsigned so that authors' arbitrary contrast coding cannot propagate. Within-subject contrasts were placed on the between-subject metric assuming $r_{ww} = 0.5$, and multiple dependent effects from the same study, family and emotion block were combined as a Borenstein composite with an assumed inter-outcome correlation of $0.6$, giving 312 independent estimates.
+
+\paragraph{Pooling and moderator models}
+
+Estimates were pooled under a random-effects model with the between-study variance estimated by restricted maximum likelihood, reported alongside the DerSimonian--Laird estimate \citep{dersimonian1986meta}, with Knapp--Hartung intervals \citep{knapp2003improved} and heterogeneity summarised by $Q$, $I^2$ and $\tau^2$ \citep{higgins2002quantifying}. Subgroup models were fitted by bias family, emotion block, emotion cluster, design, induction type, coding quality and cyber context. Small-study effects were assessed by Egger regression \citep{egger1997bias} and Duval--Tweedie trim-and-fill \citep{duval2000trim}. A weighted meta-regression of $g$ on the five \vacus{} components provides the empirical counterpart of Equation~\ref{eq:mixedeffects}.
+
+\paragraph{Criterion validity}
+
+Every fit is weighted by $1/(v_i + \tau^2)$, the random-effects meta-regression weight \citep{thompson2002how}; weighting by sampling precision alone would give a handful of very large-sample effects most of the weight, which is the wrong inference when between-study heterogeneity is the dominant variance component. The forecast is compared with the observed effect directly: its raw error, the slope of observed on forecast (ideal value 1) and its absolute-agreement ICC are interpretable without any fitted map, and an affine recalibration with five-fold and leave-one-family-out cross-validation is reported alongside.
+
+Recovery was quantified by Pearson, Spearman and Kendall coefficients with permutation reference distributions (5,000 permutations) and bootstrap intervals on the rank coefficient (2,000 resamples), Lin's concordance correlation coefficient \citep{lin1989concordance}, which unlike Pearson's $r$ is not invariant to a shift or a rescaling of the prediction and therefore asks whether the predicted value \emph{is} the observed value, the disattenuated correlation given the criterion's own reliability (one minus the ratio of mean sampling variance to observed variance, whose square root is the attainable ceiling), ICC$(2,1)$ and ICC$(3,1)$ \citep{shrout1979intraclass, koo2016guideline}, sign agreement tested against the majority-class base rate rather than against chance, the area under the ROC curve for sign recovery from the forecast and from its stated sign probability together with the Brier score, the coverage of the 80\% prediction intervals, Bland--Altman limits of agreement \citep{bland1986statistical}, and mean absolute and root-mean-square error as predicted and after calibration, five-fold cross-validated and leave-one-family-out. Two baselines make the errors interpretable: a constant predictor that assigns every unit the weighted grand mean, and a leave-one-out family-mean predictor that assigns each unit the weighted mean of the other effects in its family, which is what knowing only the family buys. A correlation computed over all effects also confounds two questions, whether the forecast orders the bias \emph{families} correctly and whether it orders the effects \emph{inside} a family correctly, so each side was additionally decomposed into its family mean and its within-family deviation and the two components correlated separately. Generation regimes were compared on the effects they share by Wilcoxon signed-rank tests on absolute errors, and the primary forecast was re-evaluated within subsets fixed in advance by coded design fields (experimental inductions; measured or correlational designs; high-directness outcomes; cyber-context studies).
+
+
+\subsection*{S2. Supplementary analyses of the elicited matrix}
+\label{sec:supp-methods-analyses}
+
+
+Seven classes of supplementary analyses were conducted to characterize the structure of the \ecbss{} matrix beyond the primary regression.
+
+\emph{Variance decomposition.} A two-way ANOVA (Type~I SS) regressed \ecbss{} on emotion cluster (6 levels) and bias family (11 levels); partial $\eta^2$ effect sizes were computed as $SS_{\text{effect}} / (SS_{\text{effect}} + SS_{\text{residual}})$; $F$-ratios were tested against the $F$ distribution. Results are summarised in Supplementary Figure~\ref{fig:s9} (Panel~D) and Supplementary Table~\ref{tab:s4-cluster}.
+
+\emph{Factor analysis.} Maximum-likelihood factor analysis with oblique (promax) rotation was applied to the $11 \times 11$ Pearson correlation matrix of family-level \ecbss{} profiles across 239 emotions; the number of factors was selected by parallel analysis and the Kaiser criterion ($\lambda > 1$). Results are reported in Supplementary Results~S3.
+
+\emph{PCA of the \vacus{} matrix.} Principal component analysis was performed on the standardized $239 \times 5$ affective-component matrix; components were retained by scree-plot inspection and cumulative variance ($> 85\%$ threshold). The biplot is in Supplementary Figure~\ref{fig:s3} (Panel~B).
+
+\emph{Bipartite network analysis.} Emotion clusters and bias families were represented as two node sets; edge weights were set to cluster-by-family mean \ecbss{}; betweenness centrality was computed using NetworkX. A second network was constructed with within-cell SD as edge weight to capture dispersion. Visualized in Figure~\ref{fig:network}.
+
+\emph{Cosine-similarity clustering.} Pairwise cosine similarity of the 11 bias families was computed from their 239-emotion \ecbss{} response vectors; hierarchical clustering (average linkage with optimal leaf ordering) recovered latent family structure independent of mean-level differences. Results are in Supplementary Figure~\ref{fig:s6} (Panel~A).
+
+\emph{Non-additivity analysis.} Six theoretically motivated composite emotions (dyads such as \textit{afraid} + \textit{angry} and \textit{desperate} + \textit{trusting}) were represented as the unweighted mean of their component \ecbss{} scores (additive prediction); the observed blend \ecbss{} was scored by appending a blended emotion description to the standard prompt; Wilcoxon signed-rank tests assessed per-family deviations from additivity. Results are in Supplementary Figure~\ref{fig:s8}.
+
+\emph{Method convergence.} Pearson and Spearman correlations, ICC$(2,1)$ (two-way random-effects, absolute agreement), and ICC$(3,1)$ (two-way mixed-effects, consistency) were computed between direct and analytical \ecbss{} scores; Bland--Altman analysis assessed systematic bias. Full diagnostics are in Supplementary Figure~\ref{fig:s7}.
+
+
+\clearpage
+
+\section*{Supplementary Results}
+
+\subsection*{S3. Factor structure of the bias families}
+
+Factor analysis of the $11 \times 11$ family correlation matrix ($N_{\text{obs}} = 239$) retained two factors, the number indicated by both parallel analysis and the Kaiser criterion (eigenvalues 5.27 and 2.07; the third, 0.92, fell below both thresholds). After promax rotation the two factors correlated at $r = .39$, with sums of squared pattern loadings of 4.12 and 2.45. Factor~1 is a processing dimension loading on risk and probability ($+0.97$), evidence processing ($+0.87$), attention ($+0.79$), memory and source monitoring ($+0.76$), temporal commitment ($+0.66$) and affect and mood ($+0.63$), with a smaller loading for interface and warning response ($+0.47$). Factor~2 is a social-trust dimension loading on trust ($+0.95$), privacy ($+0.79$) and social influence ($+0.69$), with smaller loadings for self-assessment ($+0.46$) and interface and warning response ($+0.35$). The dominant structure is therefore two correlated factors that separate signal-, evidence- and risk-driven processing from judgments of sources, disclosure and social influence, providing a principled reduction of the 11-family space for targeting interventions (see Section~\ref{sec:discussion-factor}).
+
+\subsection*{S4. Analytical--direct score convergence}
+
+The Pearson correlation between the analytical benchmark (Equation~\ref{eq:analytical}, whose elicited sensitivity weights are listed in Supplementary Table~\ref{tab:s9-sensitivity}) and the direct \ecbss{} scores was $r = .266$ ($p < .001$; Spearman $\rho = .278$, $p < .001$; $N = 2{,}629$). The ICC between methods was low (ICC$(2,1) = .230$, 95\% CI $[.195, .264]$; ICC$(3,1) = .242$, 95\% CI $[.206, .278]$), indicating substantial systematic method variance. Convergence was strongest for attention and salience ($r = .616$), risk and probability ($r = .426$), social influence ($r = .421$) and trust ($r = .420$), and absent for self-assessment ($r = -.041$) and interface and warning response ($r = .094$). The divergence in introspective families suggests that direct scoring captured metacognitive nuances that were not represented by the additive component benchmark (Supplementary Figure~\ref{fig:s7}, Panel~B).
+
+\subsection*{S5. Reliability and cross-provider robustness in detail}
+
+\paragraph{Test-retest.} An independent re-administration of the complete protocol, with the same model, prompts, provider and readout, showed good agreement at the level of individual measurements and near-perfect agreement at the level of conclusions (Supplementary Figure~\ref{fig:s14}; Supplementary Table~\ref{tab:s-retest}). Across all 2,629 cells, $r = .892$ and ICC$(2,1) = .892$, with a mean absolute difference of 52 rubric points (median 16), 87.0\% of cells within 50 points and 92.3\% sign-concordant. The standard error of measurement was 91 points and the smallest detectable change 252 points ($0.91$ $SD$), so cells can be compared at that resolution. The stated integers of the same calls were as reliable (ICC$(2,1) = .892$, smallest detectable change 237 points) but took only 25 distinct values; the probability-weighted readout therefore restores resolution at no cost in reliability, without reducing the detectable change. The 7.7\% of cells whose sign changed between administrations account for 96\% of the squared retest disagreement, and the 2,426 cells that kept their sign agreed at $r = .996$, so the remaining disagreement concerns direction rather than magnitude. Sign changes concentrate where the readout's sign probability is low: in the 24\% of cells with a sign probability below .70 the sign changed in 25\% of cases, against 2.2\% elsewhere (median sign probability .59 in cells that changed sign and .87 in the others), so the sign probability is a usable flag for cells whose direction is uncertain. Affective-component ratings were more reliable still (ICC$(2,1) = .997$), and the family sensitivity weights, re-elicited in both administrations, agreed at $r = .965$ (ICC$(2,1) = .963$).
+
+Reliability was good in every sub-domain. Among bias families, ICC ranged from .791 (temporal commitment) to .930 (attention and salience); among emotion clusters from .847 (Socially Vulnerable) to .932 (Affiliative \& Warm); and among affective components from .988 (social orientation) to .999 (valence). Interface and warning response, which rests on the fewest contributing estimates in the benchmark ($k = 8$), had the second-lowest family reliability (.825), so both its cells and its criterion are thin. The per-contrast forecast of Section~\ref{sec:results-calibration} was administered three times. Across the 312 independent effects, the first two administrations agreed closely ($r = .84$, $\rho = .90$, ICC$(2,1) = .84$; mean absolute difference $0.09$ in $g$, median $0.04$, 93.9\% within $0.20$, 96.5\% sign-concordant). The second administration, which played no part in designating the primary regime, reproduced criterion validity on its own ($r = .44$, permutation $p < .001$; slope $0.64$; raw error $0.379$); the three single administrations gave $r = .39$, $.44$ and $.38$, and their composite $r = .42$ with ICC$(2,k) = .94$.
+
+Conclusion-level stability was near-perfect. Refitting the primary mixed model on the second administration reproduced the coefficient profile ($r = .999$ across the six coefficients, all signs preserved, every second-administration coefficient inside the first administration's 95\% interval; mean absolute difference 7 and maximum 18 rubric points; arousal $+258$ against $+252$, control $-163$ against $-181$), and the social-orientation coefficient was positive and significant in both administrations ($+40$, $p = .011$, and $+36$, $p = .020$). Re-deriving the $k$-means partition gave an adjusted Rand index of .872, with 227 of 239 emotions (95.0\%) retaining their cluster.
+
+\paragraph{Cross-provider panel.} Across all 2,629 cells the five coders agreed moderately at the level of single cells (ICC$(2,1) = .58$; Krippendorff's $\alpha = .58$) and well as a panel (ICC$(2,5) = .87$); the four cross-provider coders alone reached ICC$(2,1) = .58$ and ICC$(2,4) = .85$ (Supplementary Figure~\ref{fig:s15}). Each of the four correlated $r = .57$ to $.71$ with the primary model (sign agreement 76\% to 82\%) and $r = .76$ to $.78$ with the mean of the other four coders; the primary model correlated $r = .71$ with the mean of the four. The models differed in level more than in pattern: mean cell scores ranged from 77 (GPT-6 Luna) to 242 (Muse Ember), against 151 for the primary model, and 70\% to 81\% of cells amplified. Family means were ranked alike ($\rho = .66$ to $.91$ with the primary model) and emotion means correlated $r = .70$ to $.82$. Component ratings agreed closely for valence (ICC$(2,1) = .99$), control (.95), arousal (.92) and uncertainty (.89), and less for social orientation (.72). The conclusions replicated: with each model's own component ratings, arousal amplified, control and uncertainty attenuated and valence was positive in all five models, and the other four coefficient profiles correlated $r = .94$ to $.97$ with the primary model's; social orientation was the one component without a consistent sign ($\beta^{*}$ from $-0.05$ to $0.04$). Scoring the four sampling coders by the plain mean of their five samples instead of the pre-specified sign-conditioned mean changed little (ICC$(2,1) = .61$; $r = .60$ to $.73$ with the primary model).
+
+\emph{Estimator check.} On 132 randomly chosen cells of the primary model, the five-sample sign-conditioned estimate agreed with the probability-weighted readout at $r = .78$ (ICC$(2,1) = .78$; median absolute difference 37 points; sign agreement 85\%), and the plain five-sample mean at $r = .83$. Disagreement concentrated in cells with an uncertain sign (mean absolute difference 165 points in the 35 cells whose sign probability was below .80), so cells estimated by sampling carry more sign noise than the readout; this lowers cell-level agreement across models but leaves the component-level conclusions intact.
+
+Forecast validity was not a property of one model. Every model's forecasts tracked the observed effects on its own ($r = .34$ to $.43$; every 95\% interval excludes zero, the lowest lower bound being $.21$), each model's three administrations agreed (ICC$(2,1) = .78$ to $.90$), the five composite forecasts intercorrelated at $r = .66$ to $.85$, and the pre-specified ensemble of all five reached $r = .43$ (95\% CI $[.31, .54]$) with a calibration slope of $0.94$ and a mean absolute error of 0.383 on the 312 independent effects. Single-model slopes ranged from $0.62$ to $1.16$, so averaging across developers placed the forecast close to the criterion's own scale. Slopes and correlations in this paragraph are unweighted, so the primary composite reads $0.69$ here against the random-effects-weighted $0.66$ of Section~\ref{sec:results-calibration}.
+
+\clearpage
+
+\section*{Supplementary Materials}
+
+\subsection*{Supplementary Figures}
+%% No float may be placed above this heading, so the section opens the page.
+\suppressfloats[t]
+
+\begin{figure}[!htbp]
+  \raggedright
+  \caption{PRISMA-informed review flow for taxonomy curation}
+  \label{fig:s1}
+  \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{assets/figures/figSPRISMA_review_flow.pdf}
+  \fignote{PRISMA 2020 flow of the systematic review that curated the \emph{taxonomy}: retained records in the centre, reasons for removal on the right. Eligibility was judged on the title and abstract, using the full text where it was retrieved, and a construct counted only when its name appeared verbatim in the title or abstract. Duplicates were removed within the records of the subscription databases (PsycINFO, Web of Science, ACM Digital Library, IEEE Xplore) with citation tracing and within those of the open databases (OpenAlex, Semantic Scholar, Crossref, Europe PMC); the two sets were not matched against each other, so the totals may count a source retrieved by both. The meta-analytic search has its own evidence flow (Section~\ref{sec:methods-meta}; Supplementary Figure~\ref{fig:s-meta-prisma}).}
+\end{figure}
+
+\begin{figure}[!htb]
+  \raggedright
+  \caption{Full emotion-by-family \ecbss{} clustermap with distributional summaries}
+  \label{fig:s2}
+  \includegraphics[width=\textwidth]{../../../../paper/assets/figures/figS1_full_ecbss_clustermap.pdf}
+  \fignote{Panel A: Complete $239 \times 11$ \ecbss{} matrix with hierarchical clustering on both axes. Red cells indicate amplification; blue cells indicate attenuation. Left color bar shows cluster assignment; horizontal white lines mark cluster boundaries. Panel B: Within-cluster \ecbss{} distributions (violin + box) pooled across all 11 families, illustrating heterogeneity inside each cluster. Annotation shows $n$ = number of emotions per cluster.}
+\end{figure}
+
+\begin{figure}[p]
+  \raggedright
+  \caption{Two views of the five-component emotion space: neighbourhoods (UMAP) and axes (PCA)}
+  \label{fig:s3}
+  \includegraphics[width=\textwidth]{../../../../paper/assets/figures/figS2_emotion_space_projections.pdf}
+  \fignote{How to read the projections. Every emotion has five ratings, so it is a point in a five-dimensional space; a projection flattens that space onto the page, and the two methods flatten it differently. UMAP (nonlinear, Panel A) keeps neighbourhoods: emotions that sit close together have similar profiles, but the axes carry no meaning and the distances between far-apart groups are not interpretable. PCA (linear, Panel B) keeps the global geometry: each axis is a weighted sum of the five components, the arrows show the direction in which each component increases, and distances and directions can be read, at the cost of local detail. Where the two views agree on which emotions group together, the cluster structure is a property of the ratings rather than of either method. Panel A: the same UMAP embedding colored by each \vacus{} component in turn. Components are the five axes on which every emotion was rated: \textbf{V}alence (how positive or negative the feeling is), \textbf{A}rousal (how activating), \textbf{C}ontrol (how able to cope the person feels), \textbf{U}ncertainty (how ambiguous the situation feels), and \textbf{S}ocial orientation (how self- versus other-directed the state is). Each panel shows a distinct gradient, so the five components occupy non-redundant regions of the manifold. The outline of each emotion cluster (the densest 80\% of its members, as in Figure~\ref{fig:landscape}) is overlaid for spatial reference. Panel B: PCA biplot of the standardized \vacus{} matrix, giving the same space a linear set of axes. PC1 (48.8\% of variance) aligns primarily with the valence--control axis and PC2 (22.2\%) primarily with arousal; adding PC3 (17.7\%) brings the first three components to 88.7\% of total variance. All 239 emotion states are annotated, and loading arrows show the directional contribution of each component.}
+\end{figure}
+
+\begin{figure}[!t]
+  \raggedright
+  \caption{Cluster-solution diagnostics}
+  \label{fig:s5}
+  \includegraphics[width=\textwidth]{../../../../paper/assets/figures/figS4_cluster_validation.pdf}
+  \fignote{Panel A: Elbow curve (inertia, left axis) and silhouette score (right axis) vs.\ $k = 2$--8; dotted line marks the chosen $k = 6$ solution. Panel B: Radar profiles of mean \vacus{} scores per cluster (normalized to $[-1, 1]$). Panel C: Calinski--Harabasz validity index vs.\ $k$; higher values indicate more compact, well-separated clusters. Panel D: Mean silhouette width $\pm$ SEM per cluster for the $k = 6$ solution; all positive values confirm within-cluster cohesion exceeds between-cluster separation. The preregistered $k = 6$ was retained for component-theoretic interpretability despite silhouette peaking at $k = 7$.}
+\end{figure}
+
+\clearpage
+\begin{figure}[!t]
+  \raggedright
+  \caption{Cosine similarity structure of bias families}
+  \label{fig:s6}
+  \includegraphics[width=\textwidth]{../../../../paper/assets/figures/figS5_bias_similarity.pdf}
+  \fignote{Panel A: Pairwise cosine similarity of the 11 bias families computed from their 239-emotion \ecbss{} response profiles, with hierarchical clustering (average linkage, optimal leaf ordering) and aligned dendrograms. Panel B: PCA scatter of the 11 families in the space of their \ecbss{} profiles, showing the two dimensions of dominant between-family variation. Panel C: Normalized (z-scored per family) cluster-by-family \ecbss{} profile heatmap, revealing family-specific sensitivity patterns across emotion clusters independent of overall magnitude. Panel D: Scree plot of the eigenstructure of the $11 \times 11$ cosine-similarity matrix, showing how many principal components are needed to account for the bias-family similarity space.}
+\end{figure}
+
+\begin{figure}[!t]
+  \raggedright
+  \caption{Analytical-versus-direct \ecbss{} validation}
+  \label{fig:s7}
+  \includegraphics[width=\textwidth]{../../../../paper/assets/figures/figS6_validation_analysis.pdf}
+  \fignote{Panel A: Overall scatter of all 2,629 direct vs.\ analytical scores with OLS fit. Panel B: Per-family Pearson $r$ between methods. Panel C: Bland--Altman plot (difference vs.\ mean) with limits of agreement ($\pm 1.96\,SD$). Panel D: Distribution of method differences (direct $-$ analytical) with KDE, mean, and limits of agreement. Panel E: Cluster-level mean agreement (direct vs.\ analytical means per cluster). Panel F: Absolute error ($|\mathrm{direct} - \mathrm{analytical}|$) as a function of score magnitude ($|\mathrm{direct}|$), showing how residual divergence scales with score extremity.}
+\end{figure}
+
+\begin{figure}[!t]
+  \raggedright
+  \caption{Composite-emotion non-additivity analysis}
+  \label{fig:s8}
+  \includegraphics[width=\textwidth]{../../../../paper/assets/figures/figS8_composite_emotions.pdf}
+  \fignote{Panel A: Absolute within-dyad divergence ($|\mathrm{ECBSS}(e_1) - \mathrm{ECBSS}(e_2)|$) per bias family for the six emotion dyads. Panel B: ECBSS trajectories across families for the highest-divergence dyad, comparing component emotion scores and additive (mean) prediction. Panel C: Scatter plot of additive prediction versus observed blend \ecbss{} across all dyad-family combinations (colored by family); points above the identity line indicate super-additive blending. Panel D: Box plot of (blend $-$ additive) \ecbss{} per bias family showing the distribution of non-additivity across dyads. Panel E: Preregistered hypothesis verdict grid with effect-size summaries and directional support labels.}
+\end{figure}
+
+\clearpage
+\begin{figure}[!t]
+  \raggedright
+  \caption{Bias-family sensitivity profiles, component coefficients, variance decomposition, and partial effect sizes}
+  \label{fig:s9}
+  \includegraphics[width=\textwidth]{../../../../paper/assets/figures/figS9_combined.pdf}
+  \fignote{Panel A: Radar profiles of family-level sensitivity weights across \vacus{} affective components (scale $-100$ to $+100$). Panel B: Per-family OLS regression coefficients ($\pm 95\%$ CI) for each affective component predicting \ecbss{}; filled circles indicate $p < .05$. Panel C: Variance explained ($R^2$) decomposition by component and family; columns show proportional $R^2$ per component plus total $R^2$. Panel D: Share of total \ecbss{} variance attributable to emotion cluster, bias family, and residual pair-specific effects.}
+\end{figure}
+
+\begin{figure}[!t]
+  \raggedright
+  \caption{Within-cluster distributional profiles}
+  \label{fig:s11}
+  \includegraphics[width=\textwidth]{../../../../paper/assets/figures/figS10_emotion_profiles.pdf}
+  \fignote{Panel A: Violin + box plots of \ecbss{} distributions by bias family for each of the six emotion clusters. Each violin is colored by family; horizontal bar = median; thick vertical bar = IQR. Panel B: Fraction of emotions within each cluster producing positive \ecbss{} (amplification probability) per family; dashed line at $P = 0.5$. Panel C: Spearman rank correlation matrix between pairs of clusters' family-level mean \ecbss{} profiles (6 $\times$ 6; diagonal = 1.0).}
+\end{figure}
+
+\clearpage
+\begin{figure}[p]
+  \raggedright
+  \caption{PRISMA-informed evidence flow of the meta-analytic benchmark}
+  \label{fig:s-meta-prisma}
+  \includegraphics[width=0.95\textwidth]{../../../../paper/assets/figures/figS_meta_prisma.pdf}
+  \fignote{Top-down flow from structured search to contributing studies, drawn in the same grammar as the taxonomy-curation workflow of Supplementary Figure~\ref{fig:s1}: the retained stream in the centre, the reasons for removal at each stage on the right. The grey percentage beside each stage is the share of the identified records retained at that stage. Every count is written by the pipeline stage that produced it; the eligibility count is auditable against the rejection log released with the code.}
+\end{figure}
+
+\begin{figure}[p]
+  \raggedright
+  \caption{Forest plot of every contributing effect estimate}
+  \label{fig:s12}
+  \includegraphics[width=\textwidth]{../../../../paper/assets/figures/figS_meta_forest.pdf}
+  \fignote{Every independent effect estimate with its 95\% interval, grouped by bias family and ordered within family by magnitude. Marker area scales with precision. Diamonds are family-level random-effects estimates; the vertical line and shaded band are the overall estimate and its confidence interval. Positive values indicate that the emotional state amplified bias-consistent responding.}
+\end{figure}
+
+\begin{figure}[!t]
+  \raggedright
+  \caption{Meta-analytic evidence base}
+  \label{fig:s12b}
+  \includegraphics[width=\textwidth]{../../../../paper/assets/figures/figS_meta_evidence.pdf}
+  \fignote{Panel A: funnel plot with pseudo 95\% and 99\% contours, Egger intercept and Duval--Tweedie trim-and-fill result. Panel B: heterogeneity ($I^2$) by family with conventional low/moderate/high reference lines. Panel C: pooled estimate by emotion cluster. Panel D: composition of the extracted contrasts by design, reported statistic and directness of the bias measure. Panel E: publication year, with the distribution of analysed sample sizes inset. Panel F: moderator contrasts for design, directness and cyber context; the dotted line is the overall estimate.}
+\end{figure}
+
+\begin{figure}[!t]
+  \raggedright
+  \caption{Diagnostics of the per-contrast forecast}
+  \label{fig:s13}
+  \includegraphics[width=\textwidth]{../../../../paper/assets/figures/figS_meta_calibration_diagnostics.pdf}
+  \fignote{Panel A: Bland--Altman agreement between the per-contrast forecast and the observed effect without any calibration, with bias, 95\% limits of agreement, absolute-agreement ICC and the coverage of the forecast's own 80\% prediction intervals. Panel B: correlation of the forecast with the observed effects within design subsets fixed in advance. Panel C: reliability diagram of the forecast's stated probability that the published sign is positive, with the area under the ROC curve and the Brier score against the base-rate Brier score. Panel D: agreement between two independent administrations of the deliberative forecast, with ICC$(2,1)$ and the ICC$(2,k)$ of the three-administration composite.}
+\end{figure}
+
+\begin{figure}[!t]
+  \raggedright
+  \caption{Test-retest reliability of the elicitation protocol}
+  \label{fig:s14}
+  \includegraphics[width=\textwidth]{../../../../paper/assets/figures/figS_test_retest.pdf}
+  \fignote{Two independent administrations of the identical protocol. Panel A: hexbin density of the 2,629 \ecbss{} cells across administrations, with identity line (red dashed) and fitted line. Panel B: Bland--Altman plot with bias, limits of agreement, standard error of measurement and smallest detectable change. Panel C: distribution of absolute retest differences with median, 90th and 95th percentiles. Panels D--F: agreement within each bias family, each emotion cluster and each affective component. Panel G: primary mixed-effects coefficients from both administrations with 95\% intervals. Panel H: cross-tabulation of the two $k$-means partitions after maximum-overlap label alignment, shaded by row proportion. Panel I: agreement by measurement layer with conventional good/excellent reference lines.}
+\end{figure}
+
+\begin{figure}[!t]
+  \raggedright
+  \caption{Cross-provider robustness on the complete matrix}
+  \label{fig:s15}
+  \includegraphics[width=\textwidth]{../../../../paper/assets/figures/figS_cross_provider.pdf}
+  \fignote{Five coders: DeepSeek V4.1 Flash (primary, probability-weighted readout) and Claude Haiku 5.5, GPT-6 Luna, Muse Ember and GLM-5.3 Flash (each cell the sign-conditioned mean of five samples). Panel A: pairwise Pearson correlations over all 2,629 \ecbss{} cells, with the absolute-agreement ICC of single coders and of the five-coder mean. Panel B: standardised coefficients of \ecbss{} on the five components with family fixed effects, each coder with its own component ratings. Panel C: family means across the 239 emotions, families ordered by the primary coder, with the range of rank agreement with the primary coder. Panel D: correlation of each coder's composite forecast (mean of three deliberative administrations) and of the pre-specified five-model ensemble with the observed effects, with bootstrap 95\% intervals (312 independent effects).}
+\end{figure}
+
+\clearpage
+\subsection*{Supplementary Tables}
+%% No float may be placed above this heading, and the first table is pinned in
+%% place, so the section opens its page with its own first table.
+\suppressfloats[t]
+
+\begin{table}[H]
+  \raggedright
+  \footnotesize
+  \caption{Taxonomy summary statistics}
+  \label{tab:s1-taxonomy}
+  \fittable{\input{assets/tables/table1_taxonomy.tex}}
+  \tabnote{Counts and mean \ecbss{} values (averaged over all 239 emotions) for the 11 bias families. Sorted by mean \ecbss{} descending. Full inventory in Supplementary Table~\ref{tab:s6-taxonomy}.}
+\end{table}
+
+\begin{table}[t]
+  \raggedright
+  \footnotesize
+  \caption{Top amplifying and attenuating emotion-family pairs}
+  \label{tab:s2-pairs}
+  \renewcommand{\arraystretch}{0.94}
+  \fittable{\input{../../../../paper/assets/tables/table2_top_pairs.tex}}
+  \tabnote{Eight highest-amplifying and eight strongest-attenuating emotion-family pairs from the direct \ecbss{} matrix, with cluster assignment.}
+\end{table}
+
+\begin{table}[t]
+  \raggedright
+  \footnotesize
+  \caption{Per-family regression coefficients and variance explained}
+  \label{tab:s3-regression}
+  \fittable{\input{../../../../paper/assets/tables/table3_regression.tex}}
+  \tabnote{Per-family OLS regression of \ecbss{} on \vacus{} dimensions ($N = 239$ per family). ${}^{*}p < .05$, ${}^{**}p < .01$, ${}^{***}p < .001$.}
+\end{table}
+
+\begin{table}[t]
+  \raggedright
+  \footnotesize
+  \caption{Cluster-level mean \ecbss{} matrix (all 11 families)}
+  \label{tab:s4-cluster}
+  \input{../../../../paper/assets/tables/tableS4a_cluster_ecbss.tex}
+  \par\vspace{7pt}
+  \input{../../../../paper/assets/tables/tableS4b_cluster_ecbss.tex}
+  \par\vspace{7pt}
+  \input{../../../../paper/assets/tables/tableS4c_cluster_ecbss.tex}
+  \tabnote{Mean \ecbss{} for each of the six emotion clusters across all 11 bias families, split over three panels of at most four families each, with panel row means. \ecbss{} range: $-1000$ to $+1000$. These numeric values underlie Figure~\ref{fig:heatmap}.}
+\end{table}
+
+\begin{table}[t]
+  \raggedright
+  \footnotesize
+  \caption{Emotion-cluster profiles and representative states}
+  \label{tab:s5-clusters}
+  \fittable{\input{../../../../paper/assets/tables/tableS5_cluster_profiles.tex}}
+  \tabnote{Mean \vacus{} scores per cluster (scale $-1000$ to $+1000$) and centroid-nearest representative emotions. \textbf{V} = valence; \textbf{A} = arousal; \textbf{C} = control/coping; \textbf{U} = uncertainty; \textbf{S} = social orientation.}
+\end{table}
+
+\clearpage
+\begingroup
+\footnotesize
+\raggedright
+\input{assets/tables/tableS6_taxonomy_inventory.tex}
+\endgroup
+\tabnote{Full taxonomy inventory grouped by bias family. ``Biases'' is the number of leaf-level cognitive biases in each mechanistic cluster.}
+
+\clearpage
+\begingroup
+\footnotesize
+\raggedright
+\input{../../../../paper/assets/tables/tableS8_emotion_lexicon.tex}
+\endgroup
+\tabnote{Full 239-emotion lexicon with affective component scores. \textbf{V} = Valence; \textbf{A} = Arousal; \textbf{C} = Control/Coping; \textbf{U} = Uncertainty; \textbf{S} = Social orientation.}
+
+\clearpage
+\begin{table}[t]
+  \raggedright
+  \footnotesize
+  \caption{Bias-family sensitivity weights across affective components}
+  \label{tab:s9-sensitivity}
+  \fittable{\input{../../../../paper/assets/tables/tableS9_bias_sensitivity.tex}}
+  \tabnote{Independently elicited sensitivity weights $w_{f,d}$ (scale $-100$ to $+100$; see Equation~\ref{eq:analytical}) defining the analytical \ecbss{} benchmark. Positive values indicate amplification as the corresponding component increases. \textbf{V} = Valence; \textbf{A} = Arousal; \textbf{C} = Control/Coping; \textbf{U} = Uncertainty; \textbf{S} = Social orientation.}
+\end{table}
+
+\clearpage
+\begingroup
+\footnotesize
+\raggedright
+\input{../../../../paper/assets/tables/tableS_meta_studies.tex}
+\endgroup
+\tabnote{Every study contributing an effect estimate to the meta-analytic benchmark, grouped by the bias family its outcome was mapped to. Bylines follow citation practice: two authors are joined by an ampersand, three or more are abbreviated. Columns give the analysed sample size, the emotion construct the authors studied, the design (BS = between-subject, WS = within-subject, Corr = correlational, Quasi = quasi-experimental), and the harmonised Hedges' $g$ with its standard error. Study and construct labels longer than the column are truncated with an ellipsis. Where a study contributed several contrasts to the same family and emotion construct they are shown as a single composite. Positive $g$ indicates amplification of bias-consistent responding.}
+
+
+\begin{table}[t]
+  \raggedright
+  \footnotesize
+  \caption{Test-retest agreement by measurement sub-domain}
+  \label{tab:s-retest}
+  \fittable{\input{../../../../paper/assets/tables/tableS_test_retest.tex}}
+  \tabnote{Agreement between two independent administrations of the identical elicitation protocol. MAD = mean absolute difference in the units of the measure. ``Within tol.'' is the percentage of measurements agreeing within 100 rubric points for \ecbss{} and component ratings, within 10 points for sensitivity weights, and within 0.20 for the per-contrast forecast, which is expressed in Hedges' $g$. ``Sign'' is the percentage of non-zero measurements agreeing in direction.}
+\end{table}
+
+\clearpage
+\begingroup
+\footnotesize
+\raggedright
+\input{assets/tables/tableS10_taxonomy_leaf_inventory.tex}
+\endgroup
+\tabnote{Full leaf-level taxonomy inventory grouped by bias family and mechanistic cluster. The cluster name appears on the first row of its block only. Cluster $n$ is the number of cognitive biases in that cluster and family $n$ the total in the family.}
+
+\end{document}

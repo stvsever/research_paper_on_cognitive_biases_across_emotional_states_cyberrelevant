@@ -1,0 +1,11 @@
+{
+ "records_without_abstract_before": 13174,
+ "missing_with_doi": 8837,
+ "filled_by_source": {
+  "openalex": 1630,
+  "europepmc": 519,
+  "semanticscholar": 256
+ },
+ "records_with_abstract_after": 52834,
+ "records_without_abstract_after": 10769
+}

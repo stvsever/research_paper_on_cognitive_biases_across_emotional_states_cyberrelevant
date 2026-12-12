@@ -67,3 +67,13 @@ src/review_stages/22_full_rescore/outputs/spend_ledger.jsonl
 src/review_stages/22_full_rescore/outputs/progress.txt
 # Stage 21 second review round: raw API caches (about 200 MB)
 src/review_stages/21_taxonomy_review_round2/outputs/raw/
+# Stage 21 review: record-level files carry publisher abstracts (licence terms) and stay local;
+# the counts, logs by record id, extraction summaries and consolidation tables are versioned
+src/review_stages/21_taxonomy_review_round2/outputs/records.csv.gz
+src/review_stages/21_taxonomy_review_round2/outputs/records_identified.csv.gz
+src/review_stages/21_taxonomy_review_round2/outputs/extraction.jsonl
+src/review_stages/21_taxonomy_review_round2/outputs/consolidation_llm.jsonl
+src/review_stages/21_taxonomy_review_round2/manuscript_swap_in/backup/
+src/review_stages/21_taxonomy_review_round2/manuscript_swap_in/*.pdf
+src/review_stages/21_taxonomy_review_round2/manuscript_swap_in/*.log
+src/review_stages/21_taxonomy_review_round2/manuscript_swap_in/assets/

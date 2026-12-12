@@ -28,8 +28,8 @@
     }
   },
   "n_families": 11,
-  "n_clusters": 40,
-  "n_leaf_biases": 200,
+  "n_clusters": 41,
+  "n_leaf_biases": 241,
   "n_emotions_scored": 239,
   "n_ecbss_pairs": 2629,
   "ecbss_grand_mean": 151.4923925446938,
@@ -692,7 +692,7 @@
     "mean_family_r2_valence_only": 0.13171322929684215,
     "mean_family_delta_r2": 0.21061803465532894
   },
-  "elapsed_seconds": 73.1,
+  "elapsed_seconds": 72.2,
   "meta_analysis": {
     "overall": {
       "k": 312,
