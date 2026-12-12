@@ -249,8 +249,41 @@ def run_mixed_effects_regression(
         if family in per_family_valence
     }
 
+    # Standardised metric. The rubric (-1000 to +1000) is the elicitation format only; every
+    # coefficient is also reported in standardised form: the outcome in units of the SD of
+    # all elicited cells (zero kept at "no shift"), each component as a z-score across the
+    # lexicon. A coefficient then reads "SD change in bias shift per SD of the component".
+    ecbss_sd = float(long_df["ecbss"].std(ddof=1))
+    std_df = long_df.copy()
+    std_df["ecbss"] = std_df["ecbss"] / ecbss_sd
+    comp_sd = {}
+    for d in dims:
+        comp_sd[d] = float(std_df[d].std(ddof=1))
+        std_df[d] = (std_df[d] - std_df[d].mean()) / comp_sd[d]
+    try:
+        smd = smf.mixedlm("ecbss ~ V + A + C + U + S", std_df, groups=std_df["family"]).fit(reml=False)
+        ci = smd.conf_int()
+        standardised = {
+            "params": smd.params.to_dict(), "pvalues": smd.pvalues.to_dict(), "bse": smd.bse.to_dict(),
+            "ci_low": ci[0].to_dict(), "ci_high": ci[1].to_dict(),
+            "ecbss_sd_points": ecbss_sd, "component_sd_units": comp_sd,
+            "note": "outcome in SD units of all cells (zero = no shift); predictors z-scored",
+        }
+    except Exception as e:  # noqa: BLE001
+        standardised = {"error": str(e)}
+    per_family_std = {}
+    for family in ecbss_df.columns:
+        fam_df = std_df[std_df["family"] == family].dropna()
+        if len(fam_df) < 10:
+            continue
+        ols = sm.OLS(fam_df["ecbss"].values, sm.add_constant(fam_df[dims].values)).fit()
+        per_family_std[family] = {"params": dict(zip(["const"] + dims, ols.params.tolist())),
+                                  "pvalues": dict(zip(["const"] + dims, ols.pvalues.tolist()))}
+
     results = {
         "overall": overall_params,
+        "standardised": standardised,
+        "per_family_standardised": per_family_std,
         "per_family": per_family,
         "rq4_comparison": {
             "overall_ols_full": {
@@ -497,9 +530,9 @@ def compute_summary_stats(
     stats["ecbss_mean"] = float(np.nanmean(flat))
     stats["ecbss_std"] = float(np.nanstd(flat))
     stats["ecbss_median"] = float(np.nanmedian(flat))
-    stats["pct_amplifying"] = float(np.mean(flat > 50)) * 100
-    stats["pct_attenuating"] = float(np.mean(flat < -50)) * 100
-    stats["pct_neutral"] = float(np.mean(np.abs(flat) <= 50)) * 100
+    stats["pct_amplifying"] = float(np.mean(flat > 0)) * 100  # sign-based, as in the benchmark
+    stats["pct_attenuating"] = float(np.mean(flat < 0)) * 100
+    stats["pct_neutral"] = float(np.mean(flat == 0)) * 100
 
     # Top amplifying pairs
     rows = []

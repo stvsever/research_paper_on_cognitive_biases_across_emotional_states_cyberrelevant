@@ -223,6 +223,11 @@ def run_pipeline(force: bool = False, skip_figures: bool = False) -> None:
             "pvalues": regression_results["overall"].get("pvalues", {}),
             "bse": regression_results["overall"].get("bse", {}),
         },
+        "standardised_regression": regression_results.get("standardised", {}),
+        "per_family_standardised": regression_results.get("per_family_standardised", {}),
+        "ecbss_grand_mean_sd_units": float(primary.stack().mean() / primary.stack().std()),
+        "family_means_sd_units": {short.get(k, k): float(v / primary.stack().std()) for k, v in family_means.items()},
+        "cluster_means_sd_units": {int(k): float(v / primary.stack().std()) for k, v in cluster_means.items()},
         "rq4_comparison": regression_results.get("rq4_comparison", {}),
         "elapsed_seconds": round(time.time() - t0, 1),
     }

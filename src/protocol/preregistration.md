@@ -2,7 +2,7 @@
 
 ## Elicited Emotion-by-Bias Estimates, a Meta-Analytic Criterion, and a Prospective Test of Their Validity
 
-**Study protocol, working draft v0.2.0 (not registered), 14 September 2026**
+**Study protocol, working draft v0.3.0 (not registered), 12 December 2026**
 
 Stijn Van Severen<sup>1</sup>, Salvatore Lo Bue<sup>2</sup>
 
@@ -17,7 +17,7 @@ Corresponding author: stijn.vanseveren@ugent.be
 
 | Field | Entry |
 |-------|-------|
-| Status | Working draft v0.2.0, not registered. Phase 1 (development) has been run and its results have been inspected; it is disclosed in full in Section 9. Phase 2 (confirmatory) has not started. |
+| Status | Working draft v0.3.0, not registered. Phase 1 (development) has been run and its results have been inspected; it is disclosed in full in Section 9. Phase 2 (confirmatory) has not started. |
 | Registration target | OSF Registries, as a registration of the associated OSF project (https://osf.io/46tnm), with this file frozen at a named repository commit. Registration precedes every Phase 2 step that generates or inspects data. |
 | Study type | Computational elicitation study, with a systematic search and meta-analysis of published human experiments as the criterion. No new human participants and no personal data. |
 | Data status | Phase 1 complete (April to August 2026). Phase 2 not started: no report made public after registration has been searched, coded or forecast, and no additional model has been queried. |
@@ -153,7 +153,8 @@ A family-level sensitivity profile is elicited separately: for each family, the 
 | Failure handling | Up to four attempts with exponential back-off (1.5, 3 and 6 s). Component ratings and ECBSS cells that still fail are re-elicited in one further four-attempt pass, and their number is logged; a failed family profile is stored as zeros and must be re-run by hand. Repair calls are not included in the call and cost figures below. |
 | Execution | 48 parallel workers for ratings and cells, 11 for profiles; fixed task order |
 | Phase 1 administrations | Two, on 22 August 2026: 2,935 and 2,931 calls, USD 0.205 and 0.201, about 13 minutes each; repairs: one rating and two cells in the first administration, one cell in the second |
-| Phase 2 models (H4) | Two model families from developers other than DeepSeek and Google, at least one with open weights (a Google model produced the April 2026 elicitation, whose results have been inspected); exact snapshot identifiers, providers and access dates are fixed at registration (Section 12) |
+| Phase 1 cross-provider panel (Stage 20, added in v0.3.0) | Exploratory. The five models of the authors' LLM-assisted scoping review, one pinned provider each, no data collection, a per-request price ceiling, USD 6 cap (`config/model_panel.yaml`): DeepSeek V4.1 Flash (successor of the primary), Claude Haiku 5.5, GPT-6 Luna, Muse Ember and GLM-5.3 Flash. Each rescores a stratified 30-emotion subsample on V-A-C-U-S and on all 11 families, and forecasts the 316 extracted contrasts once in the deliberative regime; the plan, metrics and the unweighted six-forecast ensemble were fixed before the run (`src/review_stages/20_cross_provider_panel/README.md`). Two of the five accept no temperature parameter and two cannot disable reasoning (run at low effort). |
+| Phase 2 models (H4) | Two model families from developers other than DeepSeek and Google, at least one with open weights (a Google model produced the April 2026 elicitation, whose results have been inspected), chosen from the Stage 20 panel on its Phase 1 instrument reliability; exact snapshot identifiers, providers and access dates are fixed at registration (Section 12) |
 
 ### 5.5 Per-contrast forecast instrument
 
