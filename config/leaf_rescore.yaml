@@ -2,9 +2,10 @@
 # (239 x 241 = 57,599 cells per model), with the five-model set of Stage 22.
 # Runner: src/reliability/09_leaf_rescore.py (engine shared with Stage 22: src/reliability/_rescore_engine.py).
 #
-# Batching. One call scores one emotion against a batch of leaves. For every (model,
-# administration or sample, emotion) a fresh permutation of all leaves is drawn and cut into
-# `batches_per_emotion` batches (241 leaves -> one batch of 16 and fifteen of 15). The draw is
+# Batching. One call scores one emotion against a batch of at most `max_batch_size` leaves: the
+# fewest batches that respect that limit, as equal as possible (241 leaves, at most 20 per call ->
+# 13 batches, seven of 19 and six of 18). For every (model, administration or sample, emotion) a
+# fresh permutation of all leaves is drawn and cut into those batches. The draw is
 # seeded by a hash of the stage seed, the model key, the administration or sample tag and the
 # emotion, so it is reproducible and differs across emotions, administrations, samples and models.
 #
@@ -24,7 +25,7 @@ taxonomy_files:                       # the first file that exists is used
 definitions_file: src/ontologies/taxonomy/leaf_definitions.json   # {leaf_id: {label, definition, family, cluster}}
 expected_leaves: 241
 emotions: 239
-batches_per_emotion: 16               # batch size about 15
+max_batch_size: 20                    # at most 20 biases per call -> 13 batches per emotion (19 and 18)
 seed: 20261213                        # stage seed for the randomised batching
 
 cap_usd: 50.0                         # hard cap for the whole stage (smoke test, run, retries)
@@ -34,8 +35,8 @@ workers: 24                           # default per model; models run in paralle
 
 smoke:
   primary_emotions: [alarmed, amused]   # x all batches, administration 1
-  coder_emotion: curious                # x the first `coder_batches` batches of sample 1
-  coder_batches: 4
+  coder_emotion: curious                # x these batches (1-based) of sample 1: two of 19 and two of 18 leaves
+  coder_batches: [1, 2, 12, 13]
 
 models:
   - key: v41flash
@@ -50,7 +51,7 @@ models:
       endpoint: {provider: cohere, quantizations: [fp8], prompt_usd_m: 0.195, completion_usd_m: 0.66}
       temperature: 0.0
       reasoning: {enabled: false}
-      max_tokens: 480                 # about 15 tokens per item; a cut-off answer fails the check and is retried
+      max_tokens: 640                 # about 16 tokens per item; a cut-off answer fails the check and is retried
 
   - key: haiku
     role: cross-provider
@@ -65,7 +66,7 @@ models:
       endpoint: {provider: anthropic, prompt_usd_m: 0.10, completion_usd_m: 0.50}
       temperature: null               # the endpoint does not accept temperature; samples at its default
       reasoning: {enabled: false}
-      max_tokens: 700
+      max_tokens: 900
 
   - key: luna
     role: cross-provider
@@ -80,7 +81,7 @@ models:
       endpoint: {provider: openai, service_tier: flex, prompt_usd_m: 0.05, completion_usd_m: 0.25}
       temperature: null
       reasoning: {enabled: false}
-      max_tokens: 700
+      max_tokens: 900
 
   - key: muse
     role: cross-provider
@@ -113,11 +114,11 @@ models:
       max_tokens: 3000
 
 # Tokens per call (prompt, completion incl. reasoning) used by `plan` only until the smoke test
-# has measured them (smoke/token_profile.json): rough estimates for a batch of 15 leaves with
-# definitions.
+# has measured them at the configured batch size (smoke/token_profile.json): rough estimates for a
+# batch of 19 leaves with definitions.
 default_tokens:
-  v41flash: {prompt: 1600, completion: 260}
-  haiku:    {prompt: 1800, completion: 320}
-  luna:     {prompt: 1500, completion: 280}
-  muse:     {prompt: 1500, completion: 900}
-  glm:      {prompt: 1600, completion: 900}
+  v41flash: {prompt: 1300, completion: 320}
+  haiku:    {prompt: 2100, completion: 370}
+  luna:     {prompt: 1300, completion: 330}
+  muse:     {prompt: 1300, completion: 650}
+  glm:      {prompt: 1300, completion: 560}

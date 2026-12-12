@@ -50,6 +50,7 @@ def _load(name: str, rel: str):
 
 m09 = _load("leaf_rescore", "src/reliability/09_leaf_rescore.py")
 m06 = _load("full_rescore", "src/reliability/06_full_rescore.py")
+m10 = _load("leaf_analysis", "src/reliability/10_leaf_analysis.py")
 
 TMP = Path(tempfile.mkdtemp(prefix="rescore_offline_"))
 EMOS = ["alarmed", "amused", "curious"]
@@ -122,7 +123,11 @@ class FakeAPI:
 
     FAULTS = ["http500", "split", "mismatch", "missing", "shuffled"]
 
-    def __init__(self, fault_every: int = 6, stop_after: int | None = None, cost: float = 1e-4) -> None:
+    def __init__(self, fault_every: int = 6, stop_after: int | None = None, cost: float = 1e-4,
+                 value_fn=None, call_noise: list[int] | None = None, item_noise: list[int] | None = None) -> None:
+        """value_fn(emotion, label) replaces true_value; with call_noise or item_noise set, every call
+        (also with log-probabilities) gets a shift shared by its items and independent item noise."""
+        self.value_fn, self.call_noise, self.item_noise = value_fn, call_noise, item_noise
         self.lock = threading.Lock()
         self.calls = 0
         self.seen: dict[str, int] = {}
@@ -153,11 +158,18 @@ class FakeAPI:
             fault = self._fault(attempt, bool(p.get("logprobs")))
             if fault:
                 self.faults[fault] = self.faults.get(fault, 0) + 1
-            noise = int(self.rng.choice([-30, 0, 30]))
+            rng = np.random.default_rng(int(digest[:12], 16))   # per prompt: independent of thread timing
+            noise = int(rng.choice([-30, 0, 30]))
+            if self.call_noise or self.item_noise:
+                noise = int(rng.choice(self.call_noise or [0]))
+                inoise = rng.choice(self.item_noise or [0], size=25).astype(int).tolist()
+            else:
+                inoise = [0] * 25
         if fault == "http500":
             return FakeResponse(500, text="upstream error")
         logprobs = bool(p.get("logprobs"))
-        content = self._answer(system, user, fault, noise if not logprobs else 0)
+        shared = noise if (not logprobs or self.call_noise or self.item_noise) else 0
+        content = self._answer(system, user, fault, shared, inoise)
         body = {"id": "gen-" + digest[:12], "provider": "FakeProvider",
                 "choices": [{"message": {"content": content}}],
                 "usage": {"prompt_tokens": len(system + user) // 4, "completion_tokens": len(content) // 3,
@@ -172,11 +184,13 @@ class FakeAPI:
             body["choices"][0]["logprobs"] = {"content": toks}
         return FakeResponse(200, body)
 
-    def _answer(self, system: str, user: str, fault: str | None, noise: int) -> str:
+    def _answer(self, system: str, user: str, fault: str | None, noise: int, inoise: list[int] | None = None) -> str:
+        inoise = inoise or [0] * 25
+        vf = self.value_fn or true_value
         if "Rate the ECBSS of each of the" in user:                      # Stage 23 batch
             emotion = re.search(r'Emotional state: "(.+?)"', user).group(1)
             items = re.findall(r"^(i\d\d)\. ([^:\n]+)", user, re.M)
-            vals = [(c, max(-1000, min(1000, true_value(emotion, lab) + noise))) for c, lab in items]
+            vals = [(c, max(-990, min(990, vf(emotion, lab) + noise + inoise[i]))) for i, (c, lab) in enumerate(items)]
             if fault == "missing":
                 vals = vals[:-1]
             if fault == "shuffled":
@@ -256,23 +270,25 @@ BASE_CFG = copy.deepcopy(m09.CFG)
 def test_randomisation_and_partition() -> None:
     ids = [x["leaf_id"] for x in m09.load_leaves(m09.taxonomy_path())]
     assert len(ids) == 241
-    a = m09.draw_batches("v41flash", "a1", "alarmed", ids, 16, seed=1)
-    assert a == m09.draw_batches("v41flash", "a1", "alarmed", ids, 16, seed=1), "not reproducible"
+    nb = m09.n_batches(len(ids))
+    assert nb == 13, nb                                   # fewest batches with at most 20 leaves
+    a = m09.draw_batches("v41flash", "a1", "alarmed", ids, nb, seed=1)
+    assert a == m09.draw_batches("v41flash", "a1", "alarmed", ids, nb, seed=1), "not reproducible"
     sizes = [len(b) for b in a]
-    assert sizes == [16] + [15] * 15, sizes
+    assert sizes == [19] * 7 + [18] * 6 and max(sizes) <= 20, sizes
     flat = [x for b in a for x in b]
     assert sorted(flat) == sorted(ids) and len(set(flat)) == 241, "a leaf is missing or repeated"
-    others = [m09.draw_batches("v41flash", "a2", "alarmed", ids, 16, seed=1),
-              m09.draw_batches("v41flash", "a1", "amused", ids, 16, seed=1),
-              m09.draw_batches("haiku", "a1", "alarmed", ids, 16, seed=1),
-              m09.draw_batches("v41flash", "a1", "alarmed", ids, 16, seed=2)]
+    others = [m09.draw_batches("v41flash", "a2", "alarmed", ids, nb, seed=1),
+              m09.draw_batches("v41flash", "a1", "amused", ids, nb, seed=1),
+              m09.draw_batches("haiku", "a1", "alarmed", ids, nb, seed=1),
+              m09.draw_batches("v41flash", "a1", "alarmed", ids, nb, seed=2)]
     for o in others:
         assert o != a, "different administration, emotion, model or seed gave the same batching"
         assert sorted(x for b in o for x in b) == sorted(ids)
     # positions spread: over many emotions, each leaf lands in many batches and positions
     pos = {}
     for e in [f"e{i}" for i in range(60)]:
-        for bi, b in enumerate(m09.draw_batches("glm", "a1s1", e, ids, 16, seed=3)):
+        for bi, b in enumerate(m09.draw_batches("glm", "a1s1", e, ids, nb, seed=3)):
             for p, lf in enumerate(b):
                 pos.setdefault(lf, set()).add((bi, p))
     assert np.mean([len(v) for v in pos.values()]) > 40
@@ -284,7 +300,8 @@ def test_randomisation_and_partition() -> None:
 def test_prompt_and_parse() -> None:
     setup_stage23("prompt")
     inst = m09.Instrument(require_definitions=True)
-    leaves = m09.draw_batches("v41flash", "a1", "alarmed", inst.ids, 16)[3]
+    leaves = m09.draw_batches("v41flash", "a1", "alarmed", inst.ids, inst.n_batches)[3]
+    assert len(leaves) == 19
     user = inst.user_prompt("alarmed", leaves)
     assert user.count('Emotional state: "alarmed"') == 1
     codes = re.findall(r"^(i\d\d)\. ", user, re.M)
@@ -341,7 +358,7 @@ def _check_outputs(base: Path, inst, k: int) -> None:
         assert np.allclose(long["ecbss"], exp), "readout value mapped to the wrong leaf"
         # randomisation fields agree with the draw
         for e in EMOS:
-            draw = m09.draw_batches("v41flash", f"a{a}", e, inst.ids, 16)
+            draw = m09.draw_batches("v41flash", f"a{a}", e, inst.ids, inst.n_batches)
             sub = long[long["emotion"] == e]
             for _, r in sub.iterrows():
                 assert draw[r["batch"] - 1][r["position"] - 1] == r["leaf_id"]
@@ -356,7 +373,7 @@ def _check_outputs(base: Path, inst, k: int) -> None:
         diag = json.loads((d / "readout_diagnostics.json").read_text())
         assert diag["values_read_per_call_equal_batch_size"] and diag["cells"] == len(EMOS) * 241
         meta = json.loads((d / "run_metadata.json").read_text())
-        assert meta["matrix_complete"] and meta["calls_done"] == len(EMOS) * 16
+        assert meta["matrix_complete"] and meta["calls_done"] == len(EMOS) * 13
     a1 = pd.read_csv(out / "v41flash/a1/cells_long.csv").set_index(["emotion", "leaf_id"])
     a2 = pd.read_csv(out / "v41flash/a2/cells_long.csv").set_index(["emotion", "leaf_id"])
     assert (a1["call_id"] != a2["call_id"]).all()
@@ -383,7 +400,7 @@ def test_run_resume_and_assemble() -> None:
     k = 3
     base = setup_stage23("run", k=k)
     inst = m09.Instrument(require_definitions=True)
-    total_calls = len(EMOS) * 16 * (2 + 4 * k)
+    total_calls = len(EMOS) * 13 * (2 + 4 * k)
     # run 1: OpenRouter refuses (HTTP 402) after 150 calls -> the run stops; finished items are cached
     api1 = FakeAPI(stop_after=150, fault_every=4)
     install(api1)
@@ -443,7 +460,7 @@ def test_plan() -> None:
     res = m09.plan(write=True, quiet=True)
     assert res["within_cap"] and (m09.PLAN / "cost_table.md").exists()
     by = {r["model"]: r for r in res["by_model"]}
-    assert by["v41flash"]["calls"] == 239 * 16 * 2 and by["haiku"]["calls"] == 239 * 16 * 5
+    assert by["v41flash"]["calls"] == 239 * 13 * 2 and by["haiku"]["calls"] == 239 * 13 * 5
     m09.CFG["cap_usd"] = 1.0
     try:
         m09.plan(write=False, quiet=True)
@@ -459,10 +476,14 @@ def test_smoke_offline() -> None:
     m09.smoke(0.25, 2.70, None)
     rep = json.loads(next(m09.SMOKE.glob("smoke_report_*.json")).read_text())
     s = rep["models"]["v41flash"]["summary"]
-    assert s["calls_ok"] == "32/32" and s["every_item_read"] and s["every_leaf_once_per_emotion"]
-    assert rep["models"]["glm"]["summary"]["calls_ok"] == "4/4"
+    assert s["calls_ok"] == "26/26" and s["every_item_read"] and s["every_leaf_once_per_emotion"]
+    assert s["calls_ok_by_batch_size"] == {"19": "14/14", "18": "12/12"} and s["largest_call_ok"]
+    for key in ("haiku", "luna", "muse", "glm"):
+        g = rep["models"][key]["summary"]
+        assert g["calls_ok"] == "4/4" and g["calls_ok_by_batch_size"] == {"19": "2/2", "18": "2/2"}, g
+    assert json.loads((m09.SMOKE / "token_profile.json").read_text())["_batching"]["max_batch_size"] == 20
     prof = json.loads((m09.SMOKE / "token_profile.json").read_text())
-    assert prof["v41flash"]["calls"] >= 32
+    assert prof["v41flash"]["calls"] >= 26
 
 
 def test_sign_conditioned_matches_stage22_formula() -> None:
@@ -505,9 +526,197 @@ def test_stage22_run_through_engine() -> None:
     assert list((out).glob("run_metadata_*.json"))
 
 
+
+# ── Stage 23 analysis (10_leaf_analysis.py) ──────────────────────────────────
+
+def test_reml_matches_statsmodels() -> None:
+    import warnings
+    import statsmodels.formula.api as smf
+    warnings.filterwarnings("ignore")
+    rng = np.random.default_rng(3)
+    E, L = 25, 18
+    e, lf = np.repeat(np.arange(E), L), np.tile(np.arange(L), E)
+    call = e * 3 + (lf % 3)
+    x = rng.normal(size=E * L)
+    y = 1 + 0.5 * x + rng.normal(0, 1.0, E)[e] + rng.normal(0, 0.7, L)[lf] + rng.normal(0, 0.5, E * 3)[call] \
+        + rng.normal(0, 0.8, E * L)
+    df = pd.DataFrame(dict(y=y, x=x, e=e, l=lf, call=call, one=1))
+    X = np.column_stack([np.ones(len(y)), x])
+    ours = m10.crossed_reml(y, X, {"emotion": e, "leaf": lf}, ["i", "x"])
+    sm = smf.mixedlm("y ~ x", df, groups="one", re_formula="0", vc_formula={"e": "0 + C(e)", "l": "0 + C(l)"}).fit(reml=True)
+    assert np.allclose([ours["beta"]["i"], ours["beta"]["x"]], sm.fe_params.values, atol=1e-3)
+    assert np.allclose([ours["variance"]["residual"], ours["variance"]["emotion"], ours["variance"]["leaf"]],
+                       [sm.scale, *sm.vcomp], rtol=2e-3)
+    assert abs(ours["se"]["x"] - sm.bse["x"]) < 1e-3
+    ours3 = m10.crossed_reml(y, X, {"emotion": e, "leaf": lf}, ["i", "x"], absorb=("call", call))
+    sm3 = smf.mixedlm("y ~ x", df, groups="one", re_formula="0",
+                      vc_formula={"e": "0 + C(e)", "l": "0 + C(l)", "c": "0 + C(call)"}).fit(reml=True)
+    assert np.allclose([ours3["beta"]["i"], ours3["beta"]["x"]], sm3.fe_params.values, atol=1e-3)
+    assert np.allclose([ours3["variance"][k] for k in ("residual", "call", "emotion", "leaf")], [sm3.scale, *sm3.vcomp],
+                       rtol=5e-3)
+
+
+def test_agreement_matches_stage19() -> None:
+    ma = _load("ma_lib", "src/meta_analysis/_lib.py")
+    rng = np.random.default_rng(5)
+    x = rng.normal(0, 300, 500)
+    y = 0.9 * x + 20 + rng.normal(0, 100, 500)
+    ref = ma.icc_two_way(x, y)
+    ag = m10.agreement(x, y)
+    assert abs(ag["icc21"] - ref["icc21"]) < 1e-12 and abs(ag["icc31"] - ref["icc31"]) < 1e-12
+    assert abs(ag["sdc95"] - 1.96 * math.sqrt(2) * ag["sem"]) < 1e-9
+    i11, i1k = m10.icc_1(np.column_stack([x, x + rng.normal(0, 1e-6, 500)]))
+    assert i11 > 0.999 and i1k > 0.999
+
+
+def test_near_duplicate_pairs_file() -> None:
+    df = m10.build_pairs()
+    key = {frozenset((a, b)): r for a, b, r in zip(df["leaf_a"], df["leaf_b"], df["relation"])}
+    assert key[frozenset(("halo_effect", "horn_effect"))] == "counterpart"
+    assert key[frozenset(("correspondence_bias", "fundamental_attribution_error"))] == "near_duplicate"
+    assert key[frozenset(("consistency_bias", "commitment_consistency_effect"))] == "distinguished"
+    assert key[frozenset(("prominence_effect", "salience_bias"))] == "near_duplicate"
+    assert frozenset(("misattribution_of_affect", "misattribution")) not in key
+    assert df["flagged_overlap"].sum() == (df["relation"].isin(["near_duplicate", "nested"])).sum() > 30
+    on_disk = pd.read_csv(m10.PAIRS)
+    assert len(on_disk) == len(df), "near_duplicate_pairs.csv is stale; rebuild with 10_leaf_analysis.py pairs"
+
+
+def planted_world(n_emo: int = 40, seed: int = 11) -> dict:
+    """A synthetic study with known structure: family-specific component slopes (valence with
+    opposite signs across families, S without effect), leaf intercepts, leaf-specific slope
+    deviations, identical leaf parameters within each group of flagged near-duplicate pairs, and no
+    effect of position, batch size or batch-mates."""
+    leaves = m09.load_leaves(m09.taxonomy_path())
+    ids = [x["leaf_id"] for x in leaves]
+    fam_of = {x["leaf_id"]: x["family"] for x in leaves}
+    fams = list(dict.fromkeys(fam_of.values()))
+    rng = np.random.default_rng(seed)
+    emos = [f"emo{i:02d}" for i in range(n_emo)]
+    v = rng.normal(size=n_emo)
+    c = 0.82 * v + math.sqrt(1 - 0.82 ** 2) * rng.normal(size=n_emo)
+    raw = np.column_stack([v, rng.normal(size=n_emo), c, rng.normal(size=n_emo), rng.normal(size=n_emo)]) * 300
+    comp = pd.DataFrame(np.clip(raw, -1000, 1000), index=emos, columns=rl.DIMS)
+    Z = (comp - comp.mean()) / comp.std(ddof=0)
+    slopes = {f: {"V": 120 if i % 2 == 0 else -120, "A": 80 if i < 6 else 0, "C": -60 if i % 3 == 0 else 0,
+                  "U": 50 if i % 2 == 1 else 0, "S": 0} for i, f in enumerate(fams)}
+    a = {lf: rng.normal(0, 150) for lf in ids}
+    dev = {lf: {"V": rng.normal(0, 30), "A": rng.normal(0, 30)} for lf in ids}
+    parent = {lf: lf for lf in ids}
+
+    def root(x):
+        while parent[x] != x:
+            x = parent[x]
+        return x
+    pairs = pd.read_csv(m10.PAIRS)
+    for r in pairs[pairs["flagged_overlap"]].itertuples():
+        parent[root(r.leaf_b)] = root(r.leaf_a)
+    for lf in ids:
+        a[lf], dev[lf] = a[root(lf)], dev[root(lf)]
+    eps = rng.normal(0, 25, size=(n_emo, len(ids)))
+    truth = {}
+    for i, e in enumerate(emos):
+        for j, lf in enumerate(ids):
+            f = fam_of[lf]
+            val = a[lf] + sum((slopes[f][d] + dev[lf].get(d, 0.0)) * Z.loc[e, d] for d in rl.DIMS) + eps[i, j]
+            truth[(e, lf)] = int(np.clip(round(val / 10) * 10, -900, 900))
+    return {"emos": emos, "ids": ids, "fam_of": fam_of, "fams": fams, "comp": comp, "slopes": slopes, "truth": truth}
+
+
+def write_stage22(world: dict, base: Path) -> Path:
+    s22 = base / "s22"
+    rng = np.random.default_rng(12)
+    T = pd.DataFrame({lf: [world["truth"][(e, lf)] for e in world["emos"]] for lf in world["ids"]}, index=world["emos"])
+    for m in BASE_CFG["models"]:
+        for a in range(1, int(m.get("administrations", 1)) + 1):
+            d = s22 / m["key"] / f"a{a}"
+            d.mkdir(parents=True)
+            vac = world["comp"] + rng.normal(0, 10, world["comp"].shape)
+            vac.rename_axis("emotion").reset_index().to_csv(d / "emotion_vacus.csv", index=False)
+            fam = pd.DataFrame({f: T[[lf for lf in world["ids"] if world["fam_of"][lf] == f]].mean(axis=1)
+                                for f in world["fams"]}) + rng.normal(0, 15, (len(world["emos"]), len(world["fams"])))
+            fam.rename_axis("emotion").to_csv(d / "ecbss_direct.csv")
+    return s22
+
+
+def test_end_to_end_planted_structure() -> None:
+    world = planted_world()
+    base = setup_stage23("e2e", k=2)
+    m09.CFG["emotions"] = len(world["emos"])
+    m09.emotions_list = lambda: list(world["emos"])
+    lab2id = {lf.replace("_", " ").capitalize(): lf for lf in world["ids"]}
+    api = FakeAPI(fault_every=0, value_fn=lambda e, lab: world["truth"][(e, lab2id[lab])],
+                  call_noise=[-10, 0, 10], item_noise=[-20, -10, 0, 10, 20])
+    install(api)
+    m09.run(max_usd=50, only=None, reserve_usd=2.70)
+    assert not eng.STOP.is_set(), eng.STOP_WHY[0]
+    s22 = write_stage22(world, base)
+    res = m10.run_analysis(base / "outputs", s22, base / "analysis", n_perm=300)
+    E, L = len(world["emos"]), 241
+    # a, b, c
+    assert all(v["complete"] and v["shape"] == [E, L] for v in res["a_matrices"].values())
+    assert res["b_retest"]["readout"]["icc21"] > 0.95 and res["b_retest"]["leaf_deviations"]["pearson_r"] > 0.8
+    assert res["c_coders"]["icc21"] > 0.9 and len(res["c_coders"]["coders"]) == 5
+    # d: the leaf means reproduce the planted family scores; leaf deviations exceed the error
+    d = res["d_leaf_to_family"]["v41flash"]
+    assert d["r_leaf_mean_vs_stage22_family_all_cells"] > 0.95 and d["leaf_x_emotion_reliability"] > 0.8
+    # e: the planted family-specific slopes are recovered (signs of valence differ by family)
+    for k in ("v41flash", "consensus"):
+        e = res["e_components"][k]
+        sl = pd.read_csv(base / "analysis/tables/component_slopes_by_family.csv")
+        sl = sl[sl["model"] == k]
+        est = sl["beta_ols"].values * e["y_sd"]
+        planted = np.array([world["slopes"][f][c] for f, c in zip(sl["family"], sl["component"])])
+        assert np.corrcoef(est, planted)[0, 1] > 0.97, (k, np.corrcoef(est, planted)[0, 1])
+        assert np.abs(est - planted).mean() < 20, np.abs(est - planted).mean()
+        assert all(np.sign(world["slopes"][f]["V"]) == sg for f, sg in e["valence_slope_sign_by_family"].items())
+        reml_est = sl["beta_reml"].values * e["y_sd"]
+        assert np.corrcoef(reml_est, planted)[0, 1] > 0.97
+        assert e["cv_r2"]["five_components"] > e["cv_r2"]["valence_only"] + 0.05, e["cv_r2"]
+        assert e["cv_r2"]["five_components_leaf_slopes"] > e["cv_r2"]["five_components"], e["cv_r2"]
+        for c in ("V", "A", "C", "U"):
+            assert e["permutation"][c]["p"] < 0.01, (k, c, e["permutation"][c])
+        assert e["permutation"]["S"]["delta_r2_within"] < 0.003, e["permutation"]["S"]
+        assert e["permutation"]["A+C+U+S beyond V"]["p"] < 0.01
+        assert e["vif"]["V"] > 2 and e["vif"]["C"] > 2
+    # f: planted near-duplicates agree more than random pairs from the same families
+    f = res["f_near_duplicates"]["v41flash"]
+    assert f["r_leaf_deviation"]["flagged_overlap"]["mean_percentile"] > 0.85, f["r_leaf_deviation"]["flagged_overlap"]
+    assert f["neg_mean_abs_diff"]["flagged_overlap"]["mean_percentile"] > 0.85, f["neg_mean_abs_diff"]["flagged_overlap"]
+    assert f["r_leaf_deviation"]["flagged_overlap"]["wilcoxon_p_percentile_vs_0_5"] < 0.001
+    # g: planted position, batch-size and context effects of zero are recovered; the call shift is found
+    for k, g in res["g_randomisation"].items():
+        for o in ("score", "within_cell_deviation"):
+            for t, tv in g[o]["terms"].items():
+                assert abs(tv["z"]) < 3.5, (k, o, t, tv)
+            assert abs(g[o]["terms"]["position_c"]["estimate"]) < 1.0
+    for k, g in res["g_randomisation"].items():     # planted call shift: variance 66.7
+        assert 35 < g["call_shift"]["variance"] < 110, (k, g["call_shift"])
+    assert all(v["icc11"] > 0.9 for v in res["g_within_cell_agreement"].values())
+    # a planted position effect of +4 points per step is recovered
+    lg = m10.load_stage23(base / "outputs")["v41flash"]["long"]
+    lg["ecbss"] = lg["ecbss"] + 4 * (lg["position"] - lg["position"].mean())
+    gp, _ = m10.section_g(lg)
+    for o in ("score", "within_cell_deviation"):
+        t = gp[o]["terms"]["position_c"]
+        assert abs(t["estimate"] - 4) < 3 * t["se"] and t["ci95"][0] > 2, (o, t)
+    assert (base / "analysis/results.md").exists() and (base / "analysis/leaf_results.json").exists()
+
+
+def test_smoke_analysis_offline() -> None:
+    setup_stage23("smoke_an", k=5)
+    install(FakeAPI())
+    m09.smoke(0.25, 2.70, None)
+    out = TMP / "smoke_an" / "analysis"
+    r = m10.smoke_analysis(m09.SMOKE, m10.S22_OUT, out)          # real Stage 22 family scores, read only
+    assert r["a_matrix_primary"] == [2, 241] and (out / "results_smoke.md").exists()
+    assert "position_c" in r["g_randomisation_primary"]["score"]["terms"]
+
 TESTS = [test_randomisation_and_partition, test_prompt_and_parse, test_readout_checks,
          test_sign_conditioned_matches_stage22_formula, test_plan, test_smoke_offline,
-         test_run_resume_and_assemble, test_spend_cap, test_stage22_run_through_engine]
+         test_run_resume_and_assemble, test_spend_cap, test_stage22_run_through_engine,
+         test_reml_matches_statsmodels, test_agreement_matches_stage19, test_near_duplicate_pairs_file,
+         test_smoke_analysis_offline, test_end_to_end_planted_structure]
 
 if __name__ == "__main__":
     failed = 0

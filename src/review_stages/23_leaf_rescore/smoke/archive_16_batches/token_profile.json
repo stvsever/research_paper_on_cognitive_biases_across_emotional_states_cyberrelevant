@@ -1,0 +1,37 @@
+{
+  "glm": {
+    "calls": 4,
+    "prompt": 4401,
+    "completion": 1958,
+    "reasoning": 942,
+    "usd": 0.0016391500000000002
+  },
+  "haiku": {
+    "calls": 4,
+    "prompt": 6952,
+    "completion": 1161,
+    "reasoning": 0,
+    "usd": 0.0012757
+  },
+  "luna": {
+    "calls": 4,
+    "prompt": 4370,
+    "completion": 1040,
+    "reasoning": 0,
+    "usd": 0.000532975
+  },
+  "muse": {
+    "calls": 4,
+    "prompt": 4385,
+    "completion": 2337,
+    "reasoning": 1356,
+    "usd": 0.0015355759999999999
+  },
+  "v41flash": {
+    "calls": 32,
+    "prompt": 34552,
+    "completion": 8064,
+    "reasoning": 0,
+    "usd": 0.009774312
+  }
+}

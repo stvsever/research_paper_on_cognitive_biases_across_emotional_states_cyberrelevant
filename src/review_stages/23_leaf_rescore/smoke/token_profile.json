@@ -1,37 +1,42 @@
 {
+  "_batching": {
+    "max_batch_size": 20,
+    "n_batches": 13,
+    "instrument_hash": "e59b5fdc6d"
+  },
   "glm": {
     "calls": 4,
-    "prompt": 4401,
-    "completion": 1958,
-    "reasoning": 942,
-    "usd": 0.0016391500000000002
+    "prompt": 4838,
+    "completion": 2110,
+    "reasoning": 886,
+    "usd": 0.0017807
   },
   "haiku": {
     "calls": 4,
-    "prompt": 6952,
-    "completion": 1161,
+    "prompt": 7571,
+    "completion": 1399,
     "reasoning": 0,
-    "usd": 0.0012757
+    "usd": 0.0014566000000000002
   },
   "luna": {
     "calls": 4,
-    "prompt": 4370,
-    "completion": 1040,
+    "prompt": 4772,
+    "completion": 1248,
     "reasoning": 0,
-    "usd": 0.000532975
+    "usd": 0.0006100999999999999
   },
   "muse": {
     "calls": 4,
-    "prompt": 4385,
-    "completion": 2337,
-    "reasoning": 1356,
-    "usd": 0.0015355759999999999
+    "prompt": 4808,
+    "completion": 2858,
+    "reasoning": 1610,
+    "usd": 0.0019098000000000001
   },
   "v41flash": {
-    "calls": 32,
-    "prompt": 34552,
-    "completion": 8064,
+    "calls": 26,
+    "prompt": 30994,
+    "completion": 7998,
     "reasoning": 0,
-    "usd": 0.009774312
+    "usd": 0.009405582
   }
 }

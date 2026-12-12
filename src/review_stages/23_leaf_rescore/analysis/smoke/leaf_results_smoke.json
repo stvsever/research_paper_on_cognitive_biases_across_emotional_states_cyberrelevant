@@ -1,0 +1,174 @@
+{
+  "source": "/Users/stijnvanseveren/PythonProjects/research_paper_on_cognitive_biases_across_emotional_states/src/review_stages/23_leaf_rescore/smoke",
+  "not_possible": {
+    "b_retest": "one administration in the smoke test",
+    "c_coders": "the coders scored another emotion than the primary",
+    "e_components": "needs many emotions",
+    "g_context": "needs an independent pass",
+    "g_within_cell_agreement": "one sample per coder"
+  },
+  "a_matrix_primary": [
+    2,
+    241
+  ],
+  "d_leaf_to_family_primary": {
+    "share_between_leaves_within_family": 0.841603931422496,
+    "share_leaf_main": 0.3573175157936936,
+    "share_leaf_x_emotion": 0.4842864156288023,
+    "r_leaf_mean_vs_stage22_family_all_cells": 0.6297177522342361,
+    "r_leaf_mean_vs_stage22_family_median_over_families": NaN
+  },
+  "f_near_duplicates_primary": {
+    "statistics": {
+      "neg_mean_abs_diff": "minus the mean absolute difference across emotions"
+    },
+    "headline": "neg_mean_abs_diff",
+    "neg_mean_abs_diff": {
+      "flagged_overlap": {
+        "n_pairs": 42,
+        "mean_value": -114.41184322081752,
+        "mean_baseline": -228.93045953429288,
+        "mean_percentile": 0.7353606637335968,
+        "share_above_baseline_median": 0.8571428571428571,
+        "wilcoxon_p_percentile_vs_0_5": 1.63497134053614e-07
+      },
+      "counterpart": {
+        "n_pairs": 2,
+        "mean_value": -218.7120570316511,
+        "mean_baseline": -203.62627977780335,
+        "mean_percentile": 0.5427807486631016,
+        "share_above_baseline_median": 0.5,
+        "wilcoxon_p_percentile_vs_0_5": null
+      },
+      "distinguished": {
+        "n_pairs": 2,
+        "mean_value": -126.40268035845284,
+        "mean_baseline": -211.85021440401857,
+        "mean_percentile": 0.7072383299281002,
+        "share_above_baseline_median": 1.0,
+        "wilcoxon_p_percentile_vs_0_5": null
+      },
+      "near_duplicate": {
+        "n_pairs": 25,
+        "mean_value": -116.41061284107519,
+        "mean_baseline": -233.4204125915082,
+        "mean_percentile": 0.7409175870226626,
+        "share_above_baseline_median": 0.88,
+        "wilcoxon_p_percentile_vs_0_5": 1.233816146850586e-05
+      },
+      "nested": {
+        "n_pairs": 17,
+        "mean_value": -111.47247613220327,
+        "mean_baseline": -222.32758739132913,
+        "mean_percentile": 0.7271887177202649,
+        "share_above_baseline_median": 0.8235294117647058,
+        "wilcoxon_p_percentile_vs_0_5": 0.0031585693359375
+      },
+      "sibling": {
+        "n_pairs": 2,
+        "mean_value": -35.48153872993717,
+        "mean_baseline": -132.52845283823765,
+        "mean_percentile": 0.9010282776349614,
+        "share_above_baseline_median": 1.0,
+        "wilcoxon_p_percentile_vs_0_5": null
+      }
+    }
+  },
+  "g_randomisation_primary": {
+    "n_values": 482,
+    "passes": [
+      "a1"
+    ],
+    "max_batch_size": 19,
+    "n_calls": 26,
+    "score": {
+      "terms": {
+        "position_c": {
+          "estimate": 2.3540878337448516,
+          "se": 1.9094160468523607,
+          "ci95": [
+            -1.3883676180857751,
+            6.096543285575478
+          ],
+          "z": 1.2328836544688753,
+          "p": 0.21761917462867197
+        },
+        "largest_batch": {
+          "estimate": -10.241873538229404,
+          "se": 26.060570597537495,
+          "ci95": [
+            -61.32059190940289,
+            40.83684483294408
+          ],
+          "z": -0.3930026589363003,
+          "p": 0.6943175175304017
+        }
+      },
+      "variance": {
+        "residual": 50291.11236793325,
+        "emotion": 8518.882700607128,
+        "leaf": 0.015255222441128603,
+        "call": 1656.4037366951002
+      },
+      "converged": true,
+      "model": "emotion, leaf and call random intercepts"
+    },
+    "position_first_to_last_implied": 42.37358100740733,
+    "mean_deviation_by_batch_size": {
+      "18": 0.0,
+      "19": 0.0
+    }
+  },
+  "readout": {
+    "cells": 482,
+    "distinct_readout": 472,
+    "distinct_stated": 84,
+    "r_readout_stated": 0.9839632931284303
+  },
+  "coders": {
+    "haiku": {
+      "cells": 74,
+      "calls": 4,
+      "batch_sizes": [
+        18,
+        19
+      ],
+      "distinct_values": 33,
+      "share_multiple_of_50": 0.13513513513513514,
+      "mean_score_by_position_first_half_minus_second": 57.58771929824562
+    },
+    "luna": {
+      "cells": 74,
+      "calls": 4,
+      "batch_sizes": [
+        18,
+        19
+      ],
+      "distinct_values": 27,
+      "share_multiple_of_50": 0.35135135135135137,
+      "mean_score_by_position_first_half_minus_second": -2.266081871345037
+    },
+    "muse": {
+      "cells": 74,
+      "calls": 4,
+      "batch_sizes": [
+        18,
+        19
+      ],
+      "distinct_values": 61,
+      "share_multiple_of_50": 0.14864864864864866,
+      "mean_score_by_position_first_half_minus_second": -23.23830409356725
+    },
+    "glm": {
+      "cells": 74,
+      "calls": 4,
+      "batch_sizes": [
+        18,
+        19
+      ],
+      "distinct_values": 20,
+      "share_multiple_of_50": 0.8378378378378378,
+      "mean_score_by_position_first_half_minus_second": -24.02046783625731
+    }
+  }
+}

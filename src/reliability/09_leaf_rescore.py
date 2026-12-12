@@ -1,6 +1,7 @@
 """Stage 23 - leaf-level ECBSS: every emotion x every leaf bias (plan, smoke test, run, assemble).
 
     python3 src/reliability/09_leaf_rescore.py plan                    # live prices, cost table, cap check; no paid call
+    python3 src/reliability/09_leaf_rescore.py balance --key-file <env file>   # top-up check (free)
     python3 src/reliability/09_leaf_rescore.py smoke --max-usd 0.25 --reserve-usd 2.70 --key-file <env file>
     python3 src/reliability/09_leaf_rescore.py run --max-usd 50 --reserve-usd 2.70 --key-file <env file> [--only v41flash,glm]
     python3 src/reliability/09_leaf_rescore.py assemble                # rebuild outputs from the caches; no call
@@ -10,13 +11,14 @@ Configuration: config/leaf_rescore.yaml. Outputs: src/review_stages/23_leaf_resc
 Instrument. The family-level ECBSS instrument of Stage 22 (src/reliability/_lib.py), applied to the
 leaves of the taxonomy: the same system prompt and rubric (scale, anchors, cyber-relevant decision
 context, neutral comparison), with "bias family" read as "bias" in two places. One call scores one
-emotion against a batch of about 15 leaves. The user prompt names the emotion once, then lists the
-leaves in a drawn order under neutral item codes (i01, i02, ... in presented order), each with its
+emotion against a batch of at most 20 leaves (241 leaves -> 13 batches of 19 or 18). The user prompt
+names the emotion once, then lists the leaves in a drawn order under neutral item codes (i01, i02,
+... in presented order), each with its
 label and definition; the family is not shown. The answer is JSON without a rationale:
 {"scores": [{"item": "i01", "ecbss": <int>}, ...]}.
 
 Randomisation. For every (model, administration or sample, emotion) a fresh permutation of all
-leaves is drawn and cut into 16 batches; the seed is a hash of the stage seed, the model, the
+leaves is drawn and cut into those batches; the seed is a hash of the stage seed, the model, the
 administration or sample tag and the emotion. Every scored cell stores its emotion, leaf, family,
 cluster, batch, position in the batch, batch size and call id, so order and batch effects are
 randomised and estimable.
@@ -110,6 +112,12 @@ def _rel(p: Path) -> str:
     return str(p.relative_to(ROOT)) if p.is_relative_to(ROOT) else str(p)
 
 
+def n_batches(n_leaves: int | None = None) -> int:
+    """The fewest batches with at most max_batch_size leaves each (241 leaves, 20 -> 13)."""
+    n = int(CFG["expected_leaves"]) if n_leaves is None else n_leaves
+    return -(-n // int(CFG["max_batch_size"]))
+
+
 def code(pos: int) -> str:
     return f"i{pos:02d}"
 
@@ -169,8 +177,10 @@ class Instrument:
             raise SystemExit(f"{len(self.missing)} of {len(self.ids)} leaves have no definition in "
                              f"{self.def_path.name}: {', '.join(self.missing[:8])}{' ...' if len(self.missing) > 8 else ''}")
         self.system = leaf_system_prompt()
-        blob = json.dumps([self.system, USER_TEMPLATE, [(i, self.meta[i]["label"], self.meta[i]["definition"])
-                                                       for i in self.ids]])
+        self.n_batches = n_batches(len(self.ids))
+        blob = json.dumps([self.system, USER_TEMPLATE, {"max_batch_size": int(CFG["max_batch_size"]),
+                                                        "n_batches": self.n_batches},
+                           [(i, self.meta[i]["label"], self.meta[i]["definition"]) for i in self.ids]])
         self.hash = hashlib.sha1(blob.encode()).hexdigest()[:10]
         self.def_sha1 = hashlib.sha1(self.def_path.read_bytes()).hexdigest()[:12]
 
@@ -209,7 +219,7 @@ def job_items(m: dict, tag: str, emotions: list[str], inst: Instrument) -> list[
     version and the batch content, so a changed taxonomy, definition or seed never reuses a cached answer."""
     items = []
     for e in emotions:
-        for b, leaves in enumerate(draw_batches(m["key"], tag, e, inst.ids, int(CFG["batches_per_emotion"])), 1):
+        for b, leaves in enumerate(draw_batches(m["key"], tag, e, inst.ids, inst.n_batches), 1):
             dig = hashlib.sha1(f"{inst.hash}|{','.join(leaves)}".encode()).hexdigest()[:10]
             items.append((f"{e}|b{b:02d}|{dig}", (e, b, tuple(leaves), f"{m['key']}/{tag}/{e}/b{b:02d}")))
     return items
@@ -280,7 +290,7 @@ def score_batch(m: dict, inst: Instrument, x: tuple, *, smoke: bool = False) -> 
 
     def logprob() -> dict:
         try:
-            body = call(m, task, sc["endpoint"], inst.system, user, max_tokens=int(sc.get("max_tokens", 480)),
+            body = call(m, task, sc["endpoint"], inst.system, user, max_tokens=int(sc.get("max_tokens", 640)),
                         temperature=sc.get("temperature", 0.0), reasoning=sc.get("reasoning"), logprobs=True)
             stated = parse_scores(body, codes)
             toks = _answer_tokens(body)
@@ -302,7 +312,7 @@ def score_batch(m: dict, inst: Instrument, x: tuple, *, smoke: bool = False) -> 
 
     def sample() -> dict:
         try:
-            body = call(m, task, sc["endpoint"], inst.system, user, max_tokens=int(sc.get("max_tokens", 700)),
+            body = call(m, task, sc["endpoint"], inst.system, user, max_tokens=int(sc.get("max_tokens", 900)),
                         temperature=sc.get("temperature"), reasoning=sc.get("reasoning"))
             pairs = parse_scores(body, codes)
             stated, order = dict(pairs), [c for c, _ in pairs] == codes
@@ -436,7 +446,8 @@ def assemble_outputs(jobs: list[eng.Job], inst: Instrument, emotions: list[str])
                 "readout": m["scoring"]["readout"], "samples_k": None if readout else k,
                 "endpoint": m["scoring"]["endpoint"], "temperature": m["scoring"].get("temperature"),
                 "reasoning": m["scoring"].get("reasoning"), "seed": CFG["seed"],
-                "batches_per_emotion": CFG["batches_per_emotion"], "randomisation_tags": [j.tag for j in js],
+                "max_batch_size": CFG["max_batch_size"], "batches_per_emotion": inst.n_batches,
+                "randomisation_tags": [j.tag for j in js],
                 "instrument_hash": inst.hash, "taxonomy_file": _rel(inst.taxonomy),
                 "definitions_file": _rel(inst.def_path), "definitions_sha1": inst.def_sha1,
                 "leaves": len(inst.ids), "emotions": len(emotions),
@@ -462,13 +473,13 @@ def assemble_outputs(jobs: list[eng.Job], inst: Instrument, emotions: list[str])
 # ── plan: calls, tokens and cost at live prices ──────────────────────────────
 
 def calls_per_model(m: dict) -> int:
-    return int(CFG["emotions"]) * int(CFG["batches_per_emotion"]) * len(rep_tags(m))
+    return int(CFG["emotions"]) * n_batches() * len(rep_tags(m))
 
 
 def smoke_spent() -> float:
     """Spend of every smoke test so far (it counts towards the stage cap)."""
     tot = 0.0
-    for p in sorted(SMOKE.glob("smoke_report_*.json")):
+    for p in sorted(SMOKE.rglob("smoke_report_*.json")):   # archived smoke tests at earlier batch sizes count too
         try:
             tot += float(json.loads(p.read_text()).get("spend_usd") or 0.0)
         except (json.JSONDecodeError, ValueError):
@@ -477,7 +488,8 @@ def smoke_spent() -> float:
 
 
 def _tokens(m: dict, prof: dict) -> tuple[float, float, float, str]:
-    s = prof.get(m["key"])
+    meta = prof.get("_batching") or {}
+    s = prof.get(m["key"]) if meta.get("max_batch_size") == int(CFG["max_batch_size"]) else None
     if s and s.get("calls"):
         return s["prompt"] / s["calls"], s["completion"] / s["calls"], s["reasoning"] / s["calls"], "smoke test"
     t = CFG["default_tokens"][m["key"]]
@@ -511,7 +523,7 @@ def plan(write: bool = True, quiet: bool = False) -> dict:
                      "prompt_tokens_per_call": round(p_tok), "completion_tokens_per_call": round(c_tok),
                      "reasoning_tokens_per_call": round(r_tok), "prompt_usd_m": price["prompt_usd_m"],
                      "completion_usd_m": price["completion_usd_m"], "usd_per_call": usd_call,
-                     "usd_per_pass": usd_call * int(CFG["emotions"]) * int(CFG["batches_per_emotion"]),
+                     "usd_per_pass": usd_call * int(CFG["emotions"]) * n_batches(),
                      "usd": usd_call * n, "usd_with_margin": usd_call * n * (1 + margin), "token_source": src})
     df = pd.DataFrame(rows)
     smoke_usd = smoke_spent()
@@ -590,7 +602,8 @@ def smoke(max_usd: float, reserve_usd: float, only: str | None) -> None:
                          f"less than the smoke cap of USD {max_usd:.2f}")
     SPEND.cap = max_usd
     sm = CFG["smoke"]
-    nb = int(CFG["batches_per_emotion"])
+    nb = inst.n_batches
+    largest = -(-len(inst.ids) // nb)
     report: dict = {}
     for m in _models(only):
         a, s, tag = rep_tags(m)[0]
@@ -599,14 +612,20 @@ def smoke(max_usd: float, reserve_usd: float, only: str | None) -> None:
                      for b, lv in enumerate(draw_batches(m["key"], tag, e, inst.ids, nb), 1)]
         else:
             e = sm["coder_emotion"]
-            items = [(e, b, tuple(lv), f"{m['key']}/{tag}/{e}/b{b:02d}")
-                     for b, lv in enumerate(draw_batches(m["key"], tag, e, inst.ids, nb)[:int(sm["coder_batches"])], 1)]
+            draw = draw_batches(m["key"], tag, e, inst.ids, nb)
+            items = [(e, b, tuple(draw[b - 1]), f"{m['key']}/{tag}/{e}/b{b:02d}") for b in sm["coder_batches"]]
+        if not any(len(x[2]) == largest for x in items):
+            raise SystemExit(f"smoke selection for {m['key']} has no call of the largest batch size ({largest})")
         print(f"[{m['key']}] {m['model']}: {len(items)} calls")
         rows = eng.par(items, lambda x, m=m: score_batch(m, inst, x, smoke=True), f"{m['key']} leaf ECBSS", workers=16)
         ok = [r for r in rows if r.get("status") == "ok"]
         cells = [c for r in ok for c in explode(r, inst)]
         vals = [c["ecbss"] for c in cells]
         summ = {"calls_ok": f"{len(ok)}/{len(items)}",
+                "calls_ok_by_batch_size": {str(n): f"{sum(1 for r in ok if r['batch_size'] == n)}/"
+                                           f"{sum(1 for x in items if len(x[2]) == n)}"
+                                           for n in sorted({len(x[2]) for x in items}, reverse=True)},
+                "largest_call_ok": any(r["batch_size"] == largest for r in ok),
                 "items_read": f"{sum(len(r['ecbss']) for r in ok)}/{sum(len(x[2]) for x in items)}",
                 "every_item_read": all(len(r["ecbss"]) == r["batch_size"] for r in ok) and len(ok) == len(items),
                 "answered_in_presented_order": f"{sum(1 for r in ok if r.get('presented_order'))}/{len(ok)}",
@@ -633,10 +652,13 @@ def smoke(max_usd: float, reserve_usd: float, only: str | None) -> None:
         if cells:
             pd.DataFrame(cells).to_csv(SMOKE / f"cells_{m['key']}.csv", index=False)
         print(json.dumps(summ))
-    prof = {}
+    prof: dict = {"_batching": {"max_batch_size": int(CFG["max_batch_size"]), "n_batches": nb,
+                                "instrument_hash": inst.hash}}
     for row in SPEND.table():
         prof[row["model"]] = {k2: row[k2] for k2 in ("calls", "prompt", "completion", "reasoning", "usd")}
     old = json.loads((SMOKE / "token_profile.json").read_text()) if (SMOKE / "token_profile.json").exists() else {}
+    if (old.get("_batching") or {}).get("max_batch_size") != int(CFG["max_batch_size"]):
+        old = {}                                       # measured at another batch size: not reused
     old.update(prof)
     (SMOKE / "token_profile.json").write_text(json.dumps(old, indent=2))
     (SMOKE / f"smoke_report_{time.strftime('%Y%m%d-%H%M%S')}.json").write_text(json.dumps(
@@ -697,9 +719,31 @@ def assemble_only(only: str | None) -> None:
         print(r)
 
 
+def balance(reserve_usd: float) -> None:
+    """Top-up check (free): the account room above the reserve against what the run still needs."""
+    acct = eng._account()
+    if acct is None:
+        raise SystemExit("the OpenRouter balance could not be read")
+    room = acct["balance"] - reserve_usd
+    if acct["key_remaining"] is not None:
+        room = min(room, acct["key_remaining"] - 0.10)
+    planp = PLAN / "cost_plan.json"
+    if not planp.exists():
+        raise SystemExit("no plan yet: run the plan subcommand first")
+    pl = json.loads(planp.read_text())
+    led = OUT / "spend_ledger.jsonl"
+    spent = sum(float(json.loads(x).get("usd") or 0) for x in led.read_text().splitlines() if x.strip()) if led.exists() else 0.0
+    need = max(0.0, float(pl["planned_usd_with_margin"]) - spent)
+    print(f"OpenRouter balance USD {acct['balance']:.2f}; reserve USD {reserve_usd:.2f}; room USD {room:.2f}")
+    print(f"plan with margin USD {pl['planned_usd_with_margin']:.2f} (prices of {pl['checked_utc']}); run spend so far "
+          f"USD {spent:.2f}; still needed USD {need:.2f}")
+    print("ENOUGH: the run can complete within the room" if room >= need else
+          f"TOP UP: add at least USD {need - room:.2f} (the run stops at the reserve and resumes after a top-up)")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("part", choices=["plan", "smoke", "run", "assemble"])
+    ap.add_argument("part", choices=["plan", "balance", "smoke", "run", "assemble"])
     ap.add_argument("--max-usd", type=float, default=None, help="hard cap over all runs of this stage (required for smoke and run)")
     ap.add_argument("--reserve-usd", type=float, default=None, help="keep this amount on the OpenRouter account")
     ap.add_argument("--only", default="", help="comma-separated model keys")
@@ -710,6 +754,9 @@ def main() -> None:
     reserve = float(CFG["reserve_usd"]) if a.reserve_usd is None else a.reserve_usd
     if a.part == "plan":
         plan()
+        return
+    if a.part == "balance":
+        balance(reserve)
         return
     if a.part == "assemble":
         assemble_only(a.only or None)
