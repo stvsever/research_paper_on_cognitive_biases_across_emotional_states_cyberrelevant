@@ -1,5 +1,8 @@
 {
-  "n_factors": 3,
+  "method": "maximum likelihood (sklearn FactorAnalysis) on the family correlation matrix; promax rotation (power 4); factors by parallel analysis (95th percentile)",
+  "n_factors": 2,
+  "n_factors_parallel_analysis": 2,
+  "n_factors_kaiser": 2,
   "n_obs": 239,
   "families": [
     "attention_salience_and_signal_detection_biases",
@@ -14,79 +17,163 @@
     "privacy_disclosure_and_self_presentation_biases",
     "affective_evaluation_and_mood_congruent_judgment_biases"
   ],
-  "loadings": {
+  "eigenvalues": [
+    5.271844661398992,
+    2.0708634585988,
+    0.9157646431116887,
+    0.7251002855951054,
+    0.5135556370787652,
+    0.34723901864023377,
+    0.31639247695689166,
+    0.2541063089612034,
+    0.2281266398210828,
+    0.19297445080642364,
+    0.16403241903081733
+  ],
+  "parallel_analysis_95th": [
+    1.4515228118351693,
+    1.3204567074297546,
+    1.2335694210435486,
+    1.1542734660951768,
+    1.091489408975399,
+    1.0292456082068957,
+    0.9761044277061148,
+    0.9222110576444285,
+    0.863041920698152,
+    0.8060167106643952,
+    0.7455635609659848
+  ],
+  "parallel_analysis_n_sims": 1000,
+  "pattern_loadings": {
     "attention_salience_and_signal_detection_biases": [
-      0.5369326557234684,
-      0.7331675538828745,
-      -0.21899372787844418
+      0.793499060840776,
+      -0.14871685799073306
     ],
     "trust_source_credibility_and_truth_judgment_biases": [
-      0.10851489698410796,
-      0.8570420130533956,
-      0.16578014632765684
+      -0.18584784551520597,
+      0.9477634931479562
     ],
     "evidence_search_hypothesis_testing_and_belief_updating_biases": [
-      -6.308224713527135e-06,
-      0.885356292440727,
-      0.14063622306443416
+      0.8677758266438875,
+      0.014688659166677552
     ],
     "memory_familiarity_and_source_monitoring_biases": [
-      0.9736707129329305,
-      -0.1373733269193154,
-      0.1707638091140457
+      0.7581817843052256,
+      0.14509325642471188
     ],
     "risk_probability_uncertainty_and_outcome_valuation_biases": [
-      0.3561760533206601,
-      0.09945821284176955,
-      -0.6623529594012167
+      0.9728519002979679,
+      -0.227213220952512
     ],
     "temporal_choice_default_action_and_commitment_biases": [
-      0.7335234327433305,
-      0.25628986836473877,
-      -0.5904297548248407
+      0.663131998297073,
+      0.040031227129709024
     ],
     "social_influence_authority_affiliation_and_identity_biases": [
-      0.7395256962878722,
-      0.06807011821587551,
-      -0.0834005250570149
+      0.1931571400402876,
+      0.6932589851312777
     ],
     "self_assessment_attribution_and_metacognitive_biases": [
-      0.4337147567251521,
-      -0.39852188631522273,
-      -0.7726726932109048
+      0.28350031826517247,
+      0.45881136480741797
     ],
     "interface_choice_architecture_automation_and_warning_response_biases": [
-      0.01816567255511892,
-      0.7025828366574467,
-      0.014286713753777899
+      0.4717448738111762,
+      0.352646806879572
     ],
     "privacy_disclosure_and_self_presentation_biases": [
-      0.056007810624654514,
-      0.871872803662304,
-      -0.057311254893959725
+      -0.09395155006183947,
+      0.786463710495664
     ],
     "affective_evaluation_and_mood_congruent_judgment_biases": [
-      -0.24718036585251682,
-      0.7676736953511726,
-      0.09214846270511742
+      0.6301001063175975,
+      0.15045175268924213
     ]
   },
-  "variance_explained": [
-    5.486263183967018,
-    6.432392262743736,
-    3.6464299725437326
+  "structure_loadings": {
+    "attention_salience_and_signal_detection_biases": [
+      0.7349474383671798,
+      0.16369330230459492
+    ],
+    "trust_source_credibility_and_truth_judgment_biases": [
+      0.18729808423886438,
+      0.874592952597566
+    ],
+    "evidence_search_hypothesis_testing_and_belief_updating_biases": [
+      0.8735589290963631,
+      0.3563424789140801
+    ],
+    "memory_familiarity_and_source_monitoring_biases": [
+      0.8153067510939529,
+      0.4435985785568103
+    ],
+    "risk_probability_uncertainty_and_outcome_valuation_biases": [
+      0.8833953120270518,
+      0.15581031759290925
+    ],
+    "temporal_choice_default_action_and_commitment_biases": [
+      0.67889277572151,
+      0.30111430095898034
+    ],
+    "social_influence_authority_affiliation_and_identity_biases": [
+      0.46610157231416305,
+      0.7693072831824865
+    ],
+    "self_assessment_attribution_and_metacognitive_biases": [
+      0.46413989189356,
+      0.5704288628535453
+    ],
+    "interface_choice_architecture_automation_and_warning_response_biases": [
+      0.610586179241517,
+      0.5383784591510823
+    ],
+    "privacy_disclosure_and_self_presentation_biases": [
+      0.21568870786369698,
+      0.7494738509440807
+    ],
+    "affective_evaluation_and_mood_congruent_judgment_biases": [
+      0.689334777779661,
+      0.39852977184682736
+    ]
+  },
+  "factor_correlations": [
+    [
+      1.0000000000000002,
+      0.39371207316150364
+    ],
+    [
+      0.39371207316150364,
+      1.0000000000000004
+    ]
+  ],
+  "ss_pattern_loadings": [
+    4.124317926589002,
+    2.4515050566417447
+  ],
+  "ss_structure_loadings": [
+    4.57153734054152,
+    3.15802584954852
+  ],
+  "ss_unrotated_loadings": [
+    4.873665137867757,
+    1.7693714301395418
+  ],
+  "proportion_of_total_variance_unrotated": [
+    0.443060467078887,
+    0.1608519481945038
   ],
   "communalities": {
-    "attention_salience_and_signal_detection_biases": 0.8737895916989523,
-    "trust_source_credibility_and_truth_judgment_biases": 0.7737795519225075,
-    "evidence_search_hypothesis_testing_and_belief_updating_biases": 0.8036343118420131,
-    "memory_familiarity_and_source_monitoring_biases": 0.9960663666753405,
-    "risk_probability_uncertainty_and_outcome_valuation_biases": 0.5754647598883103,
-    "temporal_choice_default_action_and_commitment_biases": 0.9523484183924961,
-    "social_influence_authority_affiliation_and_identity_biases": 0.5584874440437712,
-    "self_assessment_attribution_and_metacognitive_biases": 0.9439512749071942,
-    "interface_choice_architecture_automation_and_warning_response_biases": 0.4941567442148866,
-    "privacy_disclosure_and_self_presentation_biases": 0.766583640554454,
-    "affective_evaluation_and_mood_congruent_judgment_biases": 0.6589123749760254
-  }
+    "attention_salience_and_signal_detection_biases": 0.5588361485188255,
+    "trust_source_credibility_and_truth_judgment_biases": 0.794098326411536,
+    "evidence_search_hypothesis_testing_and_belief_updating_biases": 0.7632875150381245,
+    "memory_familiarity_and_source_monitoring_biases": 0.6825138896086914,
+    "risk_probability_uncertainty_and_outcome_valuation_biases": 0.8240106439019159,
+    "temporal_choice_default_action_and_commitment_biases": 0.4622494979673445,
+    "social_influence_authority_affiliation_and_identity_biases": 0.6233600330696762,
+    "self_assessment_attribution_and_metacognitive_biases": 0.3933030521627659,
+    "interface_choice_architecture_automation_and_warning_response_biases": 0.4778983445895114,
+    "privacy_disclosure_and_self_presentation_biases": 0.5691696972983267,
+    "affective_evaluation_and_mood_congruent_judgment_biases": 0.4943094194405812
+  },
+  "total_common_variance": 6.6430365680073
 }

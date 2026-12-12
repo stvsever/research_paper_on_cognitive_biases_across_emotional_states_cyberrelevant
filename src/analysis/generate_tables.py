@@ -239,8 +239,7 @@ def main() -> None:
         emotion_df.join(cluster_labels.rename("emotion_cluster"))
         .groupby("emotion_cluster")[DIMS]
         .mean()
-        .round(1)
-    )
+    )  # rounded once, at formatting, from the unrounded means
     cluster_counts = cluster_labels.value_counts().sort_index()
     representatives = cluster_representatives(emotion_df, cluster_labels)
     lines = [

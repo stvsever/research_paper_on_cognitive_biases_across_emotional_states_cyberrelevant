@@ -1,7 +1,12 @@
 {
   "factor_analysis": {
-    "n_factors": 3,
-    "n_obs": 239
+    "method": "maximum likelihood (sklearn FactorAnalysis) on the family correlation matrix; promax rotation (power 4); factors by parallel analysis (95th percentile)",
+    "n_factors": 2,
+    "n_factors_parallel_analysis": 2,
+    "n_factors_kaiser": 2,
+    "n_obs": 239,
+    "parallel_analysis_n_sims": 1000,
+    "total_common_variance": 6.6430365680073
   },
   "canonical_correlation": {
     "n_pairs": 239,
@@ -15,7 +20,10 @@
   },
   "permutation_test_regression": {
     "n_permutations": 1000,
-    "n_obs": 239
+    "n_obs": 239,
+    "n_cells": 2629,
+    "permutation_unit": "emotion (component vectors shuffled across emotions; cells stay with their emotion)",
+    "seed": 42
   },
   "variance_decomposition": {
     "grand_mean": 151.4923925446938,

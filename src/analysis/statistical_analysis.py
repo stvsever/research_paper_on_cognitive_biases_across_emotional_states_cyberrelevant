@@ -130,6 +130,30 @@ def compute_cluster_ecbss(
 
 # ── Mixed-Effects Regression ─────────────────────────────────────────────────
 
+_RE_KEY = "Group Var"
+
+
+def _fixed_effects(series) -> dict:
+    """Fixed-effect entries of a statsmodels MixedLM result vector (the random-intercept entry dropped)."""
+    return {k: float(v) for k, v in series.items() if k != _RE_KEY}
+
+
+def _random_intercept(fit, units: str) -> dict:
+    """Random-intercept variance of a MixedLM fit in the outcome's own units.
+
+    statsmodels reports the "Group Var" parameter as a ratio to the residual variance, so
+    tau^2 in outcome units is that ratio times the residual scale (``fit.cov_re``).
+    """
+    return {
+        "tau2": float(fit.cov_re.iloc[0, 0]),
+        "units": units,
+        "residual_variance": float(fit.scale),
+        "tau2_over_residual": float(fit.params[_RE_KEY]),
+        "se_tau2_over_residual": float(fit.bse[_RE_KEY]),
+        "wald_p": float(fit.pvalues[_RE_KEY]),
+    }
+
+
 def run_mixed_effects_regression(
     ecbss_df: pd.DataFrame,
     emotion_df: pd.DataFrame,
@@ -163,9 +187,10 @@ def run_mixed_effects_regression(
         md = smf.mixedlm("ecbss ~ V + A + C + U + S", long_df, groups=long_df["family"])
         mdf = md.fit(reml=False)
         overall_params = {
-            "params": mdf.params.to_dict(),
-            "pvalues": mdf.pvalues.to_dict(),
-            "bse": mdf.bse.to_dict(),
+            "params": _fixed_effects(mdf.params),
+            "pvalues": _fixed_effects(mdf.pvalues),
+            "bse": _fixed_effects(mdf.bse),
+            "random_intercept": _random_intercept(mdf, "rubric points squared"),
             "aic": float(mdf.aic),
             "llf": float(mdf.llf),
             "converged": True,
@@ -265,8 +290,10 @@ def run_mixed_effects_regression(
         smd = smf.mixedlm("ecbss ~ V + A + C + U + S", std_df, groups=std_df["family"]).fit(reml=False)
         ci = smd.conf_int()
         standardised = {
-            "params": smd.params.to_dict(), "pvalues": smd.pvalues.to_dict(), "bse": smd.bse.to_dict(),
-            "ci_low": ci[0].to_dict(), "ci_high": ci[1].to_dict(),
+            "params": _fixed_effects(smd.params), "pvalues": _fixed_effects(smd.pvalues),
+            "bse": _fixed_effects(smd.bse),
+            "ci_low": _fixed_effects(ci[0]), "ci_high": _fixed_effects(ci[1]),
+            "random_intercept": _random_intercept(smd, "SD squared"),
             "ecbss_sd_points": ecbss_sd, "component_sd_units": comp_sd,
             "note": "outcome in SD units of all cells (zero = no shift); predictors z-scored",
         }
@@ -414,10 +441,17 @@ def test_composite_non_additivity(
     want = {f"{e1} + {e2}" for e1, e2 in valid_dyads}
     if cache.get("model") == model and want <= set(cache.get("scores", {})):
         blend_scores = {(e1, e2): cache["scores"][f"{e1} + {e2}"] for e1, e2 in valid_dyads}
+    elif cache.get("scores") and os.getenv("COMPOSITE_RESCORE", "") != "1":
+        # A cache from another model is kept and used rather than overwritten; set COMPOSITE_RESCORE=1 to re-score.
+        print(f"Composite blends: using the cached scores of {cache.get('model')} (OPENROUTER_MODEL is {model})")
+        blend_scores = {(e1, e2): cache["scores"][f"{e1} + {e2}"] for e1, e2 in valid_dyads
+                        if f"{e1} + {e2}" in cache["scores"]}
     elif api_key:
         blend_scores = _score_composite_blends(valid_dyads, list(ecbss_df.columns), api_key, model)
-        cache_path.write_text(json.dumps({"model": model, "scores": {f"{e1} + {e2}": v for (e1, e2), v in
-                                                                      blend_scores.items()}}, indent=2, default=float))
+        complete = all(np.isfinite(v) for d in blend_scores.values() for v in d.values())
+        if complete:  # never cache a run with failed calls
+            cache_path.write_text(json.dumps({"model": model, "scores": {f"{e1} + {e2}": v for (e1, e2), v in
+                                                                          blend_scores.items()}}, indent=2, default=float))
 
     records = []
     for e1, e2 in valid_dyads:

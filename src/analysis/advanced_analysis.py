@@ -71,75 +71,133 @@ def _normalise_dims(emotion_df: pd.DataFrame) -> pd.DataFrame:
 # 1. Factor Analysis of ECBSS matrix
 # ---------------------------------------------------------------------------
 
+def _varimax(loadings: np.ndarray, max_iter: int = 500, tol: float = 1e-8) -> np.ndarray:
+    """Varimax rotation (Kaiser, 1958); returns the rotated loading matrix."""
+    p, k = loadings.shape
+    rot = np.eye(k)
+    crit = 0.0
+    for _ in range(max_iter):
+        lr = loadings @ rot
+        u, s, vt = np.linalg.svd(loadings.T @ (lr ** 3 - lr @ np.diag((lr ** 2).sum(axis=0)) / p))
+        rot = u @ vt
+        new_crit = float(s.sum())
+        if new_crit < crit * (1 + tol):
+            break
+        crit = new_crit
+    return loadings @ rot
+
+
+def _promax(loadings: np.ndarray, power: int = 4) -> tuple[np.ndarray, np.ndarray]:
+    """Promax rotation (Hendrickson & White, 1964).
+
+    Varimax first, then a least-squares fit to the row-normalised varimax loadings raised to
+    ``power`` (sign kept). Returns the pattern matrix and the factor correlation matrix.
+    """
+    vari = _varimax(loadings)
+    h = np.sqrt((vari ** 2).sum(axis=1, keepdims=True))
+    target = np.sign(vari) * np.abs(vari / h) ** power
+    trans = np.linalg.lstsq(vari, target, rcond=None)[0]
+    trans = trans @ np.diag(np.sqrt(np.diag(np.linalg.inv(trans.T @ trans))))
+    return vari @ trans, np.linalg.inv(trans.T @ trans)
+
+
+def _parallel_analysis(n_obs: int, n_vars: int, n_sims: int = 1000,
+                       percentile: float = 95.0, seed: int = 42) -> np.ndarray:
+    """Eigenvalue thresholds from correlation matrices of normal random data (Horn, 1965)."""
+    rng = np.random.default_rng(seed)
+    sims = np.empty((n_sims, n_vars))
+    for i in range(n_sims):
+        z = rng.standard_normal((n_obs, n_vars))
+        sims[i] = np.sort(np.linalg.eigvalsh(np.corrcoef(z, rowvar=False)))[::-1]
+    return np.percentile(sims, percentile, axis=0)
+
+
 def run_factor_analysis(
     ecbss_df: pd.DataFrame,
-    n_factors: int = 3,
+    n_factors: Optional[int] = None,
+    n_sims: int = 1000,
+    seed: int = 42,
 ) -> dict:
-    """Factor analysis of the ECBSS matrix to identify latent bias dimensions.
+    """Maximum-likelihood factor analysis of the 11 bias families, promax-rotated.
 
-    Uses ``sklearn.decomposition.FactorAnalysis`` (maximum-likelihood via EM).
-    Rows are emotions; columns are bias families.  The analysis is performed
-    on the transposed matrix so that *factors* describe variance across
-    *emotions* for each bias family (i.e. latent emotional loading patterns).
+    The variables are the bias families and the observations the emotions, so the analysis
+    factors the families x families Pearson correlation matrix of their ECBSS profiles across
+    the lexicon. The number of factors is the number of leading eigenvalues that exceed the
+    95th percentile of eigenvalues from normal random data of the same shape (parallel
+    analysis, ``n_sims`` simulations); the Kaiser count (eigenvalues > 1) is stored alongside.
+    Loadings are estimated by maximum likelihood (``sklearn.decomposition.FactorAnalysis`` on
+    the standardised matrix, whose covariance is the correlation matrix) and rotated by promax.
+    Factors are ordered by their sums of squared pattern loadings and reflected so that each
+    factor's loadings sum to a positive value.
 
     Parameters
     ----------
     ecbss_df:
-        DataFrame of shape (N_emotions × N_families) with ECBSS values.
+        DataFrame of shape (N_emotions x N_families) with ECBSS values.
     n_factors:
-        Number of latent factors to extract (default 3).
+        Number of factors to extract; ``None`` (default) takes the parallel-analysis count.
 
     Returns
     -------
-    dict with keys:
-        ``loadings``        – dict[family -> list[float]] of factor loadings
-        ``variance_explained`` – list[float] per factor
-        ``communalities``   – dict[family -> float]
-        ``n_factors``       – int
-        ``n_obs``           – int (number of emotions used)
-        ``families``        – list[str]
+    dict, also written to ``factor_analysis.json``, with per-family pattern and structure
+    loadings and communalities, the eigenvalues and parallel-analysis thresholds, the factor
+    correlation matrix, and the sums of squared loadings (pattern, structure and unrotated;
+    only the unrotated sums are additive shares of the total variance).
     """
-    clean = _drop_na_rows(ecbss_df.T)  # (N_families × N_emotions) after drop
-    if clean.shape[0] < n_factors:
-        warnings.warn(
-            f"run_factor_analysis: only {clean.shape[0]} complete observations; "
-            f"reducing n_factors from {n_factors} to {clean.shape[0] - 1}."
-        )
-        n_factors = max(1, clean.shape[0] - 1)
+    clean = _drop_na_rows(ecbss_df)
+    families = clean.columns.tolist()
+    X = _numeric_values(clean)
+    n_obs, n_vars = X.shape
 
-    families = clean.index.tolist()
-    X = StandardScaler().fit_transform(_numeric_values(clean))
+    corr = np.corrcoef(X, rowvar=False)
+    eigenvalues = np.sort(np.linalg.eigvalsh(corr))[::-1]
+    pa_threshold = _parallel_analysis(n_obs, n_vars, n_sims=n_sims, seed=seed)
+    n_pa = 0
+    while n_pa < n_vars and eigenvalues[n_pa] > pa_threshold[n_pa]:
+        n_pa += 1
+    n_kaiser = int(np.sum(eigenvalues > 1.0))
+    k = int(n_factors) if n_factors is not None else max(1, n_pa)
 
-    fa = FactorAnalysis(n_components=n_factors, random_state=42, max_iter=1000)
-    fa.fit(X)
+    # Population-standardised data: the covariance sklearn models is then the correlation matrix.
+    Z = (X - X.mean(axis=0)) / X.std(axis=0, ddof=0)
+    fa = FactorAnalysis(n_components=k, svd_method="lapack", max_iter=10000, tol=1e-8,
+                        random_state=seed).fit(Z)
+    unrotated = fa.components_.T  # (n_families x k)
+    if k > 1:
+        pattern, phi = _promax(unrotated)
+    else:
+        pattern, phi = unrotated.copy(), np.ones((1, 1))
 
-    # Loadings: (N_families × n_factors)
-    loadings_arr = fa.components_.T  # sklearn stores (n_factors × n_features)
-    # components_ is (n_factors × n_families) → transpose → (n_families × n_factors)
-    loadings_arr = fa.components_.T  # shape: (N_families, n_factors)
-
-    loadings_dict: dict[str, list[float]] = {
-        fam: loadings_arr[i].tolist()
-        for i, fam in enumerate(families)
-    }
-
-    # Variance explained per factor: sum of squared loadings / n_variables
-    ss_loadings = np.sum(loadings_arr ** 2, axis=0)  # (n_factors,)
-    variance_explained = (ss_loadings / len(families)).tolist()
-
-    # Communalities: sum of squared loadings across factors per variable
-    communalities = {
-        fam: float(np.sum(loadings_arr[i] ** 2))
-        for i, fam in enumerate(families)
-    }
+    order = np.argsort(-(pattern ** 2).sum(axis=0))
+    pattern, phi = pattern[:, order], phi[np.ix_(order, order)]
+    signs = np.sign(pattern.sum(axis=0))
+    signs[signs == 0] = 1.0
+    pattern = pattern * signs
+    phi = phi * np.outer(signs, signs)
+    structure = pattern @ phi
+    communalities = (unrotated ** 2).sum(axis=1)
+    ss_unrotated = np.sort((unrotated ** 2).sum(axis=0))[::-1]
 
     result: dict = {
-        "n_factors": n_factors,
-        "n_obs": int(clean.shape[1]),
+        "method": "maximum likelihood (sklearn FactorAnalysis) on the family correlation matrix; "
+                  "promax rotation (power 4); factors by parallel analysis (95th percentile)",
+        "n_factors": k,
+        "n_factors_parallel_analysis": int(n_pa),
+        "n_factors_kaiser": n_kaiser,
+        "n_obs": int(n_obs),
         "families": families,
-        "loadings": loadings_dict,
-        "variance_explained": variance_explained,
-        "communalities": communalities,
+        "eigenvalues": eigenvalues.tolist(),
+        "parallel_analysis_95th": pa_threshold.tolist(),
+        "parallel_analysis_n_sims": int(n_sims),
+        "pattern_loadings": {fam: pattern[i].tolist() for i, fam in enumerate(families)},
+        "structure_loadings": {fam: structure[i].tolist() for i, fam in enumerate(families)},
+        "factor_correlations": phi.tolist(),
+        "ss_pattern_loadings": (pattern ** 2).sum(axis=0).tolist(),
+        "ss_structure_loadings": (structure ** 2).sum(axis=0).tolist(),
+        "ss_unrotated_loadings": ss_unrotated.tolist(),
+        "proportion_of_total_variance_unrotated": (ss_unrotated / n_vars).tolist(),
+        "communalities": {fam: float(communalities[i]) for i, fam in enumerate(families)},
+        "total_common_variance": float(communalities.sum()),
     }
 
     _save_json(result, "factor_analysis.json")
@@ -404,12 +462,14 @@ def run_permutation_test_regression(
     n_permutations: int = 1000,
     seed: int = 42,
 ) -> dict:
-    """Permutation test for regression betas: ECBSS ~ V + A + C + U + S.
+    """Emotion-level permutation test for regression betas: ECBSS ~ V + A + C + U + S.
 
-    The ECBSS vector (stacked across families) is shuffled relative to the
-    dimensional predictors, the OLS beta is recomputed, and the empirical
-    p-value is the fraction of permuted betas that meet or exceed the
-    observed beta in absolute value.
+    The components vary only across emotions, so the exchangeable unit is the emotion: each
+    emotion keeps its row of family cells, the five-component vectors are shuffled across
+    emotions, the stacked OLS betas (all emotion x family cells) are recomputed, and the
+    empirical p-value is the fraction of permuted betas that meet or exceed the observed beta
+    in absolute value. Shuffling the stacked cells instead would treat the 11 cells of one
+    emotion as independent and is anti-conservative.
 
     Parameters
     ----------
@@ -463,9 +523,10 @@ def run_permutation_test_regression(
     null_dists: dict[str, list[float]] = {d: [] for d in dim_cols}
 
     for _ in range(n_permutations):
-        perm_idx = rng.permutation(len(Y_stack))
-        Y_perm = Y_stack[perm_idx]
-        betas_perm = XtX_inv @ X_design.T @ Y_perm
+        perm_idx = rng.permutation(n_obs)                      # shuffle emotions' component vectors
+        X_perm = np.tile(X_raw[perm_idx], (n_fam, 1)) / 1000.0
+        D_perm = np.column_stack([np.ones(len(X_perm)), X_perm])
+        betas_perm = np.linalg.pinv(D_perm.T @ D_perm) @ D_perm.T @ Y_stack
         for i, d in enumerate(dim_cols):
             null_dists[d].append(float(betas_perm[i + 1]))
 
@@ -481,6 +542,9 @@ def run_permutation_test_regression(
         "null_distributions": null_dists,
         "n_permutations": n_permutations,
         "n_obs": n_obs,
+        "n_cells": int(len(Y_stack)),
+        "permutation_unit": "emotion (component vectors shuffled across emotions; cells stay with their emotion)",
+        "seed": seed,
         "dim_cols": dim_cols,
     }
 
@@ -996,7 +1060,7 @@ def run_all_advanced(force: bool = False) -> dict:
         print("factor_analysis: loaded from cache")
     else:
         print("Running factor_analysis …")
-        combined["factor_analysis"] = run_factor_analysis(ecbss_df, n_factors=3)
+        combined["factor_analysis"] = run_factor_analysis(ecbss_df)
 
     # ── 2. Canonical Correlation ───────────────────────────────────────────
     cache_cca = OUTPUTS / "canonical_correlation.json"

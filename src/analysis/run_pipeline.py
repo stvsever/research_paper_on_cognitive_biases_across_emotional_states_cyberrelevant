@@ -222,6 +222,7 @@ def run_pipeline(force: bool = False, skip_figures: bool = False) -> None:
             "params": regression_results["overall"].get("params", {}),
             "pvalues": regression_results["overall"].get("pvalues", {}),
             "bse": regression_results["overall"].get("bse", {}),
+            "random_intercept": regression_results["overall"].get("random_intercept", {}),
         },
         "standardised_regression": regression_results.get("standardised", {}),
         "per_family_standardised": regression_results.get("per_family_standardised", {}),

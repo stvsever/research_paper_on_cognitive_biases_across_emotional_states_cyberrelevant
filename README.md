@@ -36,7 +36,7 @@
 
 ## Abstract
 
-Human susceptibility to cognitive biases in cybersecurity is modulated by transient emotional states, yet no unified framework maps the full cross-domain interaction, and none has asked whether such a map recovers what the empirical literature reports. This study combines a hierarchical systematic-review taxonomy (200 leaf biases, 40 clusters, 11 families) with LLM-as-judge elicitation, then benchmarks the result against a purpose-built meta-analysis of human experimental work.
+Human susceptibility to cognitive biases in cybersecurity is modulated by transient emotional states, yet no unified framework maps the full cross-domain interaction, and none has asked whether such a map recovers what the empirical literature reports. This study combines a hierarchical systematic-review taxonomy (200 leaf biases, 40 clusters, 11 families) with LLM-as-judge elicitation, then benchmarks the result against a meta-analysis of human experimental work.
 
 **2,629 Emotion-Conditioned Bias Shift Scores (ECBSS)** were elicited across 239 emotions and 11 bias families with *deepseek/deepseek-v4.1-flash* at temperature 0, and each answer is read as a **probability-weighted value** (stated sign times the probability-weighted magnitude of the value token) instead of a rounded integer. Emotions were characterised on five appraisal components (Valence, Arousal, Control, Uncertainty, Social orientation; **V-A-C-U-S**). In standardised units, **arousal** is the dominant amplifier (beta* = 0.37 SD per SD) and **control** (-0.27) and **uncertainty** (-0.21) the strongest attenuators; four models from four other developers reproduce this structure on the complete matrix.
 
@@ -82,7 +82,7 @@ Pooled Hedges' *g* per bias family over the raw effect distribution (A); the per
 
 - **Arousal dominates** (beta* = 0.37 [0.33, 0.40]); **control** (-0.27) and **uncertainty** (-0.21) attenuate; **positive valence amplifies** (0.12); social orientation is small and positive (0.04).
 - **Valence alone is insufficient**: the five components explain 11.4% of the variance against 0.06% for valence alone; mean family R² .342 against .132.
-- **Comfortable activation is the highest mean risk**: the High-Arousal Positive cluster (amused, excited, elated, thrilled; mean 0.78 SD) amplifies 10 of the 11 families, after affect and mood most of all privacy and disclosure, self-assessment and trust (Discussion: feelings-as-information, humour and reduced counterarguing).
+- **Comfortable activation is as risky as threat**: the High-Arousal Positive cluster (amused, excited, elated, thrilled; mean 0.78 SD, against 0.74 for Alarmed & Uncertain) amplifies 10 of the 11 families, after affect and mood most of all privacy and disclosure, self-assessment and trust (Discussion: feelings-as-information, humour and reduced counterarguing).
 - **Warm states open a specific surface**: Affiliative & Warm emotions amplify privacy disclosure, social influence and trust while leaving attention, evidence processing and risk valuation close to zero; Calm Positive states clearly attenuate only attention.
 
 **Instrument**
