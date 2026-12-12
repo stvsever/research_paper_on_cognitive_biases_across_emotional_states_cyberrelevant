@@ -547,7 +547,7 @@ def compute_summary_stats(
             rows.append({"emotion": emo, "family": fam, "ecbss": ecbss_df.loc[emo, fam]})
     pairs_df = pd.DataFrame(rows).sort_values("ecbss", ascending=False)
     stats["top_amplifying"] = pairs_df.head(10).to_dict("records")
-    stats["top_attenuating"] = pairs_df.tail(10).to_dict("records")
+    stats["top_attenuating"] = pairs_df.tail(10).iloc[::-1].to_dict("records")  # lowest first
 
     # Cluster-level stats
     cluster_ecbss = ecbss_df.join(cluster_labels).groupby("emotion_cluster").mean()

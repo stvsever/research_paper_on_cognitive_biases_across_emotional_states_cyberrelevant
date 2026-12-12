@@ -110,34 +110,19 @@
   ],
   "top_attenuating": [
     {
-      "emotion": "shell-shocked",
-      "family": "self_assessment_attribution_and_metacognitive_biases",
-      "ecbss": -438.2
-    },
-    {
       "emotion": "paranoid",
-      "family": "social_influence_authority_affiliation_and_identity_biases",
-      "ecbss": -438.5
-    },
-    {
-      "emotion": "suspicious",
       "family": "trust_source_credibility_and_truth_judgment_biases",
-      "ecbss": -443.3
+      "ecbss": -538.8
     },
     {
-      "emotion": "self-doubting",
-      "family": "self_assessment_attribution_and_metacognitive_biases",
-      "ecbss": -448.1
-    },
-    {
-      "emotion": "betrayed",
+      "emotion": "distrustful",
       "family": "trust_source_credibility_and_truth_judgment_biases",
-      "ecbss": -449.0
+      "ecbss": -491.5
     },
     {
-      "emotion": "self-critical",
-      "family": "self_assessment_attribution_and_metacognitive_biases",
-      "ecbss": -449.6
+      "emotion": "mistrustful",
+      "family": "trust_source_credibility_and_truth_judgment_biases",
+      "ecbss": -486.7
     },
     {
       "emotion": "shell-shocked",
@@ -145,9 +130,24 @@
       "ecbss": -467.0
     },
     {
-      "emotion": "mistrustful",
+      "emotion": "self-critical",
+      "family": "self_assessment_attribution_and_metacognitive_biases",
+      "ecbss": -449.6
+    },
+    {
+      "emotion": "betrayed",
       "family": "trust_source_credibility_and_truth_judgment_biases",
-      "ecbss": -486.7
+      "ecbss": -449.0
+    },
+    {
+      "emotion": "self-doubting",
+      "family": "self_assessment_attribution_and_metacognitive_biases",
+      "ecbss": -448.1
+    },
+    {
+      "emotion": "suspicious",
+      "family": "trust_source_credibility_and_truth_judgment_biases",
+      "ecbss": -443.3
     }
   ],
   "network_density": 0.3897058823529412,
