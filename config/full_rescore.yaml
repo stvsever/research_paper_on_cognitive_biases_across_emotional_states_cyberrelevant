@@ -23,8 +23,9 @@
 contrasts_file: src/review_stages/18_meta_analytic_calibration/outputs/06_extractions_validated.csv
 emotions: 239
 families: 11
+deliberative_max_tokens: 12000   # room for the reasoning to finish; a cut-off answer is retried and paid again
 margin: 0.20          # retries, repair passes and price drift, added to every estimate
-workers: 24
+workers: 24          # default per model and pool; models run in parallel, each with a scoring and a forecast pool
 
 models:
   - key: v41flash
@@ -32,6 +33,7 @@ models:
     label: DeepSeek V4.1 Flash
     model: deepseek/deepseek-v4.1-flash
     developer: DeepSeek
+    workers: {scoring: 32, forecasts: 48}
     administrations: 2
     profiles: true
     estimator_check: {emotions: 12, k: 5, temperature: 1.0}   # readout vs sample mean on the primary, 132 cells
@@ -41,7 +43,7 @@ models:
       temperature: 0.0
       reasoning: {enabled: false}
     forecasts:
-      endpoint: {provider: deepinfra, quantizations: [fp8], service_tier: flex, prompt_usd_m: 0.112, completion_usd_m: 0.336}
+      endpoint: {provider: deepinfra, quantizations: [fp8], prompt_usd_m: 0.14, completion_usd_m: 0.42}   # standard tier: the flex tier was degraded on 12 Dec (no forecast returned)
       regimes: {rubric: 1, direct: 1, deliberative: 3}
 
   - key: haiku
@@ -49,6 +51,7 @@ models:
     label: Claude Haiku 5.5
     model: anthropic/claude-haiku-5.5
     developer: Anthropic
+    workers: {scoring: 40, forecasts: 24}
     administrations: 1
     scoring:
       readout: sample_mean
@@ -65,6 +68,7 @@ models:
     label: GPT-6 Luna
     model: openai/gpt-6-luna
     developer: OpenAI
+    workers: {scoring: 48, forecasts: 24}
     administrations: 1
     scoring:
       readout: sample_mean
@@ -81,6 +85,7 @@ models:
     label: Muse Ember
     model: meta/muse-ember
     developer: Meta
+    workers: {scoring: 40, forecasts: 24}
     administrations: 1
     scoring:
       readout: sample_mean
@@ -98,6 +103,7 @@ models:
     label: GLM-5.3 Flash
     model: z-ai/glm-5.3-flash
     developer: Z.ai
+    workers: {scoring: 40, forecasts: 24}     # Z.ai endpoint (no rate limiting at 20 parallel calls); Near AI rate-limited at 4
     administrations: 1
     scoring:
       readout: sample_mean      # the endpoint returns logprobs, but the tokenizer splits some numbers (780 -> 7 + 80)

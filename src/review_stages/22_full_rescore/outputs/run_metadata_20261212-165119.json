@@ -1,0 +1,315 @@
+{
+  "finished_utc": "2026-12-12T15:51:19Z",
+  "spend_usd_all_runs": 5.7932,
+  "spend_usd_this_run": 0.9519,
+  "cap_usd": 15.8039,
+  "stopped": "stopped with Ctrl-C",
+  "parts": {
+    "v41flash/profiles_a1": {
+      "done": 11,
+      "of": 11,
+      "failed": 0
+    },
+    "v41flash/vacus_a1": {
+      "done": 239,
+      "of": 239,
+      "failed": 0
+    },
+    "v41flash/ecbss_a1": {
+      "done": 2629,
+      "of": 2629,
+      "failed": 0
+    },
+    "v41flash/profiles_a2": {
+      "done": 11,
+      "of": 11,
+      "failed": 0
+    },
+    "v41flash/vacus_a2": {
+      "done": 239,
+      "of": 239,
+      "failed": 0
+    },
+    "v41flash/ecbss_a2": {
+      "done": 2629,
+      "of": 2629,
+      "failed": 0
+    },
+    "v41flash/estimator_check": {
+      "done": 132,
+      "of": 132,
+      "failed": 0
+    },
+    "v41flash/forecast_rubric_r1": {
+      "done": 316,
+      "of": 316,
+      "failed": 0
+    },
+    "v41flash/forecast_direct_r1": {
+      "done": 316,
+      "of": 316,
+      "failed": 0
+    },
+    "v41flash/forecast_deliberative_r1": {
+      "done": 316,
+      "of": 316,
+      "failed": 0
+    },
+    "v41flash/forecast_deliberative_r2": {
+      "done": 316,
+      "of": 316,
+      "failed": 0
+    },
+    "v41flash/forecast_deliberative_r3": {
+      "done": 316,
+      "of": 316,
+      "failed": 0
+    },
+    "haiku/vacus_a1": {
+      "done": 188,
+      "of": 239,
+      "failed": 0
+    },
+    "haiku/ecbss_a1": {
+      "done": 0,
+      "of": 2629,
+      "failed": 0
+    },
+    "haiku/forecast_deliberative_r1": {
+      "done": 316,
+      "of": 316,
+      "failed": 0
+    },
+    "haiku/forecast_deliberative_r2": {
+      "done": 156,
+      "of": 316,
+      "failed": 0
+    },
+    "haiku/forecast_deliberative_r3": {
+      "done": 0,
+      "of": 316,
+      "failed": 0
+    },
+    "luna/vacus_a1": {
+      "done": 239,
+      "of": 239,
+      "failed": 0
+    },
+    "luna/ecbss_a1": {
+      "done": 2629,
+      "of": 2629,
+      "failed": 0
+    },
+    "luna/forecast_deliberative_r1": {
+      "done": 316,
+      "of": 316,
+      "failed": 0
+    },
+    "luna/forecast_deliberative_r2": {
+      "done": 316,
+      "of": 316,
+      "failed": 0
+    },
+    "luna/forecast_deliberative_r3": {
+      "done": 316,
+      "of": 316,
+      "failed": 0
+    },
+    "muse/vacus_a1": {
+      "done": 146,
+      "of": 239,
+      "failed": 0
+    },
+    "muse/ecbss_a1": {
+      "done": 0,
+      "of": 2629,
+      "failed": 0
+    },
+    "muse/forecast_deliberative_r1": {
+      "done": 273,
+      "of": 316,
+      "failed": 0
+    },
+    "muse/forecast_deliberative_r2": {
+      "done": 0,
+      "of": 316,
+      "failed": 0
+    },
+    "muse/forecast_deliberative_r3": {
+      "done": 0,
+      "of": 316,
+      "failed": 0
+    },
+    "glm/vacus_a1": {
+      "done": 48,
+      "of": 239,
+      "failed": 0
+    },
+    "glm/ecbss_a1": {
+      "done": 0,
+      "of": 2629,
+      "failed": 0
+    },
+    "glm/forecast_deliberative_r1": {
+      "done": 161,
+      "of": 316,
+      "failed": 0
+    },
+    "glm/forecast_deliberative_r2": {
+      "done": 0,
+      "of": 316,
+      "failed": 0
+    },
+    "glm/forecast_deliberative_r3": {
+      "done": 0,
+      "of": 316,
+      "failed": 0
+    }
+  },
+  "by_task": [
+    {
+      "model": "glm",
+      "task": "forecast_deliberative",
+      "calls": 161,
+      "prompt": 253884,
+      "completion": 37552,
+      "reasoning": 11978,
+      "usd": 0.05685859999999999
+    },
+    {
+      "model": "glm",
+      "task": "vacus",
+      "calls": 266,
+      "prompt": 164062,
+      "completion": 66988,
+      "reasoning": 266,
+      "usd": 0.058103300000000004
+    },
+    {
+      "model": "haiku",
+      "task": "forecast_deliberative",
+      "calls": 472,
+      "prompt": 1113704,
+      "completion": 280254,
+      "reasoning": 167763,
+      "usd": 0.25149739999999987
+    },
+    {
+      "model": "haiku",
+      "task": "vacus",
+      "calls": 960,
+      "prompt": 827214,
+      "completion": 417759,
+      "reasoning": 0,
+      "usd": 0.29160089999999955
+    },
+    {
+      "model": "luna",
+      "task": "ecbss",
+      "calls": 13145,
+      "prompt": 7985695,
+      "completion": 1360463,
+      "reasoning": 0,
+      "usd": 0.7394004999999922
+    },
+    {
+      "model": "luna",
+      "task": "forecast_deliberative",
+      "calls": 948,
+      "prompt": 1489554,
+      "completion": 640642,
+      "reasoning": 505737,
+      "usd": 0.17653961500000018
+    },
+    {
+      "model": "luna",
+      "task": "vacus",
+      "calls": 1233,
+      "prompt": 750697,
+      "completion": 305198,
+      "reasoning": 0,
+      "usd": 0.11383435000000017
+    },
+    {
+      "model": "muse",
+      "task": "forecast_deliberative",
+      "calls": 273,
+      "prompt": 427698,
+      "completion": 218002,
+      "reasoning": 170834,
+      "usd": 0.13089425600000001
+    },
+    {
+      "model": "muse",
+      "task": "vacus",
+      "calls": 773,
+      "prompt": 480890,
+      "completion": 282493,
+      "reasoning": 62814,
+      "usd": 0.16294433199999997
+    },
+    {
+      "model": "v41flash",
+      "task": "ecbss",
+      "calls": 5258,
+      "prompt": 3164104,
+      "completion": 84128,
+      "reasoning": 0,
+      "usd": 0.22015432800000745
+    },
+    {
+      "model": "v41flash",
+      "task": "estimator_check",
+      "calls": 663,
+      "prompt": 399194,
+      "completion": 84674,
+      "reasoning": 0,
+      "usd": 0.06855211799999994
+    },
+    {
+      "model": "v41flash",
+      "task": "forecast_deliberative",
+      "calls": 1071,
+      "prompt": 1701742,
+      "completion": 7867883,
+      "reasoning": 7720318,
+      "usd": 3.3359910920000067
+    },
+    {
+      "model": "v41flash",
+      "task": "forecast_direct",
+      "calls": 316,
+      "prompt": 494319,
+      "completion": 54238,
+      "reasoning": 0,
+      "usd": 0.04745091120000002
+    },
+    {
+      "model": "v41flash",
+      "task": "forecast_rubric",
+      "calls": 316,
+      "prompt": 206290,
+      "completion": 35963,
+      "reasoning": 0,
+      "usd": 0.0274543976
+    },
+    {
+      "model": "v41flash",
+      "task": "profiles",
+      "calls": 22,
+      "prompt": 10942,
+      "completion": 3233,
+      "reasoning": 0,
+      "usd": 0.0033827339999999997
+    },
+    {
+      "model": "v41flash",
+      "task": "vacus",
+      "calls": 482,
+      "prompt": 290112,
+      "completion": 132854,
+      "reasoning": 0,
+      "usd": 0.10852197599999991
+    }
+  ]
+}

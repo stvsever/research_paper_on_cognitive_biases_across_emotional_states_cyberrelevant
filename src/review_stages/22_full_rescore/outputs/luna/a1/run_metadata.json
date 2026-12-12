@@ -1,0 +1,21 @@
+{
+  "run_id": "s22-luna-a1",
+  "model": "openai/gpt-6-luna",
+  "label": "GPT-6 Luna",
+  "provider": "openai",
+  "quantizations": "provider default",
+  "instrument": "v2: unchanged v1 prompts and JSON format; sign-conditioned mean of 5 samples",
+  "temperature": null,
+  "reasoning": "{\"enabled\": false}",
+  "top_logprobs": null,
+  "n_ecbss_cells": 2629,
+  "n_emotion_ok": 239,
+  "n_errors": 0,
+  "cost_usd": 0.853235,
+  "cost_note": "scoring cost of this model split equally over its administrations",
+  "first_call_utc": "2026-12-12T14:52:52Z",
+  "last_call_utc": "2026-12-12T15:13:33Z",
+  "diagnostics": {
+    "n_distinct_cells": 903
+  }
+}

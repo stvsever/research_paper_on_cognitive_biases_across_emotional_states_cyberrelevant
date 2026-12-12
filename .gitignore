@@ -59,3 +59,11 @@ logs/
 
 # ── Local presentation material (not versioned) ───────────────────────────────
 src/docs/
+
+# Stage 22 full rescore: per-item caches, per-call ledger and the live progress screen stay local
+# (the assembled outputs and run_metadata_*.json carry the results and the spend by task)
+src/review_stages/22_full_rescore/outputs/*/cache/
+src/review_stages/22_full_rescore/outputs/spend_ledger.jsonl
+src/review_stages/22_full_rescore/outputs/progress.txt
+# Stage 21 second review round: raw API caches (about 200 MB)
+src/review_stages/21_taxonomy_review_round2/outputs/raw/

@@ -408,8 +408,16 @@ def test_composite_non_additivity(
     blend_scores: dict[tuple[str, str], dict[str, float]] = {}
     api_key = os.getenv("OPENROUTER_API_KEY", "").strip()
     model = os.getenv("OPENROUTER_MODEL", "google/gemini-3-flash-preview").strip()
-    if api_key:
+    # Blend scores are cached per model, so rerunning the offline analysis neither pays again nor drifts.
+    cache_path = OUTPUTS / "composite_blend_cache.json"
+    cache = json.loads(cache_path.read_text()) if cache_path.exists() else {}
+    want = {f"{e1} + {e2}" for e1, e2 in valid_dyads}
+    if cache.get("model") == model and want <= set(cache.get("scores", {})):
+        blend_scores = {(e1, e2): cache["scores"][f"{e1} + {e2}"] for e1, e2 in valid_dyads}
+    elif api_key:
         blend_scores = _score_composite_blends(valid_dyads, list(ecbss_df.columns), api_key, model)
+        cache_path.write_text(json.dumps({"model": model, "scores": {f"{e1} + {e2}": v for (e1, e2), v in
+                                                                      blend_scores.items()}}, indent=2, default=float))
 
     records = []
     for e1, e2 in valid_dyads:

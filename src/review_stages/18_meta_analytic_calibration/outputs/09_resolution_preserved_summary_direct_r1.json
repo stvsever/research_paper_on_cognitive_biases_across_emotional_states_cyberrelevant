@@ -1,33 +1,31 @@
 {
   "mode": "direct",
   "run": "r1",
-  "model": "deepseek/deepseek-v4-flash-0731",
+  "model": "deepseek/deepseek-v4.1-flash",
   "temperature": 0.0,
   "reasoning_enabled": false,
+  "endpoint": "deepinfra",
   "n_contrasts": 316,
   "n_ok": 316,
   "value_column": "g_hat",
   "describe": {
     "count": 316.0,
-    "mean": 0.42955696202531646,
-    "std": 0.26298251480703705,
-    "min": -0.65,
-    "25%": 0.45,
-    "50%": 0.505,
-    "75%": 0.55,
-    "max": 0.72
+    "mean": 0.38531645569620254,
+    "std": 0.18487291520384877,
+    "min": -0.45,
+    "25%": 0.31,
+    "50%": 0.415,
+    "75%": 0.48,
+    "max": 0.78
   },
-  "pct_positive": 92.08860759493672,
-  "pct_on_round_values": 2.5316455696202533,
-  "n_distinct_values": 35,
-  "elapsed_seconds": 300.2,
+  "pct_positive": 94.9367088607595,
+  "n_distinct_values": 38,
   "usage": {
-    "calls": 318,
-    "prompt_tokens": 500281,
-    "completion_tokens": 49538,
+    "calls": 316,
+    "prompt_tokens": 494319,
+    "completion_tokens": 54238,
     "reasoning_tokens": 0,
-    "cost_usd": 0.039872
+    "cost_usd": 0.047451
   },
-  "interval_width_median": 0.7,
-  "p_positive_mean": 79.60443037974683
+  "source": "src/review_stages/22_full_rescore/outputs/v41flash/forecast_direct_r1.csv"
 }

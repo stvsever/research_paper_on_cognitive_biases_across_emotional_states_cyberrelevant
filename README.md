@@ -38,11 +38,11 @@
 
 Human susceptibility to cognitive biases in cybersecurity is modulated by transient emotional states, yet no unified framework maps the full cross-domain interaction, and none has asked whether such a map recovers what the empirical literature reports. This study combines a hierarchical systematic-review taxonomy (200 leaf biases, 40 clusters, 11 families) with LLM-as-judge elicitation, then benchmarks the result against a purpose-built meta-analysis of human experimental work.
 
-**2,629 Emotion-Conditioned Bias Shift Scores (ECBSS)** were elicited across 239 emotions and 11 bias families with *deepseek/deepseek-v4-flash-0731* at temperature 0, and each answer is read as a **probability-weighted value** (stated sign times the probability-weighted magnitude of the value token) instead of a rounded integer. Emotions were characterised on five appraisal components (Valence, Arousal, Control, Uncertainty, Social orientation; **V-A-C-U-S**). In standardised units, **arousal** is the dominant amplifier (beta* = 0.55 SD per SD) and **control** (-0.40) and **uncertainty** (-0.33) the strongest attenuators; five models from four other developers reproduce this structure.
+**2,629 Emotion-Conditioned Bias Shift Scores (ECBSS)** were elicited across 239 emotions and 11 bias families with *deepseek/deepseek-v4.1-flash* at temperature 0, and each answer is read as a **probability-weighted value** (stated sign times the probability-weighted magnitude of the value token) instead of a rounded integer. Emotions were characterised on five appraisal components (Valence, Arousal, Control, Uncertainty, Social orientation; **V-A-C-U-S**). In standardised units, **arousal** is the dominant amplifier (beta* = 0.37 SD per SD) and **control** (-0.27) and **uncertainty** (-0.21) the strongest attenuators; four models from four other developers reproduce this structure on the complete matrix.
 
 A structured search of **183,519 records** produced **316 effect estimates in 298 primary studies (158,248 participants)**, hand-coded across all 11 families with an explicit bias-consistent pole. Random-effects pooling gave *g* = 0.44, 95% CI [0.38, 0.50], *I*² = 95.0%.
 
-Asked to forecast each extracted contrast blind, in the criterion's own metric, the model tracks the observed effects (*r* = .42, permutation *p* < .001; slope 0.73) and beats a constant and a family-mean predictor out of sample. Every model of a five-model cross-provider panel does so on its own (*r* = .35 to .42), and the pre-specified six-model ensemble is exactly on scale (*r* = .44, slope 1.03). The probability-weighted readout raised cell test-retest reliability from ICC .75 to .95.
+Asked to forecast each extracted contrast blind, in the criterion's own metric, the model tracks the observed effects (*r* = .42, permutation *p* < .001; slope 0.66) and beats a constant and a family-mean predictor out of sample. Each of the five models does so on its own (*r* = .34 to .43), and their pre-specified ensemble comes closest to the criterion's scale (*r* = .43, slope 0.94). The probability-weighted readout resolves 2,139 distinct cell values where the stated integers take 25, at the same test-retest reliability (ICC .89).
 
 ## Main figures
 
@@ -78,21 +78,21 @@ Pooled Hedges' *g* per bias family over the raw effect distribution (A); the per
 
 ## Key findings
 
-**Structure of the elicited map** (bias shift in SD units of all cells, SD = 317 rubric points; predictors standardised)
+**Structure of the elicited map** (bias shift in SD units of all cells, SD = 278 rubric points; predictors standardised)
 
-- **Arousal dominates** (beta* = 0.55 [0.51, 0.59]); **control** (-0.40) and **uncertainty** (-0.33) attenuate; **positive valence amplifies** (0.26); social orientation is small (-0.05).
-- **Valence alone is insufficient**: the five components explain 21.3% of the variance against 0.03% for valence alone; mean family R² .425 against .111.
-- **Comfortable activation is the most uniform risk**: the High-Arousal Positive cluster (amused, excited, elated, thrilled; mean 1.18 SD) amplifies all 11 families, most of all privacy and disclosure, self-assessment and trust (Discussion: feelings-as-information, humour and reduced counterarguing).
-- **Warm states open a specific surface**: Affiliative & Warm emotions amplify privacy disclosure, social influence and trust while attenuating attention and warning response; Calm Positive states close the analytic surface.
+- **Arousal dominates** (beta* = 0.37 [0.33, 0.40]); **control** (-0.27) and **uncertainty** (-0.21) attenuate; **positive valence amplifies** (0.12); social orientation is small and positive (0.04).
+- **Valence alone is insufficient**: the five components explain 11.4% of the variance against 0.06% for valence alone; mean family R² .342 against .132.
+- **Comfortable activation is the highest mean risk**: the High-Arousal Positive cluster (amused, excited, elated, thrilled; mean 0.78 SD) amplifies 10 of the 11 families, after affect and mood most of all privacy and disclosure, self-assessment and trust (Discussion: feelings-as-information, humour and reduced counterarguing).
+- **Warm states open a specific surface**: Affiliative & Warm emotions amplify privacy disclosure, social influence and trust while leaving attention, evidence processing and risk valuation close to zero; Calm Positive states clearly attenuate only attention.
 
 **Instrument**
 
-- **Resolution restored without changing the question**: stated integers heaped on multiples of 50 (76 distinct values); the probability-weighted readout gives 2,150 distinct values and raises test-retest ICC from .753 to .952 (smallest detectable change 394 -> 192 points).
-- **Cross-provider panel** (DeepSeek V4.1 Flash, Claude Haiku 5.5, GPT-6 Luna, Muse Ember, GLM-5.3 Flash): cell-level agreement is moderate (ICC(2,1) = .58, panel ICC(2,6) = .89), every component sign replicates in five or six of six models, and forecast validity is provider-general.
+- **Resolution restored without changing the question**: the stated integers take 25 distinct values; the probability-weighted readout gives 2,139 distinct values at the same test-retest reliability (ICC .892 for both; smallest detectable change 252 points). Retest disagreement is almost entirely sign changes (7.7% of cells), concentrated where the readout's sign probability is low.
+- **Cross-provider panel** (DeepSeek V4.1 Flash as primary; Claude Haiku 5.5, GPT-6 Luna, Muse Ember and GLM-5.3 Flash on the complete 2,629-cell matrix): cell-level agreement is moderate (ICC(2,1) = .58; five-coder ICC(2,5) = .87), the arousal, control, uncertainty and valence signs replicate in all five models (social orientation does not), and forecast validity is provider-general.
 
 **What the empirical benchmark shows**
 
-- **The model's judgments track the human record**: per-contrast forecasts correlate with the observed effects at r = .42 (slope 0.73), within families as well as between them (within-family r = .40), and beat a constant and a family-mean predictor out of sample; the six-model ensemble reaches r = .44 with slope 1.03.
+- **The model's judgments track the human record**: per-contrast forecasts correlate with the observed effects at r = .42 (slope 0.66), within families as well as between them (within-family r = .40), and beat a constant and a family-mean predictor out of sample; the five-model ensemble reaches r = .43 with slope 0.94.
 - **The space is nearly unexplored**: only 103 of the 385 emotion-block x family cells have any published estimate.
 
 ## Why the benchmark is posed as a forecast
@@ -152,19 +152,17 @@ docker compose -f docker/docker-compose.yml up --build
 The study runs as three ordered blocks. Every script is idempotent.
 
 ```bash
-# 1. Elicitation (LLM; instrument v2, probability-weighted readout; about 1 min and USD 0.12 per administration)
-python3 src/reliability/05_run_probability_weighted.py --run v2r1
-python3 src/reliability/05_run_probability_weighted.py --run v2r2
-python3 src/reliability/02_promote_primary.py --run v2r1
+# 1. Elicitation: the five-model set (Stage 22; LLM; plan is free, run is capped and resumable)
+python3 src/reliability/06_full_rescore.py plan
+python3 src/reliability/06_full_rescore.py run --max-usd 18 --reserve-usd 2.70 --key-file <env file>
+python3 src/reliability/07_promote_full_rescore.py          # primary administration 1 -> canonical inputs
 
 # 2. Confirmatory analysis, figures and tables (offline, deterministic)
 python3 src/analysis/run_pipeline.py
 
-# 3. Reliability: agreement between v2r1 and v2r2, and the cross-provider panel (Stage 20)
-python3 src/reliability/03_test_retest_metrics.py
-python3 src/reliability/04_cross_provider_panel.py instrument
-python3 src/reliability/04_cross_provider_panel.py forecast
-python3 src/reliability/04_cross_provider_panel.py analyse
+# 3. Reliability and cross-provider robustness (offline)
+RETEST_RUNS=<a1>,<a2> python3 src/reliability/03_test_retest_metrics.py
+python3 src/reliability/08_full_rescore_analysis.py
 ```
 
 The meta-analytic benchmark is a separate eleven-step pipeline with its own
@@ -195,13 +193,14 @@ Stage 18  Meta-analytic benchmark and forecast validity
    09 per-contrast forecasts (three regimes, three administrations)
    10 criterion validity of the per-contrast forecasts -> 11 tables
 
-Stage 19  Repeated administration and test-retest agreement (v1 stated integers: run1, run2; v2 readout: v2r1, v2r2)
-Stage 20  Cross-provider panel: five models from four other developers (subsample rescoring and per-contrast forecasts)
+Stage 19  Test-retest metrics (computed on the two primary administrations of Stage 22)
+Stage 20  Development cross-provider panel on a subsample (superseded by Stage 22)
+Stage 22  Full rescore with the five-model set: primary (two administrations, all forecasts) and four cross-provider coders on the complete instrument
 
 [Confirmatory analysis: src/analysis/run_pipeline.py]
    analytical ECBSS benchmark, k-means clustering in V-A-C-U-S space,
    mixed-effects regression, factor analysis and resampling tests,
-   bipartite network analysis, 5 main and 14 supplementary figures, LaTeX tables
+   bipartite network analysis, 5 main and 15 supplementary figures, LaTeX tables
 ```
 
 ## Outputs

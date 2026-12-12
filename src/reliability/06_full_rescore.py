@@ -29,13 +29,15 @@ import os
 import sys
 import threading
 import time
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from collections import deque
+from concurrent.futures import ThreadPoolExecutor, as_completed, wait
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 import requests
 import yaml
+from requests.adapters import HTTPAdapter
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
@@ -56,25 +58,61 @@ UA = {"User-Agent": "cbias-full-rescore/1.0"}
 # ── spend tracking ───────────────────────────────────────────────────────────
 
 class Spend:
+    """One spend tracker for the stage. In a full run every call is also appended to a ledger on
+    disk, so the spend of earlier, interrupted runs counts towards the cap after a restart."""
+
     def __init__(self) -> None:
         self.lock = threading.Lock()
         self.total = 0.0
+        self.prior = 0.0
+        self.calls = 0
         self.by: dict[tuple[str, str], dict] = {}
         self.cap: float | None = None
+        self.ledger: Path | None = None
+
+    def _bucket(self, key: str, task: str) -> dict:
+        return self.by.setdefault((key, task), {"calls": 0, "prompt": 0, "completion": 0, "reasoning": 0, "usd": 0.0})
+
+    def load_ledger(self, path: Path) -> None:
+        self.ledger = path
+        if path.exists():
+            for line in path.read_text().splitlines():
+                try:
+                    r = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                b = self._bucket(r["model"], r["task"])
+                b["calls"] += 1
+                for f in ("prompt", "completion", "reasoning"):
+                    b[f] += int(r.get(f) or 0)
+                b["usd"] += float(r.get("usd") or 0.0)
+                self.prior += float(r.get("usd") or 0.0)
+        self.total = self.prior
 
     def add(self, key: str, task: str, usage: dict) -> None:
         det = usage.get("completion_tokens_details") or {}
+        pt, ct = int(usage.get("prompt_tokens") or 0), int(usage.get("completion_tokens") or 0)
+        rt, usd = int(det.get("reasoning_tokens") or 0), float(usage.get("cost") or 0.0)
         with self.lock:
-            b = self.by.setdefault((key, task), {"calls": 0, "prompt": 0, "completion": 0, "reasoning": 0, "usd": 0.0})
+            b = self._bucket(key, task)
             b["calls"] += 1
-            b["prompt"] += int(usage.get("prompt_tokens") or 0)
-            b["completion"] += int(usage.get("completion_tokens") or 0)
-            b["reasoning"] += int(det.get("reasoning_tokens") or 0)
-            b["usd"] += float(usage.get("cost") or 0.0)
-            self.total += float(usage.get("cost") or 0.0)
+            b["prompt"] += pt
+            b["completion"] += ct
+            b["reasoning"] += rt
+            b["usd"] += usd
+            self.total += usd
+            self.calls += 1
+            if self.ledger is not None:
+                with self.ledger.open("a") as fh:
+                    fh.write(json.dumps({"t": round(time.time(), 1), "model": key, "task": task, "usd": usd,
+                                         "prompt": pt, "completion": ct, "reasoning": rt}) + "\n")
 
     def over(self) -> bool:
         return self.cap is not None and self.total >= self.cap
+
+    def model_usd(self, key: str) -> float:
+        with self.lock:
+            return sum(v["usd"] for (k, _), v in self.by.items() if k == key)
 
     def table(self) -> list[dict]:
         with self.lock:
@@ -102,14 +140,23 @@ def _provider(ep: dict) -> dict:
 
 
 _SESSION = requests.Session()
+_SESSION.mount("https://", HTTPAdapter(pool_connections=4, pool_maxsize=256))
+STOP = threading.Event()          # set on Ctrl-C, exhausted credits, or the account reserve
+STOP_WHY = [""]
+RETRIES: dict[str, int] = {}      # per model: attempts that failed and were retried
+LAST_ERR: dict[str, str] = {}     # per model: the latest error message
+
+
+class Stopped(Exception):
+    """The run is stopping (cap, reserve, credits or Ctrl-C); no new request is issued."""
 
 
 def call(m: dict, task: str, ep: dict, system: str, user: str, *, max_tokens: int,
          temperature: float | None, reasoning: dict | None, logprobs: bool = False,
          timeout: int = 120) -> dict:
     """One chat completion through a pinned endpoint; returns the response body."""
-    if SPEND.over():
-        raise RuntimeError("budget reached")
+    if STOP.is_set() or SPEND.over():
+        raise Stopped(STOP_WHY[0] or "spend cap reached")
     payload: dict = {"model": m["model"],
                      "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
                      "max_tokens": max_tokens, "response_format": {"type": "json_object"},
@@ -124,10 +171,11 @@ def call(m: dict, task: str, ep: dict, system: str, user: str, *, max_tokens: in
         payload["logprobs"] = True
         payload["top_logprobs"] = 20
     r = _SESSION.post(URL, headers={"Authorization": f"Bearer {_api_key()}", **UA}, json=payload, timeout=timeout)
-    r.raise_for_status()
+    if r.status_code >= 400:
+        raise RuntimeError(f"HTTP {r.status_code}: {r.text[:240]}")
     body = r.json()
     if "error" in body:
-        raise RuntimeError(str(body["error"])[:200])
+        raise RuntimeError(str(body["error"])[:240])
     SPEND.add(m["key"], task, body.get("usage") or {})
     return body
 
@@ -151,19 +199,39 @@ def _json(body: dict) -> dict:
     return json.loads(txt[i:j + 1])
 
 
-def retry(fn, tries: int = 6):
-    """Retry ladder with jitter; rate limits (429) and server errors back off longer."""
-    last = ""
+def _attempts(key: str, fn, tries: int = 6):
+    """Run fn on the retry ladder (jitter; rate limits and server errors back off longer) and
+    return its result, or raise the last error. Exhausted credits or a key limit stop the run."""
+    msg = ""
     for a in range(tries):
-        if SPEND.over():
-            return {"status": "budget"}
+        if STOP.is_set() or SPEND.over():
+            raise Stopped(STOP_WHY[0] or "spend cap reached")
         try:
             return fn()
+        except Stopped:
+            raise
         except Exception as exc:  # noqa: BLE001 - explicit retry ladder
-            last = f"{type(exc).__name__}: {exc}"[:200]
-            slow = any(c in last for c in ("429", "502", "503", "504", "Timeout"))
-            time.sleep((4.0 if slow else 1.5) * 2 ** min(a, 4) * (0.75 + 0.5 * np.random.random()))
-    return {"status": f"error: {last}"}
+            msg = f"{type(exc).__name__}: {exc}"[:240]
+            if "HTTP 402" in msg or ("HTTP 403" in msg and "limit" in msg.lower()):
+                STOP_WHY[0] = "OpenRouter refused the request (credits or key limit): " + msg[:140]
+                STOP.set()
+                raise Stopped(STOP_WHY[0]) from exc
+            RETRIES[key] = RETRIES.get(key, 0) + 1
+            LAST_ERR[key] = msg
+            if a < tries - 1:
+                slow = any(c in msg for c in ("429", "502", "503", "504", "Timeout", "timed out"))
+                time.sleep((4.0 if slow else 1.5) * 2 ** min(a, 4) * (0.75 + 0.5 * np.random.random()))
+    raise RuntimeError(msg)
+
+
+def retry(fn, tries: int = 6, key: str = "-") -> dict:
+    """Item-level wrapper: the result of fn, or a row whose status names the failure."""
+    try:
+        return _attempts(key, fn, tries)
+    except Stopped as exc:
+        return {"status": f"stopped: {exc}"}
+    except Exception as exc:  # noqa: BLE001
+        return {"status": f"error: {str(exc)[:200]}"}
 
 
 # ── instrument: one ECBSS cell, one V-A-C-U-S rating, one family profile ─────
@@ -195,15 +263,20 @@ def score_cell(m: dict, e: str, fk: str, force_sample: dict | None = None) -> di
 
     def sample():
         k = int(sc.get("k", 5))
+
+        def draw():  # one paid sample; retried on its own, so a failure never repeats the others
+            b = call(m, "estimator_check" if force_sample else "ecbss", sc["endpoint"], rl.ECBSS_SYSTEM_PROMPT,
+                     _ecbss_prompt(e, fk), max_tokens=int(sc.get("max_tokens", 200)),
+                     temperature=sc.get("temperature"), reasoning=sc.get("reasoning"))
+            return int(np.clip(int(_json(b)["ecbss"]), -1000, 1000)), b
         vals = []
         for _ in range(k):
-            body = call(m, "estimator_check" if force_sample else "ecbss", sc["endpoint"], rl.ECBSS_SYSTEM_PROMPT,
-                        _ecbss_prompt(e, fk), max_tokens=int(sc.get("max_tokens", 200)),
-                        temperature=sc.get("temperature"), reasoning=sc.get("reasoning"))
-            vals.append(int(np.clip(int(_json(body)["ecbss"]), -1000, 1000)))
+            v, body = _attempts(m["key"], draw)
+            vals.append(v)
         # Analogue of the readout: the modal sign, times the mean magnitude of the samples with that sign
-        # (the readout keeps the stated sign and averages the magnitude distribution at that sign).
-        pos, neg = [v for v in vals if v > 0], [v for v in vals if v < 0]
+        # (the readout keeps the stated sign and averages the magnitude distribution at that sign; a stated
+        # 0 carries no minus sign, so zero counts with the non-negative side).
+        pos, neg = [v for v in vals if v >= 0], [v for v in vals if v < 0]
         side = pos if len(pos) > len(neg) else neg if len(neg) > len(pos) else (pos if sum(vals) >= 0 else neg)
         value = float(np.mean(side)) if side else 0.0
         return {**base, "ecbss": value, "ecbss_mean_all": float(np.mean(vals)),
@@ -211,7 +284,10 @@ def score_cell(m: dict, e: str, fk: str, force_sample: dict | None = None) -> di
                 "ecbss_sd": float(np.std(vals, ddof=1)) if k > 1 else 0.0,
                 "ecbss_samples": json.dumps(vals), "provider": body.get("provider"), "status": "ok"}
 
-    r = retry(logprob if sc["readout"] == "logprob" else sample)
+    if sc["readout"] == "logprob":
+        r = retry(logprob, key=m["key"])
+    else:
+        r = retry(sample, tries=1, key=m["key"])
     return r if r.get("status") == "ok" else {**base, **r}
 
 
@@ -241,11 +317,14 @@ def score_emotion(m: dict, e: str) -> dict:
 
     def sample():
         k = int(sc.get("k", 5))
+        def draw():
+            b = call(m, "vacus", sc["endpoint"], system, user, max_tokens=int(sc.get("max_tokens", 700)),
+                     temperature=sc.get("temperature"), reasoning=sc.get("reasoning"))
+            return stated(_json(b)), b
         draws = []
         for _ in range(k):
-            body = call(m, "vacus", sc["endpoint"], system, user, max_tokens=int(sc.get("max_tokens", 700)),
-                        temperature=sc.get("temperature"), reasoning=sc.get("reasoning"))
-            draws.append(stated(_json(body)))
+            dv, body = _attempts(m["key"], draw)
+            draws.append(dv)
         row = {"emotion": e, "status": "ok", "provider": body.get("provider")}
         for d in DIMS:
             xs = [2 * x[d] - 1000 for x in draws]
@@ -253,7 +332,10 @@ def score_emotion(m: dict, e: str) -> dict:
             row[f"{d}_samples"] = json.dumps(xs)
         return row
 
-    r = retry(logprob if sc["readout"] == "logprob" else sample)
+    if sc["readout"] == "logprob":
+        r = retry(logprob, key=m["key"])
+    else:
+        r = retry(sample, tries=1, key=m["key"])
     return r if r.get("status") == "ok" else {"emotion": e, **r}
 
 
@@ -268,7 +350,7 @@ def score_profile(m: dict, fk: str) -> dict:
         res = _json(body)
         return {"family_key": fk, "family_name": name, **{d: int(np.clip(int(res[d]), -100, 100)) for d in DIMS},
                 "rationale": str(res.get("rationale", ""))[:600], "status": "ok"}
-    r = retry(one)
+    r = retry(one, key=m["key"])
     return r if r.get("status") == "ok" else {"family_key": fk, **r}
 
 
@@ -288,7 +370,8 @@ def forecast_one(m: dict, f09, short: dict, i: int, r: pd.Series, mode: str) -> 
             "emotion_block": r["emotion_block"], "bias_family": r["bias_family"]}
     if mode == "deliberative":
         eff = (m["scoring"].get("reasoning") or {})
-        reasoning, max_tokens = ({"effort": "low"} if "effort" in eff else {"enabled": True}), 6000
+        reasoning = {"effort": "low"} if "effort" in eff else {"enabled": True}
+        max_tokens = int(CFG.get("deliberative_max_tokens", 6000))
     else:
         reasoning, max_tokens = m["scoring"].get("reasoning"), 400
     temp = 0.0 if m["scoring"].get("temperature") is not None else None
@@ -298,7 +381,7 @@ def forecast_one(m: dict, f09, short: dict, i: int, r: pd.Series, mode: str) -> 
         body = call(m, f"forecast_{mode}", fc["endpoint"], system, prompt, max_tokens=max_tokens,
                     temperature=temp, reasoning=reasoning, timeout=180)
         return {**base, **parse(_json(body)), "status": "ok"}
-    out = retry(one)
+    out = retry(one, key=m["key"])
     return out if out.get("status") == "ok" else {**base, **out}
 
 
@@ -478,70 +561,333 @@ def smoke(max_usd: float, only: str | None) -> None:
     print(f"smoke spend USD {SPEND.total:.4f}")
 
 
-# ── full run ─────────────────────────────────────────────────────────────────
+# ── full run: per-item cache, models in parallel, live progress ─────────────
 
-def run(max_usd: float, only: str | None, parts: str) -> None:
-    SPEND.cap = max_usd
-    want = set(parts.split(","))
-    emotions = sorted(rl.load_emotion_lexicon(), key=str.lower)
-    f09, con = _f09(), _contrasts()
-    short = f09.get_family_short_labels()
-    for m in _models(only):
-        base = OUT / m["key"]
+def _py(o):
+    """JSON fallback for numpy scalars."""
+    return o.item() if hasattr(o, "item") else str(o)
+
+
+class Job:
+    """One part of the run for one model (for example ECBSS, administration 1). Every finished
+    item is appended to a JSONL cache at once, so a stopped run resumes without paying twice."""
+
+    def __init__(self, m: dict, name: str, slug: str, items: list, fn, weight: int, pool: str, assemble, output: Path):
+        self.m, self.name, self.slug = m, name, slug
+        self.items = items                 # [(item_id, payload)]
+        self.fn, self.weight, self.pool = fn, weight, pool
+        self.assemble_fn, self.output = assemble, output
+        self.done: dict[str, dict] = {}
+        self.failed: dict[str, str] = {}
+        self.lock = threading.Lock()
+        self.assembled = False
+        self.cache = OUT / m["key"] / "cache" / f"{slug}.jsonl"
+
+    def load(self) -> None:
+        ids = {i for i, _ in self.items}
+        if self.cache.exists():
+            for line in self.cache.read_text().splitlines():
+                try:
+                    row = json.loads(line)
+                except json.JSONDecodeError:  # a line cut off by a hard stop
+                    continue
+                if row.get("_id") in ids:
+                    self.done[row["_id"]] = row
+
+    def record(self, iid: str, row: dict) -> None:
+        with self.lock:
+            if row.get("status") == "ok":
+                self.cache.parent.mkdir(parents=True, exist_ok=True)
+                with self.cache.open("a") as fh:
+                    fh.write(json.dumps({"_id": iid, **row}, default=_py) + "\n")
+                self.done[iid] = row
+                self.failed.pop(iid, None)
+            elif not str(row.get("status", "")).startswith("stopped"):
+                self.failed[iid] = str(row.get("status"))
+
+    @property
+    def complete(self) -> bool:
+        return len(self.done) >= len(self.items)
+
+    def pending(self) -> list:
+        return [(i, x) for i, x in self.items if i not in self.done]
+
+    def rows(self) -> list[dict]:
+        return [{k: v for k, v in self.done[i].items() if k != "_id"} for i, _ in self.items if i in self.done]
+
+    def assemble(self) -> None:
+        with self.lock:
+            if self.done:
+                self.output.parent.mkdir(parents=True, exist_ok=True)
+                self.assemble_fn(self)
+            self.assembled = self.complete
+
+
+def _asm_profiles(job: Job) -> None:
+    if job.complete:
+        job.output.write_text(json.dumps({r["family_key"]: r for r in job.rows()}, indent=2, default=_py))
+
+
+def _asm_vacus(job: Job) -> None:
+    df = pd.DataFrame(job.rows()).sort_values("emotion")
+    df.to_csv(job.output if job.complete else job.output.with_name("emotion_vacus_partial.csv"), index=False)
+
+
+def _asm_ecbss(job: Job, emotions: list[str]) -> None:
+    raw = pd.DataFrame(job.rows())
+    raw.to_csv(job.output.with_name("ecbss_raw.csv"), index=False)
+    if job.complete:
+        mat = raw.pivot_table(index="emotion", columns="family_key", values="ecbss").reindex(index=emotions, columns=FAMS)
+        if mat.notna().all().all():
+            mat.round(1).rename_axis("emotion").to_csv(job.output)
+
+
+def _asm_table(job: Job) -> None:
+    pd.DataFrame(job.rows()).to_csv(job.output, index=False)
+
+
+def _asm_forecast(job: Job) -> None:
+    rows = job.rows() + [{"row_index": int(i), "status": st} for i, st in job.failed.items() if i not in job.done]
+    out = pd.DataFrame(rows).sort_values("row_index")
+    out.to_csv(job.output if len(job.done) / len(job.items) >= 0.97 else job.output.with_suffix(".partial.csv"), index=False)
+
+
+def build_jobs(models: list[dict], parts: str, emotions: list[str], f09, con: pd.DataFrame, short: dict) -> list[Job]:
+    want, jobs = set(parts.split(",")), []
+    for m in models:
+        base, sc = OUT / m["key"], m["scoring"]
+        k = int(sc.get("k", 1)) if sc["readout"] == "sample_mean" else 1
         if "scoring" in want:
             for a in range(1, int(m.get("administrations", 1)) + 1):
                 d = base / f"a{a}"
-                d.mkdir(parents=True, exist_ok=True)
-                if m.get("profiles") and not (d / "bias_sensitivity_profiles.json").exists():
-                    prof = _par(FAMS, lambda fk: score_profile(m, fk), f"{m['key']} a{a} profiles", workers=11)
-                    (d / "bias_sensitivity_profiles.json").write_text(json.dumps({p["family_key"]: p for p in prof}, indent=2))
-                if not (d / "emotion_vacus.csv").exists():
-                    vac = pd.DataFrame(_par(emotions, lambda e: score_emotion(m, e), f"{m['key']} a{a} V-A-C-U-S"))
-                    if (vac["status"] == "ok").all():
-                        vac.sort_values("emotion").to_csv(d / "emotion_vacus.csv", index=False)
-                    else:
-                        vac.to_csv(d / "emotion_vacus_partial.csv", index=False)
-                if not (d / "ecbss_direct.csv").exists():
-                    raw = pd.DataFrame(_par([(e, f) for e in emotions for f in FAMS],
-                                            lambda c: score_cell(m, *c), f"{m['key']} a{a} ECBSS"))
-                    raw.to_csv(d / "ecbss_raw.csv", index=False)
-                    ok = raw[raw["status"] == "ok"]
-                    mat = ok.pivot_table(index="emotion", columns="family_key", values="ecbss").reindex(index=emotions, columns=FAMS)
-                    if mat.notna().all().all():
-                        mat.round(1).rename_axis("emotion").to_csv(d / "ecbss_direct.csv")
-                if SPEND.over():
-                    print("budget reached, stopping")
-                    return
-        if "scoring" in want and m.get("estimator_check") and not (base / "estimator_check.csv").exists():
-            ec = m["estimator_check"]
-            pick = list(np.random.default_rng(20261212).choice(emotions, size=int(ec["emotions"]), replace=False))
-            chk = pd.DataFrame(_par([(e, f) for e in pick for f in FAMS],
-                                    lambda c: score_cell(m, c[0], c[1], force_sample=ec), f"{m['key']} estimator check"))
-            chk.to_csv(base / "estimator_check.csv", index=False)
+                if m.get("profiles"):
+                    jobs.append(Job(m, f"profiles a{a}", f"profiles_a{a}", [(fk, fk) for fk in FAMS],
+                                    lambda fk, m=m: score_profile(m, fk), 1, "scoring", _asm_profiles,
+                                    d / "bias_sensitivity_profiles.json"))
+                jobs.append(Job(m, f"V-A-C-U-S a{a}", f"vacus_a{a}", [(e, e) for e in emotions],
+                                lambda e, m=m: score_emotion(m, e), k, "scoring", _asm_vacus, d / "emotion_vacus.csv"))
+                jobs.append(Job(m, f"ECBSS a{a}", f"ecbss_a{a}", [(f"{e}|{fk}", (e, fk)) for e in emotions for fk in FAMS],
+                                lambda c, m=m: score_cell(m, *c), k, "scoring",
+                                lambda j: _asm_ecbss(j, emotions), d / "ecbss_direct.csv"))
+            if m.get("estimator_check"):
+                ec = m["estimator_check"]
+                pick = sorted(np.random.default_rng(20261212).choice(emotions, size=int(ec["emotions"]), replace=False))
+                jobs.append(Job(m, "estimator check", "estimator_check", [(f"{e}|{fk}", (e, fk)) for e in pick for fk in FAMS],
+                                lambda c, m=m, ec=ec: score_cell(m, c[0], c[1], force_sample=ec), int(ec["k"]), "scoring",
+                                _asm_table, base / "estimator_check.csv"))
         if "forecasts" in want:
             for mode, reps in (m["forecasts"].get("regimes") or {}).items():
                 for rep in range(1, int(reps) + 1):
-                    path = base / f"forecast_{mode}_r{rep}.csv"
-                    if path.exists():
-                        continue
-                    path.parent.mkdir(parents=True, exist_ok=True)
-                    out = pd.DataFrame(_par(list(con.iterrows()), lambda t: forecast_one(m, f09, short, t[0], t[1], mode),
-                                            f"{m['key']} {mode} r{rep}")).sort_values("row_index")
-                    out.to_csv(path if (out["status"] == "ok").mean() >= 0.97 else path.with_suffix(".partial.csv"), index=False)
-                    if SPEND.over():
-                        print("budget reached, stopping")
-                        return
-    meta = {"finished_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "spend_usd": round(SPEND.total, 4),
-            "by_task": SPEND.table()}
+                    jobs.append(Job(m, f"forecast {mode} r{rep}", f"forecast_{mode}_r{rep}",
+                                    [(str(i), (i, r)) for i, r in con.iterrows()],
+                                    lambda t, m=m, mode=mode: forecast_one(m, f09, short, t[0], t[1], mode), 1,
+                                    "forecasts", _asm_forecast, base / f"forecast_{mode}_r{rep}.csv"))
+    return jobs
+
+
+def _account() -> dict | None:
+    """Account balance and key limit from OpenRouter (free endpoints)."""
+    try:
+        h = {"Authorization": f"Bearer {_api_key()}", **UA}
+        c = _SESSION.get("https://openrouter.ai/api/v1/credits", headers=h, timeout=15).json()["data"]
+        k = _SESSION.get("https://openrouter.ai/api/v1/key", headers=h, timeout=15).json()["data"]
+        return {"balance": float(c["total_credits"]) - float(c["total_usage"]),
+                "key_remaining": float(k["limit_remaining"]) if k.get("limit") is not None else None, "t": time.time()}
+    except Exception:  # noqa: BLE001 - informative only
+        return None
+
+
+def _hms(sec: float | None) -> str:
+    if sec is None or not math.isfinite(sec):
+        return "-"
+    sec = int(sec)
+    return f"{sec // 3600}:{sec % 3600 // 60:02d}:{sec % 60:02d}"
+
+
+class Dashboard:
+    """Live progress: one block per model, redrawn in a terminal, also written to progress.txt."""
+
+    def __init__(self, models: list[dict], jobs: list[Job], max_usd: float, reserve: float, acct: dict | None):
+        self.models, self.jobs, self.max_usd, self.reserve, self.acct = models, jobs, max_usd, reserve, acct
+        self.t0, self.round, self.last_print = time.time(), 1, 0.0
+        self.tty = sys.stdout.isatty()
+        self.hist: dict[tuple[str, str], deque] = {}
+
+    def _check_account(self) -> None:
+        if self.acct is None or time.time() - self.acct["t"] < 120:
+            return
+        a = _account()
+        if a is None:
+            return
+        self.acct = a
+        if a["balance"] <= self.reserve + 0.10:
+            STOP_WHY[0] = f"the account balance reached the reserve of USD {self.reserve:.2f}"
+            STOP.set()
+        if a["key_remaining"] is not None and a["key_remaining"] <= 0.10:
+            STOP_WHY[0] = "the key limit is reached"
+            STOP.set()
+
+    def _eta(self, key: str, pool: str, js: list[Job], now: float) -> float | None:
+        js = [j for j in js if j.pool == pool]
+        tot = sum(len(j.items) * j.weight for j in js)
+        done = sum(len(j.done) * j.weight for j in js)
+        if done >= tot:
+            return 0.0
+        h = self.hist.setdefault((key, pool), deque())
+        h.append((now, done))
+        while len(h) > 2 and now - h[1][0] > 120:  # a window of about two minutes
+            h.popleft()
+        t_old, d_old = h[0]
+        rate = (done - d_old) / (now - t_old) if now - t_old > 8 else 0.0
+        return (tot - done) / rate if rate > 0 else None
+
+    def text(self) -> str:
+        now = time.time()
+        L = [f"STAGE 22  FULL RESCORE   started {time.strftime('%H:%M', time.localtime(self.t0))}   "
+             f"elapsed {_hms(now - self.t0)}   pass {self.round} of 3   {time.strftime('%H:%M:%S')}",
+             f"spend USD {SPEND.total:6.2f}  (this run {SPEND.total - SPEND.prior:.2f}, earlier runs {SPEND.prior:.2f})   "
+             f"cap USD {SPEND.cap:.2f}  (approved {self.max_usd:.2f}; keeps USD {self.reserve:.2f} on the account)"]
+        if self.acct:
+            kr = self.acct["key_remaining"]
+            L.append(f"OpenRouter: account USD {self.acct['balance']:.2f} left, key limit USD "
+                     f"{'-' if kr is None else f'{kr:.2f}'} left (checked {_hms(now - self.acct['t'])} ago)")
+        L += ["", f"{'model':21s} {'progress':31s} {'calls':>17s} {'USD':>6s} {'ETA':>8s} {'retries':>8s} {'failed':>7s}",
+              "-" * 104]
+        all_tot = all_done = 0
+        for m in self.models:
+            js = [j for j in self.jobs if j.m is m]
+            tot = sum(len(j.items) * j.weight for j in js)
+            done = sum(len(j.done) * j.weight for j in js)
+            all_tot, all_done = all_tot + tot, all_done + done
+            etas = [self._eta(m["key"], pool, js, now) for pool in ("scoring", "forecasts")]
+            eta = None if any(e is None for e in etas) else max(etas)
+            frac = done / tot if tot else 1.0
+            bar = "█" * int(round(frac * 22)) + "░" * (22 - int(round(frac * 22)))
+            L.append(f"{m['label'][:21]:21s} {bar} {100 * frac:5.1f}%  {done:>8,}/{tot:<8,} {SPEND.model_usd(m['key']):6.2f} "
+                     f"{('done' if frac >= 1 else _hms(eta)):>8s} {RETRIES.get(m['key'], 0):>8,} "
+                     f"{sum(len(j.failed) for j in js):>7,}")
+            act = [f"{j.name} {len(j.done):,}/{len(j.items):,}" for j in js if not j.complete]
+            n_ok = sum(1 for j in js if j.complete)
+            L.append(f"{'':21s} parts done {n_ok}/{len(js)}   " + ("now: " + " | ".join(act[:3]) if act else "finished"))
+            if m["key"] in LAST_ERR and frac < 1:
+                L.append(f"{'':21s} last retried error: {LAST_ERR[m['key']][:78]}")
+        L += ["-" * 104, f"{'all models':21s} {100 * all_done / max(1, all_tot):5.1f}%   {all_done:,} of {all_tot:,} calls"]
+        if STOP.is_set():
+            L.append(f"STOPPING: {STOP_WHY[0]}")
+        elif SPEND.over():
+            L.append("STOPPING: the spend cap is reached")
+        L.append("Ctrl-C stops safely: every finished item is cached; the same command resumes.")
+        return "\n".join(L)
+
+    def render(self, final: bool = False) -> None:
+        self._check_account()
+        txt = self.text()
+        OUT.mkdir(parents=True, exist_ok=True)
+        (OUT / "progress.txt").write_text(txt + "\n")
+        if self.tty and not final:
+            sys.stdout.write("\033[H\033[2J" + txt + "\n")
+            sys.stdout.flush()
+        elif final or time.time() - self.last_print >= 60:
+            print(txt, flush=True)
+            self.last_print = time.time()
+
+
+def run(max_usd: float, only: str | None, parts: str, reserve_usd: float) -> None:
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / f"run_metadata_{time.strftime('%Y%m%d-%H%M%S')}.json").write_text(json.dumps(meta, indent=2))
-    print(json.dumps(meta, indent=2))
+    SPEND.load_ledger(OUT / "spend_ledger.jsonl")
+    acct = _account()
+    cap = max_usd
+    if acct:
+        cap = min(cap, SPEND.total + acct["balance"] - reserve_usd)
+        if acct["key_remaining"] is not None:
+            cap = min(cap, SPEND.total + acct["key_remaining"] - 0.10)
+    SPEND.cap = cap
+    emotions = sorted(rl.load_emotion_lexicon(), key=str.lower)
+    f09, con = _f09(), _contrasts()
+    short = f09.get_family_short_labels()
+    models = _models(only)
+    jobs = build_jobs(models, parts, emotions, f09, con, short)
+    for j in jobs:
+        j.load()
+    dash = Dashboard(models, jobs, max_usd, reserve_usd, acct)
+    if SPEND.over():
+        dash.render(final=True)
+        print("Nothing started: the cap (approved cap, account balance minus the reserve, key limit) is reached.")
+        return
+    pools = {}
+    for m in models:
+        w = m.get("workers") or {}
+        pools[(m["key"], "scoring")] = ThreadPoolExecutor(int(w.get("scoring", CFG.get("workers", 24))))
+        pools[(m["key"], "forecasts")] = ThreadPoolExecutor(int(w.get("forecasts", 12)))
+
+    def work(j: Job, iid: str, x) -> None:
+        if STOP.is_set() or SPEND.over():
+            return
+        try:
+            row = j.fn(x)
+        except Exception as exc:  # noqa: BLE001 - a bug in one item must not stop the others
+            row = {"status": f"error: {type(exc).__name__}: {exc}"[:200]}
+            LAST_ERR[j.m["key"]] = row["status"]
+        j.record(iid, row)
+        if j.complete and not j.assembled:
+            j.assemble()
+
+    try:
+        for rnd in range(1, 4):  # pass 2 and 3 retry the items that failed every attempt of pass 1
+            dash.round = rnd
+            futs = [pools[(j.m["key"], j.pool)].submit(work, j, i, x) for j in jobs for i, x in j.pending()]
+            if not futs:
+                break
+            while True:
+                _, not_done = wait(futs, timeout=3)
+                dash.render()
+                if not not_done:
+                    break
+            if STOP.is_set() or SPEND.over() or not any(j.failed for j in jobs):
+                break
+    except KeyboardInterrupt:
+        STOP_WHY[0] = "stopped with Ctrl-C"
+        STOP.set()
+        print("\nStopping: queued calls are cancelled, calls in flight finish and are cached (Ctrl-C again quits at once).",
+              flush=True)
+        try:
+            for pool in pools.values():
+                pool.shutdown(wait=False, cancel_futures=True)
+            for pool in pools.values():
+                pool.shutdown(wait=True)
+        except KeyboardInterrupt:
+            os._exit(130)
+    for pool in pools.values():
+        pool.shutdown(wait=True, cancel_futures=True)
+    for j in jobs:
+        j.assemble()
+    dash.render(final=True)
+    meta = {"finished_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "spend_usd_all_runs": round(SPEND.total, 4),
+            "spend_usd_this_run": round(SPEND.total - SPEND.prior, 4), "cap_usd": round(cap, 4), "stopped": STOP_WHY[0],
+            "parts": {f"{j.m['key']}/{j.slug}": {"done": len(j.done), "of": len(j.items), "failed": len(j.failed)} for j in jobs},
+            "by_task": SPEND.table()}
+    (OUT / f"run_metadata_{time.strftime('%Y%m%d-%H%M%S')}.json").write_text(json.dumps(meta, indent=2, default=_py))
+    left = [f"{j.m['key']}/{j.slug}" for j in jobs if not j.complete]
+    print("\nAll parts complete." if not left else f"\nIncomplete parts ({len(left)}): " + ", ".join(left)
+          + "\nRerun the same command to resume them.")
+
+
+def assemble_only(only: str | None, parts: str) -> None:
+    """Rebuild every output file from the caches; no requests."""
+    emotions = sorted(rl.load_emotion_lexicon(), key=str.lower)
+    f09, con = _f09(), _contrasts()
+    jobs = build_jobs(_models(only), parts, emotions, f09, con, f09.get_family_short_labels())
+    for j in jobs:
+        j.load()
+        j.assemble()
+        print(f"{j.m['key']:9s} {j.name:24s} {len(j.done):>6,}/{len(j.items):<6,} {'complete' if j.complete else ''}")
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("part", choices=["plan", "smoke", "run"])
-    ap.add_argument("--max-usd", type=float, default=None, help="hard cap for this process (required for smoke and run)")
+    ap.add_argument("part", choices=["plan", "smoke", "run", "assemble"])
+    ap.add_argument("--max-usd", type=float, default=None, help="hard cap over all runs of this stage (required for smoke and run)")
+    ap.add_argument("--reserve-usd", type=float, default=0.0, help="stop when the account balance falls to this amount")
     ap.add_argument("--only", default="", help="comma-separated model keys")
     ap.add_argument("--parts", default="scoring,forecasts")
     ap.add_argument("--key-file", default="", help="env file holding OPENROUTER_API_KEY (read, never printed)")
@@ -553,12 +899,15 @@ def main() -> None:
     if a.part == "plan":
         plan()
         return
+    if a.part == "assemble":
+        assemble_only(a.only or None, a.parts)
+        return
     if a.max_usd is None:
         raise SystemExit("--max-usd is required for paid parts")
     if a.part == "smoke":
         smoke(a.max_usd, a.only or None)
     else:
-        run(a.max_usd, a.only or None, a.parts)
+        run(a.max_usd, a.only or None, a.parts, a.reserve_usd)
 
 
 if __name__ == "__main__":

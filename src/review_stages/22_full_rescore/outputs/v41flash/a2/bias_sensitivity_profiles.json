@@ -1,0 +1,123 @@
+{
+  "attention_salience_and_signal_detection_biases": {
+    "family_key": "attention_salience_and_signal_detection_biases",
+    "family_name": "Attention Salience And Signal Detection Biases",
+    "V": 25,
+    "A": 55,
+    "C": -45,
+    "U": 40,
+    "S": 20,
+    "rationale": "High arousal (A) is the dominant amplifier: agitation narrows attentional scope, increases threat-salience capture, and accelerates alarm fatigue, making signal detection more error-prone. Low perceived control (C) substantially amplifies susceptibility because helplessness reduces deliberate verification and promotes reactive, salience-driven responses. Uncertainty (U) and negative valence (V) modestly increase vulnerability by priming threat vigilance and reducing top-down attentional control, while other-focused social orientation (S) has a smaller effect through increased susceptibility to",
+    "status": "ok"
+  },
+  "trust_source_credibility_and_truth_judgment_biases": {
+    "family_key": "trust_source_credibility_and_truth_judgment_biases",
+    "family_name": "Trust Source Credibility And Truth Judgment Biases",
+    "V": 45,
+    "A": -25,
+    "C": -40,
+    "U": 30,
+    "S": 55,
+    "rationale": "Positive valence amplifies trust-related biases because good mood and liking increase reliance on surface cues like attractiveness, familiarity, and fluency (halo and illusory truth effects), while negative affect promotes more vigilant, systematic scrutiny. High arousal disrupts deliberate processing and can either increase snap trust or suspicion, but for this family it modestly attenuates the calm, fluency-based trust that drives these biases. Perceived control and mastery support effortful verification and reduce reliance on heuristics, so higher control attenuates susceptibility. Uncertai",
+    "status": "ok"
+  },
+  "evidence_search_hypothesis_testing_and_belief_updating_biases": {
+    "family_key": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+    "family_name": "Evidence Search Hypothesis Testing And Belief Updating Biases",
+    "V": 25,
+    "A": 45,
+    "C": -55,
+    "U": 60,
+    "S": 15,
+    "rationale": "Positive valence and high arousal promote heuristic, affect-congruent processing that reduces effortful hypothesis testing and encourages confirmatory interpretation of ambiguous security cues. Low perceived control and high uncertainty are the strongest amplifiers: they increase reliance on anchors, stereotypes, and prior beliefs while discouraging systematic evidence search and belief updating. Social orientation has a modest effect, mainly through trust and conformity pressures that can bias evidence weighting in collaborative or authority-driven security contexts.",
+    "status": "ok"
+  },
+  "memory_familiarity_and_source_monitoring_biases": {
+    "family_key": "memory_familiarity_and_source_monitoring_biases",
+    "family_name": "Memory Familiarity And Source Monitoring Biases",
+    "V": 25,
+    "A": 45,
+    "C": -40,
+    "U": 55,
+    "S": 30,
+    "rationale": "Positive valence increases reliance on fluent, familiar-feeling memories and reduces critical source monitoring, amplifying availability and false-familiarity effects. High arousal narrows attention and strengthens heuristic processing, making source confusion and hindsight bias more likely. Low perceived control and high uncertainty both promote reliance on past experience and internal memory cues, increasing susceptibility to availability and source-monitoring errors. Other-focused social orientation can amplify source confusion through social suggestion and shared narratives, though the eff",
+    "status": "ok"
+  },
+  "risk_probability_uncertainty_and_outcome_valuation_biases": {
+    "family_key": "risk_probability_uncertainty_and_outcome_valuation_biases",
+    "family_name": "Risk Probability Uncertainty And Outcome Valuation Biases",
+    "V": 35,
+    "A": 55,
+    "C": -60,
+    "U": 70,
+    "S": 20,
+    "rationale": "Positive valence (mood) increases optimism bias and reduces perceived threat severity, while high arousal narrows attention and amplifies loss aversion and probability neglect under acute stress. Low perceived control (helplessness) is a core driver of risk-probability distortions because it promotes fatalistic probability estimates and reliance on affect heuristics. High uncertainty directly amplifies this family by degrading probability estimation and increasing reliance on loss/gain framing, whereas other-focused social orientation modestly increases susceptibility through social proof and ",
+    "status": "ok"
+  },
+  "temporal_choice_default_action_and_commitment_biases": {
+    "family_key": "temporal_choice_default_action_and_commitment_biases",
+    "family_name": "Temporal Choice Default Action And Commitment Biases",
+    "V": 35,
+    "A": 45,
+    "C": -55,
+    "U": 40,
+    "S": 15,
+    "rationale": "Positive valence and high arousal both promote short-term, affect-driven choices and reduce deliberation, amplifying present bias and default acceptance. Low perceived control is a strong amplifier because helplessness fosters inertia and reliance on defaults, while high uncertainty increases cognitive load and makes the status quo or immediate option more attractive. Social orientation has a modest amplifying effect, as other-focused attention can increase conformity to defaults and sunk-cost commitments in group or organizational contexts.",
+    "status": "ok"
+  },
+  "social_influence_authority_affiliation_and_identity_biases": {
+    "family_key": "social_influence_authority_affiliation_and_identity_biases",
+    "family_name": "Social Influence Authority Affiliation And Identity Biases",
+    "V": 35,
+    "A": 55,
+    "C": -60,
+    "U": 45,
+    "S": 85,
+    "rationale": "Social influence biases are primarily driven by other-focused attention (S), as authority deference, social proof, and in-group favoritism all require orienting toward external social agents; increasing S strongly amplifies susceptibility. High arousal (A) and uncertainty (U) both impair deliberate processing and increase reliance on social heuristics, while positive valence (V) promotes trust and compliance with authority/peers. Conversely, high perceived control (C) enables more systematic, skeptical evaluation of social cues, attenuating susceptibility.",
+    "status": "ok"
+  },
+  "self_assessment_attribution_and_metacognitive_biases": {
+    "family_key": "self_assessment_attribution_and_metacognitive_biases",
+    "family_name": "Self Assessment Attribution And Metacognitive Biases",
+    "V": 35,
+    "A": 45,
+    "C": -55,
+    "U": 50,
+    "S": 25,
+    "rationale": "Positive valence and high arousal both inflate confidence and reduce self-critical scrutiny, amplifying overconfidence and self-serving attribution. Low perceived control (C negative direction) is the strongest amplifier: helplessness and threat-driven arousal push users toward defensive self-enhancement and poorer calibration. High uncertainty increases reliance on heuristic self-assessment and attributional shortcuts, while other-focused orientation modestly amplifies attribution errors and social comparison-driven overconfidence.",
+    "status": "ok"
+  },
+  "interface_choice_architecture_automation_and_warning_response_biases": {
+    "family_key": "interface_choice_architecture_automation_and_warning_response_biases",
+    "family_name": "Interface Choice Architecture Automation And Warning Response Biases",
+    "V": 25,
+    "A": 45,
+    "C": -55,
+    "U": 60,
+    "S": 20,
+    "rationale": "Positive valence reduces vigilance and critical scrutiny of interfaces, mildly amplifying reliance on default choices and automation. High arousal narrows attention and increases urgency-driven clicking, which strengthens automation bias and warning habituation. Low perceived control (decreasing C) is a substantial driver: helplessness promotes deference to system defaults and automated recommendations. High uncertainty strongly amplifies susceptibility because unpredictable contexts increase reliance on salient interface cues, position effects, and warning dismissal. Other-focused social orie",
+    "status": "ok"
+  },
+  "privacy_disclosure_and_self_presentation_biases": {
+    "family_key": "privacy_disclosure_and_self_presentation_biases",
+    "family_name": "Privacy Disclosure And Self Presentation Biases",
+    "V": 55,
+    "A": 40,
+    "C": -60,
+    "U": 45,
+    "S": 65,
+    "rationale": "Positive valence and high arousal foster the privacy paradox and online disinhibition by making disclosure feel rewarding and reducing threat vigilance, while low perceived control (C negative) directly amplifies helplessness-driven oversharing and weak privacy protection. High uncertainty increases reliance on heuristic self-presentation and illusion of transparency, and other-focused social orientation strongly elevates susceptibility because self-presentation biases are inherently interpersonal. Together these affective shifts undermine deliberate privacy calculus, making disclosure and tru",
+    "status": "ok"
+  },
+  "affective_evaluation_and_mood_congruent_judgment_biases": {
+    "family_key": "affective_evaluation_and_mood_congruent_judgment_biases",
+    "family_name": "Affective Evaluation And Mood Congruent Judgment Biases",
+    "V": 55,
+    "A": 70,
+    "C": -60,
+    "U": 45,
+    "S": 25,
+    "rationale": "Positive valence and high arousal directly fuel affect heuristic reliance and mood-congruent recall, making affective cues (e.g., a friendly-looking sender or alarming alert) disproportionately drive legitimacy and trust judgments. Low perceived control amplifies helplessness-driven hot-cold empathy gaps and reactive security decisions, while high uncertainty increases reliance on affective shortcuts when analytic processing is undermined. Other-focused social orientation modestly amplifies susceptibility through empathy-driven trust and social proof effects, whereas self-focus can sometimes b",
+    "status": "ok"
+  }
+}

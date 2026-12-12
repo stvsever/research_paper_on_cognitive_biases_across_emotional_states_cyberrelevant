@@ -1,31 +1,31 @@
 {
   "mode": "rubric",
   "run": "r1",
-  "model": "deepseek/deepseek-v4-flash-0731",
+  "model": "deepseek/deepseek-v4.1-flash",
   "temperature": 0.0,
   "reasoning_enabled": false,
+  "endpoint": "deepinfra",
   "n_contrasts": 316,
   "n_ok": 316,
   "value_column": "ecbss_rp",
   "describe": {
     "count": 316.0,
-    "mean": 163.24367088607596,
-    "std": 106.38579445303048,
-    "min": -280.0,
+    "mean": 176.6139240506329,
+    "std": 117.62297716809535,
+    "min": -420.0,
     "25%": 120.0,
     "50%": 180.0,
     "75%": 180.0,
-    "max": 525.0
+    "max": 720.0
   },
-  "pct_positive": 93.0379746835443,
-  "pct_on_round_values": 29.11392405063291,
-  "n_distinct_values": 22,
-  "elapsed_seconds": 249.2,
+  "pct_positive": 95.25316455696202,
+  "n_distinct_values": 13,
   "usage": {
-    "calls": 318,
-    "prompt_tokens": 209852,
-    "completion_tokens": 27756,
+    "calls": 316,
+    "prompt_tokens": 206290,
+    "completion_tokens": 35963,
     "reasoning_tokens": 0,
-    "cost_usd": 0.022213
-  }
+    "cost_usd": 0.027454
+  },
+  "source": "src/review_stages/22_full_rescore/outputs/v41flash/forecast_rubric_r1.csv"
 }

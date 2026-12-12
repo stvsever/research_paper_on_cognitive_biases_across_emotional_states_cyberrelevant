@@ -5,7 +5,7 @@ canonical Stage 12 and analysis-output locations that the downstream statistical
 pipeline reads, so that every figure, table and reported statistic derives from
 one explicitly identified administration.
 
-Usage:  python3 src/reliability/02_promote_primary.py [--run run1]
+Usage:  python3 src/reliability/02_promote_primary.py [--run run1 | --src <administration folder>]
 """
 
 from __future__ import annotations
@@ -28,8 +28,9 @@ DIMS = ["V", "A", "C", "U", "S"]
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--run", default="run1")
+    ap.add_argument("--src", default="", help="an administration folder elsewhere (e.g. Stage 22 outputs/v41flash/a1)")
     args = ap.parse_args()
-    src = STAGE19 / args.run
+    src = Path(args.src).resolve() if args.src else STAGE19 / args.run
     if not (src / "ecbss_direct.csv").exists():
         raise SystemExit(f"Replicate {args.run} is incomplete: {src}")
 
@@ -81,7 +82,7 @@ def main() -> None:
     (ANALYSIS / "primary_run_provenance.json").write_text(json.dumps(meta, indent=2))
 
     print(json.dumps({
-        "promoted_run": args.run,
+        "promoted_run": str(src.relative_to(ROOT)) if args.src else args.run,
         "model": meta["model"],
         "n_emotions": len(wide_rows),
         "n_ecbss_cells": meta["n_ecbss_cells"],

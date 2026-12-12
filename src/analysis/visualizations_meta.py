@@ -1052,6 +1052,105 @@ def figS_test_retest() -> None:
     _save(fig, "figS_test_retest")
 
 
+S22_AN = ROOT / "src/review_stages/22_full_rescore/analysis"
+CODER_COLORS = ["#1a1a1a", "#D55E00", "#0072B2", "#009E73", "#CC79A7", "#E69F00"]
+
+
+def figS_cross_provider() -> None:
+    """Five coders on the complete matrix: cell agreement, component coefficients, forecast validity."""
+    res = _load(S22_AN / "panel_results.json")
+    keys, labels = res["raters"], res["labels"]
+    col = {k: CODER_COLORS[i] for i, k in enumerate(keys)}
+    lab = dict(zip(keys, labels))
+    fig = plt.figure(figsize=(8.4, 6.6))
+    gs = gridspec.GridSpec(2, 3, figure=fig, hspace=0.62, wspace=0.55,
+                           left=0.09, right=0.985, top=0.93, bottom=0.11, width_ratios=[1.0, 1.1, 1.1])
+
+    # A: pairwise r on the 2,629 cells (lower triangle without the diagonal)
+    axA = fig.add_subplot(gs[0, 0])
+    _panel_label(axA, "A", x=-0.32, y=1.16)
+    icc = f"ICC(2,1) = {res['icc21_all']:.2f}, ICC(2,{len(keys)}) = {res['icc2k_all']:.2f}".replace("0.", ".")
+    axA.set_title(f"Cell agreement, {res['n_cells']:,} cells\n{icc}", fontsize=9, loc="left", pad=6)
+    R = pd.DataFrame(res["pairwise_r"]).loc[keys, keys].values
+    n = len(keys)
+    sub = R[1:, :-1]
+    tri = np.tril(np.ones_like(sub, bool))
+    im = axA.imshow(np.where(tri, sub, np.nan), cmap="Blues", vmin=0.3, vmax=1.0)
+    for i in range(n - 1):
+        for j in range(i + 1):
+            axA.text(j, i, f"{sub[i, j]:.2f}".replace("0.", "."), ha="center", va="center", fontsize=7.5,
+                     color="white" if sub[i, j] > 0.75 else INK)
+    short = [lab[k].replace("DeepSeek ", "DS ").replace("Claude ", "").replace(" Flash", "") for k in keys]
+    axA.set_xticks(range(n - 1), short[:-1], rotation=40, ha="right", fontsize=7)
+    axA.set_yticks(range(n - 1), short[1:], fontsize=7)
+    for sp in axA.spines.values():
+        sp.set_visible(False)
+    cb = fig.colorbar(im, ax=axA, fraction=0.046, pad=0.03)
+    cb.ax.tick_params(labelsize=6)
+    cb.set_label("Pearson $r$", fontsize=7)
+
+    # B: standardised component coefficients per coder
+    axB = fig.add_subplot(gs[0, 1:])
+    _panel_label(axB, "B", x=-0.08, y=1.10)
+    axB.set_title("Component coefficients, each coder with its own component ratings", fontsize=9, loc="left", pad=6)
+    dims = ["V", "A", "C", "U", "S"]
+    width = 0.8 / n
+    for i, k in enumerate(keys):
+        vals = [res["std_coefficients"][k][d] for d in dims]
+        xs = np.arange(len(dims)) - 0.4 + width * (i + 0.5)
+        axB.bar(xs, vals, width=width * 0.86, color=col[k], label=lab[k] + (" (primary)" if i == 0 else ""),
+                zorder=3, edgecolor="white", linewidth=0.4)
+    axB.axhline(0, color=INK, lw=0.6)
+    axB.set_xticks(range(len(dims)), [DIM_LABELS.get(d, d) if isinstance(DIM_LABELS, dict) else d for d in dims], fontsize=8)
+    axB.set_ylabel("Standardised coefficient ($\\beta$)", fontsize=8)
+    axB.tick_params(labelsize=7)
+    axB.grid(axis="y", lw=0.4, color=GRID, zorder=0)
+    axB.legend(fontsize=6.3, ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.10), frameon=False, columnspacing=0.8, handlelength=1.2)
+    _despine(axB)
+
+    # C: family means per coder, families ordered by the primary coder
+    axC = fig.add_subplot(gs[1, 0:2])
+    _panel_label(axC, "C", x=-0.07, y=1.10)
+    axC.set_title("Family means across the 239 emotions", fontsize=9, loc="left", pad=6)
+    fm = pd.DataFrame(res["family_means"])[keys]
+    order = fm[keys[0]].sort_values().index
+    for i, k in enumerate(keys):
+        axC.plot(range(len(order)), fm.loc[order, k].values, marker="o", ms=3.6 if i else 4.6,
+                 lw=1.6 if i == 0 else 0.9, color=col[k], zorder=4 if i == 0 else 3, label=lab[k])
+    axC.axhline(0, color=INK, lw=0.6)
+    axC.set_xticks(range(len(order)), [FAMILY_SHORT.get(f, f) for f in order], rotation=35, ha="right", fontsize=6.6)
+    axC.set_ylabel("Mean ECBSS", fontsize=8)
+    axC.tick_params(axis="y", labelsize=7)
+    axC.grid(axis="y", lw=0.4, color=GRID, zorder=0)
+    rhos = [v for k, v in res["family_mean_rank_rho_with_primary"].items() if k != keys[0]]
+    if rhos:
+        axC.text(0.01, 0.95, f"rank agreement with the primary coder: $\\rho$ = {min(rhos):.2f} to {max(rhos):.2f}".replace("0.", "."),
+                 transform=axC.transAxes, fontsize=7, va="top", color=INK)
+    _despine(axC)
+
+    # D: forecast validity per coder and the ensemble
+    axD = fig.add_subplot(gs[1, 2])
+    _panel_label(axD, "D", x=-0.30, y=1.10)
+    axD.set_title("Forecasts against the observed effects", fontsize=9, loc="left", pad=6)
+    fv = res.get("forecast_validity", {})
+    rows = [k for k in keys if k in fv] + (["ensemble"] if "ensemble" in fv else [])
+    for i, k in enumerate(rows):
+        v = fv[k]
+        c = col.get(k, AMP)
+        axD.errorbar(v["pearson_r"], i, xerr=[[v["pearson_r"] - v["r_ci95"][0]], [v["r_ci95"][1] - v["pearson_r"]]],
+                     fmt="D" if k == "ensemble" else "o", color=c, ms=5 if k == "ensemble" else 4, capsize=2, lw=1)
+        axD.text(v["r_ci95"][1] + 0.015, i, f"{v['pearson_r']:.2f}".replace("0.", "."), va="center", fontsize=6.5)
+    axD.set_yticks(range(len(rows)), [("Ensemble (%d)" % len(res.get("forecast_ensemble_members", [])))
+                                      if k == "ensemble" else lab[k] for k in rows], fontsize=7)
+    axD.invert_yaxis()
+    axD.axvline(0, color=INK, lw=0.6)
+    axD.set_xlabel("Pearson $r$ with observed $g$ (95% CI)", fontsize=8)
+    axD.tick_params(axis="x", labelsize=7)
+    axD.grid(axis="x", lw=0.4, color=GRID, zorder=0)
+    _despine(axD)
+    _save(fig, "figS_cross_provider")
+
+
 def run_meta_figures(include_reliability: bool = True) -> None:
     print("=" * 60)
     print("Generating meta-analysis and reliability figures -> " + str(FIG_DIR))
@@ -1063,4 +1162,6 @@ def run_meta_figures(include_reliability: bool = True) -> None:
     figS_meta_calibration_diagnostics()
     if include_reliability:
         figS_test_retest()
+    if (S22_AN / "panel_results.json").exists():
+        figS_cross_provider()
     print("Done.")

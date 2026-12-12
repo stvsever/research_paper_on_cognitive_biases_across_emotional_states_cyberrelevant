@@ -1,0 +1,342 @@
+{
+  "finished_utc": "2026-12-12T16:26:04Z",
+  "spend_usd_all_runs": 13.9164,
+  "spend_usd_this_run": 8.1232,
+  "cap_usd": 15.8201,
+  "stopped": "",
+  "parts": {
+    "v41flash/profiles_a1": {
+      "done": 11,
+      "of": 11,
+      "failed": 0
+    },
+    "v41flash/vacus_a1": {
+      "done": 239,
+      "of": 239,
+      "failed": 0
+    },
+    "v41flash/ecbss_a1": {
+      "done": 2629,
+      "of": 2629,
+      "failed": 0
+    },
+    "v41flash/profiles_a2": {
+      "done": 11,
+      "of": 11,
+      "failed": 0
+    },
+    "v41flash/vacus_a2": {
+      "done": 239,
+      "of": 239,
+      "failed": 0
+    },
+    "v41flash/ecbss_a2": {
+      "done": 2629,
+      "of": 2629,
+      "failed": 0
+    },
+    "v41flash/estimator_check": {
+      "done": 132,
+      "of": 132,
+      "failed": 0
+    },
+    "v41flash/forecast_rubric_r1": {
+      "done": 316,
+      "of": 316,
+      "failed": 0
+    },
+    "v41flash/forecast_direct_r1": {
+      "done": 316,
+      "of": 316,
+      "failed": 0
+    },
+    "v41flash/forecast_deliberative_r1": {
+      "done": 316,
+      "of": 316,
+      "failed": 0
+    },
+    "v41flash/forecast_deliberative_r2": {
+      "done": 316,
+      "of": 316,
+      "failed": 0
+    },
+    "v41flash/forecast_deliberative_r3": {
+      "done": 316,
+      "of": 316,
+      "failed": 0
+    },
+    "haiku/vacus_a1": {
+      "done": 239,
+      "of": 239,
+      "failed": 0
+    },
+    "haiku/ecbss_a1": {
+      "done": 2629,
+      "of": 2629,
+      "failed": 0
+    },
+    "haiku/forecast_deliberative_r1": {
+      "done": 316,
+      "of": 316,
+      "failed": 0
+    },
+    "haiku/forecast_deliberative_r2": {
+      "done": 316,
+      "of": 316,
+      "failed": 0
+    },
+    "haiku/forecast_deliberative_r3": {
+      "done": 316,
+      "of": 316,
+      "failed": 0
+    },
+    "luna/vacus_a1": {
+      "done": 239,
+      "of": 239,
+      "failed": 0
+    },
+    "luna/ecbss_a1": {
+      "done": 2629,
+      "of": 2629,
+      "failed": 0
+    },
+    "luna/forecast_deliberative_r1": {
+      "done": 316,
+      "of": 316,
+      "failed": 0
+    },
+    "luna/forecast_deliberative_r2": {
+      "done": 316,
+      "of": 316,
+      "failed": 0
+    },
+    "luna/forecast_deliberative_r3": {
+      "done": 316,
+      "of": 316,
+      "failed": 0
+    },
+    "muse/vacus_a1": {
+      "done": 239,
+      "of": 239,
+      "failed": 0
+    },
+    "muse/ecbss_a1": {
+      "done": 2629,
+      "of": 2629,
+      "failed": 0
+    },
+    "muse/forecast_deliberative_r1": {
+      "done": 316,
+      "of": 316,
+      "failed": 0
+    },
+    "muse/forecast_deliberative_r2": {
+      "done": 316,
+      "of": 316,
+      "failed": 0
+    },
+    "muse/forecast_deliberative_r3": {
+      "done": 316,
+      "of": 316,
+      "failed": 0
+    },
+    "glm/vacus_a1": {
+      "done": 239,
+      "of": 239,
+      "failed": 0
+    },
+    "glm/ecbss_a1": {
+      "done": 2629,
+      "of": 2629,
+      "failed": 0
+    },
+    "glm/forecast_deliberative_r1": {
+      "done": 316,
+      "of": 316,
+      "failed": 0
+    },
+    "glm/forecast_deliberative_r2": {
+      "done": 316,
+      "of": 316,
+      "failed": 0
+    },
+    "glm/forecast_deliberative_r3": {
+      "done": 316,
+      "of": 316,
+      "failed": 0
+    }
+  },
+  "by_task": [
+    {
+      "model": "glm",
+      "task": "ecbss",
+      "calls": 13147,
+      "prompt": 8147879,
+      "completion": 2307001,
+      "reasoning": 659865,
+      "usd": 2.146118269999994
+    },
+    {
+      "model": "glm",
+      "task": "forecast_deliberative",
+      "calls": 948,
+      "prompt": 1495416,
+      "completion": 221785,
+      "reasoning": 71419,
+      "usd": 0.3338224999999996
+    },
+    {
+      "model": "glm",
+      "task": "vacus",
+      "calls": 1221,
+      "prompt": 753237,
+      "completion": 306596,
+      "reasoning": 3143,
+      "usd": 0.26520067000000014
+    },
+    {
+      "model": "haiku",
+      "task": "ecbss",
+      "calls": 13145,
+      "prompt": 13052935,
+      "completion": 2581164,
+      "reasoning": 0,
+      "usd": 2.595875500000023
+    },
+    {
+      "model": "haiku",
+      "task": "forecast_deliberative",
+      "calls": 948,
+      "prompt": 2237310,
+      "completion": 561261,
+      "reasoning": 335673,
+      "usd": 0.5043615000000004
+    },
+    {
+      "model": "haiku",
+      "task": "vacus",
+      "calls": 1215,
+      "prompt": 1047009,
+      "completion": 529257,
+      "reasoning": 0,
+      "usd": 0.36932939999999953
+    },
+    {
+      "model": "luna",
+      "task": "ecbss",
+      "calls": 13145,
+      "prompt": 7985695,
+      "completion": 1360463,
+      "reasoning": 0,
+      "usd": 0.7394004999999922
+    },
+    {
+      "model": "luna",
+      "task": "forecast_deliberative",
+      "calls": 948,
+      "prompt": 1489554,
+      "completion": 640642,
+      "reasoning": 505737,
+      "usd": 0.17653961500000018
+    },
+    {
+      "model": "luna",
+      "task": "vacus",
+      "calls": 1233,
+      "prompt": 750697,
+      "completion": 305198,
+      "reasoning": 0,
+      "usd": 0.11383435000000017
+    },
+    {
+      "model": "muse",
+      "task": "ecbss",
+      "calls": 13151,
+      "prompt": 8120073,
+      "completion": 3608644,
+      "reasoning": 2165469,
+      "usd": 2.1493234760000033
+    },
+    {
+      "model": "muse",
+      "task": "forecast_deliberative",
+      "calls": 948,
+      "prompt": 1485318,
+      "completion": 756680,
+      "reasoning": 593046,
+      "usd": 0.4487516080000001
+    },
+    {
+      "model": "muse",
+      "task": "vacus",
+      "calls": 1240,
+      "prompt": 771309,
+      "completion": 455863,
+      "reasoning": 98903,
+      "usd": 0.2623151359999995
+    },
+    {
+      "model": "v41flash",
+      "task": "ecbss",
+      "calls": 5258,
+      "prompt": 3164104,
+      "completion": 84128,
+      "reasoning": 0,
+      "usd": 0.22015432800000745
+    },
+    {
+      "model": "v41flash",
+      "task": "estimator_check",
+      "calls": 663,
+      "prompt": 399194,
+      "completion": 84674,
+      "reasoning": 0,
+      "usd": 0.06855211799999994
+    },
+    {
+      "model": "v41flash",
+      "task": "forecast_deliberative",
+      "calls": 1071,
+      "prompt": 1701742,
+      "completion": 7867883,
+      "reasoning": 7720318,
+      "usd": 3.3359910920000067
+    },
+    {
+      "model": "v41flash",
+      "task": "forecast_direct",
+      "calls": 316,
+      "prompt": 494319,
+      "completion": 54238,
+      "reasoning": 0,
+      "usd": 0.04745091120000002
+    },
+    {
+      "model": "v41flash",
+      "task": "forecast_rubric",
+      "calls": 316,
+      "prompt": 206290,
+      "completion": 35963,
+      "reasoning": 0,
+      "usd": 0.0274543976
+    },
+    {
+      "model": "v41flash",
+      "task": "profiles",
+      "calls": 22,
+      "prompt": 10942,
+      "completion": 3233,
+      "reasoning": 0,
+      "usd": 0.0033827339999999997
+    },
+    {
+      "model": "v41flash",
+      "task": "vacus",
+      "calls": 482,
+      "prompt": 290112,
+      "completion": 132854,
+      "reasoning": 0,
+      "usd": 0.10852197599999991
+    }
+  ]
+}

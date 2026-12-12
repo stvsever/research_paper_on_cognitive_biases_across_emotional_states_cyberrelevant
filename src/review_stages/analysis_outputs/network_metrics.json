@@ -1,115 +1,115 @@
 {
   "degree_centrality": {
-    "ec_0": 0.5,
-    "ec_1": 0.5625,
-    "ec_2": 0.6875,
-    "ec_3": 0.5,
-    "ec_4": 0.6875,
-    "ec_5": 0.375,
-    "bf_attention_salience_and_signal_detection_biases": 0.375,
-    "bf_trust_source_credibility_and_truth_judgment_biases": 0.3125,
+    "ec_0": 0.5625,
+    "ec_1": 0.5,
+    "ec_2": 0.5,
+    "ec_3": 0.375,
+    "ec_4": 0.5625,
+    "ec_5": 0.25,
+    "bf_attention_salience_and_signal_detection_biases": 0.1875,
+    "bf_trust_source_credibility_and_truth_judgment_biases": 0.25,
     "bf_evidence_search_hypothesis_testing_and_belief_updating_biases": 0.25,
     "bf_memory_familiarity_and_source_monitoring_biases": 0.3125,
-    "bf_risk_probability_uncertainty_and_outcome_valuation_biases": 0.3125,
-    "bf_temporal_choice_default_action_and_commitment_biases": 0.25,
-    "bf_social_influence_authority_affiliation_and_identity_biases": 0.25,
-    "bf_self_assessment_attribution_and_metacognitive_biases": 0.25,
-    "bf_interface_choice_architecture_automation_and_warning_response_biases": 0.25,
-    "bf_privacy_disclosure_and_self_presentation_biases": 0.375,
+    "bf_risk_probability_uncertainty_and_outcome_valuation_biases": 0.25,
+    "bf_temporal_choice_default_action_and_commitment_biases": 0.125,
+    "bf_social_influence_authority_affiliation_and_identity_biases": 0.3125,
+    "bf_self_assessment_attribution_and_metacognitive_biases": 0.1875,
+    "bf_interface_choice_architecture_automation_and_warning_response_biases": 0.3125,
+    "bf_privacy_disclosure_and_self_presentation_biases": 0.1875,
     "bf_affective_evaluation_and_mood_congruent_judgment_biases": 0.375
   },
   "betweenness_centrality": {
-    "ec_0": 0.15,
-    "ec_1": 0.041666666666666664,
-    "ec_2": 0.15833333333333333,
-    "ec_3": 0.11666666666666667,
+    "ec_0": 0.35,
+    "ec_1": 0.0,
+    "ec_2": 0.225,
+    "ec_3": 0.016666666666666666,
     "ec_4": 0.0,
-    "ec_5": 0.13333333333333333,
-    "bf_attention_salience_and_signal_detection_biases": 0.075,
-    "bf_trust_source_credibility_and_truth_judgment_biases": 0.008333333333333333,
+    "ec_5": 0.14166666666666666,
+    "bf_attention_salience_and_signal_detection_biases": 0.0,
+    "bf_trust_source_credibility_and_truth_judgment_biases": 0.0,
     "bf_evidence_search_hypothesis_testing_and_belief_updating_biases": 0.016666666666666666,
     "bf_memory_familiarity_and_source_monitoring_biases": 0.025,
     "bf_risk_probability_uncertainty_and_outcome_valuation_biases": 0.0,
-    "bf_temporal_choice_default_action_and_commitment_biases": 0.008333333333333333,
+    "bf_temporal_choice_default_action_and_commitment_biases": 0.0,
     "bf_social_influence_authority_affiliation_and_identity_biases": 0.0,
-    "bf_self_assessment_attribution_and_metacognitive_biases": 0.025,
-    "bf_interface_choice_architecture_automation_and_warning_response_biases": 0.025,
-    "bf_privacy_disclosure_and_self_presentation_biases": 0.08333333333333333,
+    "bf_self_assessment_attribution_and_metacognitive_biases": 0.06666666666666667,
+    "bf_interface_choice_architecture_automation_and_warning_response_biases": 0.2916666666666667,
+    "bf_privacy_disclosure_and_self_presentation_biases": 0.0,
     "bf_affective_evaluation_and_mood_congruent_judgment_biases": 0.0
   },
   "n_components": 1,
   "largest_component_size": 17,
-  "density": 0.3897058823529412,
+  "density": 0.3235294117647059,
   "top_emotion_by_degree": [
     [
-      "ec_2",
-      0.6875
-    ],
-    [
-      "ec_4",
-      0.6875
-    ],
-    [
-      "ec_1",
+      "ec_0",
       0.5625
     ],
     [
-      "ec_0",
+      "ec_4",
+      0.5625
+    ],
+    [
+      "ec_1",
+      0.5
+    ],
+    [
+      "ec_2",
       0.5
     ],
     [
       "ec_3",
-      0.5
+      0.375
     ],
     [
       "ec_5",
-      0.375
+      0.25
     ]
   ],
   "top_bias_by_degree": [
     [
-      "bf_attention_salience_and_signal_detection_biases",
-      0.375
-    ],
-    [
-      "bf_privacy_disclosure_and_self_presentation_biases",
-      0.375
-    ],
-    [
       "bf_affective_evaluation_and_mood_congruent_judgment_biases",
       0.375
-    ],
-    [
-      "bf_trust_source_credibility_and_truth_judgment_biases",
-      0.3125
     ],
     [
       "bf_memory_familiarity_and_source_monitoring_biases",
       0.3125
     ],
     [
-      "bf_risk_probability_uncertainty_and_outcome_valuation_biases",
+      "bf_social_influence_authority_affiliation_and_identity_biases",
       0.3125
+    ],
+    [
+      "bf_interface_choice_architecture_automation_and_warning_response_biases",
+      0.3125
+    ],
+    [
+      "bf_trust_source_credibility_and_truth_judgment_biases",
+      0.25
     ],
     [
       "bf_evidence_search_hypothesis_testing_and_belief_updating_biases",
       0.25
     ],
     [
-      "bf_temporal_choice_default_action_and_commitment_biases",
+      "bf_risk_probability_uncertainty_and_outcome_valuation_biases",
       0.25
     ],
     [
-      "bf_social_influence_authority_affiliation_and_identity_biases",
-      0.25
+      "bf_attention_salience_and_signal_detection_biases",
+      0.1875
     ],
     [
       "bf_self_assessment_attribution_and_metacognitive_biases",
-      0.25
+      0.1875
+    ],
+    [
+      "bf_privacy_disclosure_and_self_presentation_biases",
+      0.1875
     ]
   ],
-  "mean_edge_weight": 278.3880378324487,
-  "max_edge_weight": 623.0757575757576,
-  "n_amplifying_edges": 45,
-  "n_attenuating_edges": 8
+  "mean_edge_weight": 234.81377936457486,
+  "max_edge_weight": 534.4241379310345,
+  "n_amplifying_edges": 40,
+  "n_attenuating_edges": 4
 }

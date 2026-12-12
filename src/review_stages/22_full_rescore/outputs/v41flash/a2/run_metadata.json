@@ -1,0 +1,28 @@
+{
+  "run_id": "s22-v41flash-a2",
+  "model": "deepseek/deepseek-v4.1-flash",
+  "label": "DeepSeek V4.1 Flash",
+  "provider": "cohere",
+  "quantizations": "fp8",
+  "instrument": "v2: unchanged v1 prompts and JSON format; probability-weighted readout of the value token",
+  "temperature": 0.0,
+  "reasoning": "{\"enabled\": false}",
+  "top_logprobs": 20,
+  "n_ecbss_cells": 2629,
+  "n_emotion_ok": 239,
+  "n_errors": 0,
+  "cost_usd": 0.16603,
+  "cost_note": "scoring cost of this model split equally over its administrations",
+  "first_call_utc": "2026-12-12T14:52:45Z",
+  "last_call_utc": "2026-12-12T14:54:34Z",
+  "diagnostics": {
+    "n_distinct_cells": 2097,
+    "n_distinct_stated": 23,
+    "pct_cells_on_multiple_of_50": 0.0,
+    "pct_stated_on_multiple_of_50": 15.481171548117153,
+    "r_readout_vs_stated": 0.9693858808390261,
+    "mean_p_sign": 0.8103009019707458,
+    "median_p_mode": 0.23746323347300993,
+    "median_n_candidates": 20.0
+  }
+}

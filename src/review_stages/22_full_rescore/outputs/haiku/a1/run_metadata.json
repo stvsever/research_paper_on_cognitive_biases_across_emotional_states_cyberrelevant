@@ -1,0 +1,21 @@
+{
+  "run_id": "s22-haiku-a1",
+  "model": "anthropic/claude-haiku-5.5",
+  "label": "Claude Haiku 5.5",
+  "provider": "anthropic",
+  "quantizations": "provider default",
+  "instrument": "v2: unchanged v1 prompts and JSON format; sign-conditioned mean of 5 samples",
+  "temperature": null,
+  "reasoning": "{\"enabled\": false}",
+  "top_logprobs": null,
+  "n_ecbss_cells": 2629,
+  "n_emotion_ok": 239,
+  "n_errors": 0,
+  "cost_usd": 2.965205,
+  "cost_note": "scoring cost of this model split equally over its administrations",
+  "first_call_utc": "2026-12-12T15:49:25Z",
+  "last_call_utc": "2026-12-12T16:10:32Z",
+  "diagnostics": {
+    "n_distinct_cells": 399
+  }
+}

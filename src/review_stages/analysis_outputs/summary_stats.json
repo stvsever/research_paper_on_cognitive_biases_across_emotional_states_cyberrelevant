@@ -1,202 +1,202 @@
 {
-  "ecbss_mean": 210.12335488779001,
-  "ecbss_std": 317.0803444204721,
-  "ecbss_median": 304.5,
-  "pct_amplifying": 71.39596804868772,
-  "pct_attenuating": 28.604031951312287,
+  "ecbss_mean": 151.4923925446938,
+  "ecbss_std": 278.31889394717126,
+  "ecbss_median": 218.0,
+  "pct_amplifying": 70.4830734119437,
+  "pct_attenuating": 29.516926588056297,
   "pct_neutral": 0.0,
   "top_amplifying": [
     {
-      "emotion": "elated",
+      "emotion": "hysterical",
       "family": "affective_evaluation_and_mood_congruent_judgment_biases",
-      "ecbss": 838.5
+      "ecbss": 859.4
     },
     {
       "emotion": "enraged",
       "family": "affective_evaluation_and_mood_congruent_judgment_biases",
-      "ecbss": 832.1
+      "ecbss": 837.6
     },
     {
-      "emotion": "hysterical",
+      "emotion": "terrified",
+      "family": "affective_evaluation_and_mood_congruent_judgment_biases",
+      "ecbss": 835.8
+    },
+    {
+      "emotion": "desperate",
       "family": "affective_evaluation_and_mood_congruent_judgment_biases",
       "ecbss": 831.5
     },
     {
-      "emotion": "overjoyed",
+      "emotion": "wrathful",
       "family": "affective_evaluation_and_mood_congruent_judgment_biases",
-      "ecbss": 830.9
+      "ecbss": 822.0
+    },
+    {
+      "emotion": "panicked",
+      "family": "affective_evaluation_and_mood_congruent_judgment_biases",
+      "ecbss": 815.8
+    },
+    {
+      "emotion": "hateful",
+      "family": "affective_evaluation_and_mood_congruent_judgment_biases",
+      "ecbss": 810.2
+    },
+    {
+      "emotion": "horrified",
+      "family": "affective_evaluation_and_mood_congruent_judgment_biases",
+      "ecbss": 799.7
     },
     {
       "emotion": "furious",
       "family": "affective_evaluation_and_mood_congruent_judgment_biases",
-      "ecbss": 828.4
+      "ecbss": 793.1
     },
     {
-      "emotion": "ecstatic",
+      "emotion": "afraid",
       "family": "affective_evaluation_and_mood_congruent_judgment_biases",
-      "ecbss": 813.1
-    },
-    {
-      "emotion": "euphoric",
-      "family": "affective_evaluation_and_mood_congruent_judgment_biases",
-      "ecbss": 808.4
-    },
-    {
-      "emotion": "grief-stricken",
-      "family": "affective_evaluation_and_mood_congruent_judgment_biases",
-      "ecbss": 801.5
-    },
-    {
-      "emotion": "outraged",
-      "family": "affective_evaluation_and_mood_congruent_judgment_biases",
-      "ecbss": 797.0
-    },
-    {
-      "emotion": "devastated",
-      "family": "affective_evaluation_and_mood_congruent_judgment_biases",
-      "ecbss": 795.1
+      "ecbss": 786.6
     }
   ],
   "top_attenuating": [
     {
-      "emotion": "shell-shocked",
-      "family": "self_assessment_attribution_and_metacognitive_biases",
-      "ecbss": -438.2
+      "emotion": "distrustful",
+      "family": "social_influence_authority_affiliation_and_identity_biases",
+      "ecbss": -593.9
+    },
+    {
+      "emotion": "mistrustful",
+      "family": "social_influence_authority_affiliation_and_identity_biases",
+      "ecbss": -584.1
     },
     {
       "emotion": "paranoid",
       "family": "social_influence_authority_affiliation_and_identity_biases",
-      "ecbss": -438.5
+      "ecbss": -536.4
     },
     {
       "emotion": "suspicious",
-      "family": "trust_source_credibility_and_truth_judgment_biases",
-      "ecbss": -443.3
+      "family": "social_influence_authority_affiliation_and_identity_biases",
+      "ecbss": -486.9
     },
     {
-      "emotion": "self-doubting",
-      "family": "self_assessment_attribution_and_metacognitive_biases",
-      "ecbss": -448.1
+      "emotion": "numb",
+      "family": "affective_evaluation_and_mood_congruent_judgment_biases",
+      "ecbss": -467.5
     },
     {
-      "emotion": "betrayed",
-      "family": "trust_source_credibility_and_truth_judgment_biases",
-      "ecbss": -449.0
-    },
-    {
-      "emotion": "self-critical",
-      "family": "self_assessment_attribution_and_metacognitive_biases",
-      "ecbss": -449.6
-    },
-    {
-      "emotion": "shell-shocked",
-      "family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
-      "ecbss": -467.0
+      "emotion": "mistrustful",
+      "family": "privacy_disclosure_and_self_presentation_biases",
+      "ecbss": -464.7
     },
     {
       "emotion": "mistrustful",
       "family": "trust_source_credibility_and_truth_judgment_biases",
-      "ecbss": -486.7
+      "ecbss": -449.5
     },
     {
       "emotion": "distrustful",
       "family": "trust_source_credibility_and_truth_judgment_biases",
-      "ecbss": -491.5
+      "ecbss": -449.1
     },
     {
       "emotion": "paranoid",
-      "family": "trust_source_credibility_and_truth_judgment_biases",
-      "ecbss": -538.8
+      "family": "privacy_disclosure_and_self_presentation_biases",
+      "ecbss": -444.1
+    },
+    {
+      "emotion": "distrustful",
+      "family": "privacy_disclosure_and_self_presentation_biases",
+      "ecbss": -440.6
     }
   ],
   "cluster_mean_ecbss": {
     "attention_salience_and_signal_detection_biases": {
-      "0": 141.74545454545455,
-      "1": 417.9537313432836,
-      "2": 337.13800000000003,
-      "3": -122.18846153846154,
-      "4": 239.36363636363637,
-      "5": -192.37894736842105
+      "0": -6.788095238095236,
+      "1": 369.47727272727275,
+      "2": 217.50384615384615,
+      "3": -26.796551724137935,
+      "4": 47.54333333333333,
+      "5": -150.41500000000002
     },
     "trust_source_credibility_and_truth_judgment_biases": {
-      "0": -149.9090909090909,
-      "1": 9.391044776119404,
-      "2": -133.676,
-      "3": 331.1192307692308,
-      "4": 385.6666666666667,
-      "5": 213.89473684210526
+      "0": -126.45952380952382,
+      "1": -8.715151515151517,
+      "2": -43.53076923076924,
+      "3": 353.45517241379315,
+      "4": 264.29333333333335,
+      "5": 135.69
     },
     "evidence_search_hypothesis_testing_and_belief_updating_biases": {
-      "0": -1.5113636363636382,
-      "1": 254.8134328358209,
-      "2": 268.712,
-      "3": -49.37692307692308,
-      "4": 277.26969696969695,
-      "5": -135.64736842105265
+      "0": 121.8595238095238,
+      "1": 234.61666666666667,
+      "2": 151.39423076923077,
+      "3": 45.95172413793104,
+      "4": 110.44666666666667,
+      "5": -40.955
     },
     "memory_familiarity_and_source_monitoring_biases": {
-      "0": 125.02954545454546,
-      "1": 306.75373134328356,
-      "2": 245.792,
-      "3": 135.63076923076923,
-      "4": 310.16363636363633,
-      "5": 9.573684210526318
+      "0": 164.11190476190475,
+      "1": 277.33787878787876,
+      "2": 193.40192307692308,
+      "3": 201.59655172413792,
+      "4": 195.78,
+      "5": 47.425
     },
     "risk_probability_uncertainty_and_outcome_valuation_biases": {
-      "0": 241.0659090909091,
-      "1": 370.4313432835821,
-      "2": 312.376,
-      "3": -102.16153846153846,
-      "4": 367.93333333333334,
-      "5": -44.83684210526315
+      "0": 237.6404761904762,
+      "1": 371.2106060606061,
+      "2": 245.8019230769231,
+      "3": 35.56206896551724,
+      "4": 253.76000000000002,
+      "5": -55.36
     },
     "temporal_choice_default_action_and_commitment_biases": {
-      "0": 274.75,
-      "1": 316.17910447761193,
-      "2": 188.304,
-      "3": -28.846153846153847,
-      "4": 276.4878787878788,
-      "5": 70.76842105263158
+      "0": 122.93809523809526,
+      "1": 175.2378787878788,
+      "2": 29.011538461538464,
+      "3": -16.693103448275863,
+      "4": -37.35666666666667,
+      "5": -42.85
     },
     "social_influence_authority_affiliation_and_identity_biases": {
-      "0": 37.20909090909091,
-      "1": 252.0582089552239,
-      "2": 249.78600000000003,
-      "3": 409.11153846153843,
-      "4": 402.8424242424242,
-      "5": 73.57368421052632
+      "0": -119.80000000000001,
+      "1": 161.1651515151515,
+      "2": 99.8673076923077,
+      "3": 360.8103448275862,
+      "4": 216.48999999999998,
+      "5": -45.980000000000004
     },
     "self_assessment_attribution_and_metacognitive_biases": {
-      "0": -212.74772727272727,
-      "1": 34.81641791044776,
-      "2": 176.91,
-      "3": 22.70384615384615,
-      "4": 431.839393939394,
-      "5": 121.54736842105264
+      "0": -78.53571428571429,
+      "1": 70.91363636363637,
+      "2": 139.475,
+      "3": 115.26206896551724,
+      "4": 289.1166666666667,
+      "5": 60.69
     },
     "interface_choice_architecture_automation_and_warning_response_biases": {
-      "0": 62.57272727272728,
-      "1": 288.12388059701493,
-      "2": 210.49599999999998,
-      "3": -120.51153846153846,
-      "4": 271.8878787878788,
-      "5": 32.547368421052624
+      "0": 109.70238095238095,
+      "1": 142.16666666666666,
+      "2": 80.95576923076922,
+      "3": 71.89310344827587,
+      "4": 152.20333333333335,
+      "5": 87.05999999999999
     },
     "privacy_disclosure_and_self_presentation_biases": {
-      "0": 110.11363636363636,
-      "1": 158.43283582089552,
-      "2": 260.684,
-      "3": 428.1923076923077,
-      "4": 522.5151515151515,
-      "5": 199.2842105263158
+      "0": -161.22619047619048,
+      "1": -62.17424242424242,
+      "2": 67.51538461538462,
+      "3": 373.25172413793103,
+      "4": 370.2,
+      "5": 57.96
     },
     "affective_evaluation_and_mood_congruent_judgment_biases": {
-      "0": 413.89772727272725,
-      "1": 466.2731343283582,
-      "2": 479.48,
-      "3": 538.5884615384615,
-      "4": 623.0757575757576,
-      "5": 231.6315789473684
+      "0": 354.002380952381,
+      "1": 525.8181818181819,
+      "2": 469.80384615384617,
+      "3": 534.4241379310345,
+      "4": 526.8866666666667,
+      "5": 267.69
     }
   }
 }

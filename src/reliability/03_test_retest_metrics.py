@@ -127,6 +127,13 @@ def main() -> None:
     res["ecbss_by_family"] = {
         short[f]: agreement(m1.loc[cells, f].values, m2.loc[cells, f].values) for f in fams
     }
+    # The same two administrations read as stated integers (the v1 readout), when the raw readout is kept.
+    raws = [r / "ecbss_readout_raw.csv" for r in (r1, r2)]
+    if all(p.exists() for p in raws):
+        s1, s2 = (pd.read_csv(p).pivot_table(index="emotion", columns="family_key", values="ecbss_stated")
+                  .reindex(index=cells, columns=fams) for p in raws)
+        if s1.notna().all().all() and s2.notna().all().all():
+            res["ecbss_stated_overall"] = agreement(s1.values.ravel(), s2.values.ravel())
 
     clusters = pd.read_csv(ANALYSIS / "emotion_cluster_labels.csv", index_col=0).iloc[:, 0]
     res["ecbss_by_cluster"] = {}

@@ -85,9 +85,9 @@ Each hypothesis states a prediction derived from Phase 1 and is tested on data t
 
 **H1. Prospective criterion validity.** Across independent effects from reports first made public after registration, the resolution-preserved forecast F correlates positively with the observed Hedges' *g*. In Phase 1 the correlation was *r* = .42. The expected value is lower, about *r* = .30, because Phase 1 was developed iteratively and may include recall.
 
-**H2. Accuracy against uninformed baselines.** On the same effects, F has a lower absolute error than both a constant predictor and a family predictor, each fixed from Phase 1 (Section 8.3). Applied to the 312 Phase 1 effects, these baselines gave mean absolute errors of 0.427 and 0.417, against 0.388 for the forecast (*d*<sub>z</sub> = 0.13 and 0.10, in sample).
+**H2. Accuracy against uninformed baselines.** On the same effects, F has a lower absolute error than both a constant predictor and a family predictor, each fixed from Phase 1 (Section 8.3). Applied to the 312 Phase 1 effects, these baselines gave mean absolute errors of 0.427 and 0.417, against 0.382 for the forecast (*d*<sub>z</sub> = 0.14 and 0.11, in sample).
 
-**H3. Structure across model families.** Two additional model families each re-administer the frozen V-A-C-U-S and ECBSS instruments. In both, a mixed model with crossed random intercepts for bias family and emotional state (Section 8.4) yields a positive arousal coefficient and a negative control coefficient. In the primary Phase 1 administration these were the strongest amplifier (β = +288.7) and the strongest attenuator (β = −206.1).
+**H3. Structure across model families.** Two additional model families each re-administer the frozen V-A-C-U-S and ECBSS instruments. In both, a mixed model with crossed random intercepts for bias family and emotional state (Section 8.4) yields a positive arousal coefficient and a negative control coefficient. In the primary Phase 1 administration these were the strongest amplifier (β = +258.0; standardised β* = +0.37) and, in standardised units, the strongest attenuator (β = −162.7; β* = −0.27).
 
 ### 3.3 Exploratory analyses
 
@@ -144,13 +144,13 @@ A family-level sensitivity profile is elicited separately: for each family, the 
 
 | Setting | Value |
 |---------|-------|
-| Model and route | `deepseek/deepseek-v4-flash-0731` (DeepSeek-AI, 2026) through the OpenRouter chat-completions API, with OpenRouter's default provider routing (no provider pinned; the serving provider was not logged in Phase 1 and is logged for every Phase 2 call) |
-| Decoding | Temperature 0; reasoning disabled for the V-A-C-U-S, profile and ECBSS instruments; JSON mode; no token limit |
-| Failure handling | Up to four attempts with exponential back-off (1.5, 3 and 6 s). Component ratings and ECBSS cells that still fail are re-elicited in one further four-attempt pass, and their number is logged; a failed family profile is stored as zeros and must be re-run by hand. Repair calls are not included in the call and cost figures below. |
-| Execution | 48 parallel workers for ratings and cells, 11 for profiles; fixed task order |
-| Phase 1 administrations | Two, on 22 August 2026: 2,935 and 2,931 calls, USD 0.205 and 0.201, about 13 minutes each; repairs: one rating and two cells in the first administration, one cell in the second |
-| Phase 1 cross-provider panel (Stage 20, added in v0.3.0) | Exploratory. The five models of the authors' LLM-assisted scoping review, one pinned provider each, no data collection, a per-request price ceiling, USD 6 cap (`config/model_panel.yaml`): DeepSeek V4.1 Flash (successor of the primary), Claude Haiku 5.5, GPT-6 Luna, Muse Ember and GLM-5.3 Flash. Each rescores a stratified 30-emotion subsample on V-A-C-U-S and on all 11 families, and forecasts the 316 extracted contrasts once in the deliberative regime; the plan, metrics and the unweighted six-forecast ensemble were fixed before the run (`src/review_stages/20_cross_provider_panel/README.md`). Two of the five accept no temperature parameter and two cannot disable reasoning (run at low effort). |
-| Phase 2 models (H3) | Two model families from developers other than DeepSeek and Google, at least one with open weights (a Google model produced the April 2026 elicitation, whose results have been inspected), chosen from the Stage 20 panel on its Phase 1 instrument reliability; exact snapshot identifiers, providers and access dates are fixed at registration (Section 12) |
+| Model and route | `deepseek/deepseek-v4.1-flash` (DeepSeek-AI, 2026) through the OpenRouter chat-completions API, with the provider pinned and logged for every call: Cohere (fp8, top-20 log-probabilities) for the V-A-C-U-S, profile and ECBSS instruments, each score read out as the stated sign times the probability-weighted mean magnitude of the value token; DeepInfra (fp8) for the per-contrast forecasts (`config/full_rescore.yaml`) |
+| Decoding | Temperature 0 and reasoning disabled for the V-A-C-U-S, profile and ECBSS instruments; JSON mode; the readout calls request the top-20 log-probabilities, with at most 16 tokens for an ECBSS cell and 420 for a V-A-C-U-S rating |
+| Failure handling | Up to six attempts per call with jittered exponential back-off, longer after rate limits and server errors; items that still fail are retried in up to two further passes, and their number is logged. Every finished item is cached as soon as it is returned, so an interrupted run resumes without repeating paid calls, and a spend cap, kept in a per-call ledger, holds over restarts. Retried calls are included in the call and cost figures below. |
+| Execution | The five models run in parallel, each with a scoring pool (32 to 48 workers) and a forecast pool (16 to 48 workers) |
+| Phase 1 administrations | Two full administrations, run concurrently on 12 December 2026 (under two minutes): 2,881 billed calls per administration (2,629 cells, 11 profiles and 241 component-rating calls; four retried rating calls cannot be assigned to one administration), USD 0.166 per administration (5,762 calls and USD 0.332 in total); no failed call and no repair |
+| Phase 1 full rescore (Stage 22) | Exploratory. The primary model and four cross-provider coders, the five models of the authors' LLM-assisted scoping review (Claude Haiku 5.5, GPT-6 Luna, Muse Ember and GLM-5.3 Flash besides the primary), one pinned provider each, 8-bit weights or better for open-weight models, no data collection, a per-request price ceiling (`config/full_rescore.yaml`). Every model rescores the complete instrument: V-A-C-U-S for all 239 emotions and all 2,629 ECBSS cells. The primary model runs two administrations, re-elicits the 11 family profiles and forecasts the 316 contrasts in all three regimes (rubric once, direct once, deliberative three times); each cross-provider coder forecasts the 316 contrasts three times in the deliberative regime. The four coders return no usable log-probabilities, so their scores are the sign-conditioned mean of five samples (modal sign times the mean magnitude of the samples with that sign); an estimator check compares this five-sample estimate with the readout on 132 cells of the primary model. Two of the four accept no temperature parameter and two cannot disable reasoning (run at minimal effort). |
+| Phase 2 models (H3) | Two model families from developers other than DeepSeek and Google, at least one with open weights (a Google model produced the April 2026 elicitation, whose results have been inspected), chosen from the Stage 22 panel on its Phase 1 instrument reliability; exact snapshot identifiers, providers and access dates are fixed at registration (Section 12) |
 
 ### 5.5 Per-contrast forecast instrument
 
@@ -164,7 +164,7 @@ The forecast is run in three regimes:
 - **direct**: a *g* forecast, reasoning disabled;
 - **deliberative**: a *g* forecast, reasoning enabled.
 
-The direct and deliberative regimes receive every field listed above. The rubric regime receives the same fields except the statistic type, and it sees the sample only as a total *N*. The deliberative regime is primary. It is administered three times, and the mean of the three administrations is F. Calls use temperature 0 and up to five attempts. In Phase 1 the three deliberative administrations cost USD 1.10 in total.
+The direct and deliberative regimes receive every field listed above. The rubric regime receives the same fields except the statistic type, and it sees the sample only as a total *N*. The deliberative regime is primary. It is administered three times, and the mean of the three administrations is F. Calls use temperature 0 and the failure handling of Section 5.4. In Phase 1 the three deliberative administrations cost USD 3.34 in total.
 
 ---
 
@@ -367,10 +367,10 @@ Power calculations for 150 effects, one-sided tests:
 
 - **H1**: power is .98 for *r* = .30 at α = .05, and .95 at the strictest Holm step (α = .0167). For *r* = .20 at α = .05 it is .79. With 60 effects, power for *r* = .30 is .76 at α = .05 and .58 at α = .0167.
 - **H2**: using the *t* approximation with an asymptotic relative efficiency of 0.955, the Wilcoxon test has 80% power for *d*<sub>z</sub> = 0.21 at α = .05, and for *d*<sub>z</sub> = 0.25 at α = .0167. At the Phase 1 differences, power at α = .05 (and at .0167) is:
-  - .47 (.28) against B<sub>const</sub>, with *d*<sub>z</sub> = 0.13;
-  - .32 (.18) against B<sub>fam</sub>, with *d*<sub>z</sub> = 0.10. Under the intersection-union rule this comparison governs H2.
+  - .50 (.32) against B<sub>const</sub>, with *d*<sub>z</sub> = 0.14;
+  - .37 (.21) against B<sub>fam</sub>, with *d*<sub>z</sub> = 0.11. Under the intersection-union rule this comparison governs H2.
 - H2 is therefore expected to be inconclusive unless the prospective advantages are larger, and the decision rules classify that outcome as inconclusive rather than as not supported.
-- **H3**: in the primary Phase 1 administration, the crossed model gives *z* = 12.0 for arousal and *z* = −5.1 for control. H3 therefore has high power unless the structure is specific to the primary model.
+- **H3**: in the primary Phase 1 administration, the crossed model gives *z* = 9.7 for arousal and *z* = −3.8 for control (social orientation *z* = 1.3). H3 therefore has high power unless the structure is specific to the primary model.
 
 ### 8.7 Robustness analyses
 
@@ -401,7 +401,7 @@ For H3, the robustness analyses are:
 
 ### 8.9 Failures, missing data and exclusions
 
-Elicitation failures are handled as frozen in Sections 5.4 and 5.5: up to four attempts and one repair pass for ratings and cells, and up to five attempts for forecasts. A forecast still missing afterwards is treated as missing. An effect enters H1 to H3 only if at least two deliberative administrations yield a forecast for at least one of its contrasts. Within an administration, F uses the mean over the contrasts that have a forecast, and the mean is then taken over the administrations that yield one. The number of effects excluded on this ground, and the number with incomplete coverage of their contrasts, are reported.
+Elicitation failures are handled as frozen in Sections 5.4 and 5.5: up to six attempts per call and up to two further passes, for ratings, cells and forecasts alike. A forecast still missing afterwards is treated as missing. An effect enters H1 to H3 only if at least two deliberative administrations yield a forecast for at least one of its contrasts. Within an administration, F uses the mean over the contrasts that have a forecast, and the mean is then taken over the administrations that yield one. The number of effects excluded on this ground, and the number with incomplete coverage of their contrasts, are reported.
 
 For each additional model, an ECBSS cell still missing after the repair pass is left out of that model's mixed-model fit. If more than 5% of that model's 2,629 cells are missing, its H3 tests are reported and flagged. Coded effects are never excluded on the basis of their value, apart from the pre-specified robustness analysis.
 
@@ -422,9 +422,10 @@ This section follows guidance for preregistering analyses of data that already e
 | 8 April 2026 | Protocol draft written; never registered | n/a |
 | 10 April 2026 | Taxonomy, lexicon, a first complete elicitation with `google/gemini-3-flash-preview`, all analyses and the manuscript committed together | Yes |
 | 21 and 22 August 2026 (overnight) | First two administrations with `deepseek/deepseek-v4-flash-0731` (superseded) and a first meta-analytic benchmark of 74 coded contrasts | Yes |
-| 22 August 2026 (afternoon) | 305-query search; V-A-C-U-S, profile and ECBSS prompts revised with interior anchors; primary and second administrations re-run under the revised prompts (the administrations reported here); benchmark rebuilt; the two elicitation tracks separated | Yes |
+| 22 August 2026 (afternoon) | 305-query search; V-A-C-U-S, profile and ECBSS prompts revised with interior anchors; primary and second administrations re-run under the revised prompts (superseded); benchmark rebuilt; the two elicitation tracks separated | Yes |
 | 22 and 23 August 2026 | Forecast instrument revised to a *g* forecast with three regimes; pole audit; codability audit; resolution hierarchy; three deliberative administrations | Yes |
-| 12 December 2026 | Instrument v2 (probability-weighted readout) and cross-provider panel (Stage 20); protocol revised: H3 (resolution) dropped and the cross-model hypothesis renumbered H3 | Yes |
+| 12 December 2026 (morning) | Instrument v2 (probability-weighted readout) and cross-provider panel (Stage 20); protocol revised: H3 (resolution) dropped and the cross-model hypothesis renumbered H3 | Yes |
+| 12 December 2026 (afternoon) | Full rescore with the five-model set (Stage 22): two full administrations with `deepseek/deepseek-v4.1-flash` (the administrations reported here), all forecasts re-elicited (rubric, direct and three deliberative administrations), and the four cross-provider coders on the complete instrument | Yes |
 | After T0 | Phase 2 | No |
 
 The taxonomy and the lexicon first appear in the repository in the same commit as the first elicitation, so no record shows that they were frozen before scoring. The first elicitation had already produced the main pattern of the component coefficients: control and uncertainty negative, arousal positive, social orientation null. The benchmark was built, audited and re-coded while validity results from earlier rounds were known to the coder, and the prompts were revised between rounds.
@@ -433,16 +434,16 @@ The taxonomy and the lexicon first appear in the repository in the same commit a
 
 | Quantity | Estimate |
 |----------|----------|
-| Share of cells above +99 (amplification) / below −99 (attenuation), outside the no-material-change band of Section 5.3 | 74.7% / 24.6% |
-| Mixed-model coefficients, ECBSS points per unit of the component on the [−1, +1] scale (half the full range), with SE | Arousal +288.7 (12.7); control −206.1 (21.3); uncertainty −137.5 (16.6); valence +84.2 (12.8); social orientation −12.8 (13.7), *p* = .35, and −56.9, *p* < .001, in the second administration |
-| Variance explained, five components / valence only | 16.3% / 0.1% |
+| Share of cells above +99 (amplification) / below −99 (attenuation), outside the no-material-change band of Section 5.3 | 70.4% / 29.5% |
+| Mixed-model coefficients, ECBSS points per unit of the component on the [−1, +1] scale (half the full range), with SE | Arousal +258.0 (13.3); control −162.7 (21.5); uncertainty −181.4 (21.2); valence +53.9 (13.5); social orientation +39.6 (15.7), *p* = .011, and +35.6, *p* = .020, in the second administration |
+| Variance explained, five components / valence only | 11.4% / 0.1% |
 | Benchmark | 316 contrasts in 298 studies (312 independent effects); *g* = 0.44, 95% Knapp-Hartung CI [0.38, 0.51]; *I*² = 95.0%; τ² = 0.287; Egger *p* < .001; trim-and-fill adjusted *g* = 0.39 |
-| Forecast F (three-administration mean), 312 effects | *r* = .42, ρ = .43 [.33, .53]; slope 0.73 [0.55, 0.91]; concordance .36; mean absolute error 0.388, against 0.427 (weighted grand mean) and 0.433 (leave-one-out family mean); sign-probability AUC .81; 80% interval coverage 61% |
-| Test-retest agreement | ECBSS ICC(2,1) = .753, smallest detectable change 394 points (*g* ≈ 0.27); V-A-C-U-S ICC(2,1) = .923; coefficients *r* = .991; partition ARI = .676; forecast ICC(2,1) = .83 (deliberative administrations 1 and 2, 311 effects) |
+| Forecast F (three-administration mean), 312 effects | *r* = .42, ρ = .47 [.37, .56]; slope 0.66 [0.50, 0.82]; concordance .38; mean absolute error 0.382, against 0.427 (weighted grand mean) and 0.433 (leave-one-out family mean); sign-probability AUC .83; 80% interval coverage 65% |
+| Test-retest agreement | ECBSS ICC(2,1) = .892, smallest detectable change 252 points (0.91 SD of all cells); the stated integers of the same calls ICC(2,1) = .892, smallest detectable change 237 points; 7.7% of cells change sign; V-A-C-U-S ICC(2,1) = .997; sensitivity weights *r* = .965; coefficients *r* = .999; partition ARI = .872; forecast ICC(2,1) = .84 (deliberative administrations 1 and 2, 312 effects) |
 
 ### 9.3 Relation to the April 2026 draft
 
-The April draft planned a larger design than Phase 1 implemented. Several planned elements were not implemented and are not part of this protocol: leaf-level scoring, scenario and persona variation, prompt variants and order randomisation, a composite set of emotional dyads and triads, held-out-emotion generalisation tests, and reliability tiers. The planned ensemble of at least three judge models is taken up, in reduced form, by H3. The draft's hypotheses were never tested with the comparators and inference criteria that a confirmatory test requires. Read descriptively against the Phase 1 outputs, the expectation that low control amplifies vulnerability held, the expectation that high uncertainty amplifies it was reversed, and the social-orientation expectation received no consistent support. These readings motivated RQ2 but are not claimed as confirmations.
+The April draft planned a larger design than Phase 1 implemented. Several planned elements were not implemented and are not part of this protocol: leaf-level scoring, scenario and persona variation, prompt variants and order randomisation, a composite set of emotional dyads and triads, held-out-emotion generalisation tests, and reliability tiers. The planned ensemble of at least three judge models is taken up, in reduced form, by H3. The draft's hypotheses were never tested with the comparators and inference criteria that a confirmatory test requires. Read descriptively against the Phase 1 outputs, the expectation that low control amplifies vulnerability held and the expectation that high uncertainty amplifies it was reversed; the social-orientation coefficient was small, positive and significant in both administrations. These readings motivated RQ2 but are not claimed as confirmations.
 
 ### 9.4 Consequences for inference
 

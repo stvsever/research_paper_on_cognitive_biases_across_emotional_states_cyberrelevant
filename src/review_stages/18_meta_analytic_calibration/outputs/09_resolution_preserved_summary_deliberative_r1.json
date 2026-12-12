@@ -1,33 +1,31 @@
 {
   "mode": "deliberative",
   "run": "r1",
-  "model": "deepseek/deepseek-v4-flash-0731",
+  "model": "deepseek/deepseek-v4.1-flash",
   "temperature": 0.0,
   "reasoning_enabled": true,
+  "endpoint": "deepinfra",
   "n_contrasts": 316,
-  "n_ok": 315,
+  "n_ok": 316,
   "value_column": "g_hat",
   "describe": {
-    "count": 315.0,
-    "mean": 0.4224126984126984,
-    "std": 0.35985916543353047,
-    "min": -0.95,
-    "25%": 0.42,
-    "50%": 0.53,
-    "75%": 0.6,
+    "count": 316.0,
+    "mean": 0.47313291139240504,
+    "std": 0.3649709639145328,
+    "min": -0.85,
+    "25%": 0.45,
+    "50%": 0.55,
+    "75%": 0.67,
     "max": 1.15
   },
-  "pct_positive": 88.25396825396825,
-  "pct_on_round_values": 15.238095238095239,
-  "n_distinct_values": 73,
-  "elapsed_seconds": 1496.1,
+  "pct_positive": 89.55696202531645,
+  "n_distinct_values": 72,
   "usage": {
-    "calls": 336,
-    "prompt_tokens": 544525,
-    "completion_tokens": 1687457,
-    "reasoning_tokens": 1588143,
-    "cost_usd": 0.400005
+    "calls": 1071,
+    "prompt_tokens": 1701742,
+    "completion_tokens": 7867883,
+    "reasoning_tokens": 7720318,
+    "cost_usd": 1.111997
   },
-  "interval_width_median": 0.65,
-  "p_positive_mean": 81.45682539682541
+  "source": "src/review_stages/22_full_rescore/outputs/v41flash/forecast_deliberative_r1.csv"
 }
