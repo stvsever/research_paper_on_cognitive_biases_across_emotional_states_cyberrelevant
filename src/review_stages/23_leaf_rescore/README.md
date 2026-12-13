@@ -1,6 +1,6 @@
 # Stage 23: leaf-level ECBSS
 
-Status on 12 December 2026: implemented with at most 20 biases per call, checked offline, smoke-tested with real calls (USD 0.030 over two smoke tests) and planned. The analysis stage is ready and tested end to end on synthetic data. The full run has not been started; it waits for the team's approval and an account top-up.
+Status on 12 December 2026: implemented with at most 20 biases per call, checked offline, smoke-tested with real calls (USD 0.030 over two smoke tests) and planned. The analysis stage is ready and tested end to end on synthetic data. The full run has not been started; it waits for the team's approval and an account top-up. The criterion-validity test at leaf level is implemented and tested offline, not run (section "Criterion validity at leaf level (planned, not run)").
 
 Runner: `src/reliability/09_leaf_rescore.py`. Analysis: `src/reliability/10_leaf_analysis.py`. Configuration: `config/leaf_rescore.yaml`. Engine shared with Stage 22: `src/reliability/_rescore_engine.py`. Offline checks: `src/reliability/tests/test_rescore_offline.py`.
 
@@ -27,6 +27,7 @@ All commands from the repository root. Nothing below edits the manuscript.
 5. **Analysis** (no calls; about half a minute and at most about 1.3 GB of memory at full size):
    `python3 src/reliability/10_leaf_analysis.py`
    This writes `analysis/leaf_results.json`, `analysis/results.md`, `analysis/tables/*.csv` and `analysis/matrices/*.csv`.
+6. **Criterion validity at leaf level** (planned, not run): steps 6.1 to 6.6 in the section "Criterion validity at leaf level (planned, not run)" below. The first step is a checkpoint with the principal investigator.
 
 ## Aim
 
@@ -192,6 +193,215 @@ Implementation notes:
 - g: position effect 2.35 points per step [-1.39, 6.10]; batch of 19 against 18: -10.2 [-61.3, 40.8].
 - Not possible on these cells: retest, coder agreement, the component models, batch-mate context and within-cell agreement.
 
+## Criterion validity at leaf level (planned, not run)
+
+Status on 13 December 2026: implemented and tested offline. Nothing has been run against a matrix and the mapping step has made no call. The design is for discussion in the team meeting.
+
+Script: `src/reliability/11_leaf_criterion_validity.py` (subcommands `map`, `freeze`, `analyse`, `synthetic`). Configuration: `config/leaf_rescore.yaml`, section `criterion_validity`. Outputs: `criterion_validity/` and `analysis/figures/`. Offline checks: `src/reliability/tests/test_criterion_validity_offline.py`.
+
+### Aim
+
+Test whether the leaf-level matrix predicts the human benchmark, and whether the leaf detail adds to the family-level prediction.
+- Benchmark: the 316 harmonised contrasts of Stage 18 (`07_effects_harmonised.csv`, 298 studies), each with g and its sampling variance var_g.
+- Positive g means that the emotional state amplifies the bias-consistent response, as in the matrix.
+
+### Why not flatten
+
+- The current test (Stage 18.10, forcibly operationalised track) collapses each contrast onto an emotion block x bias family cell and compares cells.
+- Averaging the leaf scores back into such cells would discard exactly what the leaf matrix adds.
+- Each contrast therefore keeps its own units: its own emotion terms, its own comparison and its own leaves.
+- The model then splits the prediction into a family part and a within-family leaf part, and asks whether the leaf part carries signal.
+- Contrasts share studies, leaves, families and emotion terms. A multilevel model with crossed random intercepts represents that dependence and keeps every contrast's known sampling variance. Cell-level pooling does neither.
+
+### Mapping step and its blinding
+
+Each contrast is coded onto the instrument's own units by two independent LLM coders.
+- **Emotion side.** 1 to 4 lexicon terms (of 239) that the manipulation or measure instantiates, with weights that sum to 1.
+- **Comparison side.** `neutral`; `lower_level` (a lower level or absence of the same state, for example lower trait anxiety); or `emotion` with 1 to 4 lexicon terms and weights that sum to 1.
+- **Outcome.** 1 to 3 leaf ids (of 241) that the outcome measures, read with its bias-consistent pole, with weights that sum to 1.
+- **Blinding.** The coder sees six fields only: the state manipulated or measured, how it was established (glossed as in Stage 18.9), the comparison, the outcome, the bias-consistent pole and the design. It never sees g, the direction, a statistic, the sample size, the title, the authors, the year, the DOI, the record id, or the Stage 18 emotion block and family. The system prompt (the lexicon and all 241 leaves with their definitions, under family and cluster headings) is identical for every contrast.
+- **Coders.** DeepSeek V4.1 Flash (temperature 0, reasoning off) and Claude Haiku 5.5 (reasoning off), on their forecast endpoints and price ceilings in `config/full_rescore.yaml`.
+- **Checks.** An unknown term or leaf, a wrong comparison kind or too many entries fail the call, and it is retried.
+- **Engine.** The Stage 22 and 23 engine: per-call cache (the cache id carries the codebook hash), spend ledger, a USD 5 cap and the USD 2.70 account reserve.
+- **Union and agreement** (`freeze`, no calls).
+  - The frozen coding of a contrast is the weighted union of the two coders: the mean of their weight vectors.
+  - Agreement per side (leaves, families, emotion terms, comparison): mean weighted overlap (1 identical, 0 disjoint), chance-corrected overlap (an overlap kappa against all mismatched pairs), and Cohen's kappa on the modal leaf, modal family, modal emotion term and comparison kind.
+  - Diagnostic: the share of contrasts whose modal mapped family equals the family that the Stage 18 extraction assigned.
+- **Adjudication.** Contrasts with a weighted overlap below 0.5 on any side, or coded by one coder only, are listed in `criterion_validity/mapping/adjudication_disagreements.csv`: the blinded description, both codings, the union and empty `adj_emotion`, `adj_comparison`, `adj_leaves`, `adj_note` columns. A filled copy saved as `criterion_validity/adjudications.csv` is applied by `freeze --force`.
+- **Frozen file.** `criterion_validity/mapping_frozen.json`, with `.csv` and `.sha256`. The SHA-256 covers the content; every contrast also stores a digest of its blinded description. `analyse` stops when either does not match. Mapping and freezing never read g or any matrix, and the mapping is frozen before any comparison with the matrix.
+
+### Predictions per contrast
+
+All in units of 1000 ECBSS points. With emotion weights w_e, comparison weights w_c and leaf weights w_l (family weights w_f are the leaf weights summed by family); `neutral` and `lower_level` contribute 0:
+
+- leaf prediction: x_leaf = sum_l w_l (sum_e w_e M[e, l] - sum_c w_c M[c, l]), M the Stage 23 leaf matrix;
+- family prediction: x_family, the same with the Stage 22 family matrix and the family weights;
+- family mean of the mapped leaves: x_fammean, the same as x_leaf with each leaf replaced by the mean of its family's leaves in M;
+- within-family leaf deviation: d = x_leaf - x_fammean (column `x_dev`);
+- for comparison: x_forced, the current Stage 18.10 cell (mean of the Stage 22 family score over the emotion block's lexicon terms, in the family the extraction assigned), and the resolution-preserved forecasts of g: Stage 18.9 deliberative, mean of three administrations (`g_forecast_s18`), and the Stage 22 five-model ensemble (`g_forecast_panel`).
+
+The family of a contrast comes from its mapped leaves, not from the Stage 18 extraction. Predictions are computed for the primary (DeepSeek, mean of two administrations, against the Stage 22 primary) and for the five-coder consensus (against the Stage 22 consensus).
+
+### The multilevel model
+
+In plain words: each observed g is a line in the prediction, plus deviations shared by contrasts of the same study, the same leaf, the same family and the same emotion term, plus sampling error whose variance is known.
+
+    g_i = b0 + b1 x_i + s_study(i) + sum_l w_il u_l + sum_f w_if v_f + sum_e a_ie h_e + e_i
+
+    s ~ N(0, tau2_study), u ~ N(0, tau2_leaf), v ~ N(0, tau2_family), h ~ N(0, tau2_emotion), e_i ~ N(0, var_g_i) with var_g_i known
+
+- w_il and w_if are the contrast's leaf and family weights. a_ie is its emotion weight minus its comparison weight (signed multiple membership), so an emotion-against-emotion contrast carries both terms' deviations.
+- Marginal covariance: V = diag(var_g) + sum_k tau2_k Z_k Z_k'. With n of about 316 it is handled as a dense matrix.
+- Estimation: REML over log tau2_k with analytic gradients, several starts and a check of every component estimated at zero. ML fits are used for likelihood-ratio tests of fixed effects.
+- Inference for each coefficient:
+  - model-based SE with Satterthwaite degrees of freedom (REML expected information);
+  - a Knapp-Hartung-type SE: residual scale s2 = r'V^-1 r / (n - p), truncated at 1, t with n - p degrees of freedom;
+  - a permutation p (5,000 permutations). Whole studies swap predictions with studies of the same size. The statistic is the GLS z with V fixed at the reduced model's REML estimates. With a covariate in the reduced model, the tested predictor's residual on it is permuted (Kennedy).
+- Profile-likelihood 95% intervals for every tau2 in M0, M2 and M3.
+
+### Model comparison
+
+| Model | Fixed part | Question |
+| --- | --- | --- |
+| M0 | b0 | heterogeneity to be explained |
+| M1 | b0 + b1 x_family | does the family matrix predict g, with the blinded mapping? |
+| M2 | b0 + b1 x_leaf | does the leaf matrix predict g? |
+| M3 | b0 + b1 x_family + b2 d | **key test**: does the leaf detail add beyond the family? |
+| M3b | b0 + b1 x_fammean + b2 d | sensitivity: x_leaf split into its family and within-family parts |
+| F | b0 + b1 x_forced | the current Stage 18.10 operationalisation on the same rows |
+| RP18, RPpanel | b0 + b1 forecast | the resolution-preserved forecasts, same model |
+
+Reported per model: the coefficients, tau2 per component, pseudo-R2 = 1 - (summed tau2 of the model) / (summed tau2 of M0), the ML log-likelihood, AIC and BIC. Likelihood-ratio tests: M1, M2, F, RP18 and RPpanel against M0; M3 against M1; M3 against M0; M3b against M2.
+
+What each result would mean:
+- **M1 or M2 above M0** (b1 > 0): the matrix predicts the direction and size of human effects at contrast resolution.
+- **M3 against M1, b2 > 0 and significant**: leaf-specific variation within a family predicts g beyond the family profile. Leaf resolution adds criterion validity.
+- **b2 near 0, M1 significant**: the leaf matrix is valid only through its family profile. The leaf detail adds nothing measurable at this number of contrasts.
+- **b2 < 0**: the leaf deviations point the wrong way.
+- **M3b against M2 not significant**: one slope serves the family part and the within-family part, so one calibration of the leaf matrix is enough.
+- **Pseudo-R2**: the share of the between-contrast heterogeneity that the prediction explains. It can be negative in small samples.
+
+### Cross-validation
+
+- Folds of whole studies, leave-one-study-out by default, drawn once and shared by every model compared on the same rows. Variance components are re-estimated in every fold.
+- Two held-out predictions:
+  - marginal: X b;
+  - conditional: X b plus the BLUPs of the leaf, family and emotion intercepts learned from the other studies (the held-out study's own intercept contributes 0).
+- Metrics, weighted by 1 / (var_g + summed tau2 of M0): weighted r, calibration slope (ideal 1), weighted MAE and MSE, and skill = 1 - MSE / MSE of M0. The marginal r of M0 is not informative, because its prediction is nearly constant.
+- The same for the primary and the consensus matrix.
+
+### Figure
+
+`analysis/figures/fig_leaf_criterion_<primary|consensus>.png` and `.pdf`, in the style of the Stage 18 figures:
+- A: observed g against the family-level prediction (M1);
+- B: observed g against the leaf-level prediction (M2);
+- C: the key test of M3, observed g minus the family part (b1 x_family) against the within-family leaf deviation d.
+
+Lines are the fixed part of the multilevel fit; bands are its 95% confidence band (Satterthwaite t). Marker area is proportional to precision (1 / var_g). Each panel states b with its interval, the LR and permutation p, pseudo-R2 and the held-out r. A synthetic example is in `criterion_validity/synthetic/analysis/figures/`.
+
+### Extraction corrections and the audit prerequisite
+
+Any extraction error enters the criterion directly, so an extraction audit precedes the run.
+- `criterion_validity/extraction_corrections.csv` has the columns `record_id`, `contrast_id` (blank: every contrast of the record), `action` (`exclude`, `correct` or `pending`), `g`, `var_g` and `note`.
+- It holds the three rows known to be wrong, set to `pending`: Robinson 2015 (contrast 105), Schmidt 2014 (contrast 298) and Englich 2009 (contrast 304).
+- `analyse` stops while any row is pending. `--allow-pending` exists for inspection only.
+- With `correct`, give var_g as well when the correction changes it; otherwise the extracted var_g is kept.
+- Corrections are applied before any fit and listed in the results.
+
+### Runbook (after step 5)
+
+6.1 **Pre-run checkpoint.** Before running, confirm with the principal investigator whether the family-level matrix-track result (r = .10 over 312 effects, 10_calibration_results.json key effect_forced) is reported next to the leaf-level result in the paper, or left out.
+
+   Current family-level reference values, read from `src/review_stages/18_meta_analytic_calibration/outputs/10_calibration_results.json` (file of 12 December 2026, read 13 December):
+
+   | Level (JSON key) | Units | Pearson r | Permutation p |
+   | --- | ---: | ---: | ---: |
+   | Effect, forcibly operationalised (`effect_forced`) | 312 effects | .101 | .077 |
+   | Emotion block x family (`block`) | 103 cells | .076 | .431 |
+   | Emotion cluster x family (`cluster`) | 45 cells | .179 | .248 |
+   | Family marginal (`family`) | 11 families | .504 | .115 |
+   | Resolution-preserved forecast (`effect_resolution_preserved`) | 312 effects | .422 | < .001 |
+
+   - The cluster and family values in circulation, r = .15 and r = .41, are the unstandardised readings (`resolution_matching.<level>.unstandardised`: .146 and .414). The primary values in the JSON, standardised to the emotion mix of each criterion cell, are .179 and .504. At block level both readings are .076.
+   - These are single-level correlations over cells or effects. The like-for-like comparison with the leaf level is M1 and F against M2 and M3 in the same multilevel model on the same rows.
+
+6.2 **Extraction audit.** Resolve the three pending rows in `criterion_validity/extraction_corrections.csv`, and any further errors the audit finds.
+
+6.3 **Mapping dry run** (free, no network): `python3 src/reliability/11_leaf_criterion_validity.py map --dry-run --save`. This prints the system prompt, example user prompts and the cost estimate, and saves every prompt and the plan to `criterion_validity/mapping/dry_run/`.
+
+6.4 **Mapping run** (paid): `python3 src/reliability/11_leaf_criterion_validity.py map --max-usd 5 --reserve-usd 2.70 --key-file <env file>`.
+   - It reads the live prices first and stops when the plan with its margin exceeds the cap.
+   - Ctrl-C stops safely, and the same command resumes without paying twice.
+   - It freezes the mapping at the end.
+
+6.5 **Adjudication** (no calls). The team fills the `adj_` columns of `mapping/adjudication_disagreements.csv`, saves the result as `criterion_validity/adjudications.csv`, and runs `python3 src/reliability/11_leaf_criterion_validity.py freeze --force`. Keep the frozen mapping and its hash under version control before step 6.6.
+
+6.6 **Analysis** (no calls; about five minutes): `python3 src/reliability/11_leaf_criterion_validity.py analyse`.
+   - It needs the Stage 23 matrices of step 5 (`analysis/matrices/`).
+   - It writes `criterion_validity/analysis/criterion_results.json`, `results.md`, `tables/*.csv` (fixed effects, variance components, LR tests, cross-validation, per-contrast predictions) and the figures in `analysis/figures/`.
+   - Sensitivity runs: `--agreed-only --out <folder>` keeps only contrasts the coders agreed on or that were adjudicated. `lower_level_comparison: exclude` in the configuration drops the lower-level comparisons.
+
+Synthetic check (no calls, about four minutes): `python3 src/reliability/11_leaf_criterion_validity.py synthetic`.
+
+### Expected cost of the mapping step
+
+From the dry run of 13 December 2026, at the configured price ceilings. Prompt tokens are counted from the characters of every prompt, at the characters per token measured on the Stage 23 smoke prompts (DeepSeek 4.91, Haiku 3.08). Completion tokens are assumed at 220 per call.
+
+| Coder | Calls | Prompt tokens per call | USD | USD with 20% margin |
+| --- | ---: | ---: | ---: | ---: |
+| DeepSeek V4.1 Flash | 316 | 10,615 | 0.50 | 0.60 |
+| Claude Haiku 5.5 | 316 | 16,913 | 0.57 | 0.68 |
+| **Total** | **632** | | **1.07** | **1.28** |
+
+- The codebook (about 52,000 characters) is the same in every call, so it is almost the whole cost.
+- Provider prompt caching would lower the cost; the estimate does not assume it.
+- Live prices at or below the ceilings can only lower the cost. The cap of USD 5 is separate from the USD 50 of the leaf run.
+
+### Synthetic check
+
+`synthetic` simulates a benchmark of the real shape, with the real emotion terms and leaves.
+- Design: 316 contrasts in 298 studies; 25 emotion blocks; comparisons neutral (55%), emotion (15%) or lower level (30%); 1 to 3 leaves per contrast from a skewed pool of 90 leaves; var_g = 4 / n with n from 30 to 250.
+- Matrices: leaf matrices with a family profile and a structured within-family deviation; Stage 22 family matrices with added noise; a consensus leaf matrix with added noise.
+- Truth: g = 0.10 + 0.50 x_family + 0.60 d, plus study, leaf, family and emotion intercepts (tau2 0.04, 0.02, 0.01 and 0.015), plus sampling error.
+
+Run of 13 December 2026 (`criterion_validity/synthetic/`, 3 min 49 s):
+- **100 replicate outcomes on the same design.**
+  - Mean estimates: b_family 0.503 (truth 0.50) and b_d 0.601 (truth 0.60).
+  - Mean model-based SE equals the empirical SD: 0.087 against 0.083, and 0.141 against 0.138.
+  - Satterthwaite 95% coverage: .94 and .95.
+  - Mean tau2: study 0.040, leaf 0.020, family 0.010, emotion 0.015.
+  - The LR test of d (M3 against M1) rejected in 100 of 100.
+- **100 replicates with b_d = 0.** The LR test of d rejected in 5 of 100, and the coverage of b_d was .95.
+- **One full analysis** (10 folds, 999 permutations):
+  - b_d = 0.50 [0.21, 0.78], LR p = .001, permutation p = .004.
+  - The profile intervals contain every true tau2: study [0.031, 0.067], leaf [0.009, 0.050], family [0, 0.030], emotion [0.0001, 0.031].
+  - Held-out weighted r: .22 for M2 and M3, against .19 for M1 and .03 for the forced cell F.
+- The offline tests repeat this at a smaller size.
+
+### Limitations
+
+- **Mapping error.** The mapping is an LLM coding. Errors in it attenuate b towards zero, and the union of two disagreeing codings averages their predictions. Agreement, adjudication and the `--agreed-only` sensitivity run bound this, but do not remove it.
+- **Contrasts with several leaves.** An outcome mapped to two or three leaves is treated as their weighted mix, in the prediction and in the random effects. This is a modelling assumption.
+- **Small k per leaf.** Most mapped leaves will carry few contrasts. In the synthetic benchmark, which mimics a skewed use of the taxonomy, the median is 3 contrasts per leaf and one leaf in five carries a single contrast.
+  - The leaf intercepts are therefore shrunk heavily towards zero, and tau2_leaf is weakly identified (wide profile interval).
+  - The test of d does not need each leaf to be estimated well. Its power depends on the spread of d over the contrasts.
+- **Family intercepts.** There are only 11 families, so tau2_family is imprecise.
+- **Dependent contrasts.** Eighteen studies contribute two contrasts. The study intercept captures their shared heterogeneity, but not correlated sampling errors within a sample.
+- **Lower-level comparisons.** Mostly correlational designs. They are scored against the neutral referent of the matrix; the configuration can exclude them.
+- **Emotion against emotion.** For these contrasts, the intercept and the leaf and family intercepts are assumed to act as for emotion against neutral.
+- **Synthetic checks.** The recovery checks assume the model is right and the mapping is exact. They test the estimator, not the mapping or the matrix.
+
+### Decisions for the team meeting
+
+1. The pre-run checkpoint (6.1): report the family-level matrix-track result next to the leaf level, or leave it out.
+2. Primary inference for the key test: Satterthwaite t, the Knapp-Hartung-type interval or the permutation p; one-sided (b2 > 0) or two-sided (implemented: two-sided, the one-sided permutation p is stored as well).
+3. Lower-level comparisons: against the neutral referent (default) or excluded.
+4. The coder pair (DeepSeek V4.1 Flash with Claude Haiku 5.5), and whether the codebook shows family and cluster headings (it does now; the Stage 23 scoring prompt hides them).
+5. The weighted union for unresolved disagreements, against adjudicating all of them.
+6. The family of a contrast from its mapped leaves (default) or from the Stage 18 extraction.
+7. The unit: 316 contrasts with a study intercept (default) or the 312 aggregated effects. Aggregating would merge contrasts that may map to different leaves.
+8. The scope of the extraction audit beyond the three known rows.
+
 ## Runner
 
 The engine of Stage 22 is factored into `src/reliability/_rescore_engine.py` without a change in behaviour, and both stages import it. It provides:
@@ -211,9 +421,20 @@ Stage 22 after the refactor and after this follow-up: `06_full_rescore.py assemb
 
 ```bash
 .venv/bin/python src/reliability/tests/test_rescore_offline.py
+.venv/bin/python src/reliability/tests/test_criterion_validity_offline.py
 ```
 
-Fourteen checks with a fake OpenRouter, all passing. No request leaves the machine, outputs go to a temporary directory, and the fake's noise is seeded per prompt, so results do not depend on thread timing. They cover:
+The second file holds nine checks of the criterion-validity step (13 December 2026: 9 of 9 passing, about one minute):
+- the REML with a study intercept only against the standard random-effects REML of Stage 18 (`src/meta_analysis/_lib.py`, used by `08_meta_models.py`), on the 312 aggregated effects and on simulated sets: tau2, the pooled estimate, its SE and the Knapp-Hartung SE;
+- the REML and ML deviance and their analytic gradients against an independent computation, with crossed and signed multiple-membership effects;
+- the blinding of the mapping prompt: no g, statistic, sample size, title, author, year, DOI or record id, checked with planted values and on all 316 real contrasts, and no number that the construct description does not contain;
+- answer validation; `map --dry-run` with every network function replaced by one that raises;
+- a full mapping run against a fake OpenRouter: retries, resume without paying twice, freezing, agreement, adjudication, the refusal to overwrite a frozen mapping and the detection of an edited one;
+- the corrections file;
+- the analysis on the real benchmark, real Stage 22 matrices and real forecasts with stand-in Stage 23 inputs (the prediction formulas recomputed by hand);
+- parameter recovery on synthetic data, with the figure.
+
+The first file has fourteen checks with a fake OpenRouter, all passing. No request leaves the machine, outputs go to a temporary directory, and the fake's noise is seeded per prompt, so results do not depend on thread timing. They cover:
 
 - **Randomisation and prompt.**
   - Randomisation reproducible, and distinct across administration, emotion, model and seed.

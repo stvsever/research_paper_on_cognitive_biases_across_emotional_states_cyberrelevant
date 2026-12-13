@@ -2,7 +2,7 @@
 
 ## Elicited Emotion-by-Bias Estimates, a Meta-Analytic Criterion, and a Prospective Test of Their Validity
 
-**Study protocol, working draft v0.3.1 (not registered), 12 December 2026**
+**Study protocol, working draft v0.3.2 (not registered), 13 December 2026**
 
 Stijn Van Severen<sup>1</sup>, Salvatore Lo Bue<sup>2</sup>
 
@@ -32,7 +32,7 @@ Corresponding author: stijn.vanseveren@ugent.be
 
 Transient emotional states change which judgment shortcuts people rely on, and social engineering deliberately manufactures such states (Lerner et al., 2015; Vishwanath et al., 2011; Workman, 2008). No resource maps the full space of emotional states onto the full space of cognitive biases that matter for security decisions, and the empirical literature has examined only a small part of that space. This study builds such a map by structured elicitation from a large language model, and its central question is how far that map can be trusted.
 
-Phase 1 is complete. A frozen taxonomy of 200 cyber-relevant cognitive biases in 11 families was crossed with a lexicon of 239 emotional states to yield 2,629 Emotion-Conditioned Bias Shift Scores (ECBSS), each a signed rating of how an emotional state shifts susceptibility to a bias family relative to a neutral state. An independent criterion was assembled from 316 hand-coded contrasts in 298 human studies, combined into 312 independent effects. Against that criterion, blind forecasts of each coded contrast's Hedges' *g* by the same model tracked the observed effects (*r* = .42). Because Phase 1 was designed, coded and analysed iteratively with its results in view, every Phase 1 estimate is exploratory.
+Phase 1 is complete. A frozen taxonomy of 241 cyber-relevant cognitive biases in 11 families was crossed with a lexicon of 239 emotional states to yield 2,629 Emotion-Conditioned Bias Shift Scores (ECBSS), each a signed rating of how an emotional state shifts susceptibility to a bias family relative to a neutral state. An independent criterion was assembled from 316 hand-coded contrasts in 298 human studies, combined into 312 independent effects. Against that criterion, blind forecasts of each coded contrast's Hedges' *g* by the same model tracked the observed effects (*r* = .42). Because Phase 1 was designed, coded and analysed iteratively with its results in view, every Phase 1 estimate is exploratory.
 
 Phase 2 is the confirmatory part of this protocol. Its main test addresses the strongest alternative explanation of the forecast result, namely that the model recalls published findings rather than infers them. The frozen instruments forecast effects from reports first made public after registration, two coders code those reports before any forecast is generated, and the forecasts stay sealed until the benchmark closes. A second test asks whether the affective structure of the elicited map replicates in other model families.
 
@@ -112,11 +112,13 @@ Phase 2 also reports the exploratory analyses specified in Section 8.8:
 | 1 | Meta-analytic criterion | Search, screening, full text, coding, harmonisation, pooling | Complete, frozen as the Phase 1 benchmark |
 | 1 | Criterion validity | Per-contrast forecasts in three generation regimes | Complete, exploratory |
 | 1 | Reliability | Second administration and agreement | Complete |
+| 1 | Leaf-level elicitation | The ECBSS for every emotional state against every leaf bias, five coders (Section 5.6) | Planned |
+| 1 | Leaf-level analysis and criterion validity | Agreement, structure and criterion validity of the leaf matrix (Section 7.5) | Planned |
 | 2 | Prospective benchmark | The frozen procedures of Section 6, applied to reports made public after registration | Not started |
 | 2 | Forecasts and tests | The frozen instruments of Sections 5.5 and 7; H1 and H2 | Not started |
 | 2 | Cross-model replication | The frozen instruments of Sections 5.2 and 5.3 in two model families; H3 | Not started |
 
-Every procedure is a script in the repository. The meta-analytic and reliability stages are numbered scripts that write to `src/review_stages/18_meta_analytic_calibration/outputs/` and `src/review_stages/19_reliability_test_retest/outputs/`, and the analysis of the elicited map (Section 7.1), including the frozen ECBSS matrix, writes to `src/review_stages/analysis_outputs/`. The instruments and procedures of Sections 5 to 7 are frozen as implemented at registration, and Section 8 states how Phase 2 uses and, where Phase 1 was deficient, replaces them.
+Every procedure is a script in the repository. The meta-analytic and reliability stages are numbered scripts that write to `src/review_stages/18_meta_analytic_calibration/outputs/` and `src/review_stages/19_reliability_test_retest/outputs/`, and the analysis of the elicited map (Section 7.1), including the frozen ECBSS matrix, writes to `src/review_stages/analysis_outputs/`. The leaf-level extension (Sections 5.6 and 7.5) writes to `src/review_stages/23_leaf_rescore/`. The instruments and procedures of Sections 5 to 7 are frozen as implemented at registration, and Section 8 states how Phase 2 uses and, where Phase 1 was deficient, replaces them.
 
 ---
 
@@ -124,9 +126,11 @@ Every procedure is a script in the repository. The meta-analytic and reliability
 
 ### 5.1 Bias taxonomy
 
-A three-level, mechanism-based taxonomy was built in two steps. A scaffold of families, clusters and leaf biases was generated with GPT-5.4 (OpenAI, 2026) and then curated through a review reported in the PRISMA format (Page et al., 2021). According to the review record, which is not archived in the repository, database searches (PsycINFO, Web of Science, ACM Digital Library and IEEE Xplore) returned 716 records and citation tracing a further 63. After deduplication, 712 records were screened on title and abstract, 221 full texts were assessed, and 127 sources were retained. A concept entered the taxonomy only if it was documented in cyber or security-adjacent research, or could be mapped onto a cyber-relevant decision function such as trust assessment, urgency handling, disclosure or compliance.
+A three-level, mechanism-based taxonomy was built in two steps. A draft hierarchy of families, clusters and leaf biases was laid out with mechanism-based grouping as the organising principle, with eleven families each anchored to a distinct cognitive processing domain. The draft was then curated through a systematic review reported in the PRISMA 2020 format (Page et al., 2021). Inclusion required direct empirical documentation in cyber or security-adjacent research, or a defensible mapping onto a cyber-relevant decision function: trust and source-credibility assessment, urgency and time-pressure responses, information search and evidence evaluation, privacy disclosure and self-presentation, compliance and exception handling, or authority and social-influence processing.
 
-The frozen taxonomy holds 200 leaf biases in 40 clusters and 11 families: Evidence and Belief (38 leaves), Social and Authority (24), Risk and Probability (24), Self-Assessment (22), Attention and Salience (20), Temporal and Commitment (17), Interface and Automation (14), Memory and Source (14), Trust and Credibility (14), Affect and Mood (7), and Privacy and Disclosure (6). Because the review's screening records are not archived, the taxonomy is treated as a fixed instrument whose construction is described rather than re-executable. The elicitation prompts present only the 11 family names and their descriptions of two to three sentences.
+Records were identified in eight bibliographic databases (PsycINFO, Web of Science, the ACM Digital Library and IEEE Xplore, 716 records; OpenAlex, Semantic Scholar, Crossref and Europe PMC, 75,545 records) and by citation tracing (63 records). After removal of 12,009 duplicates, 64,315 records were screened on title and abstract against explicit exclusion rules, and 39,935 were excluded. The 24,380 reports that passed screening were assessed on the title and abstract, using the full text where it was retrieved; named bias constructs were extracted with a language model and retained only if the name appeared verbatim in the title or abstract. After 11,094 reports were excluded or not assessed, 13,286 sources were included, with 20,587 verified construct mentions. Every candidate construct named in at least two independent sources (158 candidates) was reviewed against the draft hierarchy. A construct became a leaf only if it was a recognised, named construct that met the inclusion rule and was not a synonym, sub-variant or umbrella term of another leaf, and a cluster was formed only when at least three leaves shared a mechanism that no other cluster covered. The review is implemented as scripts in `src/taxonomy_review/`.
+
+The frozen taxonomy holds 241 leaf biases in 41 clusters and 11 families: Evidence and Belief (49 leaves), Social and Authority (27), Self-Assessment (27), Risk and Probability (26), Attention and Salience (23), Trust and Credibility (20), Temporal and Commitment (19), Memory and Source (18), Interface and Automation (16), Privacy and Disclosure (8), and Affect and Mood (8). The 11 families and their descriptions were held fixed during curation. The family-level elicitation prompts present only the 11 family names and their descriptions of two to three sentences; the leaf-level instrument (Section 5.6) presents each leaf with a one-sentence definition (`src/ontologies/taxonomy/leaf_definitions.json`).
 
 ### 5.2 Emotion lexicon and affective components
 
@@ -165,6 +169,16 @@ The forecast is run in three regimes:
 - **deliberative**: a *g* forecast, reasoning enabled.
 
 The direct and deliberative regimes receive every field listed above. The rubric regime receives the same fields except the statistic type, and it sees the sample only as a total *N*. The deliberative regime is primary. It is administered three times, and the mean of the three administrations is F. Calls use temperature 0 and the failure handling of Section 5.4. In Phase 1 the three deliberative administrations cost USD 3.34 in total.
+
+### 5.6 Leaf-level ECBSS instrument
+
+The ECBSS is also elicited at the highest resolution of the taxonomy: every emotional state against every leaf bias, 239 × 241 = 57,599 cells per model (`src/reliability/09_leaf_rescore.py`, `config/leaf_rescore.yaml`).
+
+- **Prompts.** The system prompt of Section 5.3 with two edits, so that it speaks of individual biases ("susceptibility to individual cognitive biases" and "the direction the bias predicts"). The user prompt names the emotional state once, with the context and neutral-comparison sentences of Section 5.3, and lists the biases of one batch, each with its label and one-sentence definition under a neutral item code (`i01` to at most `i20`). Family and cluster are never shown. One instruction asks for each bias to be rated on its own against the neutral baseline, not relative to the other items. The answer is JSON without a rationale.
+- **Batches.** At most 20 biases per call: the 241 leaves form 13 batches (seven of 19 and six of 18). For every model, administration or sample, and emotional state, a fresh permutation of all leaves is drawn and cut into the batches, seeded with the first eight bytes of the SHA-256 of the stage seed (20261213), the model, the administration or sample tag and the state. Families are therefore mixed within batches, and batch composition and position vary across states, administrations, samples and models. Batch, position, batch size, item code and call are stored with every cell, so order and batch effects are estimable.
+- **Primary model.** `deepseek/deepseek-v4.1-flash` with the route, decoding and probability-weighted readout of Section 5.4. A call is accepted only when every item code appears exactly once, the readout finds one value per item, and every read value equals the stated value; otherwise it is retried. Values are mapped to biases by item code. Two administrations, each with its own randomisation.
+- **Cross-provider coders.** The four coders of Section 5.4, each with five independent samples per cell, every sample from its own call and batch context. The cell score is the sign-conditioned mean: the modal sign times the mean of the samples on that side.
+- **Instrument version and spending.** One hash covers the prompts, the batch limit, the number of batches and every label and definition, and it is part of every cache identifier. The run is capped at USD 50 with a fixed account reserve; at the prices of 12 December 2026 the plan is 68,354 calls and USD 24.83 (USD 29.80 with a 20% margin).
 
 ---
 
@@ -303,6 +317,38 @@ The statistics are Pearson and Spearman coefficients, ICC(2,1) and ICC(3,1) (Koo
 
 The deliberative forecast is administered three times. Agreement between the first two administrations is computed on effect-level means (Pearson and Spearman coefficients, ICC(2,1) and ICC(3,1), absolute differences, tolerance bands of 0.10 and 0.20 *g*, and sign concordance). The reliability of the three-administration mean is projected with the Spearman-Brown formula.
 
+### 7.5 Leaf-level analysis and criterion validity
+
+#### 7.5.1 Analysis of the leaf matrix
+
+The leaf matrices are analysed as the family matrix is in Sections 7.1 and 7.4 (`src/reliability/10_leaf_analysis.py`):
+
+- the matrix per coder, the primary as the mean of its two administrations, and the five-coder consensus;
+- test-retest agreement of the primary: ICC(2,1), ICC(3,1), the standard error of measurement, the smallest detectable change and sign changes;
+- agreement of the five coders: ICC(2,1), ICC(2,5) and pairwise *r*;
+- leaf against family: the mean over a family's leaves against the family score, the share of within-family variance that lies between leaves, and whether leaf deviations exceed measurement error;
+- the components at leaf level: family-specific slopes, within-family and cross-validated *R*² with folds over emotional states, a model with crossed random intercepts for emotional state and for leaf nested in family, and an emotion-level Freedman-Lane test per component;
+- agreement within near-duplicate leaf pairs, against random pairs from the same families;
+- randomisation checks: batch position, batch size and batch-mate context.
+
+Mixed models are fitted by exact REML.
+
+#### 7.5.2 Criterion validity at leaf level
+
+Scoring the benchmark from the family matrix collapses each contrast onto its coded emotion block and bias family (Section 6.5). At leaf level every contrast is scored from its own cells, and the leaf structure is kept in the model instead of being averaged into families (`src/reliability/11_leaf_criterion_validity.py`).
+
+- **Mapping.** Two independent coders, `deepseek/deepseek-v4.1-flash` and Claude Haiku 5.5, both with reasoning disabled, map each of the 316 contrasts onto the instrument's units: one to four lexicon terms for the emotional state; the comparison (neutral, a lower level of the same state, or one to four lexicon terms); and one to three leaf biases for the outcome, read with its bias-consistent pole. Each side carries weights that sum to one. The coder sees only the state, how it was established, the comparison, the outcome, the bias-consistent pole and the design. It never sees the effect size, its direction, any statistic, the sample size, the title, authors, year or identifiers, or the emotion block and family of the extraction. The frozen mapping is the weighted union of the two codings. Agreement is reported per side as weighted overlap, chance-corrected overlap and Cohen's κ on the modal choice, and contrasts with low overlap are adjudicated by a person. The mapping is frozen with a SHA-256 hash, and a digest of every contrast's description, before any leaf-level score is compared with the benchmark. At the prices of 12 December 2026 the mapping costs about USD 1.07 (cap USD 5).
+- **Predictions.** For each contrast the leaf prediction is the weighted mean of the leaf cells of the emotion side minus those of the comparison side (zero for a neutral or lower-level comparison). The family prediction is the same with the family matrix. The within-family deviation *d* is the leaf prediction minus the family mean of the mapped leaves. The family of a contrast follows from its mapped leaves.
+- **Model.** A multilevel meta-regression with known sampling variances:
+
+  *g*<sub>*i*</sub> = *b*<sub>0</sub> + *b*<sub>1</sub>*x*<sub>*i*</sub> + *s*<sub>study(*i*)</sub> + Σ<sub>*l*</sub> *w*<sub>*il*</sub>*u*<sub>*l*</sub> + Σ<sub>*f*</sub> *w*<sub>*if*</sub>*v*<sub>*f*</sub> + Σ<sub>*e*</sub> *a*<sub>*ie*</sub>*h*<sub>*e*</sub> + *e*<sub>*i*</sub>, with *e*<sub>*i*</sub> ~ N(0, *v*<sub>*i*</sub>) and *v*<sub>*i*</sub> known.
+
+  The random intercepts for study, leaf, family and emotional state are crossed; leaf, family and emotion enter with the mapping weights (multiple membership), and for an emotion-against-emotion contrast the comparison terms enter with negative weights. The unit is the contrast (316), and the study intercept carries the dependency between contrasts of one study. Variance components are estimated by REML. Each coefficient is tested with a Satterthwaite *t*, a Knapp-Hartung-type standard error and a permutation test that exchanges predictions between whole studies of the same size (5,000 permutations); variance components receive profile-likelihood intervals.
+- **Comparisons.** M0 (random effects only), M1 (family prediction), M2 (leaf prediction) and M3 (family prediction plus *d*). The key comparison is M3 against M1: whether the leaf detail predicts human effects beyond the family profile. M3b, the leaf prediction split into its family mean and *d*, is a sensitivity analysis, and the block-level operationalisation (the family cell averaged over the lexicon terms of the coded emotion block) and the per-contrast forecasts of Section 5.5 are fitted on the same rows for reference. Likelihood-ratio tests use maximum-likelihood fits. Pseudo-*R*² is the proportional reduction of the summed variance components relative to M0.
+- **Cross-validation.** Leave-one-study-out, with the same folds for every model and the variance components re-estimated in every fold: weighted *r*, calibration slope, mean absolute error, and skill relative to M0.
+- **Matrices.** Every analysis is run for the primary model and for the five-coder consensus.
+- **Prerequisite.** The coded contrasts are audited against their reported statistics before this analysis. Corrections and exclusions are recorded in a file that the analysis reads, and the analysis does not start while any entry is pending.
+
 ---
 
 ## 8. Phase 2: confirmatory procedures and analysis plan
@@ -426,6 +472,9 @@ This section follows guidance for preregistering analyses of data that already e
 | 22 and 23 August 2026 | Forecast instrument revised to a *g* forecast with three regimes; pole audit; codability audit; resolution hierarchy; three deliberative administrations | Yes |
 | 12 December 2026 (morning) | Instrument v2 (probability-weighted readout) and cross-provider panel (Stage 20); protocol revised: H3 (resolution) dropped and the cross-model hypothesis renumbered H3 | Yes |
 | 12 December 2026 (afternoon) | Full rescore with the five-model set (Stage 22): two full administrations with `deepseek/deepseek-v4.1-flash` (the administrations reported here), all forecasts re-elicited (rubric, direct and three deliberative administrations), and the four cross-provider coders on the complete instrument | Yes |
+| 12 December 2026 (evening) | Taxonomy curated through the review of Section 5.1 (241 leaves, 41 clusters); the 11 families and their descriptions, and therefore the family-level instruments, unchanged | n/a |
+| 12 December 2026 (evening) | Leaf-level pipeline built and checked with test calls: 482 primary cells (two emotional states) and 74 cells per cross-provider coder (one state) | Pipeline checks only; used in no analysis |
+| 13 December 2026 | Protocol v0.3.2: leaf-level instrument and analysis (Sections 5.6 and 7.5) | n/a |
 | After T0 | Phase 2 | No |
 
 The taxonomy and the lexicon first appear in the repository in the same commit as the first elicitation, so no record shows that they were frozen before scoring. The first elicitation had already produced the main pattern of the component coefficients: control and uncertainty negative, arousal positive, social orientation null. The benchmark was built, audited and re-coded while validity results from earlier rounds were known to the coder, and the prompts were revised between rounds.
@@ -443,7 +492,7 @@ The taxonomy and the lexicon first appear in the repository in the same commit a
 
 ### 9.3 Relation to the April 2026 draft
 
-The April draft planned a larger design than Phase 1 implemented. Several planned elements were not implemented and are not part of this protocol: leaf-level scoring, scenario and persona variation, prompt variants and order randomisation, a composite set of emotional dyads and triads, held-out-emotion generalisation tests, and reliability tiers. The planned ensemble of at least three judge models is taken up, in reduced form, by H3. The draft's hypotheses were never tested with the comparators and inference criteria that a confirmatory test requires. Read descriptively against the Phase 1 outputs, the expectation that low control amplifies vulnerability held and the expectation that high uncertainty amplifies it was reversed; the social-orientation coefficient was small and positive in both administrations, significant in the family-intercept model but not with crossed random intercepts for emotion and family. These readings motivated RQ2 but are not claimed as confirmations.
+The April draft planned a larger design than Phase 1 implemented. Several planned elements were not implemented and are not part of this protocol: scenario and persona variation, prompt variants, a composite set of emotional dyads and triads, held-out-emotion generalisation tests, and reliability tiers. Leaf-level scoring and order randomisation are taken up by the leaf-level extension (Sections 5.6 and 7.5). The planned ensemble of at least three judge models is taken up, in reduced form, by H3. The draft's hypotheses were never tested with the comparators and inference criteria that a confirmatory test requires. Read descriptively against the Phase 1 outputs, the expectation that low control amplifies vulnerability held and the expectation that high uncertainty amplifies it was reversed; the social-orientation coefficient was small and positive in both administrations, significant in the family-intercept model but not with crossed random intercepts for emotion and family. These readings motivated RQ2 but are not claimed as confirmations.
 
 ### 9.4 Consequences for inference
 
@@ -481,7 +530,10 @@ The study involves no human participants and processes no personal data. It uses
 2. Draw, with a recorded seed, the family-stratified 20% reliability sample of Phase 1 contrasts; name the second coder, the third reader and the key holder; and train both coders on 20 Phase 1 packets that are not part of the reliability sample.
 3. Implement and test, on simulated data, the date-bounded quarterly search and the first-public-date retrieval, the batch lock, public-key forecast encryption with no plaintext summary of forecast values, logging of the serving provider for every call, the crossed random-intercept model, the emotion-level permutation test, and the scoring and decision-rule script.
 4. Freeze the Phase 1 interval scaling factor and the coefficients of the design-only baseline in the registered commit.
-5. Transfer this protocol to the OSF preregistration template and record the registration date as T0.
+5. Audit the coded contrasts against their reported statistics and record corrections and exclusions in the file read by Section 7.5.2.
+6. Run the mapping of Section 7.5.2, adjudicate the low-overlap contrasts, and freeze the mapping with its hash.
+7. Decide whether the leaf-level criterion test of Section 7.5.2 is registered with a hypothesis and decision rule or reported as exploratory.
+8. Transfer this protocol to the OSF preregistration template and record the registration date as T0.
 
 ---
 

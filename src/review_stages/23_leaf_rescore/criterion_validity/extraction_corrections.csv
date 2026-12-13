@@ -1,0 +1,4 @@
+record_id,contrast_id,action,g,var_g,note
+RE6EBB6054,105,pending,,,"Robinson 2015: known extraction error. Audit the source, then set action to exclude, or to correct with g (and var_g when it changes)."
+R982F7F673,298,pending,,,"Schmidt 2014: known extraction error. Audit the source, then set action to exclude, or to correct with g (and var_g when it changes)."
+RBB6327D1F,304,pending,,,"Englich 2009: known extraction error. Audit the source, then set action to exclude, or to correct with g (and var_g when it changes)."

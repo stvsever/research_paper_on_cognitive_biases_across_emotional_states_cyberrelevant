@@ -122,3 +122,46 @@ default_tokens:
   luna:     {prompt: 1300, completion: 330}
   muse:     {prompt: 1300, completion: 650}
   glm:      {prompt: 1300, completion: 560}
+
+# Criterion validity at leaf level (planned, not run): src/reliability/11_leaf_criterion_validity.py.
+# map: two blinded coders map every benchmark contrast onto emotion terms (with the comparison side)
+# and leaf biases, with weights; freeze: weighted union, agreement, adjudication list and the frozen
+# mapping with its SHA-256; analyse: multilevel meta-regression of g on the leaf-level prediction with
+# known sampling variances (no flattening to family averages); synthetic: recovery check.
+criterion_validity:
+  seed: 20261214                        # permutations, cross-validation folds, synthetic data
+  paths:
+    effects_file: src/review_stages/18_meta_analytic_calibration/outputs/07_effects_harmonised.csv
+    forecasts_dir: src/review_stages/18_meta_analytic_calibration/outputs     # 09_resolution_preserved_deliberative_r*.csv
+    panel_forecasts_dir: src/review_stages/22_full_rescore/outputs           # <model>/forecast_deliberative_r*.csv
+    stage22_outputs: src/review_stages/22_full_rescore/outputs               # <model>/a<n>/ecbss_direct.csv
+    stage23_matrices: src/review_stages/23_leaf_rescore/analysis/matrices    # written by 10_leaf_analysis.py (step 5)
+    stage23_outputs: src/review_stages/23_leaf_rescore/outputs               # fallback when the matrices are not written
+    out_dir: src/review_stages/23_leaf_rescore/criterion_validity
+    figures_dir: src/review_stages/23_leaf_rescore/analysis/figures          # observed g against the predictions (PNG, PDF)
+    frozen_mapping: src/review_stages/23_leaf_rescore/criterion_validity/mapping_frozen.json
+    corrections_file: src/review_stages/23_leaf_rescore/criterion_validity/extraction_corrections.csv
+    adjudications_file: src/review_stages/23_leaf_rescore/criterion_validity/adjudications.csv
+  mapping:
+    coders:                             # model id, endpoint and price ceiling from config/full_rescore.yaml
+      - {key: v41flash, endpoint_from: forecasts, temperature: 0.0, reasoning: {enabled: false}, max_tokens: 700, workers: 16}
+      - {key: haiku, endpoint_from: forecasts, temperature: null, reasoning: {enabled: false}, max_tokens: 700, workers: 16}
+    max_emotion_terms: 4                # per side
+    max_leaves: 3
+    completion_tokens: 220              # expected answer length (JSON with a one-sentence note); cost estimate only
+    cap_usd: 5.00                       # hard cap for the mapping step (separate from the USD 50 of the leaf run)
+    margin: 0.20
+    reserve_usd: 2.70                   # kept on the OpenRouter account
+    disagreement_threshold: 0.5         # weighted overlap below this on any side sends a contrast to adjudication
+  analysis:
+    x_scale: 1000                       # matrix predictions in units of 1000 ECBSS points (as Stage 18.10)
+    random_effects: [study, leaf, family, emotion]
+    lower_level_comparison: neutral     # neutral: prediction against the neutral referent; exclude: drop those contrasts
+    n_perm: 5000                        # study-level permutations per tested predictor
+    cv: loso                            # leave one study out; or an integer number of folds of whole studies
+    profile_models: [M0, M2, M3]        # profile-likelihood intervals for tau2
+  synthetic:
+    reps: 100
+    cv: 10
+    n_perm: 999
+    truth: {b0: 0.10, b_family: 0.50, b_d: 0.60, tau2: {study: 0.04, leaf: 0.02, family: 0.01, emotion: 0.015}}

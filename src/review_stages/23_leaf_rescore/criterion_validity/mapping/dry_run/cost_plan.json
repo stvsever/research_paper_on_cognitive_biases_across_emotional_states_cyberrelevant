@@ -1,0 +1,42 @@
+{
+  "checked_utc": "2026-12-13T11:57:35Z",
+  "codebook_hash": "a15409ad1a",
+  "system_prompt_chars": 51598,
+  "contrasts": 316,
+  "by_coder": [
+    {
+      "coder": "v41flash",
+      "label": "DeepSeek V4.1 Flash",
+      "calls": 316,
+      "chars_per_token": 4.906,
+      "token_calibration": "Stage 23 smoke test",
+      "prompt_tokens_per_call": 10615,
+      "completion_tokens_per_call": 220,
+      "prompt_tokens_total": 3354302,
+      "prompt_usd_m": 0.14,
+      "completion_usd_m": 0.42,
+      "source": "configured ceiling",
+      "usd": 0.49880080763815005,
+      "usd_with_margin": 0.59856096916578
+    },
+    {
+      "coder": "haiku",
+      "label": "Claude Haiku 5.5",
+      "calls": 316,
+      "chars_per_token": 3.078,
+      "token_calibration": "Stage 23 smoke test",
+      "prompt_tokens_per_call": 16913,
+      "completion_tokens_per_call": 220,
+      "prompt_tokens_total": 5344411,
+      "prompt_usd_m": 0.1,
+      "completion_usd_m": 0.5,
+      "source": "configured ceiling",
+      "usd": 0.5692011324308088,
+      "usd_with_margin": 0.6830413589169706
+    }
+  ],
+  "usd": 1.0680019400689589,
+  "usd_with_margin": 1.2816023280827507,
+  "cap_usd": 5.0,
+  "within_cap": true
+}
