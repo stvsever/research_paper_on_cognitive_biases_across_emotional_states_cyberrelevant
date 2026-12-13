@@ -68,7 +68,7 @@ ELIGIBILITY_CATEGORIES = [
 # Layout for the shared renderer (_prisma_flow in visualizations_v2.py). The figure is set at
 # \textwidth (6.27 in on A4 with 2.54 cm margins); the saved canvas of about 6.3 in keeps the
 # 7.2 pt body text at about 7.16 pt on the page.
-BANDS = [("Identification", 0, 0), ("Screening", 1, 3), ("Included", 4, 5)]
+BANDS = [("Identification", 0, 0), ("Screening", 1, 2), ("Included", 3, 4)]
 LAYOUT = {"width": 6.1, "side_w": 2.5, "fs_head": 7.7, "fs_body": 7.2}
 TEXTWIDTH_IN = (210 - 2 * 25.4) / 25.4
 MIN_EFFECTIVE_PT = 7.0
@@ -76,7 +76,7 @@ MIN_EFFECTIVE_PT = 7.0
 # The review is one review, described by its databases and search strings.
 SEQUENCE_WORDS = [r"\bround", r"first[- ]set", r"second[- ]set", r"second search", r"\bexpanded\b",
                   r"added later", r"\bupdated\b", r"previous version", r"\brevised\b", r"\bextended\b"]
-FORBIDDEN_TERMS = [r"query[- ]grid", r"(?<![\d.,])388(?![\d]|[.,]\d)", r"×\s*10\b"]
+FORBIDDEN_TERMS = [r"budget", r"query[- ]grid", r"(?<![\d.,])388(?![\d]|[.,]\d)", r"×\s*10\b"]
 
 
 class ReviewFlowError(RuntimeError):
@@ -176,15 +176,14 @@ def flow_rows(c: dict, n_leaf: int, n_clusters: int, n_families: int) -> list[di
          "body": ["Title and abstract, explicit exclusion rules"],
          "side": {"head": f"Records excluded (n = {c['screen_excl']:,})",
                   "body": [f"{k} (n = {v:,})" for k, v in c["screen_reasons"]]}},
-        {"head": f"Reports sought for retrieval (n = {c['sought']:,})",
-         "side": {"head": f"Reports not assessed (n = {c['not_retrieved'] + c['not_assessed']:,})",
-                  "body": [f"Abstract not retrievable (n = {c['not_retrieved']:,})",
-                           f"Extraction budget reached (n = {c['not_assessed']:,})"]}},
-        {"head": f"Reports assessed for eligibility (n = {c['assessed']:,})",
+        {"head": f"Reports sought for extraction (n = {c['sought']:,})",
          "body": ["Title and abstract, full text where retrieved; constructs extracted with a "
                   "language model, each name verified verbatim in the title or abstract"],
-         "side": {"head": f"Reports excluded (n = {c['elig_excl']:,})",
-                  "body": [f"{k} (n = {v:,})" for k, v in c["elig_reasons"]]}},
+         "side": {"head": "Reports excluded or not assessed "
+                          f"(n = {c['not_retrieved'] + c['not_assessed'] + c['elig_excl']:,})",
+                  "body": [f"{k} (n = {v:,})" for k, v in c["elig_reasons"]]
+                          + [f"Abstract not retrievable (n = {c['not_retrieved']:,})",
+                             f"Other (n = {c['not_assessed']:,})"]}},
         {"head": f"Sources included (n = {c['included']:,})",
          "body": [f"With {c['mentions']:,} verified construct mentions"]},
         {"head": f"Taxonomy: {n_leaf} leaf biases, {n_clusters} clusters, {n_families} families",

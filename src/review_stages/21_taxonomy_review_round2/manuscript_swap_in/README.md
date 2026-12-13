@@ -36,8 +36,9 @@ extraction, manual curation, and the resulting taxonomy.
   Science, ACM DL, IEEE Xplore: 716 records), the open databases (OpenAlex, Semantic Scholar,
   Crossref, Europe PMC: 75,545 records) and citation tracing (63), the search described by its
   databases and Boolean search strings only (shown in Figure S1); 12,009 duplicates; 64,315 screened, 39,935 excluded; eligibility judged on the
-  title and abstract, using the full text where retrieved, for 19,823 reports (LLM extraction
-  with a verbatim check; no full-text versus abstract split is reported); 6,537 excluded;
+  title and abstract, using the full text where retrieved, for the 24,380 reports that passed
+  screening (LLM extraction with a verbatim check; no full-text versus abstract split is reported);
+  11,094 excluded or not assessed;
   13,286 sources included with 20,587 verified construct mentions; manual curation against the
   draft hierarchy (158 candidates with two or more independent sources), curation rules, the two
   merged leaves, the result, and the statement that families and their scoring descriptions were
@@ -66,11 +67,9 @@ The figure and the text give the totals only. The parts column is provenance for
 | Duplicates removed | 12,009 | 67 + 11,942 |
 | Records screened | 64,315 | 712 + 63,603 |
 | Records excluded | 39,935 | merged categories, see figure |
-| Reports sought | 24,380 | 221 full text, 24,159 abstract |
-| Reports not assessed | 4,557 | abstract not retrievable 125; extraction budget reached 4,432 |
-| Reports assessed | 19,823 | 221 full text, 19,602 abstract |
-| Reports excluded | 6,537 | merged categories, see figure |
-| Sources included | 13,286 | 127 full text, 13,159 abstract |
+| Reports sought for extraction | 24,380 | records that passed screening |
+| Reports excluded or not assessed | 11,094 | merged categories, see figure (abstract not retrievable 125; other 4,432) |
+| Sources included | 13,286 | |
 
 **Deduplication across the two record sets is not exact.** The records of the subscription
 database searches and of citation tracing are not archived at record level anywhere in the

@@ -482,15 +482,14 @@ def build_review_flow(viz, f: dict) -> None:
          "body": ["Title and abstract, explicit exclusion rules"],
          "side": {"head": f"Records excluded (n = {c['screen_excl']:,})",
                   "body": [f"{k} (n = {v:,})" for k, v in c["screen_reasons"]]}},
-        {"head": f"Reports sought for retrieval (n = {c['sought']:,})",
-         "side": {"head": f"Reports not assessed (n = {c['not_retrieved'] + c['not_assessed']:,})",
-                  "body": [f"Abstract not retrievable (n = {c['not_retrieved']:,})",
-                           f"Extraction budget reached (n = {c['not_assessed']:,})"]}},
-        {"head": f"Reports assessed for eligibility (n = {c['assessed']:,})",
+        {"head": f"Reports sought for extraction (n = {c['sought']:,})",
          "body": ["Title and abstract, full text where retrieved; constructs extracted with a "
                   "language model, each name verified verbatim in the title or abstract"],
-         "side": {"head": f"Reports excluded (n = {c['elig_excl']:,})",
-                  "body": [f"{k} (n = {v:,})" for k, v in c["elig_reasons"]]}},
+         "side": {"head": "Reports excluded or not assessed "
+                          f"(n = {c['not_retrieved'] + c['not_assessed'] + c['elig_excl']:,})",
+                  "body": [f"{k} (n = {v:,})" for k, v in c["elig_reasons"]]
+                          + [f"Abstract not retrievable (n = {c['not_retrieved']:,})",
+                             f"Other (n = {c['not_assessed']:,})"]}},
         {"head": f"Sources included (n = {c['included']:,})",
          "body": [f"With {f['mentions']:,} verified construct mentions"]},
         {"head": f"Taxonomy: {v3['leaves']} leaf biases, {v3['clusters']} clusters, "
@@ -505,7 +504,7 @@ def build_review_flow(viz, f: dict) -> None:
             raise SwapInError(f"figure text presents the review as sequential: {r['head']}")
         if any(re.search(w, blob, re.I) for w in FORBIDDEN_TERMS):
             raise SwapInError(f"figure text describes the search by a term grid: {r['head']}")
-    bands = [("Identification", 0, 0), ("Screening", 1, 3), ("Included", 4, 5)]
+    bands = [("Identification", 0, 0), ("Screening", 1, 2), ("Included", 3, 4)]
     with viz.plt.rc_context(viz._SANS_RC):
         viz._prisma_flow(rows, bands, "figSPRISMA_review_flow", width=FLOW_WIDTH,
                          side_w=FLOW_SIDE_W, fs_head=FLOW_FS_HEAD, fs_body=FLOW_FS_BODY)
@@ -672,12 +671,12 @@ def build_rules(f: dict) -> list[Rule]:
         f"review scope ({scr[scope_lbl]:,}) or naming no bias construct ({scr[construct_lbl]:,})."
         "\n\n"
         f"Eligibility was judged on the title and abstract, using the full text where it was "
-        f"retrieved, for {c['assessed']:,} reports taken in order of screening priority "
-        f"({c['not_retrieved']:,} records had no retrievable abstract, and {c['not_assessed']:,} of the "
-        f"lowest priority were not assessed because the extraction budget was reached). Named bias "
+        f"retrieved, for the {c['sought']:,} reports that passed screening. Named bias "
         f"constructs were extracted from titles and abstracts with a language model "
         r"(\modelid{}, temperature " f"{f['temperature']}" r") and retained only if the construct name "
-        f"appeared verbatim in the title or abstract. After {c['elig_excl']:,} exclusions, chiefly "
+        f"appeared verbatim in the title or abstract. After "
+        f"{c['not_retrieved'] + c['not_assessed'] + c['elig_excl']:,} reports were excluded or not "
+        f"assessed, chiefly "
         f"reports in which no named bias construct could be verified ({elig[nocon_lbl]:,}) or that "
         f"reported no human judgment or decision study ({elig[nostudy_lbl]:,}), {c['included']:,} "
         f"sources were included, with {f['mentions']:,} verified construct mentions."
