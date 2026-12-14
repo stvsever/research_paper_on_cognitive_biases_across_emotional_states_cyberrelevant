@@ -358,7 +358,6 @@ def figS_meta_prisma() -> None:
     for h in harvest_parts:
         for k, v in h["by_source"].items():
             by_source[k] = by_source.get(k, 0) + v
-    n_queries = max(h["n_queries"] for h in harvest_parts)
     n_identified = sum(h["n_raw_records"] for h in harvest_parts)
     dd = _load(MA_OUT / "02_dedup_summary.json")
     sc = _load(MA_OUT / "03_screening_summary.json")
@@ -400,8 +399,7 @@ def figS_meta_prisma() -> None:
 
     rows = [
         {"head": f"Records identified (n = {n_identified:,})", "pct": pct(n_identified),
-         "body": [f"{n_queries} structured Boolean queries"]
-                 + [f"{src_names.get(k, k)} (n = {v:,})" for k, v in sources],
+         "body": [f"{src_names.get(k, k)} (n = {v:,})" for k, v in sources],
          "side": {"head": "Records removed before screening",
                   "body": [f"Duplicate records (n = {dd['n_duplicates_removed']:,})",
                            f"No title or abstract (n = {dd['n_dropped_no_abstract_or_title']:,})"]}},
