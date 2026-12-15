@@ -32,6 +32,7 @@ from analysis.visualizations_v2 import (
 
 ROOT = Path(__file__).resolve().parents[2]
 MA_OUT = ROOT / "src/review_stages/18_meta_analytic_calibration/outputs"
+MA_DATA = ROOT / "src/meta_analysis/data"
 REL_OUT = ROOT / "src/review_stages/19_reliability_test_retest/outputs"
 
 INK = "#1a1a1a"
@@ -291,6 +292,10 @@ def figS_meta_prisma() -> None:
     harvest_parts = [json.loads(f.read_text()) for f in sorted(MA_OUT.glob("01_harvest_summary*.json"))]
     by_source: dict[str, int] = {}
     for h in harvest_parts:
+        if "by_source" not in h:   # abstract-recovery phase: records re-fetched from OpenAlex by DOI
+            h = {"by_source": {"openalex": int(h.get("n_abstracts_recovered", 0))},
+                 "n_raw_records": int(h.get("n_abstracts_recovered", 0))}
+            harvest_parts[harvest_parts.index(next(x for x in harvest_parts if "by_source" not in x))] = h
         for k, v in h["by_source"].items():
             by_source[k] = by_source.get(k, 0) + v
     n_identified = sum(h["n_raw_records"] for h in harvest_parts)
@@ -330,6 +335,42 @@ def figS_meta_prisma() -> None:
     n_sought, n_got = ft["n_attempted"], ft["n_retrieved"]
     n_assessed, n_excl_full = ex["n_records_assessed_full"], ex["n_records_excluded_full"]
     n_studies = ex["n_studies"]
+    pf = json.loads((MA_OUT / "extraction_batches" / "manifest.json").read_text())
+    ing = _load(MA_OUT / "extraction_ingest_summary.json") or {}
+    thr = ing.get("min_codability", 12.0)
+    pf_names = {"no_statistic_in_body": "No inferential statistic in the body",
+                "no_affective_state_term_with_induction_or_measure": "No induced or measured affective state",
+                "no_comparison_with_statistic": "No condition comparison with a statistic",
+                "no_bias_or_judgment_outcome_term": "No bias or judgment outcome"}
+    pf_reasons = sorted(pf["prefilter_drop_reasons"].items(), key=lambda kv: -kv[1])
+    rej_names = {"no_bias_outcome": "Outcome is not a bias measure",
+                 "stimulus_not_state": "Emotion in the stimulus, not the participant",
+                 "non_affective_predictor": "Predictor is not affective",
+                 "trait_not_state": "Trait, not a state",
+                 "no_convertible_statistic": "No convertible focal statistic",
+                 "diagnosis_not_state": "Clinical group, not a state",
+                 "affect_is_outcome": "Affect is the outcome",
+                 "packet_incomplete": "Focal result not in the text",
+                 "duplicate_report": "Duplicate report",
+                 "manipulation_check_only": "Manipulation check only",
+                 "other_person_state": "State of another person",
+                 "other": "Other reasons"}
+    rej_reasons = sorted(((k, v) for k, v in ing.get("rejection_codes", {}).items()
+                          if not k.startswith("included by the agent") and k != "other"), key=lambda kv: -kv[1])
+    rej_reasons.append(("other", sum(v for k, v in ing.get("rejection_codes", {}).items()
+                                      if k == "other" or k.startswith(("E1_", "no_human")))))
+    rej_reasons = [kv for kv in rej_reasons if not kv[0].startswith(("E1_", "no_human"))]
+    kept_ids = set(pd.read_csv(MA_OUT / "extraction_batches" / "records.csv", usecols=["record_id"]).record_id)
+    assessed_ids = set(pd.read_csv(MA_DATA / "extractions_curated.tsv", sep="\t", usecols=["record_id"]).record_id)
+    assessed_ids |= {ln.split("#")[0].strip() for ln in (MA_DATA / "extraction_rejected.txt").read_text().splitlines()
+                     if ln.strip() and not ln.startswith("#")}
+    n_hi = int(ing.get("n_records_at_or_above_threshold", 0))
+    n_not_read = len(kept_ids - assessed_ids)
+    n_outside = len(assessed_ids - kept_ids)
+    n_valfail = sum(v for k, v in ing.get("rejection_codes", {}).items() if k.startswith("included by the agent"))
+    if n_valfail:
+        rej_reasons.append(("failed_validation", n_valfail))
+        rej_names["failed_validation"] = "Coded rows failed validation"
 
     def pct(n: int) -> str:
         p = 100.0 * n / n_identified
@@ -347,21 +388,26 @@ def figS_meta_prisma() -> None:
                   "body": [f"{reason(k)} (n = {v:,})" for k, v in reasons]
                           + [("muted", "A record can meet several exclusion rules")]}},
         {"head": f"Reports sought for retrieval (n = {n_sought:,})", "pct": pct(n_sought),
-         "body": [f"Highest-ranked of the {n_kept:,} retained records (paradigm match, "
-                  "statistic presence, construct coverage)"],
-         "side": {"head": f"Reports not sought (n = {n_kept - n_sought:,})",
-                  "body": ["Ranked below the retrieval cut-off"]}},
+         "body": [f"All {n_kept:,} retained records, open-access full text only"],
+         "side": {"head": f"Reports not retrieved (n = {n_sought - n_got:,})",
+                  "body": ["No open-access full text"]}},
         {"head": f"Reports retrieved (n = {n_got:,})", "pct": pct(n_got),
          "body": [f"{100 * ft['retrieval_rate']:.0f}% of reports sought; best open-access route:"]
                  + [f"{route_names.get(k, k)} (n = {v:,})" for k, v in routes],
-         "side": {"head": f"Reports not retrieved (n = {n_sought - n_got:,})",
-                  "body": ["No open-access copy"]}},
+         "side": {"head": f"Reports excluded by the full-text prefilter (n = {pf['prefilter_dropped']:,})",
+                  "body": [f"{pf_names.get(k, k)} (n = {v:,})" for k, v in pf_reasons]}},
+        {"head": f"Reports ranked by codability (n = {pf['prefilter_kept']:,})", "pct": pct(pf['prefilter_kept']),
+         "body": ["Full-text evidence of a usable emotion-by-judgment contrast"],
+         "side": {"head": f"Reports not read in full (n = {n_not_read:,})",
+                  "body": [f"Codability below {thr:g} and outside the coverage sample"]}},
         {"head": f"Reports assessed for eligibility (n = {n_assessed:,})", "pct": pct(n_assessed),
-         "body": [f"Read in full in codability order from {ev['n_packets']:,} evidence packets; "
-                  "each coded by hand"],
+         "body": [f"Codability of {thr:g} or more (n = {n_hi:,})",
+                  f"Coverage sample stratified by bias family and emotion block (n = {n_assessed - n_hi:,})"]
+                 + ([("muted", f"{n_outside} of them retrieved outside the open-access routes above")] if n_outside else []),
          "side": {"head": f"Reports excluded (n = {n_excl_full:,})",
-                  "body": ["Affect not the predictor, outcome not a bias measure, no computable "
-                           "statistic, or no reported direction"]}},
+                  "body": [f"{rej_names.get(k, k.replace('_', ' ').capitalize())} (n = {v:,})"
+                           for k, v in rej_reasons[:7]]
+                          + ([f"Other reasons (n = {sum(v for _, v in rej_reasons[7:]):,})"] if len(rej_reasons) > 7 else [])}},
         {"head": f"Studies included (n = {n_studies:,})", "pct": pct(n_studies), "highlight": True,
          "body": [f"{hm['n_effects_raw']:,} coded contrasts, {hm['n_effects_aggregated']:,} independent",
                   f"N = {ex['total_participants']:,} participants"],
@@ -370,7 +416,7 @@ def figS_meta_prisma() -> None:
                            f"Emotion blocks: {ex['emotion_blocks_covered']} of {n_blocks}",
                            f"Publication years: {ex['year_range'][0]}–{ex['year_range'][1]}"]}},
     ]
-    bands = [("Identification", 0, 0), ("Screening", 1, 4), ("Included", 5, 5)]
+    bands = [("Identification", 0, 0), ("Screening", 1, 5), ("Included", 6, 6)]
     with plt.rc_context(_SANS_RC):
         _prisma_flow(rows, bands, "figS_meta_prisma", pct_header="Retained")
 

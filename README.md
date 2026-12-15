@@ -28,11 +28,11 @@
 
 Human-centred failures in cybersecurity are increasingly traced to transient emotional states. This study maps how emotional states shift susceptibility to the cognitive biases that matter in cyber-relevant decisions, and compares that map with the human experimental record. It has five parts:
 
-1. **Taxonomy.** A PRISMA-informed systematic review yields a three-layer taxonomy of 241 cyber-relevant cognitive biases in 41 mechanistic clusters and 11 families.
+1. **Taxonomy.** A PRISMA-informed systematic review yields a three-layer taxonomy of 258 cyber-relevant cognitive biases in 41 mechanistic clusters and 11 families, each with a technical definition ([`src/ontologies/taxonomy/resource/`](src/ontologies/taxonomy/resource/)).
 2. **Emotion lexicon.** A lexicon of 239 emotional states, each rated on five affective components: valence, arousal, control, uncertainty and social orientation (V-A-C-U-S).
 3. **Emotion-conditioned bias shift scores (ECBSS).** Five language models from five developers rate how each emotional state shifts susceptibility to each bias, relative to a neutral state, and mixed-effects models relate the shifts to the affective components.
 4. **Reliability.** Repeated administrations of the same protocol give test-retest agreement, and the five models give agreement across models and developers.
-5. **Meta-analytic benchmark.** A structured search and full-text extraction of human experiments that manipulate an emotional state and measure a bias give a pooled benchmark per bias family. The models also forecast the effect of each extracted contrast without seeing its result, and the forecasts are compared with the observed effects.
+5. **Meta-analytic benchmark.** A structured search and full-text extraction of human experiments that manipulate or measure an emotional state and measure a bias give 468 contrasts from 393 studies, pooled per bias family. The models also forecast the effect of each extracted contrast without seeing its result, and the forecasts are compared with the observed effects.
 
 The manuscript is [`paper/report/main.pdf`](paper/report/main.pdf) (source: [`main.tex`](paper/report/main.tex)). The study protocol is on the Open Science Framework: [osf.io/46tnm](https://osf.io/46tnm).
 
