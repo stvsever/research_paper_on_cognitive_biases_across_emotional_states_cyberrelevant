@@ -8,7 +8,7 @@
 <sup>2</sup> Department of Life Sciences, Royal Military Academy, Brussels, Belgium
 
 [![Paper](https://img.shields.io/badge/Paper-PDF-8A2BE2)](paper/report/main.pdf)
-[![Preregistration](https://img.shields.io/badge/Preregistration-OSF%2046tnm-0F766E)](https://osf.io/46tnm)
+[![Protocol](https://img.shields.io/badge/Protocol-OSF%2046tnm-0F766E)](https://osf.io/46tnm)
 [![Prompts](https://img.shields.io/badge/Prompts-docs%2Fprompts-2563EB)](docs/prompts/README.md)
 [![MIT License](https://img.shields.io/badge/License-MIT-16A34A)](LICENSE)
 
@@ -28,13 +28,13 @@
 
 Human-centred failures in cybersecurity are increasingly traced to transient emotional states. This study maps how emotional states shift susceptibility to the cognitive biases that matter in cyber-relevant decisions, and compares that map with the human experimental record. It has five parts:
 
-1. **Taxonomy.** A PRISMA-informed systematic review yields a three-level taxonomy of 241 cyber-relevant cognitive biases in 41 mechanistic clusters and 11 families.
+1. **Taxonomy.** A PRISMA-informed systematic review yields a three-layer taxonomy of 241 cyber-relevant cognitive biases in 41 mechanistic clusters and 11 families.
 2. **Emotion lexicon.** A lexicon of 239 emotional states, each rated on five affective components: valence, arousal, control, uncertainty and social orientation (V-A-C-U-S).
 3. **Emotion-conditioned bias shift scores (ECBSS).** Five language models from five developers rate how each emotional state shifts susceptibility to each bias, relative to a neutral state, and mixed-effects models relate the shifts to the affective components.
 4. **Reliability.** Repeated administrations of the same protocol give test-retest agreement, and the five models give agreement across models and developers.
-5. **Meta-analytic benchmark.** A structured search and hand extraction of human experiments that manipulate an emotional state and measure a bias give a pooled benchmark per bias family. The models also forecast the effect of each extracted contrast without seeing its result, and the forecasts are compared with the observed effects.
+5. **Meta-analytic benchmark.** A structured search and full-text extraction of human experiments that manipulate an emotional state and measure a bias give a pooled benchmark per bias family. The models also forecast the effect of each extracted contrast without seeing its result, and the forecasts are compared with the observed effects.
 
-The manuscript is [`paper/report/main.pdf`](paper/report/main.pdf) (source: [`main.tex`](paper/report/main.tex)). The study was preregistered on the Open Science Framework: [osf.io/46tnm](https://osf.io/46tnm).
+The manuscript is [`paper/report/main.pdf`](paper/report/main.pdf) (source: [`main.tex`](paper/report/main.tex)). The study protocol is on the Open Science Framework: [osf.io/46tnm](https://osf.io/46tnm).
 
 ## Repository map
 
@@ -47,11 +47,11 @@ The manuscript is [`paper/report/main.pdf`](paper/report/main.pdf) (source: [`ma
 | [`src/ontologies/`](src/ontologies/) | The bias taxonomy (`taxonomy/taxonomy_cognitive_biases_cyberrelevant.json`), leaf definitions, and the emotion lexicon (`emotions/emotional_states.txt`) | Methods: Construction of the Cognitive Bias Taxonomy; Emotion Lexicon and Affective Component Scoring |
 | [`src/taxonomy_review/`](src/taxonomy_review/README.md) | The systematic review behind the taxonomy: query grid, database harvests, deduplication, screening, construct extraction, consolidation, and the combined PRISMA flow (`review_flow.py`) | Methods: Construction of the Cognitive Bias Taxonomy; Supplementary Figure (PRISMA flow of the review) |
 | [`src/cbias/`](src/cbias/) | Python package: command-line interface, OpenRouter client, affective component scoring, probability-weighted readout (`scoring/probability_weighted.py`) | Methods: Emotion Lexicon and Affective Component Scoring; Probability-weighted readout |
-| [`src/reliability/`](src/reliability/README.md) | Elicitation runners and reliability: Stage 19 (test-retest), Stage 22 (five-model rescoring of the family-level instrument), Stage 23 (bias-level elicitation and criterion-validity mapping), the batching check, their settings (`settings/`) and offline tests (`tests/`) | Methods: Emotion-Conditioned Bias Shift Scores; Reliability of the Elicitation Protocol; Results: Reliability; Supplementary Results |
+| [`src/reliability/`](src/reliability/README.md) | Elicitation runners and reliability: Stage 19 (test-retest), Stage 22 (five-model rescoring of the family-level instrument), Stage 23 (bias-level elicitation and benchmark mapping), the batching check, their settings (`settings/`) and offline tests (`tests/`) | Methods: Emotion-Conditioned Bias Shift Scores; Reliability of the Elicitation Protocol; Results: Reliability; Supplementary Results |
 | [`src/analysis/`](src/analysis/) | Statistical analysis, figures and tables: `run_pipeline.py` (entry point), `statistical_analysis.py`, `advanced_analysis.py`, `visualizations_v2.py`, `visualizations_meta.py`, `fig_mapping_detail.py`, `generate_tables.py`, `export_prompts.py` | Methods: Statistical Analysis; Results; Supplementary Methods and Results |
 | [`src/meta_analysis/`](src/meta_analysis/README.md) | Meta-analytic benchmark (Stage 18), scripts `01_` to `11_`: search, deduplication, screening, full text, evidence packets, hand-coded extraction (`data/extractions_curated.tsv`), harmonisation to Hedges' *g*, random-effects models, per-contrast forecasts, agreement with the observed effects, tables | Methods: Meta-Analytic Benchmark; Results: Meta-Analytic Benchmark and Recovery of the Observed Effects; Supplementary Methods (meta-analytic benchmark) |
 | [`src/review_stages/`](src/review_stages/) | One folder per numbered stage with its inputs and outputs (see below) | As per stage |
-| [`src/protocol/`](src/protocol/) | Preregistration text (`preregistration.md`) and the log of departures from it (`methodological_deviations.md`); the registered version is on [OSF](https://osf.io/46tnm) | Code and Data Availability |
+| [`src/protocol/`](src/protocol/) | Study protocol (`preregistration.md`) and the log of departures from it (`methodological_deviations.md`); the protocol is also on [OSF](https://osf.io/46tnm) | Code and Data Availability |
 | [`docker/`](docker/), `Makefile`, `pyproject.toml` | Container image, convenience targets and package definition | |
 | `.env.example` | Template of the local `.env` file (API key and paths) | |
 
@@ -65,7 +65,7 @@ The manuscript is [`paper/report/main.pdf`](paper/report/main.pdf) (source: [`ma
 | 20 | (not included) | Development panel on a subsample, superseded by Stage 22 |
 | 21 | `21_taxonomy_review_round2` | Taxonomy review on open bibliographic databases (`src/taxonomy_review/`) |
 | 22 | `22_full_rescore` | Five-model rescoring of the family-level instrument: V-A-C-U-S ratings, ECBSS matrix, sensitivity profiles, per-contrast forecasts and cross-model agreement (`src/reliability/06` to `08`) |
-| 23 | `23_leaf_rescore` | Bias-level elicitation (every emotion against every leaf bias, five models), its plan and smoke tests, the batching check and the criterion-validity mapping (`src/reliability/09` to `12`) |
+| 23 | `23_leaf_rescore` | Bias-level elicitation (every emotion against every leaf bias, five models), its plan and smoke tests, the batching check and the benchmark mapping (`src/reliability/09` to `12`) |
 | 24 | `24_taxonomy_review_round3` | Taxonomy review, round 3: bottom-up construction (`src/taxonomy_review/`, run with `--stage 24_taxonomy_review_round3`) |
 | | `analysis_outputs` | Canonical datasets and every statistic the manuscript reports (`results_for_paper.json`), written by `src/analysis/run_pipeline.py` |
 
@@ -130,7 +130,7 @@ Offline checks of the elicitation engine and the bias-level analysis:
 
 ![Taxonomy of cyber-relevant cognitive biases](paper/assets/figures/fig1_taxonomy_tree.png)
 
-Circular dendrogram of the three-level taxonomy: families (coloured arcs and outer labels), mechanistic clusters (inner nodes) and leaf biases (labelled radially).
+Circular dendrogram of the three-layer taxonomy: families (coloured arcs and outer labels), mechanistic clusters (inner nodes) and leaf biases (labelled radially).
 
 **Figure 2. Emotion landscape in affective component space**
 
@@ -164,7 +164,7 @@ Pooled Hedges' *g* per bias family with every independent effect (A); the per-co
   author       = {Van Severen, Stijn and Lo Bue, Salvatore and De Bie, Tijl},
   year         = {2026},
   howpublished = {\url{https://github.com/stvsever/research_paper_on_cognitive_biases_across_emotional_states_cyberrelevant}},
-  note         = {Preregistration: \url{https://osf.io/46tnm}}
+  note         = {Protocol: \url{https://osf.io/46tnm}}
 }
 ```
 
