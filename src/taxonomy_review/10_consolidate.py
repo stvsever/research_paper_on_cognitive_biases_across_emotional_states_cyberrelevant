@@ -27,8 +27,7 @@ import pandas as pd
 
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
 
-from common import OUT, append_jsonl, load_taxonomy, norm_text, read_jsonl, taxonomy_rows  # noqa: E402
-from llm import Client, Ledger  # noqa: E402
+from common import BOTTOM_UP, OUT, append_jsonl, load_taxonomy, norm_text, read_jsonl, refuse_in_bottom_up, taxonomy_rows  # noqa: E402
 from terms import alias_index, leaf_phrase  # noqa: E402
 from evidence import independent_count, rare_author_tokens, source_id  # noqa: E402
 from curation_round2 import MAPPING_OVERRIDES  # noqa: E402
@@ -100,6 +99,8 @@ def classify(names: list[str]) -> None:
     print(f"names to classify: {len(todo)} (cached {len(done)})", flush=True)
     if not todo:
         return
+    refuse_in_bottom_up("LLM classification of unmatched names (stage 10 without --no-llm)")
+    from llm import Client, Ledger
     ledger = Ledger()
     client = Client(ledger, stage="consolidation", max_tokens=6000)  # stops at the 1.80 rule
     batches = [todo[i:i + 40] for i in range(0, len(todo), 40)]
@@ -151,7 +152,7 @@ def main() -> None:
     # Unmatched names, most frequent first, so that a cost stop leaves only rare names unclassified.
     freq = m.loc[m.leaf == ""].groupby("name").record_id.nunique()
     unmatched = sorted(freq.index, key=lambda n: (-freq[n], n))
-    if "--no-llm" not in sys.argv:   # --no-llm: dry run on cached classifications only
+    if "--no-llm" not in sys.argv and not BOTTOM_UP:   # --no-llm: dry run on cached classifications only
         classify(unmatched)
     cls = {r["name"]: r for r in read_jsonl(CLS_PATH)}
     leaf_keys = {r["leaf"] for r in taxonomy_rows(load_taxonomy())}
@@ -244,7 +245,10 @@ def main() -> None:
             "independent_sources": "; ".join(ident(r) for r in chosen),
             "record_ids": "; ".join(rids),
         })
-    cdf = pd.DataFrame(cand).sort_values(["n_independent", "n_records"], ascending=False)
+    cand_cols = ["canonical", "n_records", "n_independent", "n_records_studied", "surface_names", "kinds", "functions",
+                 "contexts", "family_suggested", "cluster_suggested", "notes", "definition_example", "sources",
+                 "independent_sources", "record_ids"]
+    cdf = pd.DataFrame(cand, columns=cand_cols).sort_values(["n_independent", "n_records"], ascending=False)
     cdf.to_csv(OUT / "construct_candidates.csv", index=False)
 
     summary = {

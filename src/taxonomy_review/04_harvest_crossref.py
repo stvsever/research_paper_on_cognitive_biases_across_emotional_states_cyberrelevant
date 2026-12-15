@@ -8,6 +8,11 @@ so the harvest runs sequentially. At the observed throughput (about one query pe
 catalogue-term rows of the grid (1,660 queries) were not run: Crossref covers the generic and
 leaf terms only; catalogue terms are searched in OpenAlex, Europe PMC and Semantic Scholar.
 Resumable (see harvest_lib).
+
+Bottom-up rounds (round 3): every row of the grid is run (generic and catalogue terms x 13 context
+headlines). The public pool answers with x-rate-limit-limit 1 per second and x-concurrency-limit 1,
+so requests are sequential and at least 1.05 s apart, start to start. Identical queries of round 2
+are reused (harvest_lib).
 """
 
 from __future__ import annotations
@@ -16,11 +21,25 @@ import sys
 
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
 
-from common import get_json, session, strip_markup  # noqa: E402
+import threading  # noqa: E402
+import time  # noqa: E402
+
+from common import BOTTOM_UP, get_json, session, strip_markup  # noqa: E402
 from harvest_lib import GridHarvest  # noqa: E402
 
 API = "https://api.crossref.org/works"
 _S = session()
+_GATE = threading.Lock()
+_LAST = [0.0]
+
+
+def _wait_turn(interval: float = 1.05) -> None:
+    """At least `interval` seconds between request starts (round 3)."""
+    with _GATE:
+        gap = time.monotonic() - _LAST[0]
+        if gap < interval:
+            time.sleep(interval - gap)
+        _LAST[0] = time.monotonic()
 
 
 def slim(r: dict) -> dict:
@@ -42,7 +61,11 @@ def slim(r: dict) -> dict:
 def fetch(g: dict) -> tuple[int | None, list[dict], str]:
     params = {"query.bibliographic": g["query"], "rows": int(g["cap"]), "filter": "has-abstract:true",
               "select": "DOI,title,abstract,published,issued,container-title,type,author"}
-    data, _ = get_json(_S, API, params, min_interval=1.05, timeout=90)
+    if BOTTOM_UP:
+        _wait_turn()
+        data, _ = get_json(_S, API, params, timeout=90)
+    else:
+        data, _ = get_json(_S, API, params, min_interval=1.05, timeout=90)
     if not data or "_error" in data:
         return None, [], f"error:{(data or {}).get('_error')}"
     msg = data.get("message") or {}
@@ -52,6 +75,8 @@ def fetch(g: dict) -> tuple[int | None, list[dict], str]:
 
 class CrossrefHarvest(GridHarvest):
     def grid(self) -> list[dict]:
+        if BOTTOM_UP:
+            return super().grid()
         return [g for g in super().grid() if g["bias_source"] in ("generic", "leaf")]
 
 

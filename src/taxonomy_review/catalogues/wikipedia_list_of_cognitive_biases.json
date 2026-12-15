@@ -1,0 +1,2592 @@
+{
+ "source": "Wikipedia, List of cognitive biases (https://en.wikipedia.org/wiki/List_of_cognitive_biases)",
+ "retrieved": "2026-12-15",
+ "revisions": {
+  "current": {
+   "revid": 1387885229,
+   "timestamp": "2026-11-25T21:45:23Z",
+   "role": "the list as retrieved on the run date"
+  },
+  "2016": {
+   "revid": 736071955,
+   "timestamp": "2016-08-25T00:07:51Z",
+   "role": "the list from which the Cognitive Bias Codex (Benson and Manoogian 2016) was compiled"
+  }
+ },
+ "parsing": "2016: the first cell of every table row. Current: the name part of every bullet item (the text before the first colon or comma, else the first link when the item starts with it). Names joined by \"or\", \"/\", \"aka\" or \"&\" are split; a parenthetical alias is kept as a name. A short fix table (FIXES, below) resolves the few items whose name part is a sentence fragment. Excluded from the search terms, each with its reason in the output file: names whose only sense in the literature is technical or statistical (the screening rule S6 patterns: selection bias, systematic bias), names whose modifier is on the stop list of the screening pattern rule S5 (gender, implicit, unconscious bias: in the harvested literature they mostly name demographic, algorithmic or implicit-attitude bias), and items that are not construct names.",
+ "n_terms": 262,
+ "terms": [
+  {
+   "term": "action bias",
+   "listed_as": [
+    "Action bias"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "actor-observer bias",
+   "listed_as": [
+    "Actor-observer bias",
+    "Actor–observer bias"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "additive bias",
+   "listed_as": [
+    "Additive bias"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "aesthetic-usability effect",
+   "listed_as": [
+    "Aesthetic–usability effect"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "agent detection bias",
+   "listed_as": [
+    "Agent detection bias"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "ambiguity effect",
+   "listed_as": [
+    "Ambiguity effect"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "anchoring",
+   "listed_as": [
+    "anchoring"
+   ],
+   "revisions": [
+    "2016"
+   ]
+  },
+  {
+   "term": "anchoring bias",
+   "listed_as": [
+    "anchoring bias"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "anthropocentric thinking",
+   "listed_as": [
+    "Anthropocentric thinking"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "anthropomorphism",
+   "listed_as": [
+    "anthropomorphism",
+    "Anthropomorphism"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "apophenia",
+   "listed_as": [
+    "Apophenia"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "assumed similarity bias",
+   "listed_as": [
+    "Assumed similarity bias"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "attentional bias",
+   "listed_as": [
+    "Attentional bias"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "attribute substitution",
+   "listed_as": [
+    "Attribute substitution"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "authority bias",
+   "listed_as": [
+    "Authority bias"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "automation bias",
+   "listed_as": [
+    "Automation bias"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "availability cascade",
+   "listed_as": [
+    "Availability cascade"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "availability heuristic",
+   "listed_as": [
+    "availability heuristic",
+    "Availability heuristic"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "backfire effect",
+   "listed_as": [
+    "Backfire effect"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "ballot order effect",
+   "listed_as": [
+    "Ballot order effect"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "bandwagon effect",
+   "listed_as": [
+    "Bandwagon effect"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "barnum effect",
+   "listed_as": [
+    "Barnum effect"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "base rate fallacy",
+   "listed_as": [
+    "Base rate fallacy"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "base rate neglect",
+   "listed_as": [
+    "base rate neglect",
+    "Base rate neglect"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "belief bias",
+   "listed_as": [
+    "Belief bias"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "ben franklin effect",
+   "listed_as": [
+    "Ben Franklin effect"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "berkson's paradox",
+   "listed_as": [
+    "Berkson's paradox"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "bias blind spot",
+   "listed_as": [
+    "Bias blind spot"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "bizarreness effect",
+   "listed_as": [
+    "Bizarreness effect"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "boundary extension",
+   "listed_as": [
+    "Boundary extension"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "change bias",
+   "listed_as": [
+    "Change bias"
+   ],
+   "revisions": [
+    "2016"
+   ]
+  },
+  {
+   "term": "cheerleader effect",
+   "listed_as": [
+    "Cheerleader effect"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "childhood amnesia",
+   "listed_as": [
+    "Childhood amnesia"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "choice-supportive bias",
+   "listed_as": [
+    "Choice-supportive bias"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "clustering illusion",
+   "listed_as": [
+    "Clustering illusion"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "cognitive dissonance",
+   "listed_as": [
+    "Cognitive dissonance"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "common source bias",
+   "listed_as": [
+    "Common source bias"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "compassion fade",
+   "listed_as": [
+    "Compassion fade"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "compromise effect",
+   "listed_as": [
+    "Compromise effect"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "confirmation bias",
+   "listed_as": [
+    "Confirmation bias"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "congruence bias",
+   "listed_as": [
+    "Congruence bias"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "conjunction fallacy",
+   "listed_as": [
+    "Conjunction fallacy"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "conservatism bias",
+   "listed_as": [
+    "conservatism bias",
+    "Conservatism bias"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "consistency bias",
+   "listed_as": [
+    "Consistency bias"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "context effect",
+   "listed_as": [
+    "context effect",
+    "Context effect"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "context neglect bias",
+   "listed_as": [
+    "Context neglect bias"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "continued influence effect",
+   "listed_as": [
+    "Continued influence effect"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "contrast effect",
+   "listed_as": [
+    "Contrast effect"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "courtesy bias",
+   "listed_as": [
+    "Courtesy bias"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "cross-race effect",
+   "listed_as": [
+    "Cross-race effect"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "cryptomnesia",
+   "listed_as": [
+    "Cryptomnesia"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "cue-dependent forgetting",
+   "listed_as": [
+    "cue-dependent forgetting"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "curse of knowledge",
+   "listed_as": [
+    "Curse of knowledge"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "declinism",
+   "listed_as": [
+    "Declinism"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "decoy effect",
+   "listed_as": [
+    "Decoy effect"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "default effect",
+   "listed_as": [
+    "Default effect"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "defensive attribution hypothesis",
+   "listed_as": [
+    "Defensive attribution hypothesis"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "denomination effect",
+   "listed_as": [
+    "Denomination effect"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "disposition effect",
+   "listed_as": [
+    "Disposition effect"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "distinction bias",
+   "listed_as": [
+    "Distinction bias"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "domain neglect bias",
+   "listed_as": [
+    "Domain neglect bias"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "doubling-back aversion",
+   "listed_as": [
+    "Doubling-back aversion"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "dread aversion",
+   "listed_as": [
+    "Dread aversion"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "dunning-kruger effect",
+   "listed_as": [
+    "Dunning–Kruger effect",
+    "Dunning-Kruger effect"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "duration neglect",
+   "listed_as": [
+    "Duration neglect"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "effort justification",
+   "listed_as": [
+    "Effort justification"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "egocentric bias",
+   "listed_as": [
+    "Egocentric bias"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "embodiment bias",
+   "listed_as": [
+    "Embodiment bias"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "empathy gap",
+   "listed_as": [
+    "Empathy gap"
+   ],
+   "revisions": [
+    "2016"
+   ]
+  },
+  {
+   "term": "end-of-history illusion",
+   "listed_as": [
+    "End-of-history illusion"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "endowment effect",
+   "listed_as": [
+    "Endowment effect"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "escalation of commitment",
+   "listed_as": [
+    "Escalation of commitment"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "essentialism",
+   "listed_as": [
+    "Essentialism"
+   ],
+   "revisions": [
+    "2016"
+   ]
+  },
+  {
+   "term": "euphoric recall",
+   "listed_as": [
+    "Euphoric recall"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "exaggerated expectation",
+   "listed_as": [
+    "Exaggerated expectation"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "expectation bias",
+   "listed_as": [
+    "expectation bias"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "experimenter's bias",
+   "listed_as": [
+    "experimenter's bias"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "extension neglect",
+   "listed_as": [
+    "Extension neglect"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "extrinsic incentives bias",
+   "listed_as": [
+    "Extrinsic incentives bias"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "fading affect bias",
+   "listed_as": [
+    "Fading affect bias"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "false consensus effect",
+   "listed_as": [
+    "False consensus effect"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "false memory",
+   "listed_as": [
+    "False memory"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "false uniqueness bias",
+   "listed_as": [
+    "False uniqueness bias"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "familiarity principle",
+   "listed_as": [
+    "familiarity principle"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "fluency heuristic",
+   "listed_as": [
+    "Fluency heuristic"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "focalism",
+   "listed_as": [
+    "focalism"
+   ],
+   "revisions": [
+    "2016"
+   ]
+  },
+  {
+   "term": "focusing effect",
+   "listed_as": [
+    "Focusing effect"
+   ],
+   "revisions": [
+    "2016"
+   ]
+  },
+  {
+   "term": "forer effect",
+   "listed_as": [
+    "Forer effect"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "form function attribution bias",
+   "listed_as": [
+    "Form function attribution bias"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "framing effect",
+   "listed_as": [
+    "framing effect",
+    "Framing effect"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "frequency illusion",
+   "listed_as": [
+    "Frequency illusion"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "functional fixedness",
+   "listed_as": [
+    "Functional fixedness"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "fundamental attribution error",
+   "listed_as": [
+    "Fundamental attribution error"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "g. i. joe fallacy",
+   "listed_as": [
+    "G. I. Joe fallacy"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "gambler's fallacy",
+   "listed_as": [
+    "Gambler's fallacy"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "generation effect",
+   "listed_as": [
+    "Generation effect"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "google effect",
+   "listed_as": [
+    "Google effect"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "group attribution error",
+   "listed_as": [
+    "Group attribution error"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "groupshift",
+   "listed_as": [
+    "Groupshift"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "groupthink",
+   "listed_as": [
+    "Groupthink"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "halo effect",
+   "listed_as": [
+    "Halo effect"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "hard-easy effect",
+   "listed_as": [
+    "Hard–easy effect"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "hedonic recall bias",
+   "listed_as": [
+    "Hedonic recall bias"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "hindsight bias",
+   "listed_as": [
+    "Hindsight bias"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "hostile attribution bias",
+   "listed_as": [
+    "Hostile attribution bias"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "hot-cold empathy gap",
+   "listed_as": [
+    "Hot-cold empathy gap"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "hot-hand fallacy",
+   "listed_as": [
+    "Hot-hand fallacy"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "humor effect",
+   "listed_as": [
+    "Humor effect"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "hungry judge effect",
+   "listed_as": [
+    "hungry judge effect"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "hyperbolic discounting",
+   "listed_as": [
+    "Hyperbolic discounting"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "identifiable victim effect",
+   "listed_as": [
+    "Identifiable victim effect"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "ikea effect",
+   "listed_as": [
+    "IKEA effect"
+   ],
+   "revisions": [
+    "2016"
+   ]
+  },
+  {
+   "term": "illusion of asymmetric insight",
+   "listed_as": [
+    "Illusion of asymmetric insight"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "illusion of control",
+   "listed_as": [
+    "Illusion of control"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "illusion of explanatory depth",
+   "listed_as": [
+    "Illusion of explanatory depth"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "illusion of external agency",
+   "listed_as": [
+    "Illusion of external agency"
+   ],
+   "revisions": [
+    "2016"
+   ]
+  },
+  {
+   "term": "illusion of learning",
+   "listed_as": [
+    "Illusion of learning"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "illusion of transparency",
+   "listed_as": [
+    "Illusion of transparency"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "illusion of truth effect",
+   "listed_as": [
+    "Illusion of truth effect"
+   ],
+   "revisions": [
+    "2016"
+   ]
+  },
+  {
+   "term": "illusion of validity",
+   "listed_as": [
+    "Illusion of validity"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "illusory correlation",
+   "listed_as": [
+    "Illusory correlation"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "illusory superiority",
+   "listed_as": [
+    "Illusory superiority"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "illusory truth effect",
+   "listed_as": [
+    "Illusory truth effect"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "impact bias",
+   "listed_as": [
+    "Impact bias"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "implicit association",
+   "listed_as": [
+    "Implicit association"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "impostor syndrome",
+   "listed_as": [
+    "Impostor Syndrome"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "information bias",
+   "listed_as": [
+    "Information bias"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "ingroup bias",
+   "listed_as": [
+    "Ingroup bias"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "insensitivity to sample size",
+   "listed_as": [
+    "Insensitivity to sample size"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "intentionality bias",
+   "listed_as": [
+    "Intentionality bias"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "interoceptive bias",
+   "listed_as": [
+    "Interoceptive bias"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "irrational escalation",
+   "listed_as": [
+    "Irrational escalation"
+   ],
+   "revisions": [
+    "2016"
+   ]
+  },
+  {
+   "term": "just-world fallacy",
+   "listed_as": [
+    "Just-world fallacy"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "just-world hypothesis",
+   "listed_as": [
+    "Just-world hypothesis"
+   ],
+   "revisions": [
+    "2016"
+   ]
+  },
+  {
+   "term": "lag effect",
+   "listed_as": [
+    "Lag effect"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "law of the instrument",
+   "listed_as": [
+    "Law of the instrument"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "law of triviality",
+   "listed_as": [
+    "law of triviality"
+   ],
+   "revisions": [
+    "2016"
+   ]
+  },
+  {
+   "term": "less-is-better effect",
+   "listed_as": [
+    "Less-is-better effect"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "leveling and sharpening",
+   "listed_as": [
+    "Leveling and sharpening"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "levels-of-processing effect",
+   "listed_as": [
+    "Levels-of-processing effect"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "list-length effect",
+   "listed_as": [
+    "List-length effect"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "loss aversion",
+   "listed_as": [
+    "Loss aversion"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "memory inhibition",
+   "listed_as": [
+    "Memory inhibition"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "mere exposure effect",
+   "listed_as": [
+    "mere exposure effect",
+    "Mere exposure effect"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "misinformation effect",
+   "listed_as": [
+    "Misinformation effect"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "misinterpreted-effort hypothesis",
+   "listed_as": [
+    "Misinterpreted-effort hypothesis"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "modality effect",
+   "listed_as": [
+    "Modality effect"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "money illusion",
+   "listed_as": [
+    "Money illusion"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "mood-congruent memory bias",
+   "listed_as": [
+    "Mood-congruent memory bias"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "moral credential effect",
+   "listed_as": [
+    "Moral credential effect"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "moral luck",
+   "listed_as": [
+    "Moral luck"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "motonormativity",
+   "listed_as": [
+    "Motonormativity"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "naive cynicism",
+   "listed_as": [
+    "Naïve cynicism"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "naive realism",
+   "listed_as": [
+    "Naïve realism"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "negativity bias",
+   "listed_as": [
+    "Negativity bias"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "negativity effect",
+   "listed_as": [
+    "Negativity effect"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "neglect of probability",
+   "listed_as": [
+    "Neglect of probability"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "next-in-line effect",
+   "listed_as": [
+    "Next-in-line effect"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "non-adaptive choice switching",
+   "listed_as": [
+    "Non-adaptive choice switching"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "normalcy bias",
+   "listed_as": [
+    "Normalcy bias"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "not invented here",
+   "listed_as": [
+    "Not invented here"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "novelty bias",
+   "listed_as": [
+    "Novelty bias"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "objectivity illusion",
+   "listed_as": [
+    "Objectivity illusion"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "observer-expectancy effect",
+   "listed_as": [
+    "Observer-expectancy effect"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "omission bias",
+   "listed_as": [
+    "Omission bias"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "optimism bias",
+   "listed_as": [
+    "Optimism bias"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "ostrich effect",
+   "listed_as": [
+    "Ostrich effect"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "outcome bias",
+   "listed_as": [
+    "Outcome bias"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "outgroup favoritism",
+   "listed_as": [
+    "Outgroup favoritism"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "outgroup homogeneity bias",
+   "listed_as": [
+    "Outgroup homogeneity bias"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "overconfidence effect",
+   "listed_as": [
+    "Overconfidence effect"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "pareidolia",
+   "listed_as": [
+    "Pareidolia"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "part-list cueing effect",
+   "listed_as": [
+    "Part-list cueing effect"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "peak-end rule",
+   "listed_as": [
+    "Peak–end rule"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "peltzman effect",
+   "listed_as": [
+    "Peltzman effect"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "perky effect",
+   "listed_as": [
+    "Perky effect"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "pessimism bias",
+   "listed_as": [
+    "Pessimism bias"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "phantom effect",
+   "listed_as": [
+    "Phantom effect"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "picture superiority effect",
+   "listed_as": [
+    "Picture superiority effect"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "placement bias",
+   "listed_as": [
+    "Placement bias"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "plan continuation bias",
+   "listed_as": [
+    "Plan continuation bias"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "planning fallacy",
+   "listed_as": [
+    "Planning fallacy"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "plant blindness",
+   "listed_as": [
+    "Plant blindness"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "positivity effect",
+   "listed_as": [
+    "positivity effect",
+    "Positivity effect"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "post-purchase rationalization",
+   "listed_as": [
+    "Post-purchase rationalization"
+   ],
+   "revisions": [
+    "2016"
+   ]
+  },
+  {
+   "term": "present bias",
+   "listed_as": [
+    "Present bias"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "prevention bias",
+   "listed_as": [
+    "Prevention bias"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "primacy effect",
+   "listed_as": [
+    "Primacy effect",
+    "primacy effect"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "pro-innovation bias",
+   "listed_as": [
+    "Pro-innovation bias"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "probability matching",
+   "listed_as": [
+    "Probability matching"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "processing difficulty effect",
+   "listed_as": [
+    "Processing difficulty effect"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "projection bias",
+   "listed_as": [
+    "Projection bias"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "proportionality bias",
+   "listed_as": [
+    "Proportionality bias"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "pseudocertainty effect",
+   "listed_as": [
+    "Pseudocertainty effect"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "puritanical bias",
+   "listed_as": [
+    "Puritanical bias"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "pygmalion effect",
+   "listed_as": [
+    "Pygmalion effect"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "quantification bias",
+   "listed_as": [
+    "Quantification bias"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "reactance",
+   "listed_as": [
+    "Reactance"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "reactive devaluation",
+   "listed_as": [
+    "Reactive devaluation"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "recency effect",
+   "listed_as": [
+    "Recency effect",
+    "recency effect"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "recency illusion",
+   "listed_as": [
+    "Recency illusion"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "regressive bias",
+   "listed_as": [
+    "regressive bias",
+    "Regressive bias"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "reminiscence bump",
+   "listed_as": [
+    "Reminiscence bump"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "repetition blindness",
+   "listed_as": [
+    "Repetition blindness"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "restraint bias",
+   "listed_as": [
+    "Restraint bias"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "rhyme as reason effect",
+   "listed_as": [
+    "Rhyme as reason effect"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "risk compensation",
+   "listed_as": [
+    "Risk compensation"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "rosy retrospection",
+   "listed_as": [
+    "Rosy retrospection"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "salience bias",
+   "listed_as": [
+    "Salience bias"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "saying is believing effect",
+   "listed_as": [
+    "Saying is believing effect"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "scope insensitivity",
+   "listed_as": [
+    "scope insensitivity"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "scope neglect",
+   "listed_as": [
+    "Scope neglect"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "selective perception",
+   "listed_as": [
+    "Selective perception"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "self-generation effect",
+   "listed_as": [
+    "Self-generation effect"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "self-relevance effect",
+   "listed_as": [
+    "Self-relevance effect"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "self-serving bias",
+   "listed_as": [
+    "Self-serving bias"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "semmelweis reflex",
+   "listed_as": [
+    "Semmelweis reflex"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "serial position effect",
+   "listed_as": [
+    "Serial position effect",
+    "serial position effect"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "sexual overperception bias",
+   "listed_as": [
+    "Sexual overperception bias"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "shared information bias",
+   "listed_as": [
+    "Shared information bias"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "social comparison bias",
+   "listed_as": [
+    "Social comparison bias"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "social cryptomnesia",
+   "listed_as": [
+    "Social cryptomnesia"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "social desirability bias",
+   "listed_as": [
+    "Social desirability bias"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "source confusion",
+   "listed_as": [
+    "Source confusion"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "spacing effect",
+   "listed_as": [
+    "Spacing effect"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "spotlight effect",
+   "listed_as": [
+    "Spotlight effect"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "state-dependent memory",
+   "listed_as": [
+    "state-dependent memory"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "status quo bias",
+   "listed_as": [
+    "Status quo bias"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "stereotype bias",
+   "listed_as": [
+    "Stereotype bias"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "stereotypical bias",
+   "listed_as": [
+    "stereotypical bias",
+    "Stereotypical bias"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "stereotyping",
+   "listed_as": [
+    "Stereotyping"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "subadditivity effect",
+   "listed_as": [
+    "Subadditivity effect"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "subjective validation",
+   "listed_as": [
+    "Subjective validation"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "suffix effect",
+   "listed_as": [
+    "Suffix effect"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "suggestibility",
+   "listed_as": [
+    "Suggestibility"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "surrogation",
+   "listed_as": [
+    "Surrogation"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "survivorship bias",
+   "listed_as": [
+    "Survivorship bias"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "system justification",
+   "listed_as": [
+    "System justification"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "tachypsychia",
+   "listed_as": [
+    "Tachypsychia"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "teleological bias",
+   "listed_as": [
+    "Teleological bias"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "telescoping effect",
+   "listed_as": [
+    "Telescoping effect"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "testing effect",
+   "listed_as": [
+    "Testing effect"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "third-person effect",
+   "listed_as": [
+    "Third-person effect"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "time-saving bias",
+   "listed_as": [
+    "Time-saving bias"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "tip of the tongue phenomenon",
+   "listed_as": [
+    "Tip of the tongue phenomenon"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "trait ascription bias",
+   "listed_as": [
+    "Trait ascription bias"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "travis syndrome",
+   "listed_as": [
+    "Travis Syndrome"
+   ],
+   "revisions": [
+    "2016"
+   ]
+  },
+  {
+   "term": "truth bias",
+   "listed_as": [
+    "truth bias"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "turkey illusion",
+   "listed_as": [
+    "Turkey illusion"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "ultimate attribution error",
+   "listed_as": [
+    "Ultimate attribution error"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "unit bias",
+   "listed_as": [
+    "Unit bias"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "value selection bias",
+   "listed_as": [
+    "Value selection bias"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "verbatim effect",
+   "listed_as": [
+    "Verbatim effect"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "von restorff effect",
+   "listed_as": [
+    "von Restorff effect",
+    "Von Restorff effect"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "weber-fechner law",
+   "listed_as": [
+    "Weber–Fechner law"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "well travelled road effect",
+   "listed_as": [
+    "Well travelled road effect"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "women are wonderful effect",
+   "listed_as": [
+    "Women are wonderful effect"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "worse-than-average effect",
+   "listed_as": [
+    "Worse-than-average effect"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "zeigarnik effect",
+   "listed_as": [
+    "Zeigarnik effect"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "zero-risk bias",
+   "listed_as": [
+    "Zero-risk bias"
+   ],
+   "revisions": [
+    "current",
+    "2016"
+   ]
+  },
+  {
+   "term": "zero-sum bias",
+   "listed_as": [
+    "Zero-sum bias"
+   ],
+   "revisions": [
+    "current"
+   ]
+  },
+  {
+   "term": "zero-sum heuristic",
+   "listed_as": [
+    "Zero-sum heuristic"
+   ],
+   "revisions": [
+    "2016"
+   ]
+  }
+ ],
+ "dropped": [
+  {
+   "name": "systematic bias",
+   "revision": "current",
+   "reason": "technical or statistical sense only (screening rule S6)"
+  },
+  {
+   "name": "selection bias",
+   "revision": "current",
+   "reason": "technical or statistical sense only (screening rule S6)"
+  },
+  {
+   "name": "gender bias",
+   "revision": "current",
+   "reason": "modifier on the stop list of the screening pattern rule (S5)"
+  },
+  {
+   "name": "unconscious bias",
+   "revision": "current",
+   "reason": "modifier on the stop list of the screening pattern rule (S5)"
+  },
+  {
+   "name": "implicit bias",
+   "revision": "current",
+   "reason": "modifier on the stop list of the screening pattern rule (S5)"
+  },
+  {
+   "name": "Persistence",
+   "revision": "current",
+   "reason": "single word with many unrelated senses (memory persistence in the list)"
+  },
+  {
+   "name": "Gender differences in eyewitness memory",
+   "revision": "current",
+   "reason": "a research topic, not a construct name"
+  }
+ ]
+}

@@ -1,0 +1,404 @@
+bias_id,source,leaf,n_terms,terms,catalogue,search_round
+G:cognitive bias,generic,,1,cognitive bias,generic,A
+G:cognitive biases,generic,,1,cognitive biases,generic,A
+G:heuristics and biases,generic,,1,heuristics and biases,generic,A
+G:judgment bias,generic,,1,judgment bias,generic,A
+G:judgement bias,generic,,1,judgement bias,generic,A
+G:decision bias,generic,,1,decision bias,generic,A
+G:decision-making bias,generic,,1,decision-making bias,generic,A
+G:reasoning bias,generic,,1,reasoning bias,generic,A
+G:behavioral bias,generic,,1,behavioral bias,generic,A
+G:behavioural bias,generic,,1,behavioural bias,generic,A
+G:cognitive heuristic,generic,,1,cognitive heuristic,generic,A
+G:cognitive heuristics,generic,,1,cognitive heuristics,generic,A
+G:judgmental heuristic,generic,,1,judgmental heuristic,generic,A
+G:mental shortcut,generic,,1,mental shortcut,generic,A
+G:mental shortcuts,generic,,1,mental shortcuts,generic,A
+G:bounded rationality,generic,,1,bounded rationality,generic,A
+G:dual-process,generic,,1,dual-process,generic,A
+G:heuristic processing,generic,,1,heuristic processing,generic,A
+G:heuristic-systematic,generic,,1,heuristic-systematic,generic,A
+G:cognitive illusion,generic,,1,cognitive illusion,generic,A
+G:decision error,generic,,1,decision error,generic,A
+G:thinking error,generic,,1,thinking error,generic,A
+C:action bias,catalogue,,1,action bias,wikipedia_current,A
+C:actor-observer bias,catalogue,,1,actor-observer bias,wikipedia_current; wikipedia_2016,A
+C:additive bias,catalogue,,1,additive bias,wikipedia_current,A
+C:aesthetic usability effect,catalogue,,1,aesthetic usability effect,catalogue_terms_round2; wikipedia_current,A
+C:affect infusion,catalogue,,1,affect infusion,catalogue_terms_round2,A
+C:agent detection bias,catalogue,,1,agent detection bias,wikipedia_current,A
+C:ambiguity effect,catalogue,,1,ambiguity effect,wikipedia_current; wikipedia_2016,A
+C:anchoring,catalogue,,1,anchoring,wikipedia_2016,A
+C:anchoring bias,catalogue,,1,anchoring bias,wikipedia_current,A
+C:anthropocentric thinking,catalogue,,1,anthropocentric thinking,wikipedia_current,A
+C:anthropomorphism,catalogue,,1,anthropomorphism,wikipedia_current; wikipedia_2016,A
+C:anthropomorphism bias,catalogue,,1,anthropomorphism bias,catalogue_terms_round2,A
+C:apophenia,catalogue,,1,apophenia,wikipedia_current,A
+C:assumed similarity bias,catalogue,,1,assumed similarity bias,wikipedia_current,A
+C:attentional bias,catalogue,,1,attentional bias,wikipedia_current; wikipedia_2016,A
+C:attentional blink,catalogue,,1,attentional blink,catalogue_terms_round2,A
+C:attractiveness halo,catalogue,,1,attractiveness halo,catalogue_terms_round2,A
+C:attribute substitution,catalogue,,1,attribute substitution,wikipedia_current,A
+C:authority bias,catalogue,,1,authority bias,wikipedia_current; wikipedia_2016,A
+C:authority gradient,catalogue,,1,authority gradient,catalogue_terms_round2,A
+C:authority heuristic,catalogue,,1,authority heuristic,catalogue_terms_round2,A
+C:automation bias,catalogue,,1,automation bias,wikipedia_current; wikipedia_2016,A
+C:automation surprise,catalogue,,1,automation surprise,catalogue_terms_round2,A
+C:availability cascade,catalogue,,1,availability cascade,wikipedia_current; wikipedia_2016,A
+C:availability heuristic,catalogue,,1,availability heuristic,wikipedia_current; wikipedia_2016,A
+C:backfire effect,catalogue,,1,backfire effect,catalogue_terms_round2; wikipedia_current; wikipedia_2016,A
+C:ballot order effect,catalogue,,1,ballot order effect,wikipedia_current,A
+C:bandwagon effect,catalogue,,1,bandwagon effect,wikipedia_current; wikipedia_2016,A
+C:bandwagon heuristic,catalogue,,1,bandwagon heuristic,catalogue_terms_round2,A
+C:barnum effect,catalogue,,1,barnum effect,catalogue_terms_round2; wikipedia_current; wikipedia_2016,A
+C:base rate fallacy,catalogue,,1,base rate fallacy,wikipedia_current; wikipedia_2016,A
+C:base rate neglect,catalogue,,1,base rate neglect,wikipedia_current; wikipedia_2016,A
+C:beauty is good,catalogue,,1,beauty is good,catalogue_terms_round2,A
+C:belief bias,catalogue,,1,belief bias,catalogue_terms_round2; wikipedia_current; wikipedia_2016,A
+C:belief in a just world,catalogue,,1,belief in a just world,catalogue_terms_round2,A
+C:ben franklin effect,catalogue,,1,ben franklin effect,catalogue_terms_round2; wikipedia_current,A
+C:benefit heuristic,catalogue,,1,benefit heuristic,catalogue_terms_round2,A
+C:berkson's paradox,catalogue,,1,berkson's paradox,wikipedia_current,A
+C:bias blind spot,catalogue,,1,bias blind spot,wikipedia_current; wikipedia_2016,A
+C:bizarreness effect,catalogue,,1,bizarreness effect,wikipedia_current; wikipedia_2016,A
+C:boundary extension,catalogue,,1,boundary extension,wikipedia_current,A
+C:brand heuristic,catalogue,,1,brand heuristic,catalogue_terms_round2,A
+C:bubble heuristic,catalogue,,1,bubble heuristic,catalogue_terms_round2,A
+C:bullshit receptivity,catalogue,,1,bullshit receptivity,catalogue_terms_round2,A
+C:change bias,catalogue,,1,change bias,wikipedia_2016,A
+C:cheerleader effect,catalogue,,1,cheerleader effect,wikipedia_current; wikipedia_2016,A
+C:childhood amnesia,catalogue,,1,childhood amnesia,wikipedia_current; wikipedia_2016,A
+C:choice blindness,catalogue,,1,choice blindness,catalogue_terms_round2,A
+C:choice supportive bias,catalogue,,1,choice supportive bias,catalogue_terms_round2; wikipedia_current; wikipedia_2016,A
+C:clickbait susceptibility,catalogue,,1,clickbait susceptibility,catalogue_terms_round2,A
+C:clustering illusion,catalogue,,1,clustering illusion,wikipedia_current; wikipedia_2016,A
+C:cognitive dissonance,catalogue,,1,cognitive dissonance,catalogue_terms_round2; wikipedia_current,A
+C:commitment and consistency,catalogue,,1,commitment and consistency,catalogue_terms_round2,A
+C:common source bias,catalogue,,1,common source bias,wikipedia_current,A
+C:compassion fade,catalogue,,1,compassion fade,catalogue_terms_round2; wikipedia_current,A
+C:complacency bias,catalogue,,1,complacency bias,catalogue_terms_round2,A
+C:compromise effect,catalogue,,1,compromise effect,wikipedia_current,A
+C:confirmation bias,catalogue,,1,confirmation bias,wikipedia_current; wikipedia_2016,A
+C:congruence bias,catalogue,,1,congruence bias,wikipedia_current; wikipedia_2016,A
+C:conjunction fallacy,catalogue,,1,conjunction fallacy,wikipedia_current; wikipedia_2016,A
+C:conservatism bias,catalogue,,1,conservatism bias,wikipedia_current; wikipedia_2016,A
+C:consistency bias,catalogue,,1,consistency bias,wikipedia_current; wikipedia_2016,A
+C:consistency heuristic,catalogue,,1,consistency heuristic,catalogue_terms_round2,A
+C:consistency principle,catalogue,,1,consistency principle,catalogue_terms_round2,A
+C:conspiracy mentality,catalogue,,1,conspiracy mentality,catalogue_terms_round2,A
+C:context effect,catalogue,,1,context effect,wikipedia_current; wikipedia_2016,A
+C:context neglect bias,catalogue,,1,context neglect bias,wikipedia_current,A
+C:continued influence effect,catalogue,,1,continued influence effect,wikipedia_current; wikipedia_2016,A
+C:contrast effect,catalogue,,1,contrast effect,catalogue_terms_round2; wikipedia_current; wikipedia_2016,A
+C:control paradox,catalogue,,1,control paradox,catalogue_terms_round2,A
+C:coolness heuristic,catalogue,,1,coolness heuristic,catalogue_terms_round2,A
+C:courtesy bias,catalogue,,1,courtesy bias,wikipedia_current,A
+C:credential heuristic,catalogue,,1,credential heuristic,catalogue_terms_round2,A
+C:cross-race effect,catalogue,,1,cross-race effect,wikipedia_current; wikipedia_2016,A
+C:cryptomnesia,catalogue,,1,cryptomnesia,wikipedia_current; wikipedia_2016,A
+C:cue-dependent forgetting,catalogue,,1,cue-dependent forgetting,wikipedia_current,A
+C:curse of knowledge,catalogue,,1,curse of knowledge,catalogue_terms_round2; wikipedia_current; wikipedia_2016,A
+C:deadline effect,catalogue,,1,deadline effect,catalogue_terms_round2,A
+C:decision fatigue,catalogue,,1,decision fatigue,catalogue_terms_round2,A
+C:declinism,catalogue,,1,declinism,wikipedia_current; wikipedia_2016,A
+C:decoy,catalogue,,1,decoy,catalogue_terms_round2,A
+C:decoy effect,catalogue,,1,decoy effect,wikipedia_current; wikipedia_2016,A
+C:default effect,catalogue,,1,default effect,wikipedia_current,A
+C:default trust,catalogue,,1,default trust,catalogue_terms_round2,A
+C:defensive attribution hypothesis,catalogue,,1,defensive attribution hypothesis,wikipedia_current; wikipedia_2016,A
+C:denomination effect,catalogue,,1,denomination effect,wikipedia_current; wikipedia_2016,A
+C:description experience gap,catalogue,,1,description experience gap,catalogue_terms_round2,A
+C:disposition effect,catalogue,,1,disposition effect,wikipedia_current; wikipedia_2016,A
+C:distinction bias,catalogue,,1,distinction bias,catalogue_terms_round2; wikipedia_current; wikipedia_2016,A
+C:domain neglect bias,catalogue,,1,domain neglect bias,wikipedia_current,A
+C:door in the face,catalogue,,1,door in the face,catalogue_terms_round2,A
+C:doubling-back aversion,catalogue,,1,doubling-back aversion,wikipedia_current,A
+C:dread aversion,catalogue,,1,dread aversion,wikipedia_current,A
+C:dunning-kruger effect,catalogue,,1,dunning-kruger effect,wikipedia_current; wikipedia_2016,A
+C:duration neglect,catalogue,,1,duration neglect,wikipedia_current; wikipedia_2016,A
+C:effort heuristic,catalogue,,1,effort heuristic,catalogue_terms_round2,A
+C:effort justification,catalogue,,1,effort justification,wikipedia_current,A
+C:ego depletion,catalogue,,1,ego depletion,catalogue_terms_round2,A
+C:egocentric bias,catalogue,,1,egocentric bias,catalogue_terms_round2; wikipedia_current; wikipedia_2016,A
+C:eliza effect,catalogue,,1,eliza effect,catalogue_terms_round2,A
+C:embodiment bias,catalogue,,1,embodiment bias,wikipedia_current,A
+C:emotional contagion,catalogue,,1,emotional contagion,catalogue_terms_round2,A
+C:empathy gap,catalogue,,1,empathy gap,wikipedia_2016,A
+C:end-of-history illusion,catalogue,,1,end-of-history illusion,wikipedia_current,A
+C:endorsement heuristic,catalogue,,1,endorsement heuristic,catalogue_terms_round2,A
+C:endowment effect,catalogue,,1,endowment effect,wikipedia_current; wikipedia_2016,A
+C:ephemerality heuristic,catalogue,,1,ephemerality heuristic,catalogue_terms_round2,A
+C:escalation of commitment,catalogue,,1,escalation of commitment,wikipedia_current,A
+C:essentialism,catalogue,,1,essentialism,wikipedia_2016,A
+C:euphoric recall,catalogue,,1,euphoric recall,wikipedia_current,A
+C:exaggerated expectation,catalogue,,1,exaggerated expectation,wikipedia_current; wikipedia_2016,A
+C:expectancy violation heuristic,catalogue,,1,expectancy violation heuristic,catalogue_terms_round2,A
+C:expectation bias,catalogue,,1,expectation bias,wikipedia_current; wikipedia_2016,A
+C:experimenter's bias,catalogue,,1,experimenter's bias,wikipedia_current; wikipedia_2016,A
+C:extension neglect,catalogue,,1,extension neglect,wikipedia_current,A
+C:extrinsic incentives bias,catalogue,,1,extrinsic incentives bias,wikipedia_current; wikipedia_2016,A
+C:fading affect bias,catalogue,,1,fading affect bias,catalogue_terms_round2; wikipedia_current; wikipedia_2016,A
+C:false consensus effect,catalogue,,1,false consensus effect,wikipedia_current; wikipedia_2016,A
+C:false memory,catalogue,,1,false memory,catalogue_terms_round2; wikipedia_current; wikipedia_2016,A
+C:false uniqueness bias,catalogue,,1,false uniqueness bias,wikipedia_current,A
+C:familiarity backfire,catalogue,,1,familiarity backfire,catalogue_terms_round2,A
+C:familiarity principle,catalogue,,1,familiarity principle,wikipedia_current,A
+C:fast and frugal heuristics,catalogue,,1,fast and frugal heuristics,catalogue_terms_round2,A
+C:fluency heuristic,catalogue,,1,fluency heuristic,wikipedia_current,A
+C:focalism,catalogue,,1,focalism,catalogue_terms_round2; wikipedia_2016,A
+C:focusing effect,catalogue,,1,focusing effect,catalogue_terms_round2; wikipedia_2016,A
+C:foot in the door,catalogue,,1,foot in the door,catalogue_terms_round2,A
+C:forer effect,catalogue,,1,forer effect,catalogue_terms_round2; wikipedia_current; wikipedia_2016,A
+C:form function attribution bias,catalogue,,1,form function attribution bias,wikipedia_current,A
+C:framing effect,catalogue,,1,framing effect,wikipedia_current; wikipedia_2016,A
+C:frequency illusion,catalogue,,1,frequency illusion,catalogue_terms_round2; wikipedia_current; wikipedia_2016,A
+C:functional fixedness,catalogue,,1,functional fixedness,catalogue_terms_round2; wikipedia_current; wikipedia_2016,A
+C:fundamental attribution error,catalogue,,1,fundamental attribution error,wikipedia_current; wikipedia_2016,A
+C:fuzzy boundary heuristic,catalogue,,1,fuzzy boundary heuristic,catalogue_terms_round2,A
+C:g. i. joe fallacy,catalogue,,1,g. i. joe fallacy,wikipedia_current,A
+C:gain loss framing,catalogue,,1,gain loss framing,catalogue_terms_round2,A
+C:gambler's fallacy,catalogue,,1,gambler's fallacy,wikipedia_current; wikipedia_2016,A
+C:generation effect,catalogue,,1,generation effect,wikipedia_current; wikipedia_2016,A
+C:google effect,catalogue,,1,google effect,catalogue_terms_round2; wikipedia_current; wikipedia_2016,A
+C:group attribution error,catalogue,,1,group attribution error,wikipedia_current; wikipedia_2016,A
+C:group polarization,catalogue,,1,group polarization,catalogue_terms_round2,A
+C:groupshift,catalogue,,1,groupshift,wikipedia_current,A
+C:groupthink,catalogue,,1,groupthink,wikipedia_current,A
+C:halo effect,catalogue,,1,halo effect,wikipedia_current; wikipedia_2016,A
+C:hard easy effect,catalogue,,1,hard easy effect,catalogue_terms_round2; wikipedia_current; wikipedia_2016,A
+C:hedonic recall bias,catalogue,,1,hedonic recall bias,wikipedia_current,A
+C:hindsight bias,catalogue,,1,hindsight bias,wikipedia_current; wikipedia_2016,A
+C:hostile attribution bias,catalogue,,1,hostile attribution bias,catalogue_terms_round2; wikipedia_current,A
+C:hot-cold empathy gap,catalogue,,1,hot-cold empathy gap,wikipedia_current,A
+C:hot-hand fallacy,catalogue,,1,hot-hand fallacy,wikipedia_current; wikipedia_2016,A
+C:humor effect,catalogue,,1,humor effect,wikipedia_current; wikipedia_2016,A
+C:hungry judge effect,catalogue,,1,hungry judge effect,wikipedia_current,A
+C:hyperbolic discounting,catalogue,,1,hyperbolic discounting,wikipedia_current; wikipedia_2016,A
+C:hyperbolic discounting of privacy,catalogue,,1,hyperbolic discounting of privacy,catalogue_terms_round2,A
+C:identifiable victim effect,catalogue,,1,identifiable victim effect,catalogue_terms_round2; wikipedia_current; wikipedia_2016,A
+C:ikea effect,catalogue,,1,ikea effect,catalogue_terms_round2; wikipedia_2016,A
+C:illusion of asymmetric insight,catalogue,,1,illusion of asymmetric insight,catalogue_terms_round2; wikipedia_current; wikipedia_2016,A
+C:illusion of control,catalogue,,1,illusion of control,wikipedia_current; wikipedia_2016,A
+C:illusion of control in security,catalogue,,1,illusion of control in security,catalogue_terms_round2,A
+C:illusion of explanatory depth,catalogue,,1,illusion of explanatory depth,wikipedia_current,A
+C:illusion of external agency,catalogue,,1,illusion of external agency,wikipedia_2016,A
+C:illusion of knowledge,catalogue,,1,illusion of knowledge,catalogue_terms_round2,A
+C:illusion of learning,catalogue,,1,illusion of learning,wikipedia_current,A
+C:illusion of skill,catalogue,,1,illusion of skill,catalogue_terms_round2,A
+C:illusion of transparency,catalogue,,1,illusion of transparency,wikipedia_current; wikipedia_2016,A
+C:illusion of truth effect,catalogue,,1,illusion of truth effect,wikipedia_2016,A
+C:illusion of understanding,catalogue,,1,illusion of understanding,catalogue_terms_round2,A
+C:illusion of validity,catalogue,,1,illusion of validity,wikipedia_current; wikipedia_2016,A
+C:illusory correlation,catalogue,,1,illusory correlation,catalogue_terms_round2; wikipedia_current; wikipedia_2016,A
+C:illusory pattern perception,catalogue,,1,illusory pattern perception,catalogue_terms_round2,A
+C:illusory superiority,catalogue,,1,illusory superiority,wikipedia_current; wikipedia_2016,A
+C:illusory truth effect,catalogue,,1,illusory truth effect,wikipedia_current,A
+C:impact bias,catalogue,,1,impact bias,catalogue_terms_round2; wikipedia_current; wikipedia_2016,A
+C:implicit association,catalogue,,1,implicit association,wikipedia_current,A
+C:implied truth effect,catalogue,,1,implied truth effect,catalogue_terms_round2,A
+C:impostor syndrome,catalogue,,1,impostor syndrome,wikipedia_current,A
+C:inattentional deafness,catalogue,,1,inattentional deafness,catalogue_terms_round2,A
+C:information avoidance,catalogue,,1,information avoidance,catalogue_terms_round2,A
+C:information bias,catalogue,,1,information bias,catalogue_terms_round2; wikipedia_current; wikipedia_2016,A
+C:information cascade,catalogue,,1,information cascade,catalogue_terms_round2,A
+C:ingroup bias,catalogue,,1,ingroup bias,wikipedia_current; wikipedia_2016,A
+C:insensitivity to sample size,catalogue,,1,insensitivity to sample size,wikipedia_current; wikipedia_2016,A
+C:instant gratification heuristic,catalogue,,1,instant gratification heuristic,catalogue_terms_round2,A
+C:intentionality bias,catalogue,,1,intentionality bias,wikipedia_current,A
+C:interoceptive bias,catalogue,,1,interoceptive bias,wikipedia_current,A
+C:intrusiveness heuristic,catalogue,,1,intrusiveness heuristic,catalogue_terms_round2,A
+C:intuitive thinking,catalogue,,1,intuitive thinking,catalogue_terms_round2,A
+C:irrational escalation,catalogue,,1,irrational escalation,wikipedia_2016,A
+C:jumping to conclusions,catalogue,,1,jumping to conclusions,catalogue_terms_round2,A
+C:just-world fallacy,catalogue,,1,just-world fallacy,wikipedia_current,A
+C:just world hypothesis,catalogue,,1,just world hypothesis,catalogue_terms_round2; wikipedia_2016,A
+C:lag effect,catalogue,,1,lag effect,wikipedia_current; wikipedia_2016,A
+C:law of the instrument,catalogue,,1,law of the instrument,wikipedia_current,A
+C:law of triviality,catalogue,,1,law of triviality,wikipedia_2016,A
+C:lazy thinking,catalogue,,1,lazy thinking,catalogue_terms_round2,A
+C:less is better effect,catalogue,,1,less is better effect,catalogue_terms_round2; wikipedia_current; wikipedia_2016,A
+C:leveling and sharpening,catalogue,,1,leveling and sharpening,wikipedia_current; wikipedia_2016,A
+C:levels-of-processing effect,catalogue,,1,levels-of-processing effect,wikipedia_current; wikipedia_2016,A
+C:lie bias,catalogue,,1,lie bias,catalogue_terms_round2,A
+C:liking gap,catalogue,,1,liking gap,catalogue_terms_round2,A
+C:list-length effect,catalogue,,1,list-length effect,wikipedia_current; wikipedia_2016,A
+C:loss aversion,catalogue,,1,loss aversion,wikipedia_current; wikipedia_2016,A
+C:loss framing,catalogue,,1,loss framing,catalogue_terms_round2,A
+C:low prevalence effect,catalogue,,1,low prevalence effect,catalogue_terms_round2,A
+C:memory inhibition,catalogue,,1,memory inhibition,wikipedia_current,A
+C:mental accounting,catalogue,,1,mental accounting,catalogue_terms_round2,A
+C:mere exposure effect,catalogue,,1,mere exposure effect,wikipedia_current; wikipedia_2016,A
+C:mere ownership effect,catalogue,,1,mere ownership effect,catalogue_terms_round2,A
+C:mere urgency effect,catalogue,,1,mere urgency effect,catalogue_terms_round2,A
+C:misinformation effect,catalogue,,1,misinformation effect,wikipedia_current; wikipedia_2016,A
+C:misinterpreted-effort hypothesis,catalogue,,1,misinterpreted-effort hypothesis,wikipedia_current,A
+C:modality effect,catalogue,,1,modality effect,wikipedia_current; wikipedia_2016,A
+C:mode error,catalogue,,1,mode error,catalogue_terms_round2,A
+C:money illusion,catalogue,,1,money illusion,catalogue_terms_round2; wikipedia_current; wikipedia_2016,A
+C:mood-congruent memory bias,catalogue,,1,mood-congruent memory bias,wikipedia_current; wikipedia_2016,A
+C:moral credential effect,catalogue,,1,moral credential effect,wikipedia_current; wikipedia_2016,A
+C:moral luck,catalogue,,1,moral luck,wikipedia_current; wikipedia_2016,A
+C:motonormativity,catalogue,,1,motonormativity,wikipedia_current,A
+C:naive cynicism,catalogue,,1,naive cynicism,catalogue_terms_round2; wikipedia_current; wikipedia_2016,A
+C:naive realism,catalogue,,1,naive realism,wikipedia_current; wikipedia_2016,A
+C:naive scepticism,catalogue,,1,naive scepticism,catalogue_terms_round2,A
+C:need for cognition,catalogue,,1,need for cognition,catalogue_terms_round2,A
+C:negativity bias,catalogue,,1,negativity bias,wikipedia_current; wikipedia_2016,A
+C:negativity dominance,catalogue,,1,negativity dominance,catalogue_terms_round2,A
+C:negativity effect,catalogue,,1,negativity effect,wikipedia_current; wikipedia_2016,A
+C:neglect of probability,catalogue,,1,neglect of probability,wikipedia_current; wikipedia_2016,A
+C:next-in-line effect,catalogue,,1,next-in-line effect,wikipedia_current; wikipedia_2016,A
+C:non-adaptive choice switching,catalogue,,1,non-adaptive choice switching,wikipedia_current,A
+C:normalcy bias,catalogue,,1,normalcy bias,wikipedia_current; wikipedia_2016,A
+C:not invented here,catalogue,,1,not invented here,catalogue_terms_round2; wikipedia_current; wikipedia_2016,A
+C:novelty bias,catalogue,,1,novelty bias,wikipedia_current,A
+C:novelty heuristic,catalogue,,1,novelty heuristic,catalogue_terms_round2,A
+C:objectivity illusion,catalogue,,1,objectivity illusion,wikipedia_current,A
+C:observer expectancy effect,catalogue,,1,observer expectancy effect,catalogue_terms_round2; wikipedia_current; wikipedia_2016,A
+C:omission bias,catalogue,,1,omission bias,wikipedia_current; wikipedia_2016,A
+C:online security cue,catalogue,,1,online security cue,catalogue_terms_round2,A
+C:optimism bias,catalogue,,1,optimism bias,wikipedia_current; wikipedia_2016,A
+C:optimistic bias in security,catalogue,,1,optimistic bias in security,catalogue_terms_round2,A
+C:ostrich effect,catalogue,,1,ostrich effect,catalogue_terms_round2; wikipedia_current; wikipedia_2016,A
+C:othello error,catalogue,,1,othello error,catalogue_terms_round2,A
+C:out of the loop,catalogue,,1,out of the loop,catalogue_terms_round2,A
+C:outcome bias,catalogue,,1,outcome bias,wikipedia_current; wikipedia_2016,A
+C:outgroup favoritism,catalogue,,1,outgroup favoritism,wikipedia_current,A
+C:outgroup homogeneity bias,catalogue,,1,outgroup homogeneity bias,wikipedia_current; wikipedia_2016,A
+C:overclaiming,catalogue,,1,overclaiming,catalogue_terms_round2,A
+C:overconfidence effect,catalogue,,1,overconfidence effect,wikipedia_current; wikipedia_2016,A
+C:overreliance,catalogue,,1,overreliance,catalogue_terms_round2,A
+C:overtrust,catalogue,,1,overtrust,catalogue_terms_round2,A
+C:pareidolia,catalogue,,1,pareidolia,wikipedia_current; wikipedia_2016,A
+C:part-list cueing effect,catalogue,,1,part-list cueing effect,wikipedia_current; wikipedia_2016,A
+C:peak-end rule,catalogue,,1,peak-end rule,wikipedia_current; wikipedia_2016,A
+C:peltzman effect,catalogue,,1,peltzman effect,wikipedia_current; wikipedia_2016,A
+C:perky effect,catalogue,,1,perky effect,wikipedia_current,A
+C:persuasive intent heuristic,catalogue,,1,persuasive intent heuristic,catalogue_terms_round2,A
+C:pessimism bias,catalogue,,1,pessimism bias,wikipedia_current; wikipedia_2016,A
+C:phantom effect,catalogue,,1,phantom effect,wikipedia_current,A
+C:picture superiority effect,catalogue,,1,picture superiority effect,wikipedia_current; wikipedia_2016,A
+C:placement bias,catalogue,,1,placement bias,wikipedia_current,A
+C:plan continuation bias,catalogue,,1,plan continuation bias,wikipedia_current,A
+C:planning bias,catalogue,,1,planning bias,catalogue_terms_round2,A
+C:planning fallacy,catalogue,,1,planning fallacy,wikipedia_current; wikipedia_2016,A
+C:plant blindness,catalogue,,1,plant blindness,wikipedia_current,A
+C:position effect in search,catalogue,,1,position effect in search,catalogue_terms_round2,A
+C:positivity bias,catalogue,,1,positivity bias,catalogue_terms_round2,A
+C:positivity effect,catalogue,,1,positivity effect,wikipedia_current; wikipedia_2016,A
+C:post purchase rationalization,catalogue,,1,post purchase rationalization,catalogue_terms_round2; wikipedia_2016,A
+C:present bias,catalogue,,1,present bias,wikipedia_current,A
+C:presentation bias,catalogue,,1,presentation bias,catalogue_terms_round2,A
+C:prevalence effect,catalogue,,1,prevalence effect,catalogue_terms_round2,A
+C:prevention bias,catalogue,,1,prevention bias,wikipedia_current,A
+C:price quality heuristic,catalogue,,1,price quality heuristic,catalogue_terms_round2,A
+C:primacy effect,catalogue,,1,primacy effect,wikipedia_current; wikipedia_2016,A
+C:privacy calculus bias,catalogue,,1,privacy calculus bias,catalogue_terms_round2,A
+C:pro innovation bias,catalogue,,1,pro innovation bias,catalogue_terms_round2; wikipedia_current; wikipedia_2016,A
+C:probability matching,catalogue,,1,probability matching,wikipedia_current,A
+C:processing difficulty effect,catalogue,,1,processing difficulty effect,wikipedia_current; wikipedia_2016,A
+C:projection bias,catalogue,,1,projection bias,wikipedia_current; wikipedia_2016,A
+C:projection heuristic,catalogue,,1,projection heuristic,catalogue_terms_round2,A
+C:proportionality bias,catalogue,,1,proportionality bias,wikipedia_current,A
+C:pseudo inefficacy,catalogue,,1,pseudo inefficacy,catalogue_terms_round2,A
+C:pseudocertainty effect,catalogue,,1,pseudocertainty effect,wikipedia_current; wikipedia_2016,A
+C:psychic numbing,catalogue,,1,psychic numbing,catalogue_terms_round2,A
+C:publicness heuristic,catalogue,,1,publicness heuristic,catalogue_terms_round2,A
+C:puritanical bias,catalogue,,1,puritanical bias,wikipedia_current,A
+C:pygmalion effect,catalogue,,1,pygmalion effect,wikipedia_current,A
+C:quantification bias,catalogue,,1,quantification bias,wikipedia_current,A
+C:ranking bias,catalogue,,1,ranking bias,catalogue_terms_round2,A
+C:reactance,catalogue,,1,reactance,wikipedia_current; wikipedia_2016,A
+C:reactive devaluation,catalogue,,1,reactive devaluation,wikipedia_current; wikipedia_2016,A
+C:realism heuristic,catalogue,,1,realism heuristic,catalogue_terms_round2,A
+C:recency effect,catalogue,,1,recency effect,wikipedia_current; wikipedia_2016,A
+C:recency illusion,catalogue,,1,recency illusion,wikipedia_current; wikipedia_2016,A
+C:reciprocity heuristic,catalogue,,1,reciprocity heuristic,catalogue_terms_round2,A
+C:reflexive open mindedness,catalogue,,1,reflexive open mindedness,catalogue_terms_round2,A
+C:regressive bias,catalogue,,1,regressive bias,wikipedia_current; wikipedia_2016,A
+C:reminiscence bump,catalogue,,1,reminiscence bump,wikipedia_current; wikipedia_2016,A
+C:repetition blindness,catalogue,,1,repetition blindness,wikipedia_current,A
+C:restraint bias,catalogue,,1,restraint bias,catalogue_terms_round2; wikipedia_current; wikipedia_2016,A
+C:rhyme as reason effect,catalogue,,1,rhyme as reason effect,catalogue_terms_round2; wikipedia_current; wikipedia_2016,A
+C:risk as feelings,catalogue,,1,risk as feelings,catalogue_terms_round2,A
+C:risk compensation,catalogue,,1,risk compensation,wikipedia_current; wikipedia_2016,A
+C:rosy retrospection,catalogue,,1,rosy retrospection,wikipedia_current; wikipedia_2016,A
+C:salience bias,catalogue,,1,salience bias,wikipedia_current,A
+C:satisfaction of search,catalogue,,1,satisfaction of search,catalogue_terms_round2,A
+C:satisficing,catalogue,,1,satisficing,catalogue_terms_round2,A
+C:saying is believing effect,catalogue,,1,saying is believing effect,wikipedia_current,A
+C:scarcity mindset,catalogue,,1,scarcity mindset,catalogue_terms_round2,A
+C:scope insensitivity,catalogue,,1,scope insensitivity,wikipedia_current,A
+C:scope neglect,catalogue,,1,scope neglect,wikipedia_current,A
+C:search engine manipulation effect,catalogue,,1,search engine manipulation effect,catalogue_terms_round2,A
+C:security fatigue,catalogue,,1,security fatigue,catalogue_terms_round2,A
+C:security heuristic,catalogue,,1,security heuristic,catalogue_terms_round2,A
+C:selective perception,catalogue,,1,selective perception,catalogue_terms_round2; wikipedia_current; wikipedia_2016,A
+C:self confirmation heuristic,catalogue,,1,self confirmation heuristic,catalogue_terms_round2,A
+C:self-generation effect,catalogue,,1,self-generation effect,wikipedia_current; wikipedia_2016,A
+C:self-relevance effect,catalogue,,1,self-relevance effect,wikipedia_current; wikipedia_2016,A
+C:self-serving bias,catalogue,,1,self-serving bias,wikipedia_current; wikipedia_2016,A
+C:semmelweis reflex,catalogue,,1,semmelweis reflex,catalogue_terms_round2; wikipedia_current; wikipedia_2016,A
+C:sense of community heuristic,catalogue,,1,sense of community heuristic,catalogue_terms_round2,A
+C:serial position effect,catalogue,,1,serial position effect,wikipedia_current; wikipedia_2016,A
+C:sexual overperception bias,catalogue,,1,sexual overperception bias,wikipedia_current,A
+C:shared information bias,catalogue,,1,shared information bias,wikipedia_current; wikipedia_2016,A
+C:single action bias,catalogue,,1,single action bias,catalogue_terms_round2,A
+C:social comparison bias,catalogue,,1,social comparison bias,catalogue_terms_round2; wikipedia_current; wikipedia_2016,A
+C:social cryptomnesia,catalogue,,1,social cryptomnesia,wikipedia_current,A
+C:social desirability bias,catalogue,,1,social desirability bias,wikipedia_current; wikipedia_2016,A
+C:source confusion,catalogue,,1,source confusion,wikipedia_current; wikipedia_2016,A
+C:spacing effect,catalogue,,1,spacing effect,wikipedia_current; wikipedia_2016,A
+C:spiral of silence,catalogue,,1,spiral of silence,catalogue_terms_round2,A
+C:spotlight effect,catalogue,,1,spotlight effect,wikipedia_current; wikipedia_2016,A
+C:state-dependent memory,catalogue,,1,state-dependent memory,wikipedia_current,A
+C:status bias,catalogue,,1,status bias,catalogue_terms_round2,A
+C:status quo bias,catalogue,,1,status quo bias,wikipedia_current; wikipedia_2016,A
+C:stereotype bias,catalogue,,1,stereotype bias,wikipedia_current,A
+C:stereotypical bias,catalogue,,1,stereotypical bias,wikipedia_current; wikipedia_2016,A
+C:stereotyping,catalogue,,1,stereotyping,wikipedia_current; wikipedia_2016,A
+C:subadditivity effect,catalogue,,1,subadditivity effect,catalogue_terms_round2; wikipedia_current; wikipedia_2016,A
+C:subjective validation,catalogue,,1,subjective validation,catalogue_terms_round2; wikipedia_current; wikipedia_2016,A
+C:suffix effect,catalogue,,1,suffix effect,wikipedia_current; wikipedia_2016,A
+C:suggestibility,catalogue,,1,suggestibility,wikipedia_current; wikipedia_2016,A
+C:surrogation,catalogue,,1,surrogation,wikipedia_current,A
+C:survivorship bias,catalogue,,1,survivorship bias,catalogue_terms_round2; wikipedia_current; wikipedia_2016,A
+C:system justification,catalogue,,1,system justification,catalogue_terms_round2; wikipedia_current; wikipedia_2016,A
+C:tachypsychia,catalogue,,1,tachypsychia,wikipedia_current,A
+C:take the best heuristic,catalogue,,1,take the best heuristic,catalogue_terms_round2,A
+C:teleological bias,catalogue,,1,teleological bias,wikipedia_current,A
+C:telescoping effect,catalogue,,1,telescoping effect,wikipedia_current; wikipedia_2016,A
+C:testing effect,catalogue,,1,testing effect,wikipedia_current; wikipedia_2016,A
+C:third-person effect,catalogue,,1,third-person effect,wikipedia_current; wikipedia_2016,A
+C:time pressure bias,catalogue,,1,time pressure bias,catalogue_terms_round2,A
+C:time saving bias,catalogue,,1,time saving bias,catalogue_terms_round2; wikipedia_current; wikipedia_2016,A
+C:tip of the tongue phenomenon,catalogue,,1,tip of the tongue phenomenon,wikipedia_current; wikipedia_2016,A
+C:trait ascription bias,catalogue,,1,trait ascription bias,wikipedia_current; wikipedia_2016,A
+C:transparency heuristic,catalogue,,1,transparency heuristic,catalogue_terms_round2,A
+C:travis syndrome,catalogue,,1,travis syndrome,wikipedia_2016,A
+C:trust bias,catalogue,,1,trust bias,catalogue_terms_round2,A
+C:trust in search rankings,catalogue,,1,trust in search rankings,catalogue_terms_round2,A
+C:truth bias,catalogue,,1,truth bias,wikipedia_current,A
+C:truth default,catalogue,,1,truth default,catalogue_terms_round2,A
+C:turkey illusion,catalogue,,1,turkey illusion,wikipedia_current,A
+C:ultimate attribution error,catalogue,,1,ultimate attribution error,wikipedia_current; wikipedia_2016,A
+C:uniform effect,catalogue,,1,uniform effect,catalogue_terms_round2,A
+C:unit bias,catalogue,,1,unit bias,catalogue_terms_round2; wikipedia_current; wikipedia_2016,A
+C:unity principle,catalogue,,1,unity principle,catalogue_terms_round2,A
+C:urgency bias,catalogue,,1,urgency bias,catalogue_terms_round2,A
+C:urgency effect,catalogue,,1,urgency effect,catalogue_terms_round2,A
+C:value selection bias,catalogue,,1,value selection bias,wikipedia_current,A
+C:veracity effect,catalogue,,1,veracity effect,catalogue_terms_round2,A
+C:verbatim effect,catalogue,,1,verbatim effect,wikipedia_current; wikipedia_2016,A
+C:visual heuristic,catalogue,,1,visual heuristic,catalogue_terms_round2,A
+C:von restorff effect,catalogue,,1,von restorff effect,wikipedia_current; wikipedia_2016,A
+C:weber-fechner law,catalogue,,1,weber-fechner law,wikipedia_current; wikipedia_2016,A
+C:well travelled road effect,catalogue,,1,well travelled road effect,wikipedia_current; wikipedia_2016,A
+C:women are wonderful effect,catalogue,,1,women are wonderful effect,wikipedia_current,A
+C:worldview backfire effect,catalogue,,1,worldview backfire effect,catalogue_terms_round2,A
+C:worse than average effect,catalogue,,1,worse than average effect,catalogue_terms_round2; wikipedia_current; wikipedia_2016,A
+C:zeigarnik effect,catalogue,,1,zeigarnik effect,catalogue_terms_round2; wikipedia_current; wikipedia_2016,A
+C:zero price effect,catalogue,,1,zero price effect,catalogue_terms_round2,A
+C:zero-risk bias,catalogue,,1,zero-risk bias,wikipedia_current; wikipedia_2016,A
+C:zero sum bias,catalogue,,1,zero sum bias,catalogue_terms_round2; wikipedia_current,A
+C:zero-sum heuristic,catalogue,,1,zero-sum heuristic,wikipedia_2016,A

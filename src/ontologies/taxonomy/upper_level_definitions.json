@@ -1,0 +1,255 @@
+{
+  "families": {
+    "attention_salience_and_signal_detection_biases": {
+      "label": "Attention and signal detection",
+      "definition": "Systematic distortion in which limited perceptual attention determines which available stimuli are registered and weighted, so that conspicuousness, load and expectancy override the informational value of signals."
+    },
+    "trust_source_credibility_and_truth_judgment_biases": {
+      "label": "Trust and truth judgment",
+      "definition": "Systematic reliance on surface cues, including source features, repetition and processing ease, in place of evaluating the content of a claim, so that credibility and truth are inferred from proxies."
+    },
+    "evidence_search_hypothesis_testing_and_belief_updating_biases": {
+      "label": "Evidence search and updating",
+      "definition": "Systematic departure from normative evidence handling in which current hypotheses steer the search for, interpretation of and revision in light of information, so that conclusions are held or changed against their evidential support."
+    },
+    "memory_familiarity_and_source_monitoring_biases": {
+      "label": "Memory and source monitoring",
+      "definition": "Systematic distortion in the retrieval and attribution of remembered information, in which the ease of recall, later information and inferred origin shape judgments about frequency, source and past events."
+    },
+    "risk_probability_uncertainty_and_outcome_valuation_biases": {
+      "label": "Risk and outcome valuation",
+      "definition": "Systematic departure from expected-value reasoning in which subjective weights replace stated probabilities and outcomes are valued relative to reference points, so that choices depend on framing and certainty."
+    },
+    "temporal_choice_default_action_and_commitment_biases": {
+      "label": "Temporal choice and commitment",
+      "definition": "Systematic overweighting of immediate payoffs, preset defaults and sunk investments relative to future consequences, so that choices become time-inconsistent and favor delay, inertia and continuation of prior courses of action."
+    },
+    "social_influence_authority_affiliation_and_identity_biases": {
+      "label": "Social influence and identity",
+      "definition": "Systematic substitution of social signals, including the views, status and group membership of others, for independent evaluation of the merits of a belief, claim or request, so that judgments track social position."
+    },
+    "self_assessment_attribution_and_metacognitive_biases": {
+      "label": "Self-assessment and attribution",
+      "definition": "Systematic error in monitoring one's own knowledge, ability, forecasts and causal role, and in inferring the causes of behavior, so that self-related judgments diverge from observed accuracy and situational evidence."
+    },
+    "interface_choice_architecture_automation_and_warning_response_biases": {
+      "label": "Choice architecture and automation",
+      "definition": "Systematic distortion of choice and monitoring by the structure of options, by delegation to automated output and by routine repetition, so that presentation and habit determine selections instead of the intrinsic merits of options."
+    },
+    "privacy_disclosure_and_self_presentation_biases": {
+      "label": "Disclosure and self-presentation",
+      "definition": "Systematic miscalibration of how much personal or organizational information is disclosed and how observable one's conduct is, so that perceived benefits, perceived transparency and perceived audience drive sharing rather than actual risk."
+    },
+    "affective_evaluation_and_mood_congruent_judgment_biases": {
+      "label": "Affective evaluation and congruence",
+      "definition": "Systematic influence of the valence of one's current internal state on the evaluation, recall and interpretation of targets unrelated to the source of that valence, so that judgments shift toward the valence present."
+    }
+  },
+  "clusters": {
+    "salience_prominence_and_vividness": {
+      "label": "Salience, prominence and vividness",
+      "family": "attention_salience_and_signal_detection_biases",
+      "definition": "Overweighting of information whose perceptual conspicuousness, concreteness, memorability or formatting makes it stand out, so that prominent items drive judgment in place of less conspicuous information of equal relevance."
+    },
+    "attentional_selection_under_load": {
+      "label": "Attentional selection under load",
+      "family": "attention_salience_and_signal_detection_biases",
+      "definition": "Failure to register available stimuli because limited attentional capacity is captured, narrowed, divided or depleted by competing demands, so that relevant signals fall outside the information actually processed."
+    },
+    "threat_and_warning_signal_processing": {
+      "label": "Threat and warning signal processing",
+      "family": "attention_salience_and_signal_detection_biases",
+      "definition": "Asymmetric detection and response to threat-related or warning signals, shaped by their negative valence, their prevalence and the history of earlier alerts, so that response tracks signal history rather than informational value."
+    },
+    "source_credibility_shortcuts": {
+      "label": "Source credibility shortcuts",
+      "family": "trust_source_credibility_and_truth_judgment_biases",
+      "definition": "Transfer of credibility or quality judgments from one readily observable attribute of a source, such as its status, reputation, expertise, effort or fairness, to its unrelated attributes and claims, in place of evaluating content."
+    },
+    "familiarity_fluency_and_repetition": {
+      "label": "Familiarity, fluency and repetition",
+      "family": "trust_source_credibility_and_truth_judgment_biases",
+      "definition": "Inference of truth, value or risk from processing ease, recognition, familiarity or repetition of a statement or option, or from a default assumption about another's honesty, in place of evaluating the claim."
+    },
+    "first_impression_and_surface_inference": {
+      "label": "First impression and surface inference",
+      "family": "trust_source_credibility_and_truth_judgment_biases",
+      "definition": "Judgment formed from limited early or surface cues, such as sequence position, perceptual format or general descriptive fit, that persists and outweighs later or fuller evidence."
+    },
+    "confirmatory_processing": {
+      "label": "Confirmatory processing",
+      "family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+      "definition": "Asymmetric search for, evaluation of and generation of evidence that favors a held position, so that disconfirming information is avoided or scrutinized more harshly and beliefs persist after the evidence behind them is withdrawn."
+    },
+    "anchoring_and_framing": {
+      "label": "Anchoring and framing",
+      "family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+      "definition": "Dependence of numerical estimates and evaluations on a reference value, a description or a comparison standard present at judgment, so that the reference point shifts the judgment away from what the target's own evidence supports."
+    },
+    "representativeness_and_diagnosticity_errors": {
+      "label": "Representativeness and diagnosticity errors",
+      "family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+      "definition": "Probability judgment that disregards prior probabilities, sample size, denominators and diagnosticity, substituting similarity to a prototype or a plausible story for the probability calculus, so that statistical structure is ignored."
+    },
+    "causal_pattern_and_story_completion": {
+      "label": "Causal pattern and story completion",
+      "family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+      "definition": "Overattribution of structure, intention, purpose or a single cause to sequences of facts and chance events, so that a coherent explanation or pattern is accepted in place of evidence for a causal or random process."
+    },
+    "updating_failures": {
+      "label": "Updating failures",
+      "family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+      "definition": "Revision of beliefs that is too slow, misordered, incomplete or overcorrected relative to new, corrected or retracted evidence, so that the influence of information departs from normative updating after it is received."
+    },
+    "bounded_search_and_stopping_heuristics": {
+      "label": "Bounded search and stopping heuristics",
+      "family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+      "definition": "Simplified decision rules that end search early, order cues by a fixed sequence or count them without validity weighting, so that choice rests on a limited subset of the information available."
+    },
+    "availability_and_retrievability": {
+      "label": "Availability and retrievability",
+      "family": "memory_familiarity_and_source_monitoring_biases",
+      "definition": "Frequency and probability judgments based on the ease or experienced difficulty of retrieving instances from memory, so that retrieval fluency rather than the actual count of instances determines the estimate."
+    },
+    "source_monitoring_and_attribution_errors": {
+      "label": "Source monitoring and attribution errors",
+      "family": "memory_familiarity_and_source_monitoring_biases",
+      "definition": "Errors in determining the origin of a remembered item, idea or sense of familiarity, whether perception, imagination, the self, another person or an occasion, because origin is inferred at retrieval from incomplete cues."
+    },
+    "reconstructive_memory_distortions": {
+      "label": "Reconstructive memory distortions",
+      "family": "memory_familiarity_and_source_monitoring_biases",
+      "definition": "Rebuilding of past events, attitudes, timing and their evaluation at recall in line with present states, later outcomes or external input, so that recalled content is reconstructed rather than faithfully retrieved."
+    },
+    "reference_dependence_and_risk_attitude": {
+      "label": "Reference dependence and risk attitude",
+      "family": "risk_probability_uncertainty_and_outcome_valuation_biases",
+      "definition": "Evaluation of options as gains or losses relative to a reference point, with losses weighted more heavily and a preference for sure or unchanged outcomes, so that choices depart from expected-value maximization."
+    },
+    "certainty_ambiguity_and_probability_weighting": {
+      "label": "Certainty, ambiguity and probability weighting",
+      "family": "risk_probability_uncertainty_and_outcome_valuation_biases",
+      "definition": "Nonlinear transformation of stated probabilities, with special weight given to certainty, impossibility and unknown likelihoods, so that decision weights depart from presented probabilities and outcome severity dominates likelihood."
+    },
+    "vulnerability_and_severity_estimation": {
+      "label": "Vulnerability and severity estimation",
+      "family": "risk_probability_uncertainty_and_outcome_valuation_biases",
+      "definition": "Systematic misestimation of the likelihood, severity or growth of a hazard relative to base rates or to the process generating it, driven by self-referential comparison, perceived dread or failure to extrapolate."
+    },
+    "randomness_frequency_and_small_sample_inference": {
+      "label": "Randomness, frequency and small-sample inference",
+      "family": "risk_probability_uncertainty_and_outcome_valuation_biases",
+      "definition": "Expectations about sequences of chance outcomes and small samples that treat independent events as self-correcting or self-continuing, so that short runs are read as evidence of a changed rate or a persistent trend."
+    },
+    "present_oriented_choice": {
+      "label": "Present-oriented choice",
+      "family": "temporal_choice_default_action_and_commitment_biases",
+      "definition": "Excessive weighting of near-term, frequently evaluated or time-pressed consequences relative to delayed ones, producing choices that are inconsistent across time points as the moment of decision approaches."
+    },
+    "inertia_delay_and_nonaction": {
+      "label": "Inertia, delay and nonaction",
+      "family": "temporal_choice_default_action_and_commitment_biases",
+      "definition": "Persistence of current or pre-selected options and postponement of action, so that the status quo, defaults and avoidance of decisions are chosen in place of updated or superior alternatives."
+    },
+    "escalation_and_commitment": {
+      "label": "Escalation and commitment",
+      "family": "temporal_choice_default_action_and_commitment_biases",
+      "definition": "Continuation or intensification of a course of action because of past investment, prior choice or proximity to a goal, rather than expected future returns, so that self-consistency and sunk costs drive persistence."
+    },
+    "control_and_protective_action": {
+      "label": "Control and protective action",
+      "family": "temporal_choice_default_action_and_commitment_biases",
+      "definition": "Judgment of one's efficacy in controlling outcomes or protecting oneself that exceeds the evidence, so that perceived control, a preference for acting and perceived protection alter risk-taking and protective behavior."
+    },
+    "conformity_and_consensus": {
+      "label": "Conformity and consensus",
+      "family": "social_influence_authority_affiliation_and_identity_biases",
+      "definition": "Adjustment of one's judgments, beliefs and behavior toward perceived majority or group norms and estimates of what others think, so that observed or assumed consensus replaces private evaluation of the matter."
+    },
+    "authority_deference_and_compliance": {
+      "label": "Authority deference and compliance",
+      "family": "social_influence_authority_affiliation_and_identity_biases",
+      "definition": "Responses to requests governed by the perceived legitimacy, standing or prior commitments of the requester rather than the merits, including resistance when freedom of choice appears restricted."
+    },
+    "liking_similarity_reciprocity_and_scarcity": {
+      "label": "Liking, similarity, reciprocity and scarcity",
+      "family": "social_influence_authority_affiliation_and_identity_biases",
+      "definition": "Compliance, favorable evaluation and valuation driven by interpersonal liking, similarity, reciprocity or perceived scarcity, so that these social and availability cues substitute for the merits of the request or item."
+    },
+    "group_identity_and_intergroup_judgment": {
+      "label": "Group identity and intergroup judgment",
+      "family": "social_influence_authority_affiliation_and_identity_biases",
+      "definition": "Evaluation of people, information and proposals in favor of one's own group and against outgroups, so that group membership, perceived homogeneity and identity standing shape judgments of trust, fairness and factual claims."
+    },
+    "responsibility_distribution_and_public_self": {
+      "label": "Responsibility distribution and public self",
+      "family": "social_influence_authority_affiliation_and_identity_biases",
+      "definition": "Reduction of felt personal responsibility when a duty is shared, and adjustment of displayed or reported conduct toward what observers will judge favorably, so that social presence alters action and self-report."
+    },
+    "confidence_calibration_errors": {
+      "label": "Confidence calibration errors",
+      "family": "self_assessment_attribution_and_metacognitive_biases",
+      "definition": "Mismatch between subjective confidence or self-rated ability and objective accuracy or performance, in either direction, so that certainty and self-assessment depart from measured competence and error rates."
+    },
+    "explanatory_forecasting_and_projection_illusions": {
+      "label": "Explanatory, forecasting and projection illusions",
+      "family": "self_assessment_attribution_and_metacognitive_biases",
+      "definition": "Overestimation of one's own understanding, of future time, cost and preference stability, and of others' knowledge, so that explanatory depth and predictability are judged greater than the evidence supports."
+    },
+    "attribution_biases": {
+      "label": "Attribution biases",
+      "family": "self_assessment_attribution_and_metacognitive_biases",
+      "definition": "Asymmetric inference of the causes of behavior and outcomes between dispositional and situational factors, and between self and others, so that causal attributions track the observer's preferred explanation rather than the situation."
+    },
+    "reflective_blind_spots_and_closure": {
+      "label": "Reflective blind spots and closure",
+      "family": "self_assessment_attribution_and_metacognitive_biases",
+      "definition": "Failure to subject one's own judgments to deliberate checking, through confidence in one's objectivity, reliance on minimal effort or early commitment, so that outcomes and intuitions are accepted without scrutiny of the process."
+    },
+    "moral_self_regulation_distortions": {
+      "label": "Moral self-regulation distortions",
+      "family": "self_assessment_attribution_and_metacognitive_biases",
+      "definition": "Shift in subsequent ethical or self-controlled conduct conditioned on prior virtuous behavior or demonstrated moral standing, so that accumulated credit licenses later lapses from one's own standards."
+    },
+    "option_structure_and_order_effects": {
+      "label": "Option structure and order effects",
+      "family": "interface_choice_architecture_automation_and_warning_response_biases",
+      "definition": "Choice or recall shaped by the position, sequence, number or context of options in a set rather than by their intrinsic quality, so that layout and set composition determine what is selected or retained."
+    },
+    "automation_and_algorithm_reliance": {
+      "label": "Automation and algorithm reliance",
+      "family": "interface_choice_architecture_automation_and_warning_response_biases",
+      "definition": "Miscalibrated trust in automated or algorithmic output relative to its actual reliability and to its attributed understanding, so that output is over-relied on, under-monitored or discounted after isolated errors."
+    },
+    "routine_interaction_and_alert_response": {
+      "label": "Routine interaction and alert response",
+      "family": "interface_choice_architecture_automation_and_warning_response_biases",
+      "definition": "Decline in attentive response to repeated stimuli and intrusion of habitual action sequences or mode-inappropriate actions, so that habit and operating context override the intended action and current task demands."
+    },
+    "privacy_and_disclosure_tradeoffs": {
+      "label": "Privacy and disclosure tradeoffs",
+      "family": "privacy_disclosure_and_self_presentation_biases",
+      "definition": "Disclosure decisions in which small immediate benefits, perceived transparency or perceived immunity to influence outweigh stated concern for privacy, so that stated preferences and actual data sharing diverge."
+    },
+    "self_presentation_visibility_and_audience_misperception": {
+      "label": "Self-presentation and audience misperception",
+      "family": "privacy_disclosure_and_self_presentation_biases",
+      "definition": "Systematic misjudgment of how visible one's conduct, internal states and traits are to others, in either direction, so that disclosure and display follow an inaccurate model of audience observation and opinion."
+    },
+    "incidental_affect_and_valuation": {
+      "label": "Incidental affect and valuation",
+      "family": "affective_evaluation_and_mood_congruent_judgment_biases",
+      "definition": "Valuation of a stimulus through the overall valence of its impression, or through valence transferred from an unrelated source, so that judgments of risk and benefit are shaped by a valence the target does not warrant."
+    },
+    "mood_congruence_and_state_dependence": {
+      "label": "Mood congruence and state dependence",
+      "family": "affective_evaluation_and_mood_congruent_judgment_biases",
+      "definition": "Biased encoding, recall, judgment and interpretation toward the valence of one's current internal state, or toward the state present at encoding, so that memory and evaluation track internal state rather than content."
+    },
+    "hot_cold_gaps_and_state_projection": {
+      "label": "Hot-cold gaps and state projection",
+      "family": "affective_evaluation_and_mood_congruent_judgment_biases",
+      "definition": "Failure to project how a differing internal state, drive or visceral response would alter preferences, so that the state present at the moment of judgment dominates predictions of one's own or others' future choices."
+    }
+  }
+}

@@ -1,0 +1,267 @@
+{
+ "linkage": "Ward on unit-length mean definition embeddings",
+ "n_name_groups": 168,
+ "k_range": [
+  14,
+  42
+ ],
+ "silhouette_curve_clusters": [
+  {
+   "k_requested": 14,
+   "clusters": 14,
+   "silhouette": 0.1137
+  },
+  {
+   "k_requested": 15,
+   "clusters": 15,
+   "silhouette": 0.1194
+  },
+  {
+   "k_requested": 16,
+   "clusters": 16,
+   "silhouette": 0.1138
+  },
+  {
+   "k_requested": 17,
+   "clusters": 17,
+   "silhouette": 0.1172
+  },
+  {
+   "k_requested": 18,
+   "clusters": 18,
+   "silhouette": 0.1218
+  },
+  {
+   "k_requested": 19,
+   "clusters": 19,
+   "silhouette": 0.1231
+  },
+  {
+   "k_requested": 20,
+   "clusters": 20,
+   "silhouette": 0.1215
+  },
+  {
+   "k_requested": 21,
+   "clusters": 21,
+   "silhouette": 0.1203
+  },
+  {
+   "k_requested": 22,
+   "clusters": 22,
+   "silhouette": 0.1273
+  },
+  {
+   "k_requested": 23,
+   "clusters": 23,
+   "silhouette": 0.132
+  },
+  {
+   "k_requested": 24,
+   "clusters": 24,
+   "silhouette": 0.1322
+  },
+  {
+   "k_requested": 25,
+   "clusters": 25,
+   "silhouette": 0.1258
+  },
+  {
+   "k_requested": 26,
+   "clusters": 26,
+   "silhouette": 0.1278
+  },
+  {
+   "k_requested": 27,
+   "clusters": 27,
+   "silhouette": 0.1299
+  },
+  {
+   "k_requested": 28,
+   "clusters": 27,
+   "silhouette": 0.1294
+  },
+  {
+   "k_requested": 29,
+   "clusters": 27,
+   "silhouette": 0.1294
+  },
+  {
+   "k_requested": 30,
+   "clusters": 28,
+   "silhouette": 0.1318
+  },
+  {
+   "k_requested": 31,
+   "clusters": 27,
+   "silhouette": 0.1245
+  },
+  {
+   "k_requested": 32,
+   "clusters": 28,
+   "silhouette": 0.1231
+  },
+  {
+   "k_requested": 33,
+   "clusters": 29,
+   "silhouette": 0.1246
+  },
+  {
+   "k_requested": 34,
+   "clusters": 30,
+   "silhouette": 0.1276
+  },
+  {
+   "k_requested": 35,
+   "clusters": 30,
+   "silhouette": 0.1266
+  },
+  {
+   "k_requested": 36,
+   "clusters": 30,
+   "silhouette": 0.1266
+  },
+  {
+   "k_requested": 37,
+   "clusters": 31,
+   "silhouette": 0.1278
+  },
+  {
+   "k_requested": 38,
+   "clusters": 31,
+   "silhouette": 0.1278
+  },
+  {
+   "k_requested": 39,
+   "clusters": 31,
+   "silhouette": 0.1308
+  },
+  {
+   "k_requested": 40,
+   "clusters": 31,
+   "silhouette": 0.1264
+  },
+  {
+   "k_requested": 41,
+   "clusters": 31,
+   "silhouette": 0.1264
+  },
+  {
+   "k_requested": 42,
+   "clusters": 31,
+   "silhouette": 0.1264
+  }
+ ],
+ "chosen_k": 24,
+ "n_clusters": 24,
+ "silhouette_clusters": 0.1322,
+ "silhouette_curve_families": [
+  {
+   "F": 6,
+   "families": 6,
+   "silhouette": 0.0941
+  },
+  {
+   "F": 7,
+   "families": 7,
+   "silhouette": 0.1026
+  },
+  {
+   "F": 8,
+   "families": 8,
+   "silhouette": 0.0988
+  },
+  {
+   "F": 9,
+   "families": 9,
+   "silhouette": 0.0962
+  },
+  {
+   "F": 10,
+   "families": 10,
+   "silhouette": 0.1025
+  },
+  {
+   "F": 11,
+   "families": 11,
+   "silhouette": 0.0834
+  },
+  {
+   "F": 12,
+   "families": 12,
+   "silhouette": 0.0773
+  },
+  {
+   "F": 13,
+   "families": 13,
+   "silhouette": 0.0733
+  },
+  {
+   "F": 14,
+   "families": 14,
+   "silhouette": 0.0884
+  },
+  {
+   "F": 15,
+   "families": 15,
+   "silhouette": 0.0916
+  },
+  {
+   "F": 16,
+   "families": 16,
+   "silhouette": 0.0959
+  }
+ ],
+ "chosen_F": 7,
+ "n_families": 7,
+ "silhouette_families": 0.1026,
+ "bootstrap_resamples": 200,
+ "bootstrap_ari_clusters": {
+  "mean": 0.461,
+  "p05": 0.375,
+  "p95": 0.562
+ },
+ "bootstrap_ari_families": {
+  "mean": 0.381,
+  "p05": 0.238,
+  "p95": 0.578
+ },
+ "clusters_unstable_jaccard_below_0_5": 9,
+ "cluster_jaccard_stability": [
+  0.33,
+  0.636,
+  0.687,
+  0.686,
+  0.43,
+  0.686,
+  0.528,
+  0.757,
+  0.817,
+  0.604,
+  0.493,
+  0.442,
+  0.469,
+  0.6,
+  0.506,
+  0.55,
+  0.45,
+  0.785,
+  0.388,
+  0.539,
+  0.472,
+  0.42,
+  0.997,
+  0.653
+ ],
+ "comparison_with_v3": {
+  "v3_leaves_in_diagnostic": 151,
+  "ari_clusters": 0.15,
+  "ari_families": 0.122,
+  "nmi_clusters": 0.644,
+  "nmi_families": 0.323,
+  "silhouette_of_v3_clusters_same_vectors": -0.0509,
+  "silhouette_of_v3_families_same_vectors": -0.0066,
+  "silhouette_of_v3_clusters_leaf_definitions": -0.0334
+ },
+ "fit_floor_cosine_p05": 0.484
+}

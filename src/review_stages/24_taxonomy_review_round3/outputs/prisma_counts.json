@@ -1,0 +1,152 @@
+{
+ "review": "Taxonomy review round 3 (bottom-up, open databases), stage 24_taxonomy_review_round3",
+ "status": "round A eligibility ingested",
+ "identification": {
+  "records_identified_by_database": {
+   "openalex": 38736,
+   "europepmc": 3729,
+   "semanticscholar": 145716,
+   "crossref": 14061
+  },
+  "records_identified_total": 202242,
+  "query_hits_retrieved_including_within_database_repeats": {
+   "openalex": 63822,
+   "europepmc": 4164,
+   "semanticscholar": 365530,
+   "crossref": 63822
+  },
+  "duplicates_removed_across_databases": 18424,
+  "duplicate_links": {
+   "doi": 16061,
+   "normalised_title": 2363
+  },
+  "records_after_deduplication": 183818
+ },
+ "record_management": {
+  "abstract_enrichment": {
+   "records_without_abstract_before": 60794,
+   "missing_with_doi": 34517,
+   "filled_by_source": {
+    "openalex": 14708,
+    "europepmc": 732,
+    "semanticscholar": 207,
+    "crossref": 406
+   },
+   "records_with_abstract_after": 139077,
+   "records_without_abstract_after": 44741,
+   "cache_seeded_from_previous_round": {
+    "round": "21_taxonomy_review_round2",
+    "run_date": "2026-12-12",
+    "abstracts": {
+     "openalex": {
+      "with_abstract": 1669,
+      "without_abstract": 1857
+     },
+     "europepmc": {
+      "with_abstract": 1036,
+      "without_abstract": 0
+     },
+     "semanticscholar": {
+      "with_abstract": 502,
+      "without_abstract": 0
+     }
+    },
+    "note": "seeded in the first enrichment run of 15 Dec 2026 (logs/enrich_prefill_openalex.log); later runs found the caches already seeded"
+   },
+   "missing_without_doi": 26277,
+   "run_date": "2026-12-15",
+   "services_queried_this_run": [
+    "crossref",
+    "europepmc",
+    "openalex",
+    "semanticscholar"
+   ],
+   "dois_prioritised_for_slow_services": 9880,
+   "runs": "prefill (OpenAlex only, partial harvest), run 1 and 2 stopped by hand (OpenAlex DOI blocks added, slow services prioritised), run 3 hung on a dead connection while the computer slept (S2 18,500 of 34,390), run 4 completed with connect and read timeouts; all runs resume from the caches in raw/enrichment"
+  }
+ },
+ "screening_title_abstract": {
+  "records_screened": 183818,
+  "records_excluded": 156772,
+  "excluded_by_reason": {
+   "S1 non-research record type": 2305,
+   "S2 not in English": 4827,
+   "S3 no title": 1,
+   "S4 outside the review context (no security, online or automation decision term)": 39082,
+   "S4 outside the review context (no security, online or automation decision term) [title only]": 33260,
+   "S5 no bias, heuristic or effect construct named": 61659,
+   "S5 no bias, heuristic or effect construct named [title only]": 8741,
+   "S6 technical or statistical sense of bias or heuristic only": 976,
+   "S6 technical or statistical sense of bias or heuristic only [title only]": 19,
+   "S7 no human judgment or decision context": 5068,
+   "S7 no human judgment or decision context [title only]": 834
+  },
+  "records_passed": 27046,
+  "passed_by_tier": {
+   "1": 9448,
+   "2": 4035,
+   "3": 10082,
+   "4": 3481
+  },
+  "passed_by_context_block": {
+   "social_media_platforms": 14783,
+   "human_automation_trust": 14611,
+   "misinformation_deception": 4200,
+   "privacy_disclosure": 2936,
+   "online_persuasion_advertising": 1885,
+   "cybersecurity_behaviour": 1256,
+   "scams_fraud": 727,
+   "authentication": 632,
+   "influence_operations": 619,
+   "warnings_alerts": 546,
+   "security_compliance": 266,
+   "phishing": 238,
+   "social_engineering": 191
+  }
+ },
+ "retrieval": {
+  "reports_sought_abstract_level": 13483,
+  "reports_not_retrieved": 40,
+  "not_retrieved_reason": "R1 abstract not retrievable (title-only record after look-ups by DOI in OpenAlex, Europe PMC, Semantic Scholar and Crossref)",
+  "reports_for_extraction": 26901,
+  "extraction_batches": 254,
+  "batch_sizing": "estimated input tokens per batch at most 60,000 (characters of the JSON line / 3.5; one record per batch when a single record is larger)",
+  "est_tokens_per_batch": {
+   "median": 59681,
+   "min": 55889,
+   "max": 59998
+  },
+  "est_input_tokens_total": 16146981
+ },
+ "eligibility_abstract_level": {
+  "reports_not_assessed": 0,
+  "reports_assessed": 13443,
+  "reports_excluded": 9089,
+  "excluded_by_reason": {
+   "E2 no human judgment or decision study": 2062,
+   "E3 outside the review context (not cyber-relevant under the broad definition)": 2723,
+   "E4 no named bias construct verified in the title or abstract": 1896,
+   "E5 not an empirical study or review": 2408
+  }
+ },
+ "checks": [
+  "identified - duplicates = deduplicated",
+  "deduplicated = screened",
+  "screened = excluded + passed",
+  "exclusion reasons sum to excluded",
+  "passed = in extraction batches + without abstract",
+  "in batches = passed with abstract",
+  "passed = specific-construct exclusions + not retrieved + not assessed + assessed",
+  "assessed = excluded + included"
+ ],
+ "screening_specific_construct": {
+  "rule": "S8 a specific named construct is required (multi-word catalogue or taxonomy construct, or a '<word> bias/heuristic/effect/fallacy/illusion' term)",
+  "records_excluded": 13563,
+  "records_passed": 13483
+ },
+ "included": {
+  "sources_included_abstract_level": 4354,
+  "inclusions_counted_once_across_searches": 2978,
+  "verified_construct_mentions_in_included_sources": 6383
+ }
+}

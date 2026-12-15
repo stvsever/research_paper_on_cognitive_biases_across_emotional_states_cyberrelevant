@@ -13,11 +13,24 @@ Axis (ii) is the ten security and online decision contexts of the protocol.
 
 Catalogue terms are search terms only; whether a construct enters the taxonomy is decided
 from the harvested evidence (stage 09), never from its presence in this list.
+
+Round 3 (bottom-up; common.BOTTOM_UP) searches without the leaves: axis (i) is the generic terms and
+the catalogue axis CATALOGUE_TERMS plus the Wikipedia list of cognitive biases in two pinned
+revisions (catalogues/wikipedia_list_of_cognitive_biases.json, written by catalogue_wikipedia.py),
+because CATALOGUE_TERMS left out every catalogue entry that was a v2 leaf. Axis (ii) has 13 blocks:
+the ten of round 2 (unchanged, so identical queries of the 12 Dec harvest can be reused) plus
+influence operations and information manipulation, social media and online platforms, and online
+persuasion, advertising and dark patterns. At screening, each block is its query terms plus the
+screening-only terms in CONTEXT_SCREEN_EXTRA (variants and the specific online terms of round 2's
+ONLINE_TERMS, assigned to their block); ONLINE_TERMS itself is not used in round 3.
 """
 
 from __future__ import annotations
 
-from common import load_taxonomy, norm_text, taxonomy_rows
+import json
+from pathlib import Path
+
+from common import BOTTOM_UP, load_taxonomy, norm_text, taxonomy_rows
 
 # ── Axis (i): bias and heuristic terms ─────────────────────────────────────────
 
@@ -307,7 +320,7 @@ TRAIT_STATE_TERMS = {
 
 # ── Axis (ii): security and online decision contexts ──────────────────────────
 
-CONTEXTS: dict[str, list[str]] = {
+CONTEXTS_ROUND2: dict[str, list[str]] = {
     "phishing": ["phishing", "spear phishing", "smishing", "vishing", "phishing email",
                  "malicious email", "suspicious email", "email deception"],
     "social_engineering": ["social engineering", "pretexting", "impersonation attack",
@@ -338,8 +351,96 @@ CONTEXTS: dict[str, list[str]] = {
                                "recommender system", "trust in automation", "autonomous system"],
 }
 
+# Round 3: three further blocks under the broad definition of cyber relevance (human judgment in
+# digitally mediated environments where adversaries, platforms or automated systems can exploit or
+# shape it). Query terms are specific; generic online words are screening-only (below).
+CONTEXTS_ROUND3_NEW: dict[str, list[str]] = {
+    "influence_operations": ["influence operation", "influence operations", "information operations",
+                             "information manipulation", "foreign information manipulation", "FIMI",
+                             "foreign interference", "election interference", "propaganda",
+                             "computational propaganda", "coordinated inauthentic behavior",
+                             "coordinated inauthentic behaviour", "astroturfing", "troll farm", "social bots",
+                             "information warfare", "cognitive warfare", "psychological operations",
+                             "disinformation campaign"],
+    "social_media_platforms": ["social media", "social networking site", "social networking sites",
+                               "social network site", "online social network", "online platform",
+                               "online platforms", "digital platform", "digital platforms", "Facebook",
+                               "Twitter", "Instagram", "TikTok", "YouTube", "WhatsApp", "Telegram", "Reddit",
+                               "Weibo", "news feed", "online community", "influencer", "content moderation",
+                               "user-generated content"],
+    "online_persuasion_advertising": ["online advertising", "digital advertising", "online advertisement",
+                                      "targeted advertising", "personalized advertising",
+                                      "personalised advertising", "behavioral advertising",
+                                      "behavioural advertising", "microtargeting", "native advertising",
+                                      "sponsored content", "influencer marketing", "dark pattern",
+                                      "dark patterns", "deceptive design", "manipulative design",
+                                      "online choice architecture", "digital nudge", "digital nudging",
+                                      "persuasive technology", "persuasive design", "online persuasion",
+                                      "e-commerce", "online shopping", "online purchase", "online marketplace",
+                                      "online reviews", "cookie consent", "cookie banner"],
+}
+
+CONTEXTS: dict[str, list[str]] = {**CONTEXTS_ROUND2, **CONTEXTS_ROUND3_NEW} if BOTTOM_UP else CONTEXTS_ROUND2
+
+# Round 3, screening only (rule S4): each block's query terms plus these terms of the same block. The
+# specific words of round 2's ONLINE_TERMS are assigned to their block; generic words for a digitally
+# mediated setting (online, internet, web, e-mail, digital, app, ...) are part of the social media
+# and online platforms block, so that S4 removes only records without any digital setting; whether
+# adversaries, platforms or automated systems can exploit or shape the judgment is decided at
+# eligibility (E3). Not carried over from ONLINE_TERMS: "security" and "surveillance" alone, "news
+# media", "intelligence analysis", "intelligence analysts" and "blockchain" (no digital or
+# adversarial setting implied).
+CONTEXT_SCREEN_EXTRA: dict[str, list[str]] = {
+    "phishing": ["phish", "phished", "phishers", "spam", "spam email", "suspicious link", "malicious link",
+                 "malicious links"],
+    "social_engineering": ["pretext", "baiting", "voice cloning", "ceo fraud"],
+    "cybersecurity_behaviour": ["cyber", "cyberattack", "cyberattacks", "cyber attack", "cyber attacks", "malware",
+                                "ransomware", "hacker", "hackers", "hacking", "data breach", "data breaches",
+                                "network security", "it security", "computer security", "security incident",
+                                "security incidents", "cyber threat", "cyber threats", "cyber risk", "cyberthreat",
+                                "cyberthreats"],
+    "privacy_disclosure": ["online surveillance", "digital surveillance", "data protection", "personal information",
+                           "privacy policy", "privacy policies", "privacy notice", "data privacy"],
+    "misinformation_deception": ["deception", "deceptive", "fake", "hoax", "hoaxes", "conspiracy", "infodemic",
+                                 "manipulated media", "synthetic media", "false information", "debunking",
+                                 "prebunking", "fact checkers", "online news", "news credibility"],
+    "warnings_alerts": ["security indicator", "security indicators", "warning messages", "notifications",
+                        "phishing warning", "phishing warnings"],
+    "authentication": ["biometric authentication", "captcha", "2fa", "mfa", "single sign on", "password manager",
+                       "password managers"],
+    "security_compliance": ["security policies", "acceptable use policy", "bring your own device", "byod",
+                            "shadow it"],
+    "scams_fraud": ["fraudulent", "fraudster", "fraudsters", "scammer", "scammers", "cryptocurrency", "bitcoin",
+                    "crypto", "ponzi", "advance fee", "tech support scam", "sextortion", "money mule",
+                    "money mules"],
+    "human_automation_trust": ["algorithm", "algorithms", "algorithmic", "ai", "machine learning", "robot", "robots",
+                               "automated", "autonomous vehicle", "autonomous vehicles", "automated driving",
+                               "self driving", "decision aid", "decision aids", "decision support",
+                               "clinical decision support", "generative ai", "chatgpt", "llm", "llms",
+                               "conversational agent", "conversational agents", "virtual assistant",
+                               "voice assistant", "explainable ai", "xai", "recommender systems",
+                               "recommendation system", "recommendation systems"],
+    "influence_operations": ["troll", "trolls", "bot", "bots", "social bot", "state sponsored", "psyops",
+                             "hybrid threat", "hybrid threats", "hybrid warfare", "narrative warfare",
+                             "influence campaign", "influence campaigns", "information disorder",
+                             "political manipulation", "disinformation campaigns", "troll farms"],
+    "social_media_platforms": ["social network", "social networks", "social networking", "online communities",
+                               "influencers", "microblog", "microblogging", "wechat", "snapchat", "linkedin",
+                               "mastodon", "bluesky", "tweet", "tweets", "retweet", "retweets", "online",
+                               "internet", "web", "website", "websites", "web page", "webpage", "e mail", "email",
+                               "emails", "smartphone", "smartphones", "mobile app", "mobile apps", "app", "apps",
+                               "digital", "computer", "computers", "browser", "virtual", "metaverse",
+                               "information system", "information systems", "information technology"],
+    "online_persuasion_advertising": ["ecommerce", "online retail", "online retailer", "online retailers",
+                                      "online consumer", "online consumers", "online purchasing", "online purchases",
+                                      "online review", "product reviews", "customer reviews", "online ratings",
+                                      "online advertisements", "online ads", "mobile advertising", "banner ads",
+                                      "pop up ads", "loot box", "loot boxes", "in app purchase", "in app purchases",
+                                      "online gambling", "online gaming", "online auction", "online auctions"],
+}
+
 # Context words used by the screening rule in addition to the ten blocks above: general
-# online and digital decision settings (security-adjacent, protocol rule b).
+# online and digital decision settings (security-adjacent, protocol rule b). Round 2 only.
 ONLINE_TERMS = [
     "online", "internet", "web", "website", "websites", "e mail", "email", "emails", "social media",
     "social network", "social networking", "digital", "cyber", "computer", "computers", "smartphone",
@@ -389,5 +490,49 @@ def alias_index() -> dict[str, str]:
 
 
 def all_context_terms() -> list[str]:
+    """Screening lexicon of rule S4. Round 2: the ten blocks plus ONLINE_TERMS. Round 3: the 13 blocks,
+    each with its screening-only terms (CONTEXT_SCREEN_EXTRA)."""
     terms = [t for block in CONTEXTS.values() for t in block]
+    if BOTTOM_UP:
+        return sorted({norm_text(t) for t in terms + [t for b in CONTEXT_SCREEN_EXTRA.values() for t in b]})
     return sorted({norm_text(t) for t in terms + ONLINE_TERMS})
+
+
+def context_block_terms() -> dict[str, list[str]]:
+    """Block -> normalised screening terms (query terms plus screening-only terms in round 3)."""
+    out = {}
+    for b, terms in CONTEXTS.items():
+        extra = CONTEXT_SCREEN_EXTRA.get(b, []) if BOTTOM_UP else []
+        out[b] = sorted({norm_text(t) for t in terms + extra})
+    return out
+
+
+# ── Round 3: the catalogue axis without leaf seeding ─────────────────────────
+
+WIKIPEDIA_CATALOGUE = Path(__file__).resolve().parent / "catalogues" / "wikipedia_list_of_cognitive_biases.json"
+
+
+def bottom_up_catalogue() -> list[dict]:
+    """CATALOGUE_TERMS plus the Wikipedia list (two revisions), merged by normalised form. Each entry:
+    {"term": query form, "sources": [...]} with sources 'catalogue_terms_round2' and/or
+    'wikipedia_current' / 'wikipedia_2016'. Generic terms are excluded (they form their own axis)."""
+    generic = {norm_text(t) for t in GENERIC_BIAS_TERMS}
+    merged: dict[str, dict] = {}
+    for t, _cat in CATALOGUE_TERMS:
+        k = norm_text(t)
+        if k in generic:
+            continue
+        e = merged.setdefault(k, {"term": t.lower(), "sources": []})
+        if "catalogue_terms_round2" not in e["sources"]:
+            e["sources"].append("catalogue_terms_round2")
+    wiki = json.loads(WIKIPEDIA_CATALOGUE.read_text(encoding="utf-8"))
+    for w in wiki["terms"]:
+        k = norm_text(w["term"])
+        if k in generic:
+            continue
+        e = merged.setdefault(k, {"term": w["term"], "sources": []})
+        for rev in w["revisions"]:
+            src = f"wikipedia_{rev}"
+            if src not in e["sources"]:
+                e["sources"].append(src)
+    return [merged[k] for k in sorted(merged)]

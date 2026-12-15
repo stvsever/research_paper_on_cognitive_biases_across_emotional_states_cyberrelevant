@@ -1,0 +1,266 @@
+{
+ "generated": "2026-12-15T22:27:34+0100",
+ "stage": "24_taxonomy_review_round3",
+ "design": "bottom-up: no taxonomy leaves in the search; generic and catalogue terms x 13 context blocks; snowball rounds from extracted construct names",
+ "run_dates": [
+  "2026-12-12",
+  "2026-12-15"
+ ],
+ "user_agent": "cbias-taxonomy-review/2.0",
+ "requests": "no name, e-mail address, API key or contact parameter in any request",
+ "cyber_relevance": "Human judgment and decision-making in digitally mediated environments where adversaries, platforms or automated systems can exploit or shape it: security and privacy behaviour; fraud and social engineering; information integrity and influence operations (misinformation, propaganda, coordinated inauthentic behaviour, foreign information manipulation and interference); online persuasion and choice architecture (advertising, dark patterns); and human-automation and human-AI interaction.",
+ "databases": {
+  "openalex": "api.openalex.org (no API key; free daily budget per IP address; keyword and topic filters, title_and_abstract text search; stop at 60 credits remaining)",
+  "europepmc": "ebi.ac.uk/europepmc REST searchPOST, TITLE_ABS fields, one query per bias term over all 13 blocks",
+  "crossref": "api.crossref.org works, query.bibliographic, has-abstract:true (1 request per second, one at a time)",
+  "semanticscholar": "api.semanticscholar.org bulk search (unauthenticated shared pool), continuation to 3,000"
+ },
+ "bias_terms": {
+  "total": 403,
+  "by_source": {
+   "generic": 22,
+   "catalogue": 381
+  },
+  "by_search_round": {
+   "A": 403
+  }
+ },
+ "catalogues": {
+  "terms_py_CATALOGUE_TERMS": "round-2 catalogue entries (Wikipedia list, Cognitive Bias Codex, Dimara et al. 2018, Arnott 2006, Montibeller and von Winterfeldt 2015, Cialdini, Sundar, Metzger)",
+  "wikipedia_list": {
+   "revisions": {
+    "current": {
+     "revid": 1387885229,
+     "timestamp": "2026-11-25T21:45:23Z",
+     "role": "the list as retrieved on the run date"
+    },
+    "2016": {
+     "revid": 736071955,
+     "timestamp": "2016-08-25T00:07:51Z",
+     "role": "the list from which the Cognitive Bias Codex (Benson and Manoogian 2016) was compiled"
+    }
+   },
+   "retrieved": "2026-12-15",
+   "n_terms": 262,
+   "dropped": [
+    {
+     "name": "systematic bias",
+     "revision": "current",
+     "reason": "technical or statistical sense only (screening rule S6)"
+    },
+    {
+     "name": "selection bias",
+     "revision": "current",
+     "reason": "technical or statistical sense only (screening rule S6)"
+    },
+    {
+     "name": "gender bias",
+     "revision": "current",
+     "reason": "modifier on the stop list of the screening pattern rule (S5)"
+    },
+    {
+     "name": "unconscious bias",
+     "revision": "current",
+     "reason": "modifier on the stop list of the screening pattern rule (S5)"
+    },
+    {
+     "name": "implicit bias",
+     "revision": "current",
+     "reason": "modifier on the stop list of the screening pattern rule (S5)"
+    },
+    {
+     "name": "Persistence",
+     "revision": "current",
+     "reason": "single word with many unrelated senses (memory persistence in the list)"
+    },
+    {
+     "name": "Gender differences in eyewitness memory",
+     "revision": "current",
+     "reason": "a research topic, not a construct name"
+    }
+   ]
+  }
+ },
+ "context_blocks": {
+  "phishing": {
+   "query_terms": 8,
+   "screening_only_terms": 8
+  },
+  "social_engineering": {
+   "query_terms": 6,
+   "screening_only_terms": 4
+  },
+  "cybersecurity_behaviour": {
+   "query_terms": 10,
+   "screening_only_terms": 22
+  },
+  "privacy_disclosure": {
+   "query_terms": 8,
+   "screening_only_terms": 8
+  },
+  "misinformation_deception": {
+   "query_terms": 11,
+   "screening_only_terms": 15
+  },
+  "warnings_alerts": {
+   "query_terms": 10,
+   "screening_only_terms": 6
+  },
+  "authentication": {
+   "query_terms": 8,
+   "screening_only_terms": 7
+  },
+  "security_compliance": {
+   "query_terms": 8,
+   "screening_only_terms": 5
+  },
+  "scams_fraud": {
+   "query_terms": 12,
+   "screening_only_terms": 14
+  },
+  "human_automation_trust": {
+   "query_terms": 14,
+   "screening_only_terms": 29
+  },
+  "influence_operations": {
+   "query_terms": 19,
+   "screening_only_terms": 17
+  },
+  "social_media_platforms": {
+   "query_terms": 23,
+   "screening_only_terms": 41
+  },
+  "online_persuasion_advertising": {
+   "query_terms": 29,
+   "screening_only_terms": 25
+  }
+ },
+ "queries": {
+  "europepmc": {
+   "queries_in_grid": 403,
+   "queries_in_grid_by_round": {
+    "A": 403
+   },
+   "queries_executed_ok": 403,
+   "split_subqueries_ok": 0,
+   "grid_queries_above_cap": 0,
+   "queries_reused_from_previous_round": 0,
+   "queries_failed_last_attempt": 0,
+   "queries_not_run": 0,
+   "run_dates": {
+    "2026-12-15": 403
+   },
+   "records_returned": 4164,
+   "hits_reported_sum": 4164
+  },
+  "crossref": {
+   "queries_in_grid": 5239,
+   "queries_in_grid_by_round": {
+    "A": 5239
+   },
+   "queries_executed_ok": 5239,
+   "split_subqueries_ok": 0,
+   "grid_queries_above_cap": 5239,
+   "queries_reused_from_previous_round": 960,
+   "queries_failed_last_attempt": 0,
+   "queries_not_run": 0,
+   "run_dates": {
+    "2026-12-12": 960,
+    "2026-12-15": 4279
+   },
+   "records_returned": 63822
+  },
+  "semanticscholar": {
+   "queries_in_grid": 221,
+   "queries_in_grid_by_round": {
+    "A": 221
+   },
+   "queries_executed_ok": 350,
+   "split_subqueries_ok": 129,
+   "grid_queries_above_cap": 23,
+   "queries_reused_from_previous_round": 0,
+   "queries_failed_last_attempt": 4,
+   "queries_not_run": 0,
+   "run_dates": {
+    "2026-12-15": 350
+   },
+   "records_returned": 365530,
+   "hits_reported_sum": 2554636
+  },
+  "openalex": {
+   "queries_executed_by_kind": {
+    "A_keyword_x_keyword": 52,
+    "B_keyword_x_topic": 5,
+    "C_text_search": 74
+   },
+   "pages_or_queries_reused_from_previous_round": 21,
+   "skipped_for_credit_reserve": [],
+   "failed": [],
+   "run_dates": {
+    "2026-12-15": 110,
+    "2026-12-12": 21
+   },
+   "records_returned": 53822,
+   "credit_runs": [
+    {
+     "started": "2026-12-15T13:12:30+0100",
+     "finished": "2026-12-15T13:16:30+0100",
+     "credits_remaining_at_start": 955,
+     "credits_used": 182,
+     "credits_remaining_after": 773,
+     "credit_reserve": 60,
+     "note": "first run, stopped by hand after query OA-B-topics-01 returned 15,062 results of which basic paging reaches only 10,000; the filter queries were then split by publication year (OA-B-topics-01-y1, -y2) and the harvest was restarted (second run). The daily budget showed 1,000 credits again at the restart. Log: logs/harvest_openalex_run1_stopped.log; times approximate (from the log file)."
+    },
+    {
+     "started": "2026-12-15T13:17:08+0100",
+     "finished": "2026-12-15T13:22:41+0100",
+     "credits_remaining_at_start": 1000,
+     "credits_used": 643,
+     "credits_remaining_after": 357,
+     "credit_reserve": 60
+    }
+   ]
+  }
+ },
+ "openalex_vocabulary": {
+  "resolved_on": "2026-12-15T13:12:16+0100",
+  "bias_terms_resolved": 170,
+  "bias_terms_total": 403,
+  "topics": {
+   "T11644": "Spam and Phishing Detection",
+   "T10734": "Information and Cyber Security",
+   "T12221": "Cybersecurity and Cyber Warfare Studies",
+   "T14403": "Information Security Education",
+   "T13983": "Cybersecurity and Information Systems",
+   "T13475": "Digital Transformation in Law",
+   "T14282": "Security, Politics, and Digital Transformation",
+   "T12519": "Cybercrime and Law Enforcement Studies",
+   "T13582": "Stalking, Cyberstalking, and Harassment",
+   "T10764": "Privacy-Preserving Technologies in Data",
+   "T11045": "Privacy, Security, and Data Protection",
+   "T13048": "Patient Dignity and Privacy",
+   "T14234": "Data Privacy and Cybersecurity",
+   "T13364": "Digitalization, Law, and Regulation",
+   "T11147": "Misinformation and Its Impacts",
+   "T11504": "Advanced Authentication Protocols Security",
+   "T11800": "User Authentication and Security Systems",
+   "T10525": "Human-Automation Interaction and Safety",
+   "T12026": "Explainable Artificial Intelligence (XAI)",
+   "T10609": "Digital Marketing and Social Media",
+   "T10557": "Social Media and Politics",
+   "T13745": "Media and Digital Communication",
+   "T13718": "Media Influence and Politics",
+   "T14139": "E-commerce and Technology Innovations",
+   "T10803": "Innovative Human-Technology Interaction",
+   "T10203": "Recommender Systems and Techniques",
+   "T10709": "Social Robot Interaction and HRI",
+   "T12128": "AI in Service Interactions",
+   "T10470": "Usability and User Interface Design"
+  }
+ },
+ "llm": "none (construct extraction by Claude Haiku agents orchestrated outside these stages)",
+ "software": {
+  "python": "3.11.8",
+  "pandas": "3.1.2"
+ }
+}

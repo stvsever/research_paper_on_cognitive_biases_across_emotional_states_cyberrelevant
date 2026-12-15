@@ -1,0 +1,132 @@
+name,decision,leaf,cluster,family,reason
+partisan bias,subvariant,myside_bias,,,political instance of myside bias
+fear of missing out,not_a_construct,,,,"affective state and motivation, not a judgment bias"
+cognitive dissonance,not_a_construct,,,,"theory and aversive state, not a judgment bias"
+illusion of knowledge,synonym,illusion_of_explanatory_depth,,,knowledge illusion
+selective perception,add,,confirmatory_processing,evidence_search_hypothesis_testing_and_belief_updating_biases,"classic named bias (selective perception of expectation-consistent information), distinct from choice of sources (selective exposure) and interpretation of received evidence (biased assimilation)"
+echo chamber effect,not_a_construct,,,,"property of information networks, not of individual judgment"
+zero-price effect,add,,reference_dependence_and_risk_attitude,risk_probability_uncertainty_and_outcome_valuation_biases,"named valuation discontinuity for free offers (Shampanier, Mazar and Ariely); exploited by free-offer lures"
+anthropomorphism,umbrella,,,,umbrella of the ELIZA effect for non-computer agents
+normative influence,subvariant,conformity_bias,,,mechanism of conformity
+representative heuristic,synonym,representativeness_heuristic,,,spelling variant
+out-of-the-loop phenomenon,add,,automation_and_algorithm_reliance,interface_choice_architecture_automation_and_warning_response_biases,named human-automation effect (loss of situation awareness and of manual control under automation); distinct from complacency and vigilance decrement
+response bias,umbrella,,,,signal-detection criterion or survey artefact
+heuristic processing,not_a_construct,,,,processing mode of dual-process theories
+pygmalion effect,not_a_construct,,,,"interpersonal expectancy effect on performance, not a judgment bias"
+self-fulfilling prophecy,not_a_construct,,,,"social process, not a judgment bias"
+aesthetic-usability effect,subvariant,halo_effect,,,design-attractiveness instance of the halo effect
+affective heuristic,synonym,affect_heuristic,,,spelling variant
+anchor effect,synonym,anchoring_effect,,,spelling variant
+attribution bias,umbrella,,,,umbrella of the attribution cluster
+emotional contagion,not_a_construct,,,,"affective transmission, not a judgment bias"
+informational influence,subvariant,social_proof,,,mechanism of social proof
+jumping to conclusions,add,,bounded_search_and_stopping_heuristics,evidence_search_hypothesis_testing_and_belief_updating_biases,"named data-gathering bias (decisions on minimal evidence, beads paradigm); premature closure concerns failure to revise an accepted hypothesis"
+out-of-the-loop,merge_with,out-of-the-loop phenomenon,,,same construct under another name
+personalization paradox,subvariant,privacy_paradox,,,personalisation instance of the privacy paradox
+country of origin bias,subvariant,stereotype_bias,,,origin-based stereotyping of products
+distinction bias,add,,option_structure_and_order_effects,interface_choice_architecture_automation_and_warning_response_biases,named joint-versus-separate evaluation bias (Hsee and Zhang)
+fast and frugal heuristics,umbrella,,,,umbrella of take-the-best and tallying
+gender bias,subvariant,stereotype_bias,,,gender instance of stereotyping
+home bias,not_a_construct,,,,investment-specific
+identity heuristic,subvariant,reputation_heuristic,,,identity cues as a credibility shortcut
+inattentional deafness,subvariant,inattentional_blindness,,,auditory analogue
+out-of-the-loop performance problem,merge_with,out-of-the-loop phenomenon,,,same construct under another name
+truthiness effect,subvariant,processing_fluency_effect,,,fluency-based truth judgment
+uncanny valley effect,not_a_construct,,,,"affective response to appearance, not a judgment bias"
+active user paradox,not_a_construct,,,,"usage pattern, not a judgment bias"
+anthropomorphism paradox,not_a_construct,,,,not an established construct
+audience-tuning effect,merge_with,saying-is-believing,,,same construct under another name
+bias against disconfirmatory evidence,subvariant,belief_perseverance,,,clinical reasoning instance
+cognitive surrender,subvariant,automation_bias,,,recent label for uncritical reliance on AI output
+commitment bias,synonym,escalation_of_commitment,,,same construct
+competence effect,not_a_construct,,,,not an established construct in the sources' sense
+control paradox,add,,privacy_and_disclosure_tradeoffs,privacy_disclosure_and_self_presentation_biases,"named privacy effect: greater perceived control over publication increases disclosure of sensitive information (Brandimarte, Acquisti and Loewenstein)"
+correlation-causation fallacy,add,,causal_pattern_and_story_completion,evidence_search_hypothesis_testing_and_belief_updating_biases,named fallacy of inferring causation from co-occurrence; illusory correlation concerns perceiving a non-existent correlation
+curiosity gap,add,,salience_prominence_and_vividness,attention_salience_and_signal_detection_biases,named information-gap effect exploited by clickbait and lure messages (Loewenstein)
+efficiency paradox,not_a_construct,,,,not an established construct
+emotional heuristic,synonym,affect_heuristic,,,same construct
+emotional reasoning,add,,incidental_affect_and_valuation,affective_evaluation_and_mood_congruent_judgment_biases,named cognitive distortion: feelings taken as evidence about reality (Beck); distinct from risk-benefit judgment by affect (affect heuristic)
+extremity effect,not_a_construct,,,,not an established construct in the sources' sense
+herd instinct,synonym,bandwagon_effect,,,herding
+heuristic information processing,not_a_construct,,,,processing mode of dual-process theories
+illusion of competence,subvariant,overestimation,,,overestimation of own competence
+information bias,not_a_construct,,,,ambiguous label (group-congruent information) without an established construct
+just-world hypothesis,synonym,just_world_belief,,,same construct
+liar's dividend,not_a_construct,,,,"strategic and societal phenomenon, not an individual judgment bias"
+literacy paradox,not_a_construct,,,,not an established construct
+modality heuristic,umbrella,,,,umbrella of presentation-mode heuristics
+navigational heuristic,umbrella,,,,umbrella of interface navigation cues
+ostrich effect,synonym,information_avoidance,,,same construct
+overreaction,not_a_construct,,,,investment-specific
+perception bias,umbrella,,,,generic label
+pro-innovation bias,add,,automation_and_algorithm_reliance,interface_choice_architecture_automation_and_warning_response_biases,named bias in technology adoption: overvaluing an innovation and underweighting its drawbacks (Rogers)
+rank effect,not_a_construct,,,,investment-specific
+saying-is-believing,add,,reconstructive_memory_distortions,memory_familiarity_and_source_monitoring_biases,named audience-tuning effect: tuning a message to an audience biases the communicator's own memory and belief (Higgins and Rholes)
+security paradox,subvariant,risk_compensation,,,security instance of risk compensation
+social norms,not_a_construct,,,,not a bias
+trust paradox,not_a_construct,,,,not an established construct
+unity,add,,liking_similarity_reciprocity_and_scarcity,social_influence_authority_affiliation_and_identity_biases,Cialdini's seventh principle of influence (shared identity with the source); the other principles are leaves of this family
+herding behavior,synonym,bandwagon_effect,,,herding
+disposition effect,not_a_construct,,,,investment-specific; no cyber-relevant decision function documented
+positivity bias,umbrella,,,,"label used for several distinct effects (learning asymmetry, rating inflation, attention)"
+illusion of understanding,synonym,illusion_of_explanatory_depth,,,same construct
+regret aversion,add,,inertia_delay_and_nonaction,temporal_choice_default_action_and_commitment_biases,named bias of choosing to avoid anticipated regret; documented here outside investment contexts by 13 independent sources
+algorithmic aversion,synonym,algorithm_aversion,,,spelling variant
+information cascade,subvariant,bandwagon_effect,,,sequential herding
+automation surprise,subvariant,mode_error,,,consequence of mode confusion
+egocentric bias,umbrella,,,,"umbrella of false consensus, curse of knowledge and spotlight effects"
+ikea effect,add,,reference_dependence_and_risk_attitude,risk_probability_uncertainty_and_outcome_valuation_biases,"named valuation effect for self-assembled or self-configured products (Norton, Mochon and Ariely)"
+herd mentality,synonym,bandwagon_effect,,,herding
+personalization-privacy paradox,subvariant,privacy_paradox,,,personalisation instance of the privacy paradox
+positivity effect,umbrella,,,,label used for several distinct effects
+priming effect,umbrella,,,,umbrella memory phenomenon
+first-person effect,subvariant,third_person_effect,,,reverse of the third-person perception
+herd effect,synonym,bandwagon_effect,,,herding
+probability matching,add,,randomness_frequency_and_small_sample_inference,risk_probability_uncertainty_and_outcome_valuation_biases,named choice anomaly: matching choice frequencies to outcome probabilities instead of maximising
+social comparison,not_a_construct,,,,"theory, not a bias"
+trust bias,not_a_construct,,,,ambiguous label: used for truth bias and for position-based trust in rankings
+compassion fade,not_a_construct,,,,charitable-giving context only; no cyber-relevant decision function documented
+identifiable victim effect,not_a_construct,,,,charitable-giving context only; no cyber-relevant decision function documented
+overtrust,subvariant,automation_bias,,,over-reliance on automation
+reciprocation,synonym,reciprocity_norm,,,same construct
+illusion of learning,subvariant,illusion_of_explanatory_depth,,,learning-specific instance
+pain of paying,not_a_construct,,,,consumer-payment effect; no cyber-relevant decision function documented
+paradox of choice,synonym,choice_overload,,,same construct
+search engine manipulation effect,subvariant,position_bias,,,ranking instance of position bias
+social conformity,synonym,conformity_bias,,,same construct
+algorithmic appreciation,synonym,algorithm_appreciation,,,spelling variant
+automation-induced complacency,synonym,automation_complacency,,,same construct
+diminishing sensitivity,not_a_construct,,,,component of reference-dependent valuation (prospect theory value function)
+expectation bias,not_a_construct,,,,perceptual form of confirmation bias
+gain-loss framing effect,subvariant,framing_effect,,,risky-choice framing
+homophily,not_a_construct,,,,"network structure, not a judgment bias"
+illusory pattern perception,synonym,apophenia,,,same construct
+implicit bias,umbrella,,,,umbrella of automatic group associations
+jumping-to-conclusions bias,merge_with,jumping to conclusions,,,same construct under another name
+preference reversal,not_a_construct,,,,"consequence of hyperbolic discounting and elicitation effects, not a separate bias"
+transparency paradox,not_a_construct,,,,"policy paradox, not a judgment bias"
+affect infusion,subvariant,mood_congruent_judgment,,,affect infusion model of mood-congruent judgment
+attractiveness halo effect,subvariant,halo_effect,,,attractiveness instance of the halo effect
+automation paradox,not_a_construct,,,,"design paradox (ironies of automation), not a judgment bias"
+boomerang effect,subvariant,psychological_reactance,,,persuasion backfire through reactance
+continued influence effect of misinformation,synonym,continued_influence_effect,,,same construct
+credibility heuristic,umbrella,,,,umbrella of credibility shortcuts
+distractor devaluation,not_a_construct,,,,attention-evaluation effect; no cyber-relevant decision function documented
+extremeness aversion,synonym,compromise_effect,,,same construct
+false memory,umbrella,,,,umbrella of memory distortions
+illusion of objectivity,subvariant,naive_realism,,,belief in one's own objectivity
+informational social influence,subvariant,social_proof,,,mechanism of social proof
+metacognitive bias,umbrella,,,,umbrella of calibration biases
+negative attentional bias,subvariant,attentional_bias,,,valence-specific instance
+presentation-order effect,synonym,order_effect,,,same construct
+primacy-recency,synonym,serial_position_effect,,,same construct
+privacy-personalization paradox,subvariant,privacy_paradox,,,personalisation instance of the privacy paradox
+reverse-bandwagon effect,merge_with,snob effect,,,same construct under another name
+selective adherence,add,,automation_and_algorithm_reliance,interface_choice_architecture_automation_and_warning_response_biases,named human-AI effect: algorithmic advice adopted selectively when it matches prior beliefs or stereotypes (Alon-Barkat and Busuioc)
+self-anchoring bias,subvariant,conservatism_bias,,,discounting of advice relative to own initial judgment
+self-confirmation bias,subvariant,confirmation_bias,,,self-related confirmation
+snob effect,add,,conformity_and_consensus,social_influence_authority_affiliation_and_identity_biases,named counter-conformity effect (Leibenstein): avoiding options because others choose them
+stereotype threat,not_a_construct,,,,"performance effect, not a judgment bias"
+uniqueness neglect,not_a_construct,,,,mechanism of algorithm aversion (resistance to AI judging one's unique case)
+veracity effect,subvariant,truth_bias,,,consequence of truth bias for detection accuracy
+worldview backfire effect,subvariant,backfire_effect,,,worldview instance

@@ -1,15 +1,28 @@
-"""Shared paths, HTTP session and text helpers for the second taxonomy review round.
+"""Shared paths, HTTP session and text helpers for the taxonomy review rounds.
 
 Every request goes out with the generic User-Agent below and carries no personal name,
 e-mail address or API key of the authors (OpenRouter excepted, where the key is read
 inside Python and never printed, logged or written).
+
+Stage (output folder). Every script of src/taxonomy_review writes into one stage folder under
+src/review_stages/. The default is round 2 (21_taxonomy_review_round2), so existing commands are
+unchanged. Another round is selected with `--stage NAME` on the command line of any script (the
+option is consumed here, before the script reads its own arguments) or with the environment
+variable TAXREV_STAGE, e.g.
+
+    .venv/bin/python src/taxonomy_review/08_screen.py --stage 24_taxonomy_review_round3
+
+A round's design is read from ROUNDS: round 2 searched with the leaves of the v2 taxonomy; round 3
+is bottom-up (no leaf seeding, 13 context blocks, agent extraction instead of paid LLM calls).
 """
 
 from __future__ import annotations
 
 import gzip
 import json
+import os
 import re
+import sys
 import time
 import unicodedata
 from pathlib import Path
@@ -18,7 +31,47 @@ from typing import Any, Iterable
 import requests
 
 ROOT = Path(__file__).resolve().parents[2]
-STAGE = ROOT / "src/review_stages/21_taxonomy_review_round2"
+STAGES_DIR = ROOT / "src/review_stages"
+DEFAULT_STAGE = "21_taxonomy_review_round2"
+
+# Design of each review round. Unknown stage names get the bottom-up design of round 3.
+ROUNDS: dict[str, dict[str, Any]] = {
+    "21_taxonomy_review_round2": {"round": 2, "design": "v2_seeded", "user_agent": "cbias-taxonomy-review/1.0",
+                                  "run_dates": "2026-12-12"},
+    "24_taxonomy_review_round3": {"round": 3, "design": "bottom_up", "user_agent": "cbias-taxonomy-review/2.0",
+                                  "reuse_from": "21_taxonomy_review_round2", "reuse_run_date": "2026-12-12"},
+}
+
+
+def _stage_from_argv() -> str | None:
+    """Consume `--stage NAME` or `--stage=NAME` from sys.argv (so that scripts with their own
+    argument parsing never see it) and return NAME."""
+    argv = sys.argv
+    for i, a in enumerate(argv[1:], start=1):
+        if a == "--stage" and i + 1 < len(argv):
+            name = argv[i + 1]
+            del argv[i:i + 2]
+            return name
+        if a.startswith("--stage="):
+            del argv[i]
+            return a.split("=", 1)[1]
+    return None
+
+
+STAGE_NAME = _stage_from_argv() or os.environ.get("TAXREV_STAGE") or DEFAULT_STAGE
+STAGE = Path(STAGE_NAME) if os.path.isabs(STAGE_NAME) else STAGES_DIR / STAGE_NAME
+STAGE_NAME = STAGE.name
+ROUND_CFG: dict[str, Any] = ROUNDS.get(STAGE_NAME, {"round": 3, "design": "bottom_up",
+                                                     "user_agent": "cbias-taxonomy-review/2.0"})
+BOTTOM_UP = ROUND_CFG["design"] == "bottom_up"
+
+# The one definition of cyber relevance of the bottom-up round (eligibility rule E3 and the protocol).
+CONTEXT_NOTE = ("Human judgment and decision-making in digitally mediated environments where adversaries, "
+                "platforms or automated systems can exploit or shape it: security and privacy behaviour; fraud "
+                "and social engineering; information integrity and influence operations (misinformation, "
+                "propaganda, coordinated inauthentic behaviour, foreign information manipulation and "
+                "interference); online persuasion and choice architecture (advertising, dark patterns); and "
+                "human-automation and human-AI interaction.")
 OUT = STAGE / "outputs"
 RAW = OUT / "raw"
 TAXONOMY_FILE = "src/ontologies/taxonomy/taxonomy_cognitive_biases_cyberrelevant.json"
@@ -30,10 +83,17 @@ TAXONOMY_V2 = None
 TAXONOMY_V3 = ROOT / TAXONOMY_FILE
 ROOT_KEY = "cognitive_biases_in_cyber_relevant_contexts"
 
-USER_AGENT = "cbias-taxonomy-review/1.0"
+USER_AGENT = ROUND_CFG["user_agent"]
 
 OUT.mkdir(parents=True, exist_ok=True)
 RAW.mkdir(parents=True, exist_ok=True)
+
+
+def refuse_in_bottom_up(what: str) -> None:
+    """Stop a round-2 step that must not run in a bottom-up round (paid LLM calls, or a write to
+    the adopted taxonomy file)."""
+    if BOTTOM_UP:
+        raise SystemExit(f"{what} is not part of the bottom-up round ({STAGE_NAME}); nothing done.")
 
 
 def session() -> requests.Session:
@@ -60,10 +120,12 @@ def get_json(
         if min_interval:
             time.sleep(min_interval)
         try:
+            # (connect, read) timeouts: a connection that dies silently (for example while the computer
+            # sleeps) raises instead of hanging, and the request is retried.
             if method == "POST":
-                r = s.post(url, params=params, data=data, json=json_body, timeout=timeout)
+                r = s.post(url, params=params, data=data, json=json_body, timeout=(20, timeout))
             else:
-                r = s.get(url, params=params, timeout=timeout)
+                r = s.get(url, params=params, timeout=(20, timeout))
         except requests.RequestException:
             time.sleep(delay)
             delay = min(delay * 2, 60)

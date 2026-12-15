@@ -7,7 +7,8 @@
         "picture_superiority_effect": {},
         "von_restorff_effect": {},
         "novelty_effect": {},
-        "prominence_effect": {}
+        "prominence_effect": {},
+        "curiosity_gap_effect": {}
       },
       "attentional_selection_under_load": {
         "attentional_bias": {},
@@ -70,7 +71,8 @@
         "biased_assimilation": {},
         "attitude_polarization": {},
         "information_avoidance": {},
-        "belief_bias": {}
+        "belief_bias": {},
+        "selective_perception": {}
       },
       "anchoring_and_framing": {
         "anchoring_effect": {},
@@ -102,7 +104,8 @@
         "intentionality_bias": {},
         "teleological_bias": {},
         "causal_oversimplification": {},
-        "illusory_correlation": {}
+        "illusory_correlation": {},
+        "correlation_causation_fallacy": {}
       },
       "updating_failures": {
         "conservatism_bias": {},
@@ -119,7 +122,8 @@
       "bounded_search_and_stopping_heuristics": {
         "satisficing": {},
         "take_the_best_heuristic": {},
-        "tallying_heuristic": {}
+        "tallying_heuristic": {},
+        "jumping_to_conclusions_bias": {}
       }
     },
     "memory_familiarity_and_source_monitoring_biases": {
@@ -145,7 +149,8 @@
         "telescoping_effect": {},
         "peak_end_rule": {},
         "imagination_inflation": {},
-        "memory_conformity": {}
+        "memory_conformity": {},
+        "saying_is_believing_effect": {}
       }
     },
     "risk_probability_uncertainty_and_outcome_valuation_biases": {
@@ -157,7 +162,9 @@
         "omission_bias": {},
         "reference_dependence": {},
         "mental_accounting": {},
-        "betrayal_aversion": {}
+        "betrayal_aversion": {},
+        "ikea_effect": {},
+        "zero_price_effect": {}
       },
       "certainty_ambiguity_and_probability_weighting": {
         "probability_neglect": {},
@@ -181,7 +188,8 @@
       "randomness_frequency_and_small_sample_inference": {
         "gambler_fallacy": {},
         "hot_hand_fallacy": {},
-        "base_rate_dilution": {}
+        "base_rate_dilution": {},
+        "probability_matching": {}
       }
     },
     "temporal_choice_default_action_and_commitment_biases": {
@@ -198,7 +206,8 @@
         "inertia_bias": {},
         "procrastination": {},
         "inaction_inertia": {},
-        "decision_fatigue": {}
+        "decision_fatigue": {},
+        "regret_aversion": {}
       },
       "escalation_and_commitment": {
         "sunk_cost_fallacy": {},
@@ -221,7 +230,8 @@
         "false_consensus_effect": {},
         "pluralistic_ignorance": {},
         "groupthink": {},
-        "group_polarization": {}
+        "group_polarization": {},
+        "snob_effect": {}
       },
       "authority_deference_and_compliance": {
         "authority_bias": {},
@@ -233,7 +243,8 @@
         "liking_bias": {},
         "similarity_attraction_effect": {},
         "reciprocity_norm": {},
-        "scarcity_effect": {}
+        "scarcity_effect": {},
+        "unity_principle": {}
       },
       "group_identity_and_intergroup_judgment": {
         "in_group_bias": {},
@@ -298,7 +309,8 @@
         "decoy_effect": {},
         "compromise_effect": {},
         "partition_dependence": {},
-        "choice_overload": {}
+        "choice_overload": {},
+        "distinction_bias": {}
       },
       "automation_and_algorithm_reliance": {
         "automation_bias": {},
@@ -306,7 +318,10 @@
         "algorithm_appreciation": {},
         "algorithm_aversion": {},
         "machine_heuristic": {},
-        "eliza_effect": {}
+        "eliza_effect": {},
+        "out_of_the_loop_effect": {},
+        "pro_innovation_bias": {},
+        "selective_adherence": {}
       },
       "routine_interaction_and_alert_response": {
         "habituation": {},
@@ -319,7 +334,8 @@
       "privacy_and_disclosure_tradeoffs": {
         "privacy_paradox": {},
         "third_person_effect": {},
-        "transparency_heuristic": {}
+        "transparency_heuristic": {},
+        "control_paradox": {}
       },
       "self_presentation_visibility_and_audience_misperception": {
         "online_disinhibition_effect": {},
@@ -332,7 +348,8 @@
     "affective_evaluation_and_mood_congruent_judgment_biases": {
       "incidental_affect_and_valuation": {
         "affect_heuristic": {},
-        "misattribution_of_affect": {}
+        "misattribution_of_affect": {},
+        "emotional_reasoning": {}
       },
       "mood_congruence_and_state_dependence": {
         "mood_congruent_judgment": {},

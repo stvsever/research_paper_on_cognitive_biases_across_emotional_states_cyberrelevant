@@ -26,12 +26,14 @@ import pandas as pd
 
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
 
-from common import OUT, ROOT_KEY, TAXONOMY_V3, load_taxonomy, norm_text, taxonomy_rows  # noqa: E402
+from common import OUT, ROOT_KEY, TAXONOMY_V3, load_taxonomy, norm_text, refuse_in_bottom_up, taxonomy_rows  # noqa: E402
 from curation_round2 import FLAGGED, MERGES, NEW_CLUSTERS, NEW_LEAVES  # noqa: E402
 from evidence import CYBER_CONTEXTS, independent_count, rare_author_tokens, source_id  # noqa: E402
 
 
 def main() -> None:
+    # Stage 11 writes the adopted taxonomy file; a bottom-up round writes taxonomy_candidate.json instead.
+    refuse_in_bottom_up("Stage 11 (writes the adopted taxonomy file)")
     v2 = load_taxonomy()
     v3 = copy.deepcopy(v2)
     root = v3[ROOT_KEY]

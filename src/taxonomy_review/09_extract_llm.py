@@ -33,14 +33,12 @@ import pandas as pd
 
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
 
-from common import OUT, append_jsonl, norm_text, now_iso, read_jsonl  # noqa: E402
-from llm import Client, Ledger, live_price_check  # noqa: E402
+from common import OUT, append_jsonl, norm_text, now_iso, read_jsonl, refuse_in_bottom_up  # noqa: E402
+# The verbatim check and the function list live in verify.py (shared with _ingest_agent_extractions.py).
+from verify import FUNCTIONS, verify  # noqa: E402
 
 EXTRACTION = OUT / "extraction.jsonl"
 EXTRACTION_STOP_USD = 1.68   # leaves USD 0.12 under the 1.80 stop for consolidation (stage 10)
-FUNCTIONS = ["trust_credibility", "urgency_time_pressure", "search_evidence_evaluation",
-             "privacy_disclosure_self_presentation", "compliance_exception_management",
-             "authority_social_influence", "other"]
 CONTEXTS = ["security", "privacy", "misinformation", "fraud_scam", "human_automation", "other_online", "offline"]
 
 SYSTEM = f"""You extract named cognitive-bias constructs from one scientific record (title and abstract). Return JSON only.
@@ -65,28 +63,9 @@ def user_prompt(title: str, abstract: str) -> str:
     return f"Title: {title.strip()}\nAbstract: {abstract.strip()[:3000]}"
 
 
-def verify(constructs: list, text_norm: str) -> list[dict]:
-    out = []
-    for c in constructs or []:
-        if not isinstance(c, dict):
-            continue
-        name = str(c.get("name") or "").strip().lower()
-        span = str(c.get("span") or "").strip()
-        if not name:
-            continue
-        sn, nn = norm_text(span), norm_text(name)
-        how = "span" if sn and sn in text_norm else ("name" if nn and nn in text_norm else "")
-        out.append({
-            "name": name, "span": span, "kind": str(c.get("kind") or ""),
-            "definition": str(c.get("definition") or "")[:300],
-            "function": c.get("function") if c.get("function") in FUNCTIONS else "other",
-            "role": "studied" if c.get("role") == "studied" else "mentioned",
-            "verified": bool(how), "verified_by": how,
-        })
-    return out
-
-
 def main() -> None:
+    refuse_in_bottom_up("Paid LLM extraction (stage 09)")
+    from llm import Client, Ledger, live_price_check
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--workers", type=int, default=16)
@@ -148,6 +127,7 @@ def main() -> None:
 
 
 def eligibility() -> None:
+    refuse_in_bottom_up("The round-2 eligibility log of stage 09 (agent extractions are ingested by _ingest_agent_extractions.py)")
     scr = pd.read_csv(OUT / "screening_log.csv.gz", dtype=str, keep_default_na=False)
     passed = scr[scr.decision == "include"]
     ext = {}

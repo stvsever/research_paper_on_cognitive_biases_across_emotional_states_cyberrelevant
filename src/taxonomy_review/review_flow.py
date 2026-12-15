@@ -24,6 +24,10 @@ from typing import Optional
 
 ROOT = Path(__file__).resolve().parents[2]
 PRISMA_PATH = ROOT / "src/review_stages/21_taxonomy_review_round2/outputs/prisma_counts.json"
+# Catalogue-term search of the open databases (generic bias terms and named constructs of established
+# catalogues crossed with the decision-context blocks).
+PRISMA_PATH_CAT = ROOT / "src/review_stages/24_taxonomy_review_round3/outputs/prisma_counts.json"
+STAGES = ("21_taxonomy_review_round2", "24_taxonomy_review_round3")
 
 # Review record of the PsycINFO, Web of Science, ACM Digital Library and IEEE Xplore searches and
 # of citation tracing (not archived at record level; moved here from figSPRISMA_review_flow).
@@ -55,11 +59,13 @@ SCREEN_CATEGORIES = [
     ("Not in English", ["S2"]),
     ("Non-research record type or no title", ["S1", "S3"]),
     ("Technical or statistical sense of bias only", ["S6"]),
+    ("Only generic, single-word or trait terms named", ["S8"]),
     ("Duplicates found at screening", ["R:Duplicates"]),
 ]
 ELIGIBILITY_CATEGORIES = [
     ("No named bias construct verified", ["E4"]),
     ("No human judgment or decision study", ["E2"]),
+    ("Not an empirical study or review", ["E5"]),
     ("No cyber or online decision context", ["R:No cyber-relevant decision function", "E3"]),
     ("Ungrounded or ambiguous construct",
      ["R:Insufficient mechanistic grounding", "R:Ambiguous construct boundary"]),
@@ -102,40 +108,56 @@ def _merge(logged: dict, categories: list, what: str) -> list:
 def combined_flow(prisma: Optional[dict] = None) -> dict:
     """Counts of the single review flow, with every total checked against its parts."""
     p = prisma if prisma is not None else load_prisma()
+    q = load_prisma(PRISMA_PATH_CAT)
     r = SUBSCRIPTION_RECORD
     ident, scr = p["identification"], p["screening_title_abstract"]
     ret, elig, inc = p["retrieval"], p["eligibility_abstract_level"], p["included"]
+    qi, qs, qr, qe, qn = (q["identification"], q["screening_title_abstract"], q["retrieval"],
+                          q["eligibility_abstract_level"], q["included"])
+    q8 = q["screening_specific_construct"]
 
     screen_logged = {f"R:{k}": v for k, v in r["ta_excl"]}
-    for k, v in scr["excluded_by_reason"].items():           # title-only variants fold into their rule
-        code = k.split()[0]
-        screen_logged[code] = screen_logged.get(code, 0) + v
+    for d in (scr["excluded_by_reason"], qs["excluded_by_reason"]):   # title-only variants fold into their rule
+        for k, v in d.items():
+            code = k.split()[0]
+            screen_logged[code] = screen_logged.get(code, 0) + v
+    screen_logged["S8"] = q8["records_excluded"]
     elig_logged = {f"R:{k}": v for k, v in r["ft_excl"]}
-    elig_logged.update({k.split()[0]: v for k, v in elig["excluded_by_reason"].items()})
+    for d in (elig["excluded_by_reason"], qe["excluded_by_reason"]):
+        for k, v in d.items():
+            elig_logged[k.split()[0]] = elig_logged.get(k.split()[0], 0) + v
+    db_open: dict[str, int] = {}
+    for d in (ident["records_identified_by_database"], qi["records_identified_by_database"]):
+        for k, v in d.items():
+            db_open[k] = db_open.get(k, 0) + v
 
     n_dupes_sub = r["n_db"] + r["n_cite"] - r["n_after_dedup"]
+    n_inc = r["n_sources"] + inc["sources_included_abstract_level"] + qn["sources_included_abstract_level"]
     c = {
         "db_sub": r["n_db"], "cite": r["n_cite"],
-        "db_open": dict(sorted(ident["records_identified_by_database"].items(), key=lambda kv: -kv[1])),
-        "identified": r["n_db"] + r["n_cite"] + ident["records_identified_total"],
-        "dupes": n_dupes_sub + ident["duplicates_removed_across_databases"],
-        "screened": r["n_after_dedup"] + scr["records_screened"],
-        "screen_excl": sum(v for _, v in r["ta_excl"]) + scr["records_excluded"],
+        "db_open": dict(sorted(db_open.items(), key=lambda kv: -kv[1])),
+        "identified": r["n_db"] + r["n_cite"] + ident["records_identified_total"] + qi["records_identified_total"],
+        "dupes": n_dupes_sub + ident["duplicates_removed_across_databases"] + qi["duplicates_removed_across_databases"],
+        "screened": r["n_after_dedup"] + scr["records_screened"] + qs["records_screened"],
+        "screen_excl": (sum(v for _, v in r["ta_excl"]) + scr["records_excluded"] + qs["records_excluded"]
+                        + q8["records_excluded"]),
         "screen_reasons": _merge(screen_logged, SCREEN_CATEGORIES, "screening"),
-        "sought": r["n_fulltext"] + ret["reports_sought_abstract_level"],
-        "not_retrieved": ret["reports_not_retrieved"], "not_assessed": ret["reports_not_assessed"],
-        "assessed": r["n_fulltext"] + elig["reports_assessed"],
-        "elig_excl": sum(v for _, v in r["ft_excl"]) + elig["reports_excluded"],
+        "sought": r["n_fulltext"] + ret["reports_sought_abstract_level"] + qr["reports_sought_abstract_level"],
+        "not_retrieved": ret["reports_not_retrieved"] + qr["reports_not_retrieved"],
+        "not_assessed": ret["reports_not_assessed"] + qe["reports_not_assessed"],
+        "assessed": r["n_fulltext"] + elig["reports_assessed"] + qe["reports_assessed"],
+        "elig_excl": sum(v for _, v in r["ft_excl"]) + elig["reports_excluded"] + qe["reports_excluded"],
         "elig_reasons": _merge(elig_logged, ELIGIBILITY_CATEGORIES, "eligibility"),
-        "included": r["n_sources"] + inc["sources_included_abstract_level"],
-        "mentions": inc["verified_construct_mentions_in_included_sources"],
+        "inclusions": n_inc,
+        "included": n_inc - cross_strand_overlap(),
+        "mentions": inc["verified_construct_mentions_in_included_sources"] + _catalogue_mentions(),
     }
     checks = [
         (r["n_after_dedup"] - sum(v for _, v in r["ta_excl"]) == r["n_fulltext"],
          "record: screened - excluded = full texts"),
         (r["n_fulltext"] - sum(v for _, v in r["ft_excl"]) == r["n_sources"],
          "record: full texts - excluded = sources"),
-        (ident["records_identified_total"] == sum(c["db_open"].values()),
+        (ident["records_identified_total"] + qi["records_identified_total"] == sum(c["db_open"].values()),
          "open databases sum to their total"),
         (c["identified"] == c["db_sub"] + c["cite"] + sum(c["db_open"].values()),
          "identified = databases + citation tracing"),
@@ -144,13 +166,62 @@ def combined_flow(prisma: Optional[dict] = None) -> dict:
         (sum(v for _, v in c["screen_reasons"]) == c["screen_excl"], "screening reasons sum"),
         (c["sought"] - c["not_retrieved"] - c["not_assessed"] == c["assessed"],
          "sought - not retrieved - not assessed = assessed"),
-        (c["assessed"] - c["elig_excl"] == c["included"], "assessed - excluded = included"),
+        (c["assessed"] - c["elig_excl"] == c["inclusions"], "assessed - excluded = inclusions"),
         (sum(v for _, v in c["elig_reasons"]) == c["elig_excl"], "eligibility reasons sum"),
     ]
     failed = [name for ok, name in checks if not ok]
     if failed:
         raise ReviewFlowError("review counts do not add up: " + "; ".join(failed))
     return c
+
+
+def _key(doi: str, title: str) -> str:
+    return doi.lower() if doi else "t:" + re.sub(r"[^a-z0-9]", "", str(title).lower())[:120]
+
+
+def _included_keys(stage: str) -> set[str]:
+    import pandas as pd
+    out = ROOT / "src/review_stages" / stage / "outputs"
+    rec = pd.read_csv(out / "records.csv.gz", dtype=str, keep_default_na=False).set_index("record_id")
+    el = pd.read_csv(out / "eligibility_log.csv", dtype=str, keep_default_na=False)
+    return {_key(rec.at[i, "doi"], rec.at[i, "title"]) for i in el[el.decision == "include"].record_id if i in rec.index}
+
+
+def cross_strand_overlap() -> int:
+    """Inclusions counted twice: the same source (DOI, else normalised title) included by both open-database
+    searches, plus repeated keys within a search. The record tables are not in the repository; without them
+    the count stored in the catalogue-term search's prisma_counts.json is used."""
+    import pandas as pd
+    stored = load_prisma(PRISMA_PATH_CAT).get("included", {}).get("inclusions_counted_once_across_searches")
+    if not all((ROOT / "src/review_stages" / st / "outputs" / "records.csv.gz").exists() for st in STAGES):
+        if stored is None:
+            raise ReviewFlowError("record tables missing and no stored overlap count")
+        return int(stored)
+    n_rows = 0
+    keys: set[str] = set()
+    for st in STAGES:
+        el = pd.read_csv(ROOT / "src/review_stages" / st / "outputs" / "eligibility_log.csv", dtype=str,
+                         keep_default_na=False)
+        n_rows += int((el.decision == "include").sum())
+        keys |= _included_keys(st)
+    return n_rows - len(keys)
+
+
+def _catalogue_mentions() -> int:
+    """Verified construct mentions in the included sources of the catalogue-term search."""
+    import pandas as pd
+    out = ROOT / "src/review_stages" / STAGES[1] / "outputs"
+    if not (out / "extraction.jsonl").exists():   # not in the repository: use the stored count
+        return int(load_prisma(PRISMA_PATH_CAT)["included"]["verified_construct_mentions_in_included_sources"])
+    el = pd.read_csv(out / "eligibility_log.csv", dtype=str, keep_default_na=False)
+    inc = set(el[el.decision == "include"].record_id)
+    n = 0
+    with open(out / "extraction.jsonl", encoding="utf-8") as fh:
+        for ln in fh:
+            r = json.loads(ln)
+            if r["record_id"] in inc:
+                n += sum(bool(c.get("verified")) for c in r["constructs"])
+    return n
 
 
 def _nb(text: str) -> str:
@@ -169,27 +240,31 @@ def flow_rows(c: dict, n_leaf: int, n_clusters: int, n_families: int) -> list[di
                   "; ".join(_nb(f"{DATABASE_PROSE[k]} (n = {v:,})") for k, v in c["db_open"].items()),
                   f"Citation tracing and reference lists (n = {c['cite']:,})",
                   ("gap",),
-                  ("muted", f"({r['q1']}; {r['q2']}")],
+                  ("muted", f"({r['q1']}; {r['q2']}"),
+                  ("muted", "Generic bias and heuristic terms and the named constructs of established bias "
+                            "catalogues, each combined with decision-context terms")],
          "side": {"head": f"Records removed before screening (n = {c['dupes']:,})",
-                  "body": ["Duplicates, automated deduplication"]}},
+                  "body": ["Duplicates, automated deduplication within each search"]}},
         {"head": f"Records screened (n = {c['screened']:,})",
          "body": ["Title and abstract, explicit exclusion rules"],
          "side": {"head": f"Records excluded (n = {c['screen_excl']:,})",
                   "body": [f"{k} (n = {v:,})" for k, v in c["screen_reasons"]]}},
         {"head": f"Reports sought for extraction (n = {c['sought']:,})",
-         "body": ["Title and abstract, full text where retrieved; constructs extracted with a "
-                  "language model, each name verified verbatim in the title or abstract"],
+         "body": ["Title and abstract, full text where retrieved; named constructs extracted under a written "
+                  "protocol, each name verified verbatim in the title or abstract"],
          "side": {"head": "Reports excluded or not assessed "
                           f"(n = {c['not_retrieved'] + c['not_assessed'] + c['elig_excl']:,})",
                   "body": [f"{k} (n = {v:,})" for k, v in c["elig_reasons"]]
                           + [f"Abstract not retrievable (n = {c['not_retrieved']:,})",
                              f"Other (n = {c['not_assessed']:,})"]}},
         {"head": f"Sources included (n = {c['included']:,})",
-         "body": [f"With {c['mentions']:,} verified construct mentions"]},
-        {"head": f"Taxonomy: {n_leaf} leaf biases, {n_clusters} clusters, {n_families} families",
+         "body": [f"With {c['mentions']:,} verified construct mentions",
+                  ("muted", f"{c['inclusions'] - c['included']:,} sources retrieved by more than one search counted once")]},
+        {"head": f"Taxonomy: {n_leaf} biases, {n_clusters} clusters, {n_families} families",
          "highlight": True,
-         "side": {"kind": "note", "head": "Manual curation",
-                  "body": ["Against the draft hierarchy; families held fixed"]}},
+         "side": {"kind": "note", "head": "Consolidation",
+                  "body": ["Synonyms, sub-variants and umbrella terms merged; a construct retained when named in "
+                           "two independent sources or documented in established catalogues"]}},
     ]
     check_text(rows)
     return rows

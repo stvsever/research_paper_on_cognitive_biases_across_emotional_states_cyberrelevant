@@ -1,63 +1,45 @@
 {
-  "checked_utc": "2026-12-15T16:21:37Z",
+  "checked_utc": "2026-12-15T21:31:12Z",
   "cap_usd": 50.0,
   "margin": 0.2,
-  "instrument_hash": "a0bf1e0bb8",
-  "sensitivity_hash": "70f7839679",
+  "instrument_hash": "5c7abdb20e",
+  "sensitivity_hash": "a125741445",
   "taxonomy_file": "src/ontologies/taxonomy/taxonomy_cognitive_biases_cyberrelevant.json",
-  "leaves": 241,
+  "leaves": 258,
   "emotions": 239,
   "batches_per_emotion": 13,
   "retest_leaves_per_emotion": 19,
   "smoke_spent_usd": 0.029921,
   "parts_usd": {
-    "a_matrix": 12.309000161364464,
-    "b_retest": 0.9630727123420799,
+    "a_matrix": 12.409376709930402,
+    "b_retest": 0.9260295674216261,
     "c_components": 1.0281808664119885,
-    "d_weights": 0.07228563464400911
+    "d_weights": 0.0731064660364356
   },
-  "planned_usd": 14.372539374762543,
-  "planned_usd_with_margin": 17.24704724971505,
+  "planned_usd": 14.436693609800452,
+  "planned_usd_with_margin": 17.32403233176054,
   "benchmark": {
     "per_100_usd": {
       "e_forecasts_per_100": 0.4678565603375527,
-      "f_mapping_per_100": 0.3064056261206737
+      "f_mapping_per_100": 0.31545272759446413
     },
-    "per_100_total_usd": 0.7742621864582264,
-    "per_100_total_usd_with_margin": 0.9291146237498716,
-    "reserve_contrasts": 1000,
-    "reservation_usd_with_margin": 9.291146237498715,
+    "per_100_total_usd": 0.7833092879320168,
+    "per_100_total_usd_with_margin": 0.9399711455184201,
+    "reserve_contrasts": 468,
+    "reservation_usd_with_margin": 4.399064961026206,
     "totals": [
       {
-        "contrasts": 300,
-        "leaf_stage_usd": 14.372539374762543,
-        "benchmark_usd": 2.3227865593746793,
+        "contrasts": 468,
+        "leaf_stage_usd": 14.436693609800452,
+        "benchmark_usd": 3.6658874675218387,
         "smoke_spent_usd": 0.029921,
-        "total_usd": 16.725246934137225,
-        "total_usd_with_margin": 20.064312120964665,
-        "within_cap": true
-      },
-      {
-        "contrasts": 600,
-        "leaf_stage_usd": 14.372539374762543,
-        "benchmark_usd": 4.6455731187493585,
-        "smoke_spent_usd": 0.029921,
-        "total_usd": 19.048033493511902,
-        "total_usd_with_margin": 22.85165599221428,
-        "within_cap": true
-      },
-      {
-        "contrasts": 1000,
-        "leaf_stage_usd": 14.372539374762543,
-        "benchmark_usd": 7.742621864582264,
-        "smoke_spent_usd": 0.029921,
-        "total_usd": 22.14508223934481,
-        "total_usd_with_margin": 26.568114487213766,
+        "total_usd": 18.132502077322293,
+        "total_usd_with_margin": 21.75301829278675,
         "within_cap": true
       }
     ]
   },
-  "committed_usd": 26.568114487213766,
+  "committed_usd": 21.75301829278675,
   "within_cap": true,
   "endpoints": [
     {
@@ -129,14 +111,14 @@
       "readout": "logprob",
       "k": 1,
       "calls": 3107,
-      "prompt_tokens_per_call": 1248,
+      "prompt_tokens_per_call": 1245,
       "completion_tokens_per_call": 308,
       "prompt_usd_m": 0.195,
       "completion_usd_m": 0.66,
       "price_source": "live cohere/fp8",
-      "usd": 1.3867259616111745,
-      "usd_with_margin": 1.6640711539334092,
-      "token_source": "smoke test 12 Dec 2026",
+      "usd": 1.385386272340349,
+      "usd_with_margin": 1.6624635268084187,
+      "token_source": "smoke test 12 Dec 2026 (prompts rebuilt, definitions changed since)",
       "note": "",
       "usd_one_leaf_per_call": NaN
     },
@@ -147,14 +129,14 @@
       "readout": "logprob",
       "k": 1,
       "calls": 239,
-      "prompt_tokens_per_call": 1263,
-      "completion_tokens_per_call": 315,
+      "prompt_tokens_per_call": 1217,
+      "completion_tokens_per_call": 294,
       "prompt_usd_m": 0.195,
       "completion_usd_m": 0.66,
       "price_source": "live cohere/fp8",
-      "usd": 0.10861268519555678,
-      "usd_with_margin": 0.13033522223466812,
-      "token_source": "smoke test 12 Dec 2026",
+      "usd": 0.10318627046697104,
+      "usd_with_margin": 0.12382352456036524,
+      "token_source": "smoke test 12 Dec 2026 (prompts rebuilt, definitions changed since)",
       "note": "",
       "usd_one_leaf_per_call": NaN
     },
@@ -183,16 +165,16 @@
       "readout": "logprob",
       "k": 1,
       "calls": 13,
-      "prompt_tokens_per_call": 1127,
+      "prompt_tokens_per_call": 1130,
       "completion_tokens_per_call": 615,
       "prompt_usd_m": 0.195,
       "completion_usd_m": 0.66,
       "price_source": "live cohere/fp8",
-      "usd": 0.008135511791691603,
-      "usd_with_margin": 0.009762614150029924,
-      "token_source": "smoke test 12 Dec 2026; answer length scaled from the matrix",
+      "usd": 0.008142077133195673,
+      "usd_with_margin": 0.009770492559834807,
+      "token_source": "smoke test 12 Dec 2026 (prompts rebuilt, definitions changed since); answer length scaled from the matrix",
       "note": "batches of at most 20 leaves",
-      "usd_one_leaf_per_call": 0.030826215665546518
+      "usd_one_leaf_per_call": 0.03155497714399379
     },
     {
       "model": "haiku",
@@ -201,14 +183,14 @@
       "readout": "sample_mean",
       "k": 5,
       "calls": 15535,
-      "prompt_tokens_per_call": 1989,
-      "completion_tokens_per_call": 350,
+      "prompt_tokens_per_call": 2005,
+      "completion_tokens_per_call": 356,
       "prompt_usd_m": 0.09999999999999999,
       "completion_usd_m": 0.5,
       "price_source": "live anthropic",
-      "usd": 5.811654843034785,
-      "usd_with_margin": 6.973985811641742,
-      "token_source": "smoke test 12 Dec 2026",
+      "usd": 5.879844944172503,
+      "usd_with_margin": 7.055813933007004,
+      "token_source": "smoke test 12 Dec 2026 (prompts rebuilt, definitions changed since)",
       "note": "",
       "usd_one_leaf_per_call": NaN
     },
@@ -219,14 +201,14 @@
       "readout": "sample_mean",
       "k": 5,
       "calls": 1195,
-      "prompt_tokens_per_call": 2014,
-      "completion_tokens_per_call": 359,
+      "prompt_tokens_per_call": 1960,
+      "completion_tokens_per_call": 341,
       "prompt_usd_m": 0.09999999999999999,
       "completion_usd_m": 0.5,
       "price_source": "live anthropic",
-      "usd": 0.4552612144786817,
-      "usd_with_margin": 0.5463134573744179,
-      "token_source": "smoke test 12 Dec 2026",
+      "usd": 0.4378073560264093,
+      "usd_with_margin": 0.5253688272316911,
+      "token_source": "smoke test 12 Dec 2026 (prompts rebuilt, definitions changed since)",
       "note": "",
       "usd_one_leaf_per_call": NaN
     },
@@ -255,16 +237,16 @@
       "readout": "sample_mean",
       "k": 5,
       "calls": 65,
-      "prompt_tokens_per_call": 1796,
-      "completion_tokens_per_call": 701,
+      "prompt_tokens_per_call": 1818,
+      "completion_tokens_per_call": 712,
       "prompt_usd_m": 0.09999999999999999,
       "completion_usd_m": 0.5,
       "price_source": "live anthropic",
-      "usd": 0.034456369402807656,
-      "usd_with_margin": 0.041347643283369186,
-      "token_source": "smoke test 12 Dec 2026; answer length scaled from the matrix",
+      "usd": 0.034957463697801276,
+      "usd_with_margin": 0.04194895643736153,
+      "token_source": "smoke test 12 Dec 2026 (prompts rebuilt, definitions changed since); answer length scaled from the matrix",
       "note": "batches of at most 20 leaves",
-      "usd_one_leaf_per_call": 0.12718918058066647
+      "usd_one_leaf_per_call": 0.1316063453566992
     },
     {
       "model": "luna",
@@ -273,14 +255,14 @@
       "readout": "sample_mean",
       "k": 5,
       "calls": 15535,
-      "prompt_tokens_per_call": 1259,
-      "completion_tokens_per_call": 313,
+      "prompt_tokens_per_call": 1263,
+      "completion_tokens_per_call": 318,
       "prompt_usd_m": 0.049999999999999996,
       "completion_usd_m": 0.25,
       "price_source": "live openai/flex",
-      "usd": 2.192002809373624,
-      "usd_with_margin": 2.6304033712483488,
-      "token_source": "smoke test 12 Dec 2026",
+      "usd": 2.214217976003327,
+      "usd_with_margin": 2.6570615712039927,
+      "token_source": "smoke test 12 Dec 2026 (prompts rebuilt, definitions changed since)",
       "note": "",
       "usd_one_leaf_per_call": NaN
     },
@@ -291,14 +273,14 @@
       "readout": "sample_mean",
       "k": 5,
       "calls": 1195,
-      "prompt_tokens_per_call": 1275,
-      "completion_tokens_per_call": 320,
+      "prompt_tokens_per_call": 1234,
+      "completion_tokens_per_call": 304,
       "prompt_usd_m": 0.049999999999999996,
       "completion_usd_m": 0.25,
       "price_source": "live openai/flex",
-      "usd": 0.17188963881428615,
-      "usd_with_margin": 0.20626756657714337,
-      "token_source": "smoke test 12 Dec 2026",
+      "usd": 0.1645728030359742,
+      "usd_with_margin": 0.19748736364316904,
+      "token_source": "smoke test 12 Dec 2026 (prompts rebuilt, definitions changed since)",
       "note": "",
       "usd_one_leaf_per_call": NaN
     },
@@ -327,16 +309,16 @@
       "readout": "sample_mean",
       "k": 5,
       "calls": 65,
-      "prompt_tokens_per_call": 1137,
-      "completion_tokens_per_call": 625,
+      "prompt_tokens_per_call": 1145,
+      "completion_tokens_per_call": 635,
       "prompt_usd_m": 0.049999999999999996,
       "completion_usd_m": 0.25,
       "price_source": "live openai/flex",
-      "usd": 0.013856265688510193,
-      "usd_with_margin": 0.01662751882621223,
-      "token_source": "smoke test 12 Dec 2026; answer length scaled from the matrix",
+      "usd": 0.014042487461010606,
+      "usd_with_margin": 0.016850984953212727,
+      "token_source": "smoke test 12 Dec 2026 (prompts rebuilt, definitions changed since); answer length scaled from the matrix",
       "note": "batches of at most 20 leaves",
-      "usd_one_leaf_per_call": 0.04320567993482579
+      "usd_one_leaf_per_call": 0.04447983955084217
     },
     {
       "model": "muse",
@@ -345,14 +327,14 @@
       "readout": "sample_mean",
       "k": 1,
       "calls": 3107,
-      "prompt_tokens_per_call": 1264,
-      "completion_tokens_per_call": 715,
+      "prompt_tokens_per_call": 1268,
+      "completion_tokens_per_call": 720,
       "prompt_usd_m": 0.09999999999999999,
       "completion_usd_m": 0.5,
       "price_source": "live meta",
-      "usd": 1.5036984291543098,
-      "usd_with_margin": 1.8044381149851718,
-      "token_source": "smoke test 12 Dec 2026",
+      "usd": 1.512571138627321,
+      "usd_with_margin": 1.8150853663527853,
+      "token_source": "smoke test 12 Dec 2026 (prompts rebuilt, definitions changed since)",
       "note": "",
       "usd_one_leaf_per_call": NaN
     },
@@ -363,14 +345,14 @@
       "readout": "sample_mean",
       "k": 1,
       "calls": 239,
-      "prompt_tokens_per_call": 1280,
-      "completion_tokens_per_call": 723,
+      "prompt_tokens_per_call": 1239,
+      "completion_tokens_per_call": 706,
       "prompt_usd_m": 0.09999999999999999,
       "completion_usd_m": 0.5,
       "price_source": "live meta",
-      "usd": 0.11698029067030741,
-      "usd_with_margin": 0.1403763488043689,
-      "token_source": "smoke test 12 Dec 2026",
+      "usd": 0.11404817881299734,
+      "usd_with_margin": 0.1368578145755968,
+      "token_source": "smoke test 12 Dec 2026 (prompts rebuilt, definitions changed since)",
       "note": "",
       "usd_one_leaf_per_call": NaN
     },
@@ -399,16 +381,16 @@
       "readout": "sample_mean",
       "k": 1,
       "calls": 13,
-      "prompt_tokens_per_call": 1142,
-      "completion_tokens_per_call": 1028,
+      "prompt_tokens_per_call": 1150,
+      "completion_tokens_per_call": 1038,
       "prompt_usd_m": 0.09999999999999999,
       "completion_usd_m": 0.5,
       "price_source": "live meta",
-      "usd": 0.008164854319913643,
-      "usd_with_margin": 0.009797825183896372,
-      "token_source": "smoke test 12 Dec 2026; answer length scaled from the matrix",
+      "usd": 0.008239317208222812,
+      "usd_with_margin": 0.009887180649867374,
+      "token_source": "smoke test 12 Dec 2026 (prompts rebuilt, definitions changed since); answer length scaled from the matrix",
       "note": "batches of at most 20 leaves",
-      "usd_one_leaf_per_call": 0.06583805441439507
+      "usd_one_leaf_per_call": 0.06977015828912467
     },
     {
       "model": "glm",
@@ -417,14 +399,14 @@
       "readout": "sample_mean",
       "k": 1,
       "calls": 3107,
-      "prompt_tokens_per_call": 1276,
-      "completion_tokens_per_call": 528,
+      "prompt_tokens_per_call": 1265,
+      "completion_tokens_per_call": 533,
       "prompt_usd_m": 0.15,
       "completion_usd_m": 0.5,
       "price_source": "live z-ai/fp8",
-      "usd": 1.41491811819057,
-      "usd_with_margin": 1.697901741828684,
-      "token_source": "smoke test 12 Dec 2026",
+      "usd": 1.417356378786902,
+      "usd_with_margin": 1.7008276545442822,
+      "token_source": "smoke test 12 Dec 2026 (prompts rebuilt, definitions changed since)",
       "note": "",
       "usd_one_leaf_per_call": NaN
     },
@@ -435,14 +417,14 @@
       "readout": "sample_mean",
       "k": 1,
       "calls": 239,
-      "prompt_tokens_per_call": 1292,
-      "completion_tokens_per_call": 536,
+      "prompt_tokens_per_call": 1236,
+      "completion_tokens_per_call": 520,
       "prompt_usd_m": 0.15,
       "completion_usd_m": 0.5,
       "price_source": "live z-ai/fp8",
-      "usd": 0.11032888318324785,
-      "usd_with_margin": 0.13239465981989743,
-      "token_source": "smoke test 12 Dec 2026",
+      "usd": 0.10641495907927417,
+      "usd_with_margin": 0.127697950895129,
+      "token_source": "smoke test 12 Dec 2026 (prompts rebuilt, definitions changed since)",
       "note": "",
       "usd_one_leaf_per_call": NaN
     },
@@ -471,16 +453,16 @@
       "readout": "sample_mean",
       "k": 1,
       "calls": 13,
-      "prompt_tokens_per_call": 1152,
-      "completion_tokens_per_call": 835,
+      "prompt_tokens_per_call": 1147,
+      "completion_tokens_per_call": 844,
       "prompt_usd_m": 0.15,
       "completion_usd_m": 0.5,
       "price_source": "live z-ai/fp8",
-      "usd": 0.0076726334410860166,
-      "usd_with_margin": 0.00920716012930322,
-      "token_source": "smoke test 12 Dec 2026; answer length scaled from the matrix",
+      "usd": 0.00772512053620523,
+      "usd_with_margin": 0.009270144643446275,
+      "token_source": "smoke test 12 Dec 2026 (prompts rebuilt, definitions changed since); answer length scaled from the matrix",
       "note": "batches of at most 20 leaves",
-      "usd_one_leaf_per_call": 0.05076760812882829
+      "usd_one_leaf_per_call": 0.053147959431941
     }
   ],
   "benchmark_by_model": [
@@ -564,118 +546,118 @@
       "label": "DeepSeek V4.1 Flash",
       "part": "f_mapping_per_100",
       "calls": 100,
-      "prompt_tokens_per_call": 10615,
+      "prompt_tokens_per_call": 10884,
       "completion_tokens_per_call": 220,
       "paid_calls_per_forecast": NaN,
       "prompt_usd_m": 0.112,
       "completion_usd_m": 0.33599999999999997,
       "price_source": "live deepinfra/fp8/flex",
-      "usd": 0.12627868547801266,
-      "token_source": "codebook 51,598 characters; 4.906 characters per token (Stage 23 smoke test); 220 completion tokens assumed",
-      "usd_with_margin": 0.15153442257361519
+      "usd": 0.12929134238984533,
+      "token_source": "codebook 55,102 characters; 5.109 characters per token (Stage 23 smoke test); 220 completion tokens assumed",
+      "usd_with_margin": 0.1551496108678144
     },
     {
       "model": "haiku",
       "label": "Claude Haiku 5.5",
       "part": "f_mapping_per_100",
       "calls": 100,
-      "prompt_tokens_per_call": 16913,
+      "prompt_tokens_per_call": 17516,
       "completion_tokens_per_call": 220,
       "paid_calls_per_forecast": NaN,
       "prompt_usd_m": 0.09999999999999999,
       "completion_usd_m": 0.5,
       "price_source": "live anthropic",
-      "usd": 0.180126940642661,
-      "token_source": "codebook 51,598 characters; 3.078 characters per token (Stage 23 smoke test); 220 completion tokens assumed",
-      "usd_with_margin": 0.2161523287711932
+      "usd": 0.1861613852046188,
+      "token_source": "codebook 55,102 characters; 3.174 characters per token (Stage 23 smoke test); 220 completion tokens assumed",
+      "usd_with_margin": 0.22339366224554255
     }
   ],
   "matrix_formula": {
     "emotions": 239,
     "max_batch_size": 20,
-    "F_usd_per_batch": 0.0012581957874727974,
-    "V_usd_per_leaf": 0.00014583214725405791,
+    "F_usd_per_batch": 0.0012259011319184288,
+    "V_usd_per_leaf": 0.00013947815336933352,
     "by_model": [
       {
         "model": "v41flash",
-        "F_usd_per_batch": 0.0001231033262097352,
-        "V_usd_per_leaf": 1.7435093093239936e-05
+        "F_usd_per_batch": 0.00011820752011815387,
+        "V_usd_per_leaf": 1.6511230698537915e-05
       },
       {
         "model": "haiku",
-        "F_usd_per_batch": 0.0005031010747060761,
-        "V_usd_per_leaf": 7.376030493451287e-05
+        "F_usd_per_batch": 0.00048796281613222505,
+        "V_usd_per_leaf": 7.076877938519153e-05
       },
       {
         "model": "luna",
-        "F_usd_per_batch": 0.0001592286663346696,
-        "V_usd_per_leaf": 2.9467166844421008e-05
+        "F_usd_per_batch": 0.00015367271494956717,
+        "V_usd_per_leaf": 2.816575606783792e-05
       },
       {
         "model": "muse",
-        "F_usd_per_batch": 0.0002652042364892729,
-        "V_usd_per_leaf": 1.1800706025836196e-05
+        "F_usd_per_batch": 0.00026296976113447944,
+        "V_usd_per_leaf": 1.127962263278021e-05
       },
       {
         "model": "glm",
-        "F_usd_per_batch": 0.00020755848373304366,
-        "V_usd_per_leaf": 1.3368876356047902e-05
+        "F_usd_per_batch": 0.00020308831958400328,
+        "V_usd_per_leaf": 1.2752764584985954e-05
       }
     ],
     "fixed_prompt_chars_per_call": 3097.284518828452,
-    "mean_item_chars": 163.12448132780082,
+    "mean_item_chars": 164.58139534883722,
     "usd_at": {
-      "150": 7.633752824705965,
-      "200": 9.977864570803954,
-      "241": 12.309000161364462,
-      "300": 14.966796856205931,
-      "400": 19.955729141607907
+      "150": 7.344214762518642,
+      "200": 9.596959436339187,
+      "258": 12.409376709930402,
+      "300": 14.39543915450878,
+      "400": 19.193918872678374
     },
     "usd_at_with_margin": {
-      "150": 9.160503389647157,
-      "200": 11.973437484964744,
-      "241": 14.770800193637355,
-      "300": 17.96015622744712,
-      "400": 23.94687496992949
+      "150": 8.81305771502237,
+      "200": 11.516351323607024,
+      "258": 14.891252051916481,
+      "300": 17.274526985410535,
+      "400": 23.032702647214048
     }
   },
   "weights_batching": {
     "chosen_max_batch_size": 20,
-    "usd_batched": 0.07228563464400911,
-    "usd_one_leaf_per_call": 0.31782673872426215,
+    "usd_batched": 0.0731064660364356,
+    "usd_one_leaf_per_call": 0.33055927977260086,
     "calls_batched": 169,
-    "calls_one_leaf_per_call": 3133
+    "calls_one_leaf_per_call": 3354
   },
   "token_calibration": {
     "v41flash": {
-      "chars_per_token": 4.906207653094147,
-      "completion_per_item": 16.593360995850624,
+      "chars_per_token": 5.109408272568884,
+      "completion_per_item": 15.5,
       "reasoning_per_call": 0.0,
-      "source": "smoke test 12 Dec 2026"
+      "source": "smoke test 12 Dec 2026 (prompts rebuilt, definitions changed since)"
     },
     "haiku": {
-      "chars_per_token": 3.0781931052701097,
-      "completion_per_item": 18.905405405405407,
+      "chars_per_token": 3.173689076740193,
+      "completion_per_item": 17.935897435897434,
       "reasoning_per_call": 0.0,
-      "source": "smoke test 12 Dec 2026"
+      "source": "smoke test 12 Dec 2026 (prompts rebuilt, definitions changed since)"
     },
     "luna": {
-      "chars_per_token": 4.862950544844929,
-      "completion_per_item": 16.864864864864863,
+      "chars_per_token": 5.0387678122380555,
+      "completion_per_item": 16.0,
       "reasoning_per_call": 0.0,
-      "source": "smoke test 12 Dec 2026"
+      "source": "smoke test 12 Dec 2026 (prompts rebuilt, definitions changed since)"
     },
     "muse": {
-      "chars_per_token": 4.842970049916805,
-      "completion_per_item": 16.864864864864863,
+      "chars_per_token": 5.018302828618968,
+      "completion_per_item": 16.0,
       "reasoning_per_call": 402.5,
-      "source": "smoke test 12 Dec 2026"
+      "source": "smoke test 12 Dec 2026 (prompts rebuilt, definitions changed since)"
     },
     "glm": {
-      "chars_per_token": 4.799090533278214,
-      "completion_per_item": 16.54054054054054,
+      "chars_per_token": 5.031417941298057,
+      "completion_per_item": 15.692307692307692,
       "reasoning_per_call": 221.5,
-      "source": "smoke test 12 Dec 2026"
+      "source": "smoke test 12 Dec 2026 (prompts rebuilt, definitions changed since)"
     }
   }
 }

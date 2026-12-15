@@ -1,0 +1,41 @@
+{
+ "records_without_abstract_before": 60794,
+ "missing_with_doi": 34517,
+ "filled_by_source": {
+  "openalex": 14708,
+  "europepmc": 732,
+  "semanticscholar": 207,
+  "crossref": 406
+ },
+ "records_with_abstract_after": 139077,
+ "records_without_abstract_after": 44741,
+ "cache_seeded_from_previous_round": {
+  "round": "21_taxonomy_review_round2",
+  "run_date": "2026-12-12",
+  "abstracts": {
+   "openalex": {
+    "with_abstract": 1669,
+    "without_abstract": 1857
+   },
+   "europepmc": {
+    "with_abstract": 1036,
+    "without_abstract": 0
+   },
+   "semanticscholar": {
+    "with_abstract": 502,
+    "without_abstract": 0
+   }
+  },
+  "note": "seeded in the first enrichment run of 15 Dec 2026 (logs/enrich_prefill_openalex.log); later runs found the caches already seeded"
+ },
+ "missing_without_doi": 26277,
+ "run_date": "2026-12-15",
+ "services_queried_this_run": [
+  "crossref",
+  "europepmc",
+  "openalex",
+  "semanticscholar"
+ ],
+ "dois_prioritised_for_slow_services": 9880,
+ "runs": "prefill (OpenAlex only, partial harvest), run 1 and 2 stopped by hand (OpenAlex DOI blocks added, slow services prioritised), run 3 hung on a dead connection while the computer slept (S2 18,500 of 34,390), run 4 completed with connect and read timeouts; all runs resume from the caches in raw/enrichment"
+}

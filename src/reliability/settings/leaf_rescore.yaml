@@ -72,8 +72,8 @@ workers: 24                           # default per model; models run in paralle
 # `run` refuses to start when the leaf parts with margin, the smoke tests and the benchmark at
 # `reserve_contrasts` contrasts (with margin) exceed cap_usd, and its spend cap keeps that reservation.
 benchmark:
-  contrast_sizes: [300, 600, 1000]
-  reserve_contrasts: 1000
+  contrast_sizes: [468]
+  reserve_contrasts: 468
   forecast_regime: deliberative
   forecast_administrations: 1
   stage22_outputs: src/review_stages/22_full_rescore/outputs   # spend_ledger.jsonl and <model>/forecast_deliberative_r*.csv

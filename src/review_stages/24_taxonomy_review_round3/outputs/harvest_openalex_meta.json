@@ -1,0 +1,28 @@
+{
+ "runs": [
+  {
+   "started": "2026-12-15T13:12:30+0100",
+   "finished": "2026-12-15T13:16:30+0100",
+   "credits_remaining_at_start": 955,
+   "credits_used": 182,
+   "credits_remaining_after": 773,
+   "credit_reserve": 60,
+   "note": "first run, stopped by hand after query OA-B-topics-01 returned 15,062 results of which basic paging reaches only 10,000; the filter queries were then split by publication year (OA-B-topics-01-y1, -y2) and the harvest was restarted (second run). The daily budget showed 1,000 credits again at the restart. Log: logs/harvest_openalex_run1_stopped.log; times approximate (from the log file)."
+  },
+  {
+   "started": "2026-12-15T13:17:08+0100",
+   "finished": "2026-12-15T13:22:41+0100",
+   "credits_remaining_at_start": 1000,
+   "credits_used": 643,
+   "credits_remaining_after": 357,
+   "credit_reserve": 60
+  }
+ ],
+ "n_queries_logged": 132,
+ "records_retrieved": 63822,
+ "pages_reused_from_previous_round": 21,
+ "skipped_for_credit_reserve": [],
+ "credits_used_this_run": 643,
+ "credits_remaining": 357,
+ "credits_used_all_runs_today": 825
+}

@@ -5,6 +5,9 @@ in about 10 s per query with intermittent HTTP 5xx, so the remaining per-context
 replaced by one query per bias query over all ten context blocks (388 queries, context
 'all_contexts'; up to 1,000 records, 5,000 for generic terms, in Europe PMC's order).
 Both sets are logged. Resumable (see harvest_lib).
+
+Bottom-up rounds (round 3): one query per bias term over all 13 context blocks, sent with the POST
+endpoint (searchPOST) because the combined query is about 3,500 characters long.
 """
 
 from __future__ import annotations
@@ -13,10 +16,11 @@ import sys
 
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
 
-from common import get_json, session  # noqa: E402
+from common import BOTTOM_UP, get_json, session  # noqa: E402
 from harvest_lib import GridHarvest  # noqa: E402
 
 API = "https://www.ebi.ac.uk/europepmc/webservices/rest/search"
+API_POST = "https://www.ebi.ac.uk/europepmc/webservices/rest/searchPOST"
 _S = session()
 
 
@@ -44,7 +48,10 @@ def fetch(g: dict) -> tuple[int | None, list[dict], str]:
     while len(recs) < cap:
         params = {"query": g["query"], "format": "json", "resultType": "core",
                   "pageSize": min(cap, 1000), "cursorMark": cursor}
-        data, _ = get_json(_S, API, params, min_interval=0.1, timeout=120)
+        if BOTTOM_UP:
+            data, _ = get_json(_S, API_POST, None, method="POST", data=params, min_interval=0.1, timeout=180)
+        else:
+            data, _ = get_json(_S, API, params, min_interval=0.1, timeout=120)
         if not data or "_error" in data:
             return None, [], f"error:{(data or {}).get('_error')}"
         hits = data.get("hitCount")

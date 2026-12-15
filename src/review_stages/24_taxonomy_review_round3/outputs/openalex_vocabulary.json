@@ -1,0 +1,1591 @@
+{
+ "resolved_on": "2026-12-15T13:12:16+0100",
+ "bias_terms": {
+  "cognitive bias": [
+   "cognitive-bias"
+  ],
+  "cognitive biases": [
+   "cognitive-bias"
+  ],
+  "heuristics and biases": [
+   "heuristics-and-biases"
+  ],
+  "judgment bias": [
+   "judgment-bias"
+  ],
+  "judgement bias": [],
+  "decision bias": [
+   "decision-bias"
+  ],
+  "decision-making bias": [],
+  "reasoning bias": [
+   "reasoning-bias"
+  ],
+  "behavioral bias": [],
+  "behavioural bias": [],
+  "cognitive heuristic": [],
+  "cognitive heuristics": [
+   "cognitive-heuristics"
+  ],
+  "judgmental heuristic": [],
+  "mental shortcut": [],
+  "mental shortcuts": [],
+  "bounded rationality": [
+   "bounded-rationality"
+  ],
+  "dual-process": [
+   "dual-process"
+  ],
+  "heuristic processing": [
+   "heuristic-processing"
+  ],
+  "heuristic-systematic": [],
+  "cognitive illusion": [],
+  "decision error": [],
+  "thinking error": [],
+  "action bias": [
+   "action-bias"
+  ],
+  "actor-observer bias": [
+   "actor-observer-bias"
+  ],
+  "additive bias": [],
+  "aesthetic usability effect": [],
+  "affect infusion": [],
+  "agent detection bias": [],
+  "ambiguity effect": [],
+  "anchoring": [
+   "anchoring"
+  ],
+  "anchoring bias": [],
+  "anthropocentric thinking": [],
+  "anthropomorphism": [
+   "anthropomorphism"
+  ],
+  "anthropomorphism bias": [],
+  "apophenia": [
+   "apophenia"
+  ],
+  "assumed similarity bias": [],
+  "attentional bias": [
+   "attentional-bias"
+  ],
+  "attentional blink": [
+   "attentional-blink"
+  ],
+  "attractiveness halo": [],
+  "attribute substitution": [
+   "attribute-substitution"
+  ],
+  "authority bias": [
+   "authority-bias"
+  ],
+  "authority gradient": [],
+  "authority heuristic": [],
+  "automation bias": [
+   "automation-bias"
+  ],
+  "automation surprise": [],
+  "availability cascade": [],
+  "availability heuristic": [
+   "availability-heuristic"
+  ],
+  "backfire effect": [
+   "backfire-effect"
+  ],
+  "ballot order effect": [],
+  "bandwagon effect": [
+   "bandwagon-effect"
+  ],
+  "bandwagon heuristic": [],
+  "barnum effect": [
+   "barnum-effect"
+  ],
+  "base rate fallacy": [
+   "base-rate-fallacy"
+  ],
+  "base rate neglect": [
+   "base-rate-neglect"
+  ],
+  "beauty is good": [],
+  "belief bias": [
+   "belief-bias"
+  ],
+  "belief in a just world": [
+   "belief-in-a-just-world"
+  ],
+  "ben franklin effect": [],
+  "benefit heuristic": [],
+  "berkson's paradox": [],
+  "bias blind spot": [
+   "bias-blind-spot"
+  ],
+  "bizarreness effect": [],
+  "boundary extension": [
+   "boundary-extension"
+  ],
+  "brand heuristic": [],
+  "bubble heuristic": [],
+  "bullshit receptivity": [
+   "bullshit-receptivity"
+  ],
+  "change bias": [],
+  "cheerleader effect": [],
+  "childhood amnesia": [
+   "childhood-amnesia"
+  ],
+  "choice blindness": [
+   "choice-blindness"
+  ],
+  "choice supportive bias": [],
+  "clickbait susceptibility": [],
+  "clustering illusion": [],
+  "cognitive dissonance": [
+   "cognitive-dissonance"
+  ],
+  "commitment and consistency": [
+   "commitment-and-consistency"
+  ],
+  "common source bias": [],
+  "compassion fade": [
+   "compassion-fade"
+  ],
+  "complacency bias": [],
+  "compromise effect": [
+   "compromise-effect"
+  ],
+  "confirmation bias": [
+   "confirmation-bias"
+  ],
+  "congruence bias": [],
+  "conjunction fallacy": [
+   "conjunction-fallacy"
+  ],
+  "conservatism bias": [
+   "conservatism-bias"
+  ],
+  "consistency bias": [],
+  "consistency heuristic": [],
+  "consistency principle": [
+   "consistency-principle"
+  ],
+  "conspiracy mentality": [
+   "conspiracy-mentality"
+  ],
+  "context effect": [],
+  "context neglect bias": [],
+  "continued influence effect": [
+   "continued-influence-effect"
+  ],
+  "contrast effect": [],
+  "control paradox": [],
+  "coolness heuristic": [],
+  "courtesy bias": [],
+  "credential heuristic": [],
+  "cross-race effect": [
+   "cross-race-effect"
+  ],
+  "cryptomnesia": [
+   "cryptomnesia"
+  ],
+  "cue-dependent forgetting": [],
+  "curse of knowledge": [
+   "curse-of-knowledge"
+  ],
+  "deadline effect": [
+   "deadline-effect"
+  ],
+  "decision fatigue": [
+   "decision-fatigue"
+  ],
+  "declinism": [
+   "declinism"
+  ],
+  "decoy": [],
+  "decoy effect": [
+   "decoy-effect"
+  ],
+  "default effect": [],
+  "default trust": [],
+  "defensive attribution hypothesis": [],
+  "denomination effect": [],
+  "description experience gap": [
+   "description-experience-gap"
+  ],
+  "disposition effect": [
+   "disposition-effect"
+  ],
+  "distinction bias": [],
+  "domain neglect bias": [],
+  "door in the face": [],
+  "doubling-back aversion": [],
+  "dread aversion": [],
+  "dunning-kruger effect": [
+   "dunning-kruger-effect"
+  ],
+  "duration neglect": [],
+  "effort heuristic": [],
+  "effort justification": [
+   "effort-justification"
+  ],
+  "ego depletion": [
+   "ego-depletion"
+  ],
+  "egocentric bias": [
+   "egocentric-bias"
+  ],
+  "eliza effect": [],
+  "embodiment bias": [],
+  "emotional contagion": [
+   "emotional-contagion"
+  ],
+  "empathy gap": [
+   "empathy-gap"
+  ],
+  "end-of-history illusion": [],
+  "endorsement heuristic": [],
+  "endowment effect": [
+   "endowment-effect"
+  ],
+  "ephemerality heuristic": [],
+  "escalation of commitment": [
+   "escalation-of-commitment"
+  ],
+  "essentialism": [
+   "essentialism"
+  ],
+  "euphoric recall": [],
+  "exaggerated expectation": [],
+  "expectancy violation heuristic": [],
+  "expectation bias": [
+   "expectation-bias"
+  ],
+  "experimenter's bias": [],
+  "extension neglect": [],
+  "extrinsic incentives bias": [],
+  "fading affect bias": [
+   "fading-affect-bias"
+  ],
+  "false consensus effect": [
+   "false-consensus-effect"
+  ],
+  "false memory": [
+   "false-memory"
+  ],
+  "false uniqueness bias": [],
+  "familiarity backfire": [],
+  "familiarity principle": [],
+  "fast and frugal heuristics": [
+   "fast-and-frugal-heuristics"
+  ],
+  "fluency heuristic": [],
+  "focalism": [],
+  "focusing effect": [
+   "focusing-effect"
+  ],
+  "foot in the door": [],
+  "forer effect": [],
+  "form function attribution bias": [],
+  "framing effect": [],
+  "frequency illusion": [],
+  "functional fixedness": [
+   "functional-fixedness"
+  ],
+  "fundamental attribution error": [
+   "fundamental-attribution-error"
+  ],
+  "fuzzy boundary heuristic": [],
+  "g. i. joe fallacy": [],
+  "gain loss framing": [],
+  "gambler's fallacy": [
+   "gambler-s-fallacy"
+  ],
+  "generation effect": [
+   "generation-effect"
+  ],
+  "google effect": [
+   "google-effect"
+  ],
+  "group attribution error": [],
+  "group polarization": [
+   "group-polarization"
+  ],
+  "groupshift": [],
+  "groupthink": [
+   "groupthink"
+  ],
+  "halo effect": [
+   "halo-effect"
+  ],
+  "hard easy effect": [],
+  "hedonic recall bias": [],
+  "hindsight bias": [
+   "hindsight-bias"
+  ],
+  "hostile attribution bias": [
+   "hostile-attribution-bias"
+  ],
+  "hot-cold empathy gap": [],
+  "hot-hand fallacy": [
+   "hot-hand-fallacy"
+  ],
+  "humor effect": [],
+  "hungry judge effect": [],
+  "hyperbolic discounting": [
+   "hyperbolic-discounting"
+  ],
+  "hyperbolic discounting of privacy": [],
+  "identifiable victim effect": [
+   "identifiable-victim-effect"
+  ],
+  "ikea effect": [
+   "ikea-effect"
+  ],
+  "illusion of asymmetric insight": [],
+  "illusion of control": [
+   "illusion-of-control"
+  ],
+  "illusion of control in security": [],
+  "illusion of explanatory depth": [
+   "illusion-of-explanatory-depth"
+  ],
+  "illusion of external agency": [],
+  "illusion of knowledge": [
+   "illusion-of-knowledge"
+  ],
+  "illusion of learning": [],
+  "illusion of skill": [],
+  "illusion of transparency": [
+   "illusion-of-transparency"
+  ],
+  "illusion of truth effect": [],
+  "illusion of understanding": [
+   "illusion-of-understanding"
+  ],
+  "illusion of validity": [],
+  "illusory correlation": [
+   "illusory-correlation"
+  ],
+  "illusory pattern perception": [],
+  "illusory superiority": [],
+  "illusory truth effect": [
+   "illusory-truth-effect"
+  ],
+  "impact bias": [
+   "impact-bias"
+  ],
+  "implicit association": [],
+  "implied truth effect": [],
+  "impostor syndrome": [
+   "impostor-phenomenon"
+  ],
+  "inattentional deafness": [
+   "inattentional-deafness"
+  ],
+  "information avoidance": [
+   "information-avoidance"
+  ],
+  "information bias": [
+   "information-bias"
+  ],
+  "information cascade": [],
+  "ingroup bias": [],
+  "insensitivity to sample size": [],
+  "instant gratification heuristic": [],
+  "intentionality bias": [],
+  "interoceptive bias": [],
+  "intrusiveness heuristic": [],
+  "intuitive thinking": [
+   "intuitive-thinking"
+  ],
+  "irrational escalation": [],
+  "jumping to conclusions": [
+   "jumping-to-conclusions"
+  ],
+  "just-world fallacy": [],
+  "just world hypothesis": [
+   "just-world-hypothesis"
+  ],
+  "lag effect": [],
+  "law of the instrument": [],
+  "law of triviality": [],
+  "lazy thinking": [],
+  "less is better effect": [],
+  "leveling and sharpening": [],
+  "levels-of-processing effect": [],
+  "lie bias": [],
+  "liking gap": [],
+  "list-length effect": [
+   "list-length-effect"
+  ],
+  "loss aversion": [
+   "loss-aversion"
+  ],
+  "loss framing": [
+   "loss-framing"
+  ],
+  "low prevalence effect": [
+   "low-prevalence-effect"
+  ],
+  "memory inhibition": [
+   "memory-inhibition"
+  ],
+  "mental accounting": [
+   "mental-accounting"
+  ],
+  "mere exposure effect": [
+   "mere-exposure-effect"
+  ],
+  "mere ownership effect": [],
+  "mere urgency effect": [],
+  "misinformation effect": [
+   "misinformation-effect"
+  ],
+  "misinterpreted-effort hypothesis": [],
+  "modality effect": [],
+  "mode error": [],
+  "money illusion": [
+   "money-illusion"
+  ],
+  "mood-congruent memory bias": [],
+  "moral credential effect": [],
+  "moral luck": [
+   "moral-luck"
+  ],
+  "motonormativity": [],
+  "naive cynicism": [],
+  "naive realism": [
+   "direct-realism"
+  ],
+  "naive scepticism": [],
+  "need for cognition": [
+   "need-for-cognition"
+  ],
+  "negativity bias": [
+   "negativity-bias"
+  ],
+  "negativity dominance": [],
+  "negativity effect": [],
+  "neglect of probability": [],
+  "next-in-line effect": [],
+  "non-adaptive choice switching": [],
+  "normalcy bias": [],
+  "not invented here": [],
+  "novelty bias": [
+   "novelty-bias"
+  ],
+  "novelty heuristic": [],
+  "objectivity illusion": [],
+  "observer expectancy effect": [],
+  "omission bias": [
+   "omission-bias"
+  ],
+  "online security cue": [],
+  "optimism bias": [
+   "optimism-bias"
+  ],
+  "optimistic bias in security": [],
+  "ostrich effect": [],
+  "othello error": [],
+  "out of the loop": [],
+  "outcome bias": [
+   "outcome-bias"
+  ],
+  "outgroup favoritism": [
+   "outgroup-favoritism"
+  ],
+  "outgroup homogeneity bias": [],
+  "overclaiming": [
+   "overclaiming"
+  ],
+  "overconfidence effect": [],
+  "overreliance": [
+   "overreliance"
+  ],
+  "overtrust": [
+   "overtrust"
+  ],
+  "pareidolia": [
+   "pareidolia"
+  ],
+  "part-list cueing effect": [],
+  "peak-end rule": [
+   "peak-end-rule"
+  ],
+  "peltzman effect": [],
+  "perky effect": [],
+  "persuasive intent heuristic": [],
+  "pessimism bias": [
+   "pessimism-bias"
+  ],
+  "phantom effect": [],
+  "picture superiority effect": [
+   "picture-superiority-effect"
+  ],
+  "placement bias": [],
+  "plan continuation bias": [],
+  "planning bias": [],
+  "planning fallacy": [
+   "planning-fallacy"
+  ],
+  "plant blindness": [
+   "plant-blindness"
+  ],
+  "position effect in search": [],
+  "positivity bias": [
+   "positivity-bias"
+  ],
+  "positivity effect": [
+   "positivity-effect"
+  ],
+  "post purchase rationalization": [],
+  "present bias": [
+   "present-bias"
+  ],
+  "presentation bias": [],
+  "prevalence effect": [],
+  "prevention bias": [],
+  "price quality heuristic": [],
+  "primacy effect": [
+   "primacy-effect"
+  ],
+  "privacy calculus bias": [],
+  "pro innovation bias": [
+   "pro-innovation-bias"
+  ],
+  "probability matching": [
+   "probability-matching"
+  ],
+  "processing difficulty effect": [],
+  "projection bias": [
+   "projection-bias"
+  ],
+  "projection heuristic": [],
+  "proportionality bias": [],
+  "pseudo inefficacy": [],
+  "pseudocertainty effect": [],
+  "psychic numbing": [
+   "psychic-numbing"
+  ],
+  "publicness heuristic": [],
+  "puritanical bias": [],
+  "pygmalion effect": [
+   "pygmalion-effect"
+  ],
+  "quantification bias": [
+   "quantification-bias"
+  ],
+  "ranking bias": [
+   "ranking-bias"
+  ],
+  "reactance": [
+   "psychological-reactance"
+  ],
+  "reactive devaluation": [],
+  "realism heuristic": [],
+  "recency effect": [
+   "recency-effect"
+  ],
+  "recency illusion": [],
+  "reciprocity heuristic": [],
+  "reflexive open mindedness": [],
+  "regressive bias": [],
+  "reminiscence bump": [
+   "reminiscence-bump"
+  ],
+  "repetition blindness": [
+   "repetition-blindness"
+  ],
+  "restraint bias": [],
+  "rhyme as reason effect": [],
+  "risk as feelings": [],
+  "risk compensation": [
+   "risk-compensation"
+  ],
+  "rosy retrospection": [],
+  "salience bias": [
+   "salience-bias"
+  ],
+  "satisfaction of search": [],
+  "satisficing": [
+   "satisficing"
+  ],
+  "saying is believing effect": [],
+  "scarcity mindset": [
+   "scarcity-mindset"
+  ],
+  "scope insensitivity": [
+   "scope-insensitivity"
+  ],
+  "scope neglect": [],
+  "search engine manipulation effect": [],
+  "security fatigue": [],
+  "security heuristic": [],
+  "selective perception": [
+   "selective-perception"
+  ],
+  "self confirmation heuristic": [],
+  "self-generation effect": [],
+  "self-relevance effect": [],
+  "self-serving bias": [
+   "self-serving-bias"
+  ],
+  "semmelweis reflex": [],
+  "sense of community heuristic": [],
+  "serial position effect": [
+   "serial-position-effect"
+  ],
+  "sexual overperception bias": [],
+  "shared information bias": [],
+  "single action bias": [],
+  "social comparison bias": [],
+  "social cryptomnesia": [],
+  "social desirability bias": [
+   "social-desirability-bias"
+  ],
+  "source confusion": [
+   "source-confusion"
+  ],
+  "spacing effect": [
+   "spacing-effect"
+  ],
+  "spiral of silence": [
+   "spiral-of-silence"
+  ],
+  "spotlight effect": [
+   "spotlight-effect"
+  ],
+  "state-dependent memory": [
+   "state-dependent-memory"
+  ],
+  "status bias": [],
+  "status quo bias": [
+   "status-quo-bias"
+  ],
+  "stereotype bias": [
+   "stereotype-bias"
+  ],
+  "stereotypical bias": [
+   "stereotypical-bias"
+  ],
+  "stereotyping": [
+   "stereotyping"
+  ],
+  "subadditivity effect": [],
+  "subjective validation": [],
+  "suffix effect": [
+   "suffix-effect"
+  ],
+  "suggestibility": [
+   "suggestibility"
+  ],
+  "surrogation": [
+   "surrogation"
+  ],
+  "survivorship bias": [
+   "survivorship-bias"
+  ],
+  "system justification": [
+   "system-justification"
+  ],
+  "tachypsychia": [],
+  "take the best heuristic": [
+   "take-the-best-heuristic"
+  ],
+  "teleological bias": [],
+  "telescoping effect": [],
+  "testing effect": [
+   "testing-effect"
+  ],
+  "third-person effect": [
+   "third-person-effect"
+  ],
+  "time pressure bias": [],
+  "time saving bias": [],
+  "tip of the tongue phenomenon": [
+   "tip-of-the-tongue-phenomenon"
+  ],
+  "trait ascription bias": [],
+  "transparency heuristic": [],
+  "travis syndrome": [],
+  "trust bias": [],
+  "trust in search rankings": [],
+  "truth bias": [
+   "truth-bias"
+  ],
+  "truth default": [],
+  "turkey illusion": [],
+  "ultimate attribution error": [],
+  "uniform effect": [],
+  "unit bias": [],
+  "unity principle": [],
+  "urgency bias": [],
+  "urgency effect": [],
+  "value selection bias": [],
+  "veracity effect": [],
+  "verbatim effect": [],
+  "visual heuristic": [],
+  "von restorff effect": [
+   "von-restorff-effect"
+  ],
+  "weber-fechner law": [
+   "weber-fechner-law"
+  ],
+  "well travelled road effect": [],
+  "women are wonderful effect": [],
+  "worldview backfire effect": [],
+  "worse than average effect": [],
+  "zeigarnik effect": [
+   "zeigarnik-effect"
+  ],
+  "zero price effect": [
+   "zero-price-effect"
+  ],
+  "zero-risk bias": [],
+  "zero sum bias": [],
+  "zero-sum heuristic": []
+ },
+ "context_terms": {
+  "phishing": {
+   "phishing": [
+    "phishing"
+   ],
+   "spear phishing": [
+    "spear-phishing"
+   ],
+   "smishing": [
+    "smishing"
+   ],
+   "vishing": [
+    "vishing"
+   ],
+   "phishing email": [],
+   "malicious email": [
+    "malicious-email"
+   ],
+   "suspicious email": [],
+   "email deception": []
+  },
+  "social_engineering": {
+   "social engineering": [
+    "social-engineering"
+   ],
+   "pretexting": [
+    "pretexting"
+   ],
+   "impersonation attack": [],
+   "business email compromise": [
+    "business-email-compromise"
+   ],
+   "manipulation attack": [],
+   "baiting attack": []
+  },
+  "cybersecurity_behaviour": {
+   "cybersecurity": [
+    "cybersecurity"
+   ],
+   "cyber security": [],
+   "information security": [
+    "information-security"
+   ],
+   "security behavior": [
+    "security-behavior"
+   ],
+   "security behaviour": [],
+   "cyber hygiene": [
+    "cyber-hygiene"
+   ],
+   "security awareness": [
+    "security-awareness"
+   ],
+   "usable security": [
+    "usable-security"
+   ],
+   "insider threat": [],
+   "security decision": []
+  },
+  "privacy_disclosure": {
+   "privacy": [
+    "privacy"
+   ],
+   "self-disclosure": [
+    "self-disclosure"
+   ],
+   "information disclosure": [
+    "information-disclosure"
+   ],
+   "personal data": [
+    "personal-information"
+   ],
+   "privacy decision": [],
+   "data sharing": [
+    "data-sharing"
+   ],
+   "privacy settings": [
+    "privacy-settings"
+   ],
+   "online disclosure": []
+  },
+  "misinformation_deception": {
+   "misinformation": [
+    "misinformation"
+   ],
+   "disinformation": [
+    "disinformation"
+   ],
+   "fake news": [
+    "fake-news"
+   ],
+   "online deception": [
+    "online-deception"
+   ],
+   "deepfake": [],
+   "rumor": [],
+   "rumour": [],
+   "false news": [],
+   "clickbait": [
+    "clickbait"
+   ],
+   "fact checking": [
+    "fact-checking"
+   ],
+   "conspiracy theories": [
+    "conspiracy-theories"
+   ]
+  },
+  "warnings_alerts": {
+   "security warning": [],
+   "security warnings": [
+    "security-warnings"
+   ],
+   "warning message": [],
+   "browser warning": [],
+   "security alert": [],
+   "security alerts": [
+    "security-alerts"
+   ],
+   "alert": [],
+   "warning label": [],
+   "notification": [],
+   "pop-up": []
+  },
+  "authentication": {
+   "authentication": [
+    "authentication"
+   ],
+   "password": [],
+   "passwords": [
+    "passwords"
+   ],
+   "two-factor": [],
+   "multi-factor": [],
+   "login": [
+    "login"
+   ],
+   "credential": [],
+   "passphrase": []
+  },
+  "security_compliance": {
+   "security compliance": [
+    "security-compliance"
+   ],
+   "policy compliance": [
+    "policy-compliance"
+   ],
+   "security policy": [
+    "security-policy"
+   ],
+   "information security policy": [
+    "information-security-policy"
+   ],
+   "compliance behavior": [
+    "compliance-behavior"
+   ],
+   "compliance behaviour": [],
+   "security policy violation": [],
+   "non-compliance": [
+    "noncompliance"
+   ]
+  },
+  "scams_fraud": {
+   "scam": [],
+   "scams": [
+    "scams"
+   ],
+   "fraud": [
+    "fraud"
+   ],
+   "online fraud": [
+    "online-fraud"
+   ],
+   "fraud victimization": [
+    "fraud-victimization"
+   ],
+   "fraud victimisation": [],
+   "romance scam": [],
+   "investment fraud": [
+    "investment-fraud"
+   ],
+   "identity theft": [
+    "identity-theft"
+   ],
+   "cybercrime": [
+    "cybercrime"
+   ],
+   "consumer fraud": [
+    "consumer-fraud"
+   ],
+   "financial exploitation": []
+  },
+  "human_automation_trust": {
+   "automation": [
+    "automation"
+   ],
+   "automated decision": [],
+   "decision support system": [
+    "decision-support-system"
+   ],
+   "algorithmic advice": [
+    "algorithmic-advice"
+   ],
+   "artificial intelligence": [
+    "artificial-intelligence"
+   ],
+   "AI advice": [
+    "ai-advice"
+   ],
+   "human-AI": [],
+   "human-automation": [],
+   "human-machine": [
+    "human-machine"
+   ],
+   "chatbot": [],
+   "large language model": [],
+   "recommender system": [],
+   "trust in automation": [
+    "trust-in-automation"
+   ],
+   "autonomous system": []
+  },
+  "influence_operations": {
+   "influence operation": [],
+   "influence operations": [
+    "influence-operations"
+   ],
+   "information operations": [
+    "information-operations"
+   ],
+   "information manipulation": [
+    "information-manipulation"
+   ],
+   "foreign information manipulation": [
+    "foreign-information-manipulation"
+   ],
+   "FIMI": [],
+   "foreign interference": [
+    "foreign-interference"
+   ],
+   "election interference": [
+    "election-interference"
+   ],
+   "propaganda": [
+    "propaganda"
+   ],
+   "computational propaganda": [
+    "computational-propaganda"
+   ],
+   "coordinated inauthentic behavior": [
+    "coordinated-inauthentic-behavior"
+   ],
+   "coordinated inauthentic behaviour": [],
+   "astroturfing": [
+    "astroturfing"
+   ],
+   "troll farm": [],
+   "social bots": [
+    "social-bots"
+   ],
+   "information warfare": [
+    "information-warfare"
+   ],
+   "cognitive warfare": [
+    "cognitive-warfare"
+   ],
+   "psychological operations": [
+    "psychological-operations"
+   ],
+   "disinformation campaign": []
+  },
+  "social_media_platforms": {
+   "social media": [
+    "social-media"
+   ],
+   "social networking site": [],
+   "social networking sites": [
+    "online-social-networks"
+   ],
+   "social network site": [],
+   "online social network": [],
+   "online platform": [],
+   "online platforms": [
+    "online-platforms"
+   ],
+   "digital platform": [],
+   "digital platforms": [
+    "online-platforms"
+   ],
+   "Facebook": [
+    "facebook"
+   ],
+   "Twitter": [
+    "twitter"
+   ],
+   "Instagram": [
+    "instagram"
+   ],
+   "TikTok": [
+    "tiktok"
+   ],
+   "YouTube": [
+    "youtube"
+   ],
+   "WhatsApp": [
+    "whatsapp"
+   ],
+   "Telegram": [],
+   "Reddit": [
+    "reddit"
+   ],
+   "Weibo": [
+    "weibo"
+   ],
+   "news feed": [],
+   "online community": [],
+   "influencer": [
+    "influencer"
+   ],
+   "content moderation": [
+    "content-moderation"
+   ],
+   "user-generated content": [
+    "user-generated-content"
+   ]
+  },
+  "online_persuasion_advertising": {
+   "online advertising": [
+    "online-advertising"
+   ],
+   "digital advertising": [],
+   "online advertisement": [],
+   "targeted advertising": [
+    "targeted-advertising"
+   ],
+   "personalized advertising": [
+    "personalized-advertising"
+   ],
+   "personalised advertising": [],
+   "behavioral advertising": [
+    "behavioral-advertising"
+   ],
+   "behavioural advertising": [
+    "behavioural-advertising"
+   ],
+   "microtargeting": [
+    "microtargeting"
+   ],
+   "native advertising": [
+    "native-advertising"
+   ],
+   "sponsored content": [
+    "sponsored-content"
+   ],
+   "influencer marketing": [
+    "influencer-marketing"
+   ],
+   "dark pattern": [],
+   "dark patterns": [
+    "dark-patterns"
+   ],
+   "deceptive design": [],
+   "manipulative design": [
+    "manipulative-design"
+   ],
+   "online choice architecture": [],
+   "digital nudge": [],
+   "digital nudging": [
+    "digital-nudges"
+   ],
+   "persuasive technology": [
+    "persuasive-technology"
+   ],
+   "persuasive design": [
+    "persuasive-design"
+   ],
+   "online persuasion": [
+    "online-persuasion"
+   ],
+   "e-commerce": [
+    "e-commerce"
+   ],
+   "online shopping": [
+    "online-shopping"
+   ],
+   "online purchase": [
+    "online-purchase"
+   ],
+   "online marketplace": [],
+   "online reviews": [
+    "online-reviews"
+   ],
+   "cookie consent": [
+    "cookie-consent"
+   ],
+   "cookie banner": []
+  }
+ },
+ "topics": {
+  "T11644": "Spam and Phishing Detection",
+  "T10734": "Information and Cyber Security",
+  "T12221": "Cybersecurity and Cyber Warfare Studies",
+  "T14403": "Information Security Education",
+  "T13983": "Cybersecurity and Information Systems",
+  "T13475": "Digital Transformation in Law",
+  "T14282": "Security, Politics, and Digital Transformation",
+  "T12519": "Cybercrime and Law Enforcement Studies",
+  "T13582": "Stalking, Cyberstalking, and Harassment",
+  "T10764": "Privacy-Preserving Technologies in Data",
+  "T11045": "Privacy, Security, and Data Protection",
+  "T13048": "Patient Dignity and Privacy",
+  "T14234": "Data Privacy and Cybersecurity",
+  "T13364": "Digitalization, Law, and Regulation",
+  "T11147": "Misinformation and Its Impacts",
+  "T11504": "Advanced Authentication Protocols Security",
+  "T11800": "User Authentication and Security Systems",
+  "T10525": "Human-Automation Interaction and Safety",
+  "T12026": "Explainable Artificial Intelligence (XAI)",
+  "T10609": "Digital Marketing and Social Media",
+  "T10557": "Social Media and Politics",
+  "T13745": "Media and Digital Communication",
+  "T13718": "Media Influence and Politics",
+  "T14139": "E-commerce and Technology Innovations",
+  "T10803": "Innovative Human-Technology Interaction",
+  "T10203": "Recommender Systems and Techniques",
+  "T10709": "Social Robot Interaction and HRI",
+  "T12128": "AI in Service Interactions",
+  "T10470": "Usability and User Interface Design"
+ },
+ "topics_added_round3": {
+  "T13718": "Media Influence and Politics",
+  "T14139": "E-commerce and Technology Innovations",
+  "T10803": "Innovative Human-Technology Interaction",
+  "T10203": "Recommender Systems and Techniques",
+  "T10709": "Social Robot Interaction and HRI",
+  "T12128": "AI in Service Interactions",
+  "T10470": "Usability and User Interface Design"
+ },
+ "term_round": {
+  "cognitive bias": "A",
+  "cognitive biases": "A",
+  "heuristics and biases": "A",
+  "judgment bias": "A",
+  "judgement bias": "A",
+  "decision bias": "A",
+  "decision-making bias": "A",
+  "reasoning bias": "A",
+  "behavioral bias": "A",
+  "behavioural bias": "A",
+  "cognitive heuristic": "A",
+  "cognitive heuristics": "A",
+  "judgmental heuristic": "A",
+  "mental shortcut": "A",
+  "mental shortcuts": "A",
+  "bounded rationality": "A",
+  "dual-process": "A",
+  "heuristic processing": "A",
+  "heuristic-systematic": "A",
+  "cognitive illusion": "A",
+  "decision error": "A",
+  "thinking error": "A",
+  "action bias": "A",
+  "actor-observer bias": "A",
+  "additive bias": "A",
+  "aesthetic usability effect": "A",
+  "affect infusion": "A",
+  "agent detection bias": "A",
+  "ambiguity effect": "A",
+  "anchoring": "A",
+  "anchoring bias": "A",
+  "anthropocentric thinking": "A",
+  "anthropomorphism": "A",
+  "anthropomorphism bias": "A",
+  "apophenia": "A",
+  "assumed similarity bias": "A",
+  "attentional bias": "A",
+  "attentional blink": "A",
+  "attractiveness halo": "A",
+  "attribute substitution": "A",
+  "authority bias": "A",
+  "authority gradient": "A",
+  "authority heuristic": "A",
+  "automation bias": "A",
+  "automation surprise": "A",
+  "availability cascade": "A",
+  "availability heuristic": "A",
+  "backfire effect": "A",
+  "ballot order effect": "A",
+  "bandwagon effect": "A",
+  "bandwagon heuristic": "A",
+  "barnum effect": "A",
+  "base rate fallacy": "A",
+  "base rate neglect": "A",
+  "beauty is good": "A",
+  "belief bias": "A",
+  "belief in a just world": "A",
+  "ben franklin effect": "A",
+  "benefit heuristic": "A",
+  "berkson's paradox": "A",
+  "bias blind spot": "A",
+  "bizarreness effect": "A",
+  "boundary extension": "A",
+  "brand heuristic": "A",
+  "bubble heuristic": "A",
+  "bullshit receptivity": "A",
+  "change bias": "A",
+  "cheerleader effect": "A",
+  "childhood amnesia": "A",
+  "choice blindness": "A",
+  "choice supportive bias": "A",
+  "clickbait susceptibility": "A",
+  "clustering illusion": "A",
+  "cognitive dissonance": "A",
+  "commitment and consistency": "A",
+  "common source bias": "A",
+  "compassion fade": "A",
+  "complacency bias": "A",
+  "compromise effect": "A",
+  "confirmation bias": "A",
+  "congruence bias": "A",
+  "conjunction fallacy": "A",
+  "conservatism bias": "A",
+  "consistency bias": "A",
+  "consistency heuristic": "A",
+  "consistency principle": "A",
+  "conspiracy mentality": "A",
+  "context effect": "A",
+  "context neglect bias": "A",
+  "continued influence effect": "A",
+  "contrast effect": "A",
+  "control paradox": "A",
+  "coolness heuristic": "A",
+  "courtesy bias": "A",
+  "credential heuristic": "A",
+  "cross-race effect": "A",
+  "cryptomnesia": "A",
+  "cue-dependent forgetting": "A",
+  "curse of knowledge": "A",
+  "deadline effect": "A",
+  "decision fatigue": "A",
+  "declinism": "A",
+  "decoy": "A",
+  "decoy effect": "A",
+  "default effect": "A",
+  "default trust": "A",
+  "defensive attribution hypothesis": "A",
+  "denomination effect": "A",
+  "description experience gap": "A",
+  "disposition effect": "A",
+  "distinction bias": "A",
+  "domain neglect bias": "A",
+  "door in the face": "A",
+  "doubling-back aversion": "A",
+  "dread aversion": "A",
+  "dunning-kruger effect": "A",
+  "duration neglect": "A",
+  "effort heuristic": "A",
+  "effort justification": "A",
+  "ego depletion": "A",
+  "egocentric bias": "A",
+  "eliza effect": "A",
+  "embodiment bias": "A",
+  "emotional contagion": "A",
+  "empathy gap": "A",
+  "end-of-history illusion": "A",
+  "endorsement heuristic": "A",
+  "endowment effect": "A",
+  "ephemerality heuristic": "A",
+  "escalation of commitment": "A",
+  "essentialism": "A",
+  "euphoric recall": "A",
+  "exaggerated expectation": "A",
+  "expectancy violation heuristic": "A",
+  "expectation bias": "A",
+  "experimenter's bias": "A",
+  "extension neglect": "A",
+  "extrinsic incentives bias": "A",
+  "fading affect bias": "A",
+  "false consensus effect": "A",
+  "false memory": "A",
+  "false uniqueness bias": "A",
+  "familiarity backfire": "A",
+  "familiarity principle": "A",
+  "fast and frugal heuristics": "A",
+  "fluency heuristic": "A",
+  "focalism": "A",
+  "focusing effect": "A",
+  "foot in the door": "A",
+  "forer effect": "A",
+  "form function attribution bias": "A",
+  "framing effect": "A",
+  "frequency illusion": "A",
+  "functional fixedness": "A",
+  "fundamental attribution error": "A",
+  "fuzzy boundary heuristic": "A",
+  "g. i. joe fallacy": "A",
+  "gain loss framing": "A",
+  "gambler's fallacy": "A",
+  "generation effect": "A",
+  "google effect": "A",
+  "group attribution error": "A",
+  "group polarization": "A",
+  "groupshift": "A",
+  "groupthink": "A",
+  "halo effect": "A",
+  "hard easy effect": "A",
+  "hedonic recall bias": "A",
+  "hindsight bias": "A",
+  "hostile attribution bias": "A",
+  "hot-cold empathy gap": "A",
+  "hot-hand fallacy": "A",
+  "humor effect": "A",
+  "hungry judge effect": "A",
+  "hyperbolic discounting": "A",
+  "hyperbolic discounting of privacy": "A",
+  "identifiable victim effect": "A",
+  "ikea effect": "A",
+  "illusion of asymmetric insight": "A",
+  "illusion of control": "A",
+  "illusion of control in security": "A",
+  "illusion of explanatory depth": "A",
+  "illusion of external agency": "A",
+  "illusion of knowledge": "A",
+  "illusion of learning": "A",
+  "illusion of skill": "A",
+  "illusion of transparency": "A",
+  "illusion of truth effect": "A",
+  "illusion of understanding": "A",
+  "illusion of validity": "A",
+  "illusory correlation": "A",
+  "illusory pattern perception": "A",
+  "illusory superiority": "A",
+  "illusory truth effect": "A",
+  "impact bias": "A",
+  "implicit association": "A",
+  "implied truth effect": "A",
+  "impostor syndrome": "A",
+  "inattentional deafness": "A",
+  "information avoidance": "A",
+  "information bias": "A",
+  "information cascade": "A",
+  "ingroup bias": "A",
+  "insensitivity to sample size": "A",
+  "instant gratification heuristic": "A",
+  "intentionality bias": "A",
+  "interoceptive bias": "A",
+  "intrusiveness heuristic": "A",
+  "intuitive thinking": "A",
+  "irrational escalation": "A",
+  "jumping to conclusions": "A",
+  "just-world fallacy": "A",
+  "just world hypothesis": "A",
+  "lag effect": "A",
+  "law of the instrument": "A",
+  "law of triviality": "A",
+  "lazy thinking": "A",
+  "less is better effect": "A",
+  "leveling and sharpening": "A",
+  "levels-of-processing effect": "A",
+  "lie bias": "A",
+  "liking gap": "A",
+  "list-length effect": "A",
+  "loss aversion": "A",
+  "loss framing": "A",
+  "low prevalence effect": "A",
+  "memory inhibition": "A",
+  "mental accounting": "A",
+  "mere exposure effect": "A",
+  "mere ownership effect": "A",
+  "mere urgency effect": "A",
+  "misinformation effect": "A",
+  "misinterpreted-effort hypothesis": "A",
+  "modality effect": "A",
+  "mode error": "A",
+  "money illusion": "A",
+  "mood-congruent memory bias": "A",
+  "moral credential effect": "A",
+  "moral luck": "A",
+  "motonormativity": "A",
+  "naive cynicism": "A",
+  "naive realism": "A",
+  "naive scepticism": "A",
+  "need for cognition": "A",
+  "negativity bias": "A",
+  "negativity dominance": "A",
+  "negativity effect": "A",
+  "neglect of probability": "A",
+  "next-in-line effect": "A",
+  "non-adaptive choice switching": "A",
+  "normalcy bias": "A",
+  "not invented here": "A",
+  "novelty bias": "A",
+  "novelty heuristic": "A",
+  "objectivity illusion": "A",
+  "observer expectancy effect": "A",
+  "omission bias": "A",
+  "online security cue": "A",
+  "optimism bias": "A",
+  "optimistic bias in security": "A",
+  "ostrich effect": "A",
+  "othello error": "A",
+  "out of the loop": "A",
+  "outcome bias": "A",
+  "outgroup favoritism": "A",
+  "outgroup homogeneity bias": "A",
+  "overclaiming": "A",
+  "overconfidence effect": "A",
+  "overreliance": "A",
+  "overtrust": "A",
+  "pareidolia": "A",
+  "part-list cueing effect": "A",
+  "peak-end rule": "A",
+  "peltzman effect": "A",
+  "perky effect": "A",
+  "persuasive intent heuristic": "A",
+  "pessimism bias": "A",
+  "phantom effect": "A",
+  "picture superiority effect": "A",
+  "placement bias": "A",
+  "plan continuation bias": "A",
+  "planning bias": "A",
+  "planning fallacy": "A",
+  "plant blindness": "A",
+  "position effect in search": "A",
+  "positivity bias": "A",
+  "positivity effect": "A",
+  "post purchase rationalization": "A",
+  "present bias": "A",
+  "presentation bias": "A",
+  "prevalence effect": "A",
+  "prevention bias": "A",
+  "price quality heuristic": "A",
+  "primacy effect": "A",
+  "privacy calculus bias": "A",
+  "pro innovation bias": "A",
+  "probability matching": "A",
+  "processing difficulty effect": "A",
+  "projection bias": "A",
+  "projection heuristic": "A",
+  "proportionality bias": "A",
+  "pseudo inefficacy": "A",
+  "pseudocertainty effect": "A",
+  "psychic numbing": "A",
+  "publicness heuristic": "A",
+  "puritanical bias": "A",
+  "pygmalion effect": "A",
+  "quantification bias": "A",
+  "ranking bias": "A",
+  "reactance": "A",
+  "reactive devaluation": "A",
+  "realism heuristic": "A",
+  "recency effect": "A",
+  "recency illusion": "A",
+  "reciprocity heuristic": "A",
+  "reflexive open mindedness": "A",
+  "regressive bias": "A",
+  "reminiscence bump": "A",
+  "repetition blindness": "A",
+  "restraint bias": "A",
+  "rhyme as reason effect": "A",
+  "risk as feelings": "A",
+  "risk compensation": "A",
+  "rosy retrospection": "A",
+  "salience bias": "A",
+  "satisfaction of search": "A",
+  "satisficing": "A",
+  "saying is believing effect": "A",
+  "scarcity mindset": "A",
+  "scope insensitivity": "A",
+  "scope neglect": "A",
+  "search engine manipulation effect": "A",
+  "security fatigue": "A",
+  "security heuristic": "A",
+  "selective perception": "A",
+  "self confirmation heuristic": "A",
+  "self-generation effect": "A",
+  "self-relevance effect": "A",
+  "self-serving bias": "A",
+  "semmelweis reflex": "A",
+  "sense of community heuristic": "A",
+  "serial position effect": "A",
+  "sexual overperception bias": "A",
+  "shared information bias": "A",
+  "single action bias": "A",
+  "social comparison bias": "A",
+  "social cryptomnesia": "A",
+  "social desirability bias": "A",
+  "source confusion": "A",
+  "spacing effect": "A",
+  "spiral of silence": "A",
+  "spotlight effect": "A",
+  "state-dependent memory": "A",
+  "status bias": "A",
+  "status quo bias": "A",
+  "stereotype bias": "A",
+  "stereotypical bias": "A",
+  "stereotyping": "A",
+  "subadditivity effect": "A",
+  "subjective validation": "A",
+  "suffix effect": "A",
+  "suggestibility": "A",
+  "surrogation": "A",
+  "survivorship bias": "A",
+  "system justification": "A",
+  "tachypsychia": "A",
+  "take the best heuristic": "A",
+  "teleological bias": "A",
+  "telescoping effect": "A",
+  "testing effect": "A",
+  "third-person effect": "A",
+  "time pressure bias": "A",
+  "time saving bias": "A",
+  "tip of the tongue phenomenon": "A",
+  "trait ascription bias": "A",
+  "transparency heuristic": "A",
+  "travis syndrome": "A",
+  "trust bias": "A",
+  "trust in search rankings": "A",
+  "truth bias": "A",
+  "truth default": "A",
+  "turkey illusion": "A",
+  "ultimate attribution error": "A",
+  "uniform effect": "A",
+  "unit bias": "A",
+  "unity principle": "A",
+  "urgency bias": "A",
+  "urgency effect": "A",
+  "value selection bias": "A",
+  "veracity effect": "A",
+  "verbatim effect": "A",
+  "visual heuristic": "A",
+  "von restorff effect": "A",
+  "weber-fechner law": "A",
+  "well travelled road effect": "A",
+  "women are wonderful effect": "A",
+  "worldview backfire effect": "A",
+  "worse than average effect": "A",
+  "zeigarnik effect": "A",
+  "zero price effect": "A",
+  "zero-risk bias": "A",
+  "zero sum bias": "A",
+  "zero-sum heuristic": "A"
+ }
+}

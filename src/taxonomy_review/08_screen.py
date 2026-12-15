@@ -24,6 +24,16 @@ pattern only; 3 = only single-word construct terms (e.g. 'conformity', 'overreli
 only trait, state or theory terms (terms.TRAIT_STATE_TERMS); 4 = generic bias terms only.
 
 Writes outputs/screening_log.csv.gz (one row per deduplicated record).
+
+Bottom-up rounds (round 3) change two lexicons and keep every rule:
+  S4 a term of any of the 13 context blocks (query terms plus the screening-only terms of
+     terms.CONTEXT_SCREEN_EXTRA) in the title or abstract counts as cyber-relevant; round 2's
+     ONLINE_TERMS list is not used;
+  S5 the named-construct lexicon is the bias terms that were searched (generic and catalogue terms
+     of round A, plus the snowball terms of later rounds, read from query_grid_terms.csv) and the
+     unchanged '<word> bias | heuristic | ...' pattern; the v2 leaves and their aliases are not used.
+The evidence column then has catalogue_terms and snowball_terms instead of leaf_terms, and
+context_blocks (the blocks whose terms occur).
 """
 
 from __future__ import annotations
@@ -36,8 +46,13 @@ import pandas as pd
 
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
 
-from common import OUT, norm_text  # noqa: E402
-from terms import CATALOGUE_TERMS, GENERIC_BIAS_TERMS, TRAIT_STATE_TERMS, all_context_terms, leaf_surface_forms  # noqa: E402
+import csv  # noqa: E402
+from collections import Counter  # noqa: E402
+
+from common import BOTTOM_UP, OUT, norm_text  # noqa: E402
+from terms import (  # noqa: E402
+    CATALOGUE_TERMS, GENERIC_BIAS_TERMS, TRAIT_STATE_TERMS, all_context_terms, context_block_terms, leaf_surface_forms,
+)
 
 MIN_ABS = 150
 
@@ -95,9 +110,33 @@ def _phrase_regex(phrases: list[str]) -> re.Pattern:
     return re.compile(r"\b(" + "|".join(re.escape(a) for a in alts) + r")\b")
 
 
-LEAF_FORMS = leaf_surface_forms()
-LEAF_RE = _phrase_regex([f for forms in LEAF_FORMS.values() for f in forms])
-CAT_RE = _phrase_regex([norm_text(t) for t, _ in CATALOGUE_TERMS])
+NEVER_RE = re.compile(r"(?!x)x")
+
+
+def _searched_terms() -> tuple[list[str], list[str]]:
+    """Bottom-up rounds: (catalogue terms of round A, snowball terms of later rounds), normalised."""
+    cat, snow = [], []
+    path = OUT / "query_grid_terms.csv"
+    for row in csv.DictReader(open(path)) if path.exists() else []:
+        if row["source"] == "generic":
+            continue
+        for t in row["terms"].split(" | "):
+            (cat if row["source"] == "catalogue" else snow).append(norm_text(t))
+    return sorted(set(cat)), sorted(set(snow) - set(cat))
+
+
+if BOTTOM_UP:
+    _CAT, _SNOW = _searched_terms()
+    LEAF_RE = _phrase_regex(_SNOW) if _SNOW else NEVER_RE      # snowball terms (rounds B, C, ...)
+    CAT_RE = _phrase_regex(_CAT)
+    EV_FIRST = "snowball_terms"
+    BLOCK_RES = {b: _phrase_regex(ts) for b, ts in context_block_terms().items()}
+else:
+    LEAF_FORMS = leaf_surface_forms()
+    LEAF_RE = _phrase_regex([f for forms in LEAF_FORMS.values() for f in forms])
+    CAT_RE = _phrase_regex([norm_text(t) for t, _ in CATALOGUE_TERMS])
+    EV_FIRST = "leaf_terms"
+    BLOCK_RES = {}
 GEN_RE = _phrase_regex([norm_text(t) for t in GENERIC_BIAS_TERMS] + ["heuristic", "heuristics", "biases", "bias"])
 CTX_RE = _phrase_regex(all_context_terms())
 
@@ -120,8 +159,10 @@ def screen_text(text: str, rtype: str, lang: str, title: str) -> tuple[str, str,
     pat_hits = sorted({f"{a} {b}" for a, b in PATTERN_RE.findall(cleaned) if a not in PATTERN_STOP})
     gen_hits = sorted(set(GEN_RE.findall(cleaned)))
     raw_any = bool(LEAF_RE.search(t) or CAT_RE.search(t) or PATTERN_RE.search(t) or GEN_RE.search(t))
-    ev = {"context_terms": ctx[:8], "leaf_terms": leaf_hits[:12], "catalogue_terms": cat_hits[:8],
+    ev = {"context_terms": ctx[:8], EV_FIRST: leaf_hits[:12], "catalogue_terms": cat_hits[:8],
           "pattern_terms": pat_hits[:8], "generic_terms": gen_hits[:5]}
+    if BLOCK_RES:
+        ev["context_blocks"] = [b for b, rx in BLOCK_RES.items() if rx.search(t)]
     if not (leaf_hits or cat_hits or pat_hits or gen_hits):
         if raw_any:
             return "exclude", "S6 technical or statistical sense of bias or heuristic only", 0, ev
@@ -168,6 +209,9 @@ def main() -> None:
         "passed_by_tier": inc["tier"].value_counts().sort_index().to_dict(),
         "passed_with_abstract_by_tier": inc[inc.has_abstract]["tier"].value_counts().sort_index().to_dict(),
     }
+    if BLOCK_RES:   # bottom-up rounds: records passed, by context block (a record can name several blocks)
+        blocks = Counter(b for e in inc.evidence for b in json.loads(e).get("context_blocks", []))
+        out["passed_by_context_block"] = dict(blocks.most_common())
     assert out["excluded"] + out["passed_screening"] == out["records_screened"]
     assert sum(out["excluded_by_reason"].values()) == out["excluded"]
     (OUT / "screening_counts.json").write_text(json.dumps(out, indent=1, default=int))

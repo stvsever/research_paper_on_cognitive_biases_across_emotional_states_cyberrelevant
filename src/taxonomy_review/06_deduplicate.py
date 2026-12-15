@@ -8,6 +8,10 @@ Counting follows PRISMA 2020:
 
 Writes outputs/records_identified.csv.gz (one row per unique database record, with the id of
 the merged record it belongs to) and outputs/records.csv.gz (one row per deduplicated record).
+
+Bottom-up rounds add the column search_rounds to records.csv.gz: the search rounds (A, B, ...) of
+every query that returned the record, read from the full query list (query_ids keeps only 50), so
+that the snowball stage can tell in which round a record was first found.
 """
 
 from __future__ import annotations
@@ -22,7 +26,28 @@ import pandas as pd
 
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
 
-from common import OUT, RAW, norm_doi, norm_title, openalex_abstract, read_jsonl, read_jsonl_gz, strip_markup  # noqa: E402
+from common import BOTTOM_UP, OUT, RAW, norm_doi, norm_title, openalex_abstract, read_jsonl, read_jsonl_gz, strip_markup  # noqa: E402
+
+
+def query_rounds() -> dict[str, str]:
+    """Query id -> search round (bottom-up rounds). Grid ids (Q#####, also inside OpenAlex text-search
+    ids) from query_grid.csv; OpenAlex filter ids carry their round in the chunk tag (01 = A, B01 = B)."""
+    import csv
+    out = {}
+    path = OUT / "query_grid.csv"
+    if path.exists():
+        for g in csv.DictReader(open(path)):
+            out[g["query_id"]] = g.get("search_round") or "A"
+    return out
+
+
+def round_of(qid: str, grid_rounds: dict[str, str]) -> str:
+    if qid.startswith("OA-C-"):
+        return grid_rounds.get(qid.split("-")[2], "A")
+    if qid.startswith(("OA-A-", "OA-B-")):
+        tag = qid.split("-")[3] if len(qid.split("-")) > 3 else "01"      # OA-B-topics-01-y1 -> 01
+        return tag[0] if tag[:1].isalpha() else "A"
+    return grid_rounds.get(qid.split("-s")[0], "A")                   # Semantic Scholar split parts
 
 DB_ORDER = ["openalex", "europepmc", "semanticscholar", "crossref"]  # metadata precedence
 
@@ -169,6 +194,7 @@ def main() -> None:
 
     merged = []
     ident_rows = []
+    grid_rounds = query_rounds() if BOTTOM_UP else {}
     for root, idxs in sorted(groups.items()):
         members = sorted((unique_rows[i] for i in idxs), key=lambda r: DB_ORDER.index(r["database"]))
         # Stable record id (unchanged when the harvest is extended): hash of the DOI, else the
@@ -199,6 +225,9 @@ def main() -> None:
             "n_queries": len(set().union(*[m["query_ids"] for m in members])),
             "query_ids": "; ".join(sorted(set().union(*[m["query_ids"] for m in members]))[:50]),
         }
+        if BOTTOM_UP:
+            rec["search_rounds"] = "; ".join(sorted({round_of(q, grid_rounds)
+                                                     for q in set().union(*[m["query_ids"] for m in members])}))
         merged.append(rec)
         for m in members:
             ident_rows.append({"record_id": rid, "database": m["database"], "db_id": m["db_id"], "doi": m["doi"],

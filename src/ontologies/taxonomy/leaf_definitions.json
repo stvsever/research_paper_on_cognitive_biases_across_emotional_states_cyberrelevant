@@ -1685,5 +1685,124 @@
     "family": "affective_evaluation_and_mood_congruent_judgment_biases",
     "cluster": "hot_cold_gaps_and_state_projection",
     "note": "Assumed in Croskerry's clinical sense (visceral arousal and reactions toward a case); related to Loewenstein's visceral factors; no round-2 source."
+  },
+  "curiosity_gap_effect": {
+    "label": "Curiosity gap effect",
+    "definition": "Tendency to seek out or click on content that signals a gap between what one knows and what one could know, in order to close that gap, at the expense of evaluating the source or the cost of access.",
+    "family": "attention_salience_and_signal_detection_biases",
+    "cluster": "salience_prominence_and_vividness",
+    "note": ""
+  },
+  "selective_perception": {
+    "label": "Selective perception",
+    "definition": "Tendency to notice, perceive and register information that fits one's expectations, needs or attitudes while overlooking equally available information that does not.",
+    "family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+    "cluster": "confirmatory_processing",
+    "note": ""
+  },
+  "correlation_causation_fallacy": {
+    "label": "Correlation-causation fallacy",
+    "definition": "Tendency to infer that one event causes another from the observation that the two co-occur or covary, without ruling out chance, reverse causation or a common cause.",
+    "family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+    "cluster": "causal_pattern_and_story_completion",
+    "note": ""
+  },
+  "jumping_to_conclusions_bias": {
+    "label": "Jumping-to-conclusions bias",
+    "definition": "Tendency to reach a decision after gathering less evidence than the task warrants, committing to a conclusion on the first few items of information.",
+    "family": "evidence_search_hypothesis_testing_and_belief_updating_biases",
+    "cluster": "bounded_search_and_stopping_heuristics",
+    "note": ""
+  },
+  "saying_is_believing_effect": {
+    "label": "Saying-is-believing effect",
+    "definition": "Tendency for one's memory and judgment of a person or event to shift toward a version one has tailored to the attitudes of an audience.",
+    "family": "memory_familiarity_and_source_monitoring_biases",
+    "cluster": "reconstructive_memory_distortions",
+    "note": ""
+  },
+  "ikea_effect": {
+    "label": "IKEA effect",
+    "definition": "Tendency to value a product, configuration or output more highly when one has invested effort in building or assembling it oneself.",
+    "family": "risk_probability_uncertainty_and_outcome_valuation_biases",
+    "cluster": "reference_dependence_and_risk_attitude",
+    "note": ""
+  },
+  "zero_price_effect": {
+    "label": "Zero-price effect",
+    "definition": "Tendency to treat an offer that costs nothing as disproportionately more attractive than the same offer at a very low price, so that the hidden costs of a free offer are underweighted.",
+    "family": "risk_probability_uncertainty_and_outcome_valuation_biases",
+    "cluster": "reference_dependence_and_risk_attitude",
+    "note": ""
+  },
+  "probability_matching": {
+    "label": "Probability matching",
+    "definition": "Tendency to distribute repeated choices across options in proportion to their probabilities of success instead of consistently choosing the most probable option.",
+    "family": "risk_probability_uncertainty_and_outcome_valuation_biases",
+    "cluster": "randomness_frequency_and_small_sample_inference",
+    "note": ""
+  },
+  "regret_aversion": {
+    "label": "Regret aversion",
+    "definition": "Tendency to choose the option that minimises anticipated regret, typically inaction or the default, rather than the option with the best expected outcome.",
+    "family": "temporal_choice_default_action_and_commitment_biases",
+    "cluster": "inertia_delay_and_nonaction",
+    "note": ""
+  },
+  "snob_effect": {
+    "label": "Snob effect",
+    "definition": "Tendency to avoid or devalue an option because many others are seen to choose it, the reverse of the bandwagon effect.",
+    "family": "social_influence_authority_affiliation_and_identity_biases",
+    "cluster": "conformity_and_consensus",
+    "note": ""
+  },
+  "unity_principle": {
+    "label": "Unity principle",
+    "definition": "Tendency to comply with or believe a requester who is perceived as sharing one's identity, family, place or group membership (\"one of us\").",
+    "family": "social_influence_authority_affiliation_and_identity_biases",
+    "cluster": "liking_similarity_reciprocity_and_scarcity",
+    "note": ""
+  },
+  "distinction_bias": {
+    "label": "Distinction bias",
+    "definition": "Tendency to overweight small differences between options when they are evaluated side by side, relative to how much those differences matter when each option is experienced on its own.",
+    "family": "interface_choice_architecture_automation_and_warning_response_biases",
+    "cluster": "option_structure_and_order_effects",
+    "note": ""
+  },
+  "out_of_the_loop_effect": {
+    "label": "Out-of-the-loop effect",
+    "definition": "Loss of situation awareness and of the ability to detect and take over from automation failures that results from monitoring an automated process rather than performing it.",
+    "family": "interface_choice_architecture_automation_and_warning_response_biases",
+    "cluster": "automation_and_algorithm_reliance",
+    "note": ""
+  },
+  "pro_innovation_bias": {
+    "label": "Pro-innovation bias",
+    "definition": "Tendency to overvalue the benefits of a new technology and to underestimate its limitations and risks, so that it is adopted or trusted more readily than the evidence warrants.",
+    "family": "interface_choice_architecture_automation_and_warning_response_biases",
+    "cluster": "automation_and_algorithm_reliance",
+    "note": ""
+  },
+  "selective_adherence": {
+    "label": "Selective adherence",
+    "definition": "Tendency to follow algorithmic advice when it agrees with one's prior beliefs or stereotypes and to override it when it does not.",
+    "family": "interface_choice_architecture_automation_and_warning_response_biases",
+    "cluster": "automation_and_algorithm_reliance",
+    "note": ""
+  },
+  "control_paradox": {
+    "label": "Control paradox",
+    "definition": "Tendency to disclose more sensitive personal information when given more perceived control over its publication, even though the risks of access and use by others are unchanged.",
+    "family": "privacy_disclosure_and_self_presentation_biases",
+    "cluster": "privacy_and_disclosure_tradeoffs",
+    "note": ""
+  },
+  "emotional_reasoning": {
+    "label": "Emotional reasoning",
+    "definition": "Tendency to take one's current feelings as evidence about the state of the world, concluding that something is dangerous, true or false because it feels so.",
+    "family": "affective_evaluation_and_mood_congruent_judgment_biases",
+    "cluster": "incidental_affect_and_valuation",
+    "note": ""
   }
 }

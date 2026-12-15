@@ -1,0 +1,20 @@
+{
+ "retrieved_rows": {
+  "openalex": 63822,
+  "europepmc": 4164,
+  "semanticscholar": 365530,
+  "crossref": 63822
+ },
+ "identified_unique": {
+  "openalex": 38736,
+  "europepmc": 3729,
+  "semanticscholar": 145716,
+  "crossref": 14061
+ },
+ "identified_total": 202242,
+ "duplicates_removed": 18424,
+ "duplicate_links_doi": 16061,
+ "duplicate_links_title": 2363,
+ "records_after_deduplication": 183818,
+ "records_with_abstract": 123024
+}

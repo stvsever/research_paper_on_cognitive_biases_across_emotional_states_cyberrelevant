@@ -13,6 +13,13 @@ databases or to Scopus. OpenAlex indexes most of their journal and proceedings c
 
 Outputs: `src/review_stages/21_taxonomy_review_round2/outputs/`.
 
+**Stage folder as a parameter.** Every script takes `--stage NAME` (or the environment variable
+`TAXREV_STAGE`); the default is `21_taxonomy_review_round2`, so the commands below are unchanged.
+Round 3 (bottom-up) runs with `--stage 24_taxonomy_review_round3` and writes only there; see the
+section "Round 3 (bottom-up)" at the end.
+
+**Adopted on 16 Dec 2026 (round 3).** The taxonomy file holds 258 leaves, 41 clusters and 11 families: the 241 leaves below plus the 17 additions adjudicated in `adjudication/round3_adjudication.csv` (stage 16 with `--adjudication`).
+
 **Adopted on 12 Dec 2026.** The taxonomy written by stage 11 (v3: 241 leaves, 41 clusters,
 11 families) replaced `src/ontologies/taxonomy/taxonomy_cognitive_biases_cyberrelevant.json`;
 there is no separate v3 file. The 200-leaf input of these stages (v2) is read from git history
@@ -108,3 +115,44 @@ the Methods. New leaves go to the best existing family and cluster; a new cluste
 least three leaves that share a mechanism no existing cluster covers. Existing leaves are
 removed only with a stated reason (see `consolidation_table.csv`). Families are not changed in
 v3; family-level changes are a proposal only.
+
+## Round 3 (bottom-up), stage 24
+
+Round 3 re-runs the review with the review itself as the basis of the evidence: the search is not
+seeded with taxonomy leaves, cyber relevance has one broad definition (`common.CONTEXT_NOTE`), every
+screened-in record is assessed, and no paid API is called (construct extraction is done by agents
+following `EXTRACTION_PROTOCOL.md`). Outputs: `src/review_stages/24_taxonomy_review_round3/outputs/`.
+The taxonomy v3 is kept as it is; stage 16 documents its leaves with the review evidence and proposes
+additions. In bottom-up stages, 09 (paid extraction), the LLM step of 10 and 11 (which writes the
+adopted taxonomy file) refuse to run. Requests carry the User-Agent `cbias-taxonomy-review/2.0`.
+
+| Script | Round 3 |
+| --- | --- |
+| `catalogue_wikipedia.py` | Snapshot of the Wikipedia list of cognitive biases in two pinned revisions (current, and August 2016, from which the Cognitive Bias Codex was compiled) in `catalogues/wikipedia_list_of_cognitive_biases.json` (262 terms; 7 dropped with reasons) |
+| `01_query_grid.py` | 22 generic terms and 381 catalogue terms (`terms.CATALOGUE_TERMS` plus the Wikipedia list; no leaves) x 13 context blocks (the ten of round 2 plus influence operations, social media and online platforms, online persuasion and advertising); rows carry `search_round` A |
+| `02_harvest_openalex.py` | Keyword x keyword, keyword x topic (round-2 topics plus `TOPIC_ADD_ROUND3`), text searches to depth 600; identical round-2 text-search pages are copied and logged as reused (12 Dec 2026); filter queries above 10,000 results are split by publication year; every page logged with its run date; stops at 60 credits |
+| `03` to `05` | Europe PMC one POST query per term over all 13 blocks; Crossref every term x 13 headlines, one request at a time at least 1.05 s apart; Semantic Scholar blocks of 25 terms x 13 blocks with continuation to 3,000; identical round-2 queries (same string and cap) are copied with their run date (`harvest_lib`) |
+| `06`, `07`, `08` | As round 2, plus `search_rounds` per record; abstracts also from Crossref (DOI filter blocks) and `records_without_abstract.csv`; screening S4 on the 13 blocks with their screening-only terms (`terms.CONTEXT_SCREEN_EXTRA`), S5 on the searched terms (no leaves) |
+| `14_extraction_batches.py` | `extraction_batches/batch_XXX.jsonl`: the screened-in records with an abstract (record_id, title, abstract, year, venue), batches sized to about 60,000 estimated input tokens; append-only, so a snowball round adds new batches |
+| `EXTRACTION_PROTOCOL.md` | Instructions for the agents (eligibility judgments, constructs with verbatim spans, definition spans, glosses; output schema) |
+| `_ingest_agent_extractions.py` | Validates the agent outputs, verifies spans with `verify.py` (the check of stage 09), writes `extraction.jsonl`, `eligibility_log.csv` (R1, E1 to E5) and `ingest_report.json` (batches to rerun) |
+| `15_snowball_queries.py` | `build --round B`: extracted names not yet searched (normalised by `construct_names.py`) become the next round's queries, appended to the grid; `stats --round B`: share of new constructs (another round above 5%) |
+| `16_bottom_up_taxonomy.py` | `taxonomy_evidence/`: `leaf_evidence.csv` (per v3 leaf: round-3 and round-2 sources, catalogues, examples), `new_leaf_candidates.csv` and `near_duplicates_shortlist.csv` (column decision, for adjudication), `taxonomy_candidate.json` (v3 plus additions), and a diagnostic embedding clustering compared with v3 |
+| `13_prisma_and_metadata.py` | PRISMA counts with checked sums up to the reports sought for extraction (eligibility once ingested) and run metadata |
+
+Round A, in order (long harvests in the background with `nohup`; logs in `outputs/logs/`):
+
+```bash
+S="--stage 24_taxonomy_review_round3"; P=.venv/bin/python; T=src/taxonomy_review
+$P $T/01_query_grid.py $S && $P $T/02_harvest_openalex.py $S vocab && $P $T/02_harvest_openalex.py $S harvest
+$P $T/03_harvest_europepmc.py $S; $P $T/04_harvest_crossref.py $S; $P $T/05_harvest_semanticscholar.py $S
+$P $T/06_deduplicate.py $S && $P $T/07_enrich_abstracts.py $S && $P $T/08_screen.py $S
+$P $T/14_extraction_batches.py $S && $P $T/13_prisma_and_metadata.py $S
+```
+
+Then: agents write `outputs/extraction_agent_outputs/batch_XXX.out.jsonl`; `_ingest_agent_extractions.py $S`;
+`15_snowball_queries.py $S build --round B`; stages 02 (vocab, harvest) to 08 and 14 again (only new
+queries and new batches run); agents and ingest for the new batches; `15_snowball_queries.py $S stats
+--round B` (round C when the share of new constructs exceeds 5%); finally `16_bottom_up_taxonomy.py $S
+--adjudication FILE` and `13_prisma_and_metadata.py $S`. The dry run of stage 16 on the round-2
+extraction is in `outputs/dry_run_round2/`.
