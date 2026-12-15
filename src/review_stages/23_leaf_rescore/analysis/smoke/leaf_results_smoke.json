@@ -1,24 +1,26 @@
 {
   "source": "/Users/stijnvanseveren/PythonProjects/research_paper_on_cognitive_biases_across_emotional_states/src/review_stages/23_leaf_rescore/smoke",
+  "model": "v41flash",
   "not_possible": {
-    "b_retest": "one administration in the smoke test",
-    "c_coders": "the coders scored another emotion than the primary",
+    "b_retest": "one call per emotion and model in the smoke test",
+    "c_agreement": "the models scored different emotions",
     "e_components": "needs many emotions",
-    "g_context": "needs an independent pass",
+    "g_context": "needs an independent pass for every batch-mate",
     "g_within_cell_agreement": "one sample per coder"
   },
-  "a_matrix_primary": [
+  "a_matrix": [
     2,
     241
   ],
-  "d_leaf_to_family_primary": {
+  "d_leaf_to_family": {
     "share_between_leaves_within_family": 0.841603931422496,
     "share_leaf_main": 0.3573175157936936,
     "share_leaf_x_emotion": 0.4842864156288023,
     "r_leaf_mean_vs_stage22_family_all_cells": 0.6297177522342361,
     "r_leaf_mean_vs_stage22_family_median_over_families": NaN
   },
-  "f_near_duplicates_primary": {
+  "f_near_duplicates": {
+    "available": true,
     "statistics": {
       "neg_mean_abs_diff": "minus the mean absolute difference across emotions"
     },
@@ -74,13 +76,14 @@
       }
     }
   },
-  "g_randomisation_primary": {
+  "g_randomisation": {
     "n_values": 482,
     "passes": [
       "a1"
     ],
     "max_batch_size": 19,
     "n_calls": 26,
+    "n_values_with_context": 0,
     "score": {
       "terms": {
         "position_c": {
@@ -111,7 +114,8 @@
         "call": 1656.4037366951002
       },
       "converged": true,
-      "model": "emotion, leaf and call random intercepts"
+      "model": "emotion, leaf and call random intercepts",
+      "ctx_note": "batch-mate context not estimable: it needs an independent pass for every batch-mate, and a retest call holds all retest leaves of its emotion, so its context is the emotion mean itself (one full pass per model; the sampled coders have k passes)"
     },
     "position_first_to_last_implied": 42.37358100740733,
     "mean_deviation_by_batch_size": {
@@ -125,7 +129,7 @@
     "distinct_stated": 84,
     "r_readout_stated": 0.9839632931284303
   },
-  "coders": {
+  "other_models": {
     "haiku": {
       "cells": 74,
       "calls": 4,

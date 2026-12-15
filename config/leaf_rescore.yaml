@@ -1,51 +1,92 @@
-# Stage 23: leaf-level ECBSS. Every emotion x every leaf bias of the cyber-relevant taxonomy
-# (239 x 241 = 57,599 cells per model), with the five-model set of Stage 22.
+# Stage 23: leaf-level ECBSS. Every emotion x every leaf bias of the cyber-relevant taxonomy, with the
+# five-model set of Stage 22. Design of 15 Dec 2026: no model has a special role. Every model scores
+# the complete matrix once, and the map is the five-model mean.
 # Runner: src/reliability/09_leaf_rescore.py (engine shared with Stage 22: src/reliability/_rescore_engine.py).
 #
-# Batching. One call scores one emotion against a batch of at most `max_batch_size` leaves: the
-# fewest batches that respect that limit, as equal as possible (241 leaves, at most 20 per call ->
-# 13 batches, seven of 19 and six of 18). For every (model, administration or sample, emotion) a
-# fresh permutation of all leaves is drawn and cut into those batches. The draw is
-# seeded by a hash of the stage seed, the model key, the administration or sample tag and the
-# emotion, so it is reproducible and differs across emotions, administrations, samples and models.
+# Parts of the run (all five models, each with its own randomisation):
+#   matrix       every emotion x every leaf once (tag a1); the sampled coders k times (a1s1 to a1sk)
+#   retest       one more call per emotion (k calls for the sampled coders) with a seeded random set of
+#                `retest.leaves_per_emotion` leaves (tag a2); the leaf set of an emotion is drawn once and
+#                is the same for every model, the presented order is drawn per model and sample
+#   components   a second administration of the V-A-C-U-S ratings with the unchanged Stage 22 instrument,
+#                for every model that has fewer than two complete administrations in Stage 22
+#   sensitivity  sensitivity weights w in [-100, +100]^5 for every leaf (tag w1), batched like the matrix
+#
+# Batching. One call scores one emotion against a batch of at most `max_batch_size` leaves: the fewest
+# batches that respect that limit, as equal as possible (241 leaves, at most 20 per call -> 13 batches,
+# seven of 19 and six of 18). For every (model, pass, emotion) a fresh permutation of all leaves is
+# drawn and cut into those batches, seeded by a hash of the stage seed, the model key, the pass tag and
+# the emotion, so it is reproducible and differs across emotions, passes and models.
 #
 # Resolution (as in Stage 22):
-#   readout: logprob      -> one call at temperature 0 with top-20 log-probabilities; every
-#                            "ecbss" value is read with the probability-weighted readout and
-#                            checked against the stated JSON (count and each value)
-#   readout: sample_mean  -> k samples, each its own call with its own randomised batching; the
-#                            cell score is the sign-conditioned mean of the k values
+#   readout: logprob      -> one call at temperature 0 with top-20 log-probabilities; every value is
+#                            read with the probability-weighted readout and checked against the stated
+#                            JSON (count and each value)
+#   readout: sample_mean  -> k samples, each its own call with its own randomised batching; the cell
+#                            score is the sign-conditioned mean of the k values
 #
 # Endpoints, temperatures and reasoning settings are those of config/full_rescore.yaml (checked
 # 12 Dec 2026). Prices are ceilings sent as max_price; `plan` reads the live prices.
 
-taxonomy_files:                       # the first file that exists is used
-  - src/ontologies/taxonomy/taxonomy_cognitive_biases_cyberrelevant_v3.json
-  - src/ontologies/taxonomy/taxonomy_cognitive_biases_cyberrelevant.json
-definitions_file: src/ontologies/taxonomy/leaf_definitions.json   # {leaf_id: {label, definition, family, cluster}}
-expected_leaves: 241
+# Taxonomy and leaf definitions. The v3 taxonomy (241 leaves, 41 clusters, 11 families) stays the
+# default until the bottom-up taxonomy of Stage 24 is adopted; to switch, set taxonomy_file to
+# src/review_stages/24_taxonomy_review_round3/outputs/taxonomy_candidate.json and definitions_file to
+# its definitions file, or to null when the definitions are inline in the taxonomy file. The run stops
+# when a leaf has no definition, family or cluster; the number of leaves is free.
+taxonomy_file: src/ontologies/taxonomy/taxonomy_cognitive_biases_cyberrelevant.json
+definitions_file: src/ontologies/taxonomy/leaf_definitions.json   # {leaf_id: {label, definition, family, cluster}}; null: inline
 emotions: 239
-max_batch_size: 20                    # at most 20 biases per call -> 13 batches per emotion (19 and 18)
-seed: 20261213                        # stage seed for the randomised batching
+max_batch_size: 20                    # at most 20 biases per call -> 13 batches per emotion at 241 leaves (19 and 18)
+seed: 20261213                        # stage seed for every randomised draw
 
-cap_usd: 50.0                         # hard cap for the whole stage (smoke test, run, retries)
+retest:
+  tag: a2                             # randomisation tag of the retest pass (a2, or a2s1 to a2sk for the coders)
+  leaves_per_emotion: 19              # 239 x 19 = 4,541 retest cells per model, the same cells for every model
+
+components:
+  stage22_outputs: src/review_stages/22_full_rescore/outputs   # <model>/a<n>/emotion_vacus.csv, reused
+  administrations: 2                  # target per model; missing ones are elicited with the Stage 22 instrument
+
+sensitivity:
+  tag: w1                             # randomisation tag (w1, or w1s1 to w1sk for the coders)
+  max_batch_size: 20                  # leaves per call; 1 = one leaf per call (cost of both in plan/cost_table.md)
+  max_tokens:                         # per call; a cut-off answer fails the check and is retried
+    v41flash: 2200
+    haiku: 2600
+    luna: 2600
+    muse: 5000
+    glm: 4000
+
+cap_usd: 50.0                         # hard cap for the stage: smoke tests, run, retries, and the benchmark reservation
 margin: 0.20                          # added to every estimate for retries, repairs and price drift
 reserve_usd: 2.70                     # kept on the OpenRouter account for another project
 workers: 24                           # default per model; models run in parallel
 
+# The meta-analytic benchmark that the run must leave room for (planned per 100 contrasts in `plan`):
+# (e) per-contrast forecasts, all five models, one deliberative administration each, with the Stage 22
+#     forecast instrument and the token profile of the Stage 22 forecasts (spend ledger);
+# (f) the leaf mapping step of the criterion-validity analysis (two coders, section criterion_validity).
+# `run` refuses to start when the leaf parts with margin, the smoke tests and the benchmark at
+# `reserve_contrasts` contrasts (with margin) exceed cap_usd, and its spend cap keeps that reservation.
+benchmark:
+  contrast_sizes: [300, 600, 1000]
+  reserve_contrasts: 1000
+  forecast_regime: deliberative
+  forecast_administrations: 1
+  stage22_outputs: src/review_stages/22_full_rescore/outputs   # spend_ledger.jsonl and <model>/forecast_deliberative_r*.csv
+
 smoke:
-  primary_emotions: [alarmed, amused]   # x all batches, administration 1
-  coder_emotion: curious                # x these batches (1-based) of sample 1: two of 19 and two of 18 leaves
-  coder_batches: [1, 2, 12, 13]
+  readout_emotions: [alarmed, amused]   # readout model: these emotions x all batches of the matrix, plus one retest call each
+  coder_emotion: curious                # sampled coders: this emotion x these batches (1-based) of sample 1, plus one retest call
+  coder_batches: [1, 2, 12, 13]         # two of 19 and two of 18 leaves
+  sensitivity_batches: [1, 13]          # every model: these weight batches of pass 1 (one of 19 and one of 18 leaves)
 
 models:
   - key: v41flash
-    role: primary
     label: DeepSeek V4.1 Flash
     model: deepseek/deepseek-v4.1-flash
     developer: DeepSeek
     workers: {scoring: 32}
-    administrations: 2                # test-retest, each with its own randomisation
     scoring:
       readout: logprob
       endpoint: {provider: cohere, quantizations: [fp8], prompt_usd_m: 0.195, completion_usd_m: 0.66}
@@ -54,12 +95,10 @@ models:
       max_tokens: 640                 # about 16 tokens per item; a cut-off answer fails the check and is retried
 
   - key: haiku
-    role: cross-provider
     label: Claude Haiku 5.5
     model: anthropic/claude-haiku-5.5
     developer: Anthropic
     workers: {scoring: 40}
-    administrations: 1
     scoring:
       readout: sample_mean
       k: 5
@@ -69,12 +108,10 @@ models:
       max_tokens: 900
 
   - key: luna
-    role: cross-provider
     label: GPT-6 Luna
     model: openai/gpt-6-luna
     developer: OpenAI
     workers: {scoring: 48}
-    administrations: 1
     scoring:
       readout: sample_mean
       k: 5
@@ -84,12 +121,10 @@ models:
       max_tokens: 900
 
   - key: muse
-    role: cross-provider
     label: Muse Ember
     model: meta/muse-ember
     developer: Meta
     workers: {scoring: 40}
-    administrations: 1
     scoring:
       readout: sample_mean
       k: 5
@@ -99,12 +134,10 @@ models:
       max_tokens: 4000
 
   - key: glm
-    role: cross-provider
     label: GLM-5.3 Flash
     model: z-ai/glm-5.3-flash
     developer: Z.ai
     workers: {scoring: 40}
-    administrations: 1
     scoring:
       readout: sample_mean            # the tokenizer splits numbers (780 -> 7 + 80): no readout
       k: 5
@@ -113,9 +146,8 @@ models:
       reasoning: {effort: minimal}    # reasoning cannot be disabled
       max_tokens: 3000
 
-# Tokens per call (prompt, completion incl. reasoning) used by `plan` only until the smoke test
-# has measured them at the configured batch size (smoke/token_profile.json): rough estimates for a
-# batch of 19 leaves with definitions.
+# Tokens per call (prompt, completion incl. reasoning) used by `plan` only when no smoke test has measured
+# a model at the configured batch size: rough estimates for a batch of 19 leaves with definitions.
 default_tokens:
   v41flash: {prompt: 1300, completion: 320}
   haiku:    {prompt: 2100, completion: 370}
@@ -149,11 +181,12 @@ criterion_validity:
     max_emotion_terms: 4                # per side
     max_leaves: 3
     completion_tokens: 220              # expected answer length (JSON with a one-sentence note); cost estimate only
-    cap_usd: 5.00                       # hard cap for the mapping step (separate from the USD 50 of the leaf run)
+    cap_usd: 5.00                       # hard cap for the mapping step (the leaf-run plan reserves its cost within USD 50)
     margin: 0.20
     reserve_usd: 2.70                   # kept on the OpenRouter account
     disagreement_threshold: 0.5         # weighted overlap below this on any side sends a contrast to adjudication
   analysis:
+    matrix_sets: [five_model_mean]      # five_model_mean (main); add model keys for per-model sensitivity analyses
     x_scale: 1000                       # matrix predictions in units of 1000 ECBSS points (as Stage 18.10)
     random_effects: [study, leaf, family, emotion]
     lower_level_comparison: neutral     # neutral: prediction against the neutral referent; exclude: drop those contrasts

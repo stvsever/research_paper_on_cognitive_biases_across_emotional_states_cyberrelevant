@@ -12,8 +12,8 @@ src/review_stages/23_leaf_rescore/criterion_validity/.
 map       Blinded coding of every benchmark contrast (07_effects_harmonised.csv) onto the units of
           the instrument: the emotion terms among the 239 that the manipulation instantiates, the
           comparison side (neutral, a lower level of the same state, or other emotion terms), and the
-          leaf biases among the 241 that the outcome measures, each side with weights that sum to 1.
-          Two independent coders: the primary and one panel model of config/full_rescore.yaml. The
+          leaf biases of the configured taxonomy that the outcome measures, each side with weights that sum to 1.
+          Two independent coders: DeepSeek V4.1 Flash and Claude Haiku 5.5 of config/full_rescore.yaml. The
           coder sees the manipulation, the induction, the comparison, the outcome, the bias pole and
           the design; never g, the direction, a statistic, the sample size, the title, the authors,
           the year or the DOI. Per-call cache, spend ledger, cap and account reserve of the shared
@@ -27,7 +27,8 @@ analyse   No calls. Multilevel meta-regression of g on the leaf-level prediction
           emotion term: REML (ML for likelihood-ratio tests), models M0 to M3, pseudo-R2,
           Satterthwaite and Knapp-Hartung-type inference, study-level permutation tests, profile
           likelihood intervals for the variance components and leave-one-study-out cross-validation,
-          for the primary and the consensus matrix, beside the resolution-preserved forecasts.
+          for the five-model mean matrix (and per-model matrices when criterion_validity.analysis.matrix_sets
+          names them), beside the resolution-preserved forecasts.
 synthetic Simulates matrices, mappings and contrasts with known coefficients and variance components,
           runs analyse on them and checks recovery.
 """
@@ -311,33 +312,13 @@ DEFAULT_CHARS_PER_TOKEN = 3.6
 
 
 def chars_per_token() -> dict[str, dict]:
-    """Characters per prompt token per model, measured on the Stage 23 smoke test: the smoke prompts
-    are rebuilt exactly (same instrument, same seeded draws) and divided by the prompt tokens that
-    OpenRouter billed. Local files only."""
-    p = m09.SMOKE / "token_profile.json"
-    if not p.exists():
+    """Characters per prompt token per model, measured on the Stage 23 smoke test
+    (09_leaf_rescore.token_calibration: the smoke prompts are rebuilt exactly, or their characters are
+    stored with the profile, and divided by the prompt tokens that OpenRouter billed). Local files only."""
+    try:
+        return m09.chars_per_token()
+    except (SystemExit, FileNotFoundError, KeyError, ValueError):
         return {}
-    prof = json.loads(p.read_text())
-    inst = m09.Instrument(require_definitions=False)
-    sm, nb, out = m09.CFG["smoke"], inst.n_batches, {}
-    exact = (prof.get("_batching") or {}).get("instrument_hash") == inst.hash
-    for m in m09.CFG["models"]:
-        s = prof.get(m["key"])
-        if not s or not s.get("calls"):
-            continue
-        _, _, tag = m09.rep_tags(m)[0]
-        if m["scoring"]["readout"] == "logprob":
-            users = [inst.user_prompt(e, lv) for e in sm["primary_emotions"]
-                     for lv in m09.draw_batches(m["key"], tag, e, inst.ids, nb)]
-        else:
-            draw = m09.draw_batches(m["key"], tag, sm["coder_emotion"], inst.ids, nb)
-            users = [inst.user_prompt(sm["coder_emotion"], draw[b - 1]) for b in sm["coder_batches"]]
-        if len(users) != int(s["calls"]):
-            continue
-        chars = sum(len(inst.system) + len(u) for u in users)
-        out[m["key"]] = {"chars_per_token": chars / float(s["prompt"]), "calls": int(s["calls"]),
-                         "exact_prompts": bool(exact)}
-    return out
 
 
 def coder_models(only: str | None = None) -> list[dict]:
@@ -948,47 +929,49 @@ def apply_corrections(eff: pd.DataFrame, path: Path, allow_pending: bool = False
     return eff[~eff["contrast_id"].isin(drop)].reset_index(drop=True), log
 
 
-def _primary_key() -> str:
-    return next(m["key"] for m in m09.CFG["models"] if m["scoring"]["readout"] == "logprob")
+MAIN_SET = "five_model_mean"
+
+
+def matrix_sets(opts: dict | None = None) -> list[str]:
+    """The matrix sets analysed: five_model_mean (main) and any model keys named in the configuration."""
+    return list((opts or {}).get("matrix_sets") or CV["analysis"].get("matrix_sets") or [MAIN_SET])
 
 
 def load_leaf_matrices(mat_dir: Path, s23_out: Path) -> dict[str, pd.DataFrame]:
-    """Stage 23 primary (mean of its administrations) and five-coder consensus. Read from the
-    matrices written by 10_leaf_analysis.py, or rebuilt from the assembled outputs."""
-    prim = _primary_key()
+    """Stage 23 leaf matrices: the five-model mean and each model's matrix. Read from the matrices
+    written by 10_leaf_analysis.py (five_model_mean.csv, <model>.csv; the file names of the earlier
+    design, consensus_mean_of_coders.csv and <model>_mean_of_administrations.csv, are still read), or
+    rebuilt from the assembled outputs (each model's complete matrix of administration 1)."""
     out = {}
-    p, c = mat_dir / f"{prim}_mean_of_administrations.csv", mat_dir / "consensus_mean_of_coders.csv"
-    if p.exists():
-        out["primary"] = pd.read_csv(p, index_col=0)
-    if c.exists():
-        out["consensus"] = pd.read_csv(c, index_col=0)
+    keys = [m["key"] for m in m09.CFG["models"]]
+    for name, files in [(MAIN_SET, ["five_model_mean.csv", "consensus_mean_of_coders.csv"])] + \
+            [(k, [f"{k}.csv", f"{k}_mean_of_administrations.csv"]) for k in keys]:
+        f = next((mat_dir / x for x in files if (mat_dir / x).exists()), None)
+        if f is not None:
+            out[name] = pd.read_csv(f, index_col=0)
     if out:
         return out
     mats = {}
-    for m in m09.CFG["models"]:
-        fs = sorted((s23_out / m["key"]).glob("a*/ecbss_matrix.csv"))
-        if fs:
-            mats[m["key"]] = sum(pd.read_csv(f, index_col="emotion") for f in fs) / len(fs)
-    if prim in mats:
-        out["primary"] = mats[prim]
-    if len(mats) == len(m09.CFG["models"]):
-        out["consensus"] = sum(mats.values()) / len(mats)
+    for k in keys:
+        f = s23_out / k / "a1" / "ecbss_matrix.csv"
+        if f.exists():
+            mats[k] = pd.read_csv(f, index_col="emotion")
+    out.update(mats)
+    if mats and len(mats) == len(keys):
+        out[MAIN_SET] = sum(mats.values()) / len(mats)
     return out
 
 
 def load_family_matrices(s22_out: Path) -> dict[str, pd.DataFrame]:
-    """Stage 22 primary (mean of its administrations) and the five-coder consensus."""
-    prim = _primary_key()
+    """Stage 22 family matrices: each model (mean of its administrations) and the five-model mean."""
     mats = {}
     for m in FULL["models"]:
         fs = sorted((s22_out / m["key"]).glob("a*/ecbss_direct.csv"))
         if fs:
             mats[m["key"]] = sum(pd.read_csv(f, index_col="emotion") for f in fs) / len(fs)
-    out = {}
-    if prim in mats:
-        out["primary"] = mats[prim]
-    if len(mats) == len(FULL["models"]):
-        out["consensus"] = sum(mats.values()) / len(mats)
+    out = dict(mats)
+    if mats and len(mats) == len(FULL["models"]):
+        out[MAIN_SET] = sum(mats.values()) / len(mats)
     return out
 
 
@@ -1098,9 +1081,9 @@ def prepare(paths: dict, opts: dict) -> dict:
     lm = load_leaf_matrices(paths["stage23_matrices"], paths["stage23_outputs"])
     fmx = load_family_matrices(paths["stage22_outputs"])
     sets = {s: compute_predictors(A, B, Fw, lm[s], fmx[s], terms, leaves, fams, fam_of, rows, scale)
-            for s in ("primary", "consensus") if s in lm and s in fmx}
+            for s in matrix_sets(opts) if s in lm and s in fmx}
     if not sets:
-        raise SystemExit("no Stage 23 leaf matrix with a matching Stage 22 family matrix: run Stage 23 (steps 3 to 5) first")
+        raise SystemExit("no Stage 23 leaf matrix with a matching Stage 22 family matrix: run Stage 23 (runbook steps 3 to 7) first")
     fc = load_forecasts(paths["forecasts_dir"], paths["panel_forecasts_dir"])
     rows = rows.merge(fc, on="contrast_id", how="left") if len(fc) else rows
     study = pd.factorize(rows["study_key"])[0]
@@ -1573,8 +1556,8 @@ def simulate_design(seed: int, n_studies: int = 298, n_contrasts: int = 316, n_l
     for j in range(Fn):
         D[:, fidx == j] -= D[:, fidx == j].mean(1, keepdims=True)     # family mean of the leaves = Ftrue
     M = Ftrue[:, fidx] + D
-    mats = {"leaf_primary": pd.DataFrame(M, index=terms, columns=leaves),
-            "leaf_consensus": pd.DataFrame(M + rng.normal(0, 60, (E, L)), index=terms, columns=leaves),
+    mats = {"leaf_five_model_mean": pd.DataFrame(M, index=terms, columns=leaves),
+            "leaf_one_model": pd.DataFrame(M + rng.normal(0, 60, (E, L)), index=terms, columns=leaves),
             "fam_true": pd.DataFrame(Ftrue, index=terms, columns=fams)}
     perm = rng.permutation(E)
     blocks = [list(np.array(terms)[perm[i::25]][:int(rng.integers(5, 12))]) for i in range(25)]
@@ -1622,7 +1605,7 @@ def simulate_design(seed: int, n_studies: int = 298, n_contrasts: int = 316, n_l
 
 def write_design(des: dict, base: Path, rng) -> dict:
     """Input files in the layout analyse reads: effects CSV, frozen mapping, Stage 23 matrices,
-    Stage 22 family matrices (five coders, the primary with two administrations), Stage 18 forecasts."""
+    Stage 22 family matrices (five models, DeepSeek V4.1 Flash with two administrations), Stage 18 forecasts."""
     base.mkdir(parents=True, exist_ok=True)
     eff = des["eff"].copy()
     eff.to_csv(base / "effects.csv", index=False)
@@ -1632,9 +1615,8 @@ def write_design(des: dict, base: Path, rng) -> dict:
     write_frozen(recs, {"coders": "synthetic truth", "codebook_hash": "synthetic"}, base / "mapping_frozen.json", force=True)
     md = base / "s23_matrices"
     md.mkdir(exist_ok=True)
-    prim = _primary_key()
-    des["mats"]["leaf_primary"].rename_axis("emotion").to_csv(md / f"{prim}_mean_of_administrations.csv")
-    des["mats"]["leaf_consensus"].rename_axis("emotion").to_csv(md / "consensus_mean_of_coders.csv")
+    des["mats"]["leaf_five_model_mean"].rename_axis("emotion").to_csv(md / f"{MAIN_SET}.csv")
+    des["mats"]["leaf_one_model"].rename_axis("emotion").to_csv(md / f"{m09.CFG['models'][0]['key']}.csv")
     Ft = des["mats"]["fam_true"]
     for m in FULL["models"]:
         for a in range(1, int(m.get("administrations", 1)) + 1):
@@ -1649,8 +1631,8 @@ def write_design(des: dict, base: Path, rng) -> dict:
 
 
 def simulate_outcome(data: dict, truth: dict, rng) -> np.ndarray:
-    """g = b0 + b_family x_family + b_d d + sum_k Z_k u_k + e, e ~ N(0, var_g), on the primary set."""
-    pr = data["sets"]["primary"]
+    """g = b0 + b_family x_family + b_d d + sum_k Z_k u_k + e, e ~ N(0, var_g), on the main set."""
+    pr = data["sets"][MAIN_SET]
     y = truth["b0"] + truth["b_family"] * pr["x_family"].values + truth["b_d"] * pr["x_dev"].values
     for k, z in data["Z"].items():
         y = y + z @ rng.normal(0, math.sqrt(truth["tau2"].get(k, 0.0)), z.shape[1])
@@ -1687,18 +1669,18 @@ def synthetic(reps: int | None = None, seed: int | None = None, out: Path | None
     res: dict = {"truth": truth, "seed": seed, "reps": reps}
     if full:
         r = analyse(paths, opts, out=out / "analysis", quiet=True)
-        m3 = r["sets"]["primary"]["models"]["M3"]
+        m3 = r["sets"][MAIN_SET]["models"]["M3"]
         res["full_run"] = {"b_family": m3["terms"]["x_family"], "b_d": m3["terms"]["x_dev"], "tau2": m3["tau2"],
                            "tau2_profile_ci95": m3.get("tau2_profile_ci95"),
-                           "lr_M3_vs_M1": next(t for t in r["sets"]["primary"]["lr_tests"] if t["model"] == "M3" and t["against"] == "M1"),
-                           "cv_skill_M3": r["sets"]["primary"]["cv"]["models"]["M3"]["marginal"]["skill_vs_M0"],
-                           "cv_r_M3": r["sets"]["primary"]["cv"]["models"]["M3"]["marginal"]["r_w"]}
+                           "lr_M3_vs_M1": next(t for t in r["sets"][MAIN_SET]["lr_tests"] if t["model"] == "M3" and t["against"] == "M1"),
+                           "cv_skill_M3": r["sets"][MAIN_SET]["cv"]["models"]["M3"]["marginal"]["skill_vs_M0"],
+                           "cv_r_M3": r["sets"][MAIN_SET]["cv"]["models"]["M3"]["marginal"]["r_w"]}
     data = prepare(paths, opts)
     recs = []
     for i in range(reps):
         yi = simulate_outcome(data, truth, rng)
-        r = analyse(None, opts, light=True, data=with_y({**data, "sets": {"primary": data["sets"]["primary"]}}, yi))
-        pr = r["sets"]["primary"]
+        r = analyse(None, opts, light=True, data=with_y({**data, "sets": {MAIN_SET: data["sets"][MAIN_SET]}}, yi))
+        pr = r["sets"][MAIN_SET]
         m3 = pr["models"]["M3"]
         lr = next(t for t in pr["lr_tests"] if t["model"] == "M3" and t["against"] == "M1")
         recs.append({"rep": i, **{f"b_{k}": m3["terms"][t]["estimate"] for k, t in (("family", "x_family"), ("d", "x_dev"), ("0", "intercept"))},

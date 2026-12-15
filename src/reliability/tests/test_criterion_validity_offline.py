@@ -414,24 +414,33 @@ def test_analyse_real_benchmark_plumbing() -> None:
                      "leaves": dict(zip(ls, rng.dirichlet(np.ones(len(ls)))))})
     m11.write_frozen(recs, {"codebook_hash": "test"}, base / "mapping_frozen.json")
     fam = m11.load_family_matrices(m11.P("stage22_outputs"))
-    assert set(fam) == {"primary", "consensus"}, "the real Stage 22 family matrices are expected for this test"
+    keys = [m["key"] for m in m11.FULL["models"]]
+    assert set(fam) == {m11.MAIN_SET, *keys}, "the real Stage 22 family matrices are expected for this test"
+    assert np.allclose(fam[m11.MAIN_SET].values, (sum(fam[k] for k in keys) / len(keys)).values)
     md = base / "s23"
     md.mkdir()
-    prim = m11._primary_key()
     fam_of = cb.fam_of
-    for s, F in fam.items():
+    sets = [m11.MAIN_SET, "v41flash"]
+    for s in sets:
+        F = fam[s]
         M = pd.DataFrame({lf: F[fam_of[lf]] + rng.normal(0, 80, len(F)) for lf in cb.leaves}, index=F.index)
-        M.rename_axis("emotion").to_csv(md / (f"{prim}_mean_of_administrations.csv" if s == "primary" else "consensus_mean_of_coders.csv"))
+        M.rename_axis("emotion").to_csv(md / f"{s}.csv")
+    # the file names of the earlier design are still read when the new ones are absent
+    old = base / "s23_old"
+    old.mkdir()
+    pd.read_csv(md / f"{m11.MAIN_SET}.csv", index_col=0).to_csv(old / "consensus_mean_of_coders.csv")
+    assert set(m11.load_leaf_matrices(old, base / "none")) == {m11.MAIN_SET}
     paths = {"frozen_mapping": base / "mapping_frozen.json", "stage23_matrices": md, "figures_dir": base / "figures",
              "corrections_file": ROOT / BASE_CV["paths"]["corrections_file"]}
-    opts = {"cv": 5, "n_perm": 49, "profile_models": [], "allow_pending": True}
+    opts = {"cv": 5, "n_perm": 49, "profile_models": [], "allow_pending": True, "matrix_sets": sets}
     data = m11.prepare({**m11.default_paths(), **paths}, {**m11.CV["analysis"], **opts})
-    rows, pr = data["rows"], data["sets"]["primary"]
+    assert list(data["sets"]) == sets
+    rows, pr = data["rows"], data["sets"][m11.MAIN_SET]
     assert len(rows) == len(con) and {"g_forecast_s18", "g_forecast_panel"} <= set(rows.columns)
     assert rows["g_forecast_s18"].notna().mean() > 0.95
     # prediction formulas, recomputed by hand for a few contrasts
-    L = pd.read_csv(md / f"{prim}_mean_of_administrations.csv", index_col=0)
-    F = fam["primary"]
+    L = pd.read_csv(md / f"{m11.MAIN_SET}.csv", index_col=0)
+    F = fam[m11.MAIN_SET]
     for i in rng.choice(len(rows), 6, replace=False):
         r = rows.iloc[i]
         side = lambda Mx, col: sum(w * Mx.loc[t, col] for t, w in r["map_emotion"].items()) - \
@@ -445,7 +454,7 @@ def test_analyse_real_benchmark_plumbing() -> None:
         mem = [m for m in r["canonical_members"].split("|") if m in F.index]
         assert abs(pr["x_forced"].iat[i] - F.loc[mem, r["bias_family"]].mean() / 1000) < 1e-9
     res = m11.analyse(paths, opts, out=base / "analysis", quiet=True)
-    for s in ("primary", "consensus"):
+    for s in sets:
         ms = res["sets"][s]["models"]
         assert set(ms) == set(m11.MODELS) and all(m["converged"] for m in ms.values())
         assert {t["model"] for t in res["sets"][s]["lr_tests"]} >= {"M1", "M2", "M3", "M3b", "F"}
@@ -455,7 +464,7 @@ def test_analyse_real_benchmark_plumbing() -> None:
     for f in ("criterion_results.json", "results.md", "tables/fixed_effects.csv", "tables/variance_components.csv",
               "tables/lr_tests.csv", "tables/cross_validation.csv", "tables/contrast_predictions.csv"):
         assert (base / "analysis" / f).exists(), f
-    for s in ("primary", "consensus"):
+    for s in sets:
         for ext in ("png", "pdf"):
             assert (base / "figures" / f"fig_leaf_criterion_{s}.{ext}").stat().st_size > 10_000
     assert "—" not in (base / "analysis/results.md").read_text()
@@ -475,7 +484,7 @@ def test_synthetic_recovery() -> None:
     assert ci[0] < t["tau2"]["study"] * 2.5 and ci[1] > t["tau2"]["study"] / 2.5, ci
     assert rec["all_checks_pass"], rec["checks"]
     for ext in ("png", "pdf"):
-        assert (base / "analysis/figures" / f"fig_leaf_criterion_primary.{ext}").exists()
+        assert (base / "analysis/figures" / f"fig_leaf_criterion_{m11.MAIN_SET}.{ext}").exists()
     assert (base / "recovery.json").exists()
 
 
