@@ -11,14 +11,14 @@ luna,GPT-6 Luna,a_matrix,sample_mean,5.0,15535,1259,313,0.049999999999999996,0.2
 luna,GPT-6 Luna,b_retest,sample_mean,5.0,1195,1275,320,0.049999999999999996,0.25,live openai/flex,0.17188963881428615,0.20626756657714337,smoke test 12 Dec 2026,,,
 luna,GPT-6 Luna,c_components,sample_mean,5.0,1195,609,248,0.049999999999999996,0.25,live openai/flex,0.11032607319545823,0.13239128783454987,Stage 22 V-A-C-U-S calls (1233),reuses Stage 22 a1; elicits administration a2 with k = 5,,
 luna,GPT-6 Luna,d_weights,sample_mean,5.0,65,1137,625,0.049999999999999996,0.25,live openai/flex,0.013856265688510193,0.01662751882621223,smoke test 12 Dec 2026; answer length scaled from the matrix,batches of at most 20 leaves,0.04320567993482579,
-muse,Muse Ember,a_matrix,sample_mean,5.0,15535,1262,715,0.09999999999999999,0.5,live meta,7.515713263552921,9.018855916263504,smoke test 12 Dec 2026,,,
-muse,Muse Ember,b_retest,sample_mean,5.0,1195,1278,723,0.09999999999999999,0.5,live meta,0.5846849970635143,0.7016219964762171,smoke test 12 Dec 2026,,,
-muse,Muse Ember,c_components,sample_mean,5.0,1195,622,368,0.09999999999999999,0.5,live meta,0.29399158709677414,0.35278990451612896,Stage 22 V-A-C-U-S calls (1240),reuses Stage 22 a1; elicits administration a2 with k = 5,,
-muse,Muse Ember,d_weights,sample_mean,5.0,65,1140,1028,0.09999999999999999,0.5,live meta,0.04081376948268707,0.048976523379224486,smoke test 12 Dec 2026; answer length scaled from the matrix,batches of at most 20 leaves,0.32909635572507495,
-glm,GLM-5.3 Flash,a_matrix,sample_mean,5.0,15535,1272,528,0.15,0.5,live z-ai/fp8,7.065656354444234,8.47878762533308,smoke test 12 Dec 2026,,,
-glm,GLM-5.3 Flash,b_retest,sample_mean,5.0,1195,1288,536,0.15,0.5,live z-ai/fp8,0.5509484988104302,0.6611381985725162,smoke test 12 Dec 2026,,,
-glm,GLM-5.3 Flash,c_components,sample_mean,5.0,1195,617,251,0.15,0.5,live z-ai/fp8,0.26061330241605246,0.3127359628992629,Stage 22 V-A-C-U-S calls (1221),reuses Stage 22 a1; elicits administration a2 with k = 5,,
-glm,GLM-5.3 Flash,d_weights,sample_mean,5.0,65,1149,835,0.15,0.5,live z-ai/fp8,0.038329402407689374,0.045995282889227246,smoke test 12 Dec 2026; answer length scaled from the matrix,batches of at most 20 leaves,0.25353609518937953,
+muse,Muse Ember,a_matrix,sample_mean,1.0,3107,1264,715,0.09999999999999999,0.5,live meta,1.5036984291543098,1.8044381149851718,smoke test 12 Dec 2026,,,
+muse,Muse Ember,b_retest,sample_mean,1.0,239,1280,723,0.09999999999999999,0.5,live meta,0.11698029067030741,0.1403763488043689,smoke test 12 Dec 2026,,,
+muse,Muse Ember,c_components,sample_mean,1.0,1195,622,368,0.09999999999999999,0.5,live meta,0.29399158709677414,0.35278990451612896,Stage 22 V-A-C-U-S calls (1240),reuses Stage 22 a1; elicits administration a2 with k = 5,,
+muse,Muse Ember,d_weights,sample_mean,1.0,13,1142,1028,0.09999999999999999,0.5,live meta,0.008164854319913643,0.009797825183896372,smoke test 12 Dec 2026; answer length scaled from the matrix,batches of at most 20 leaves,0.06583805441439507,
+glm,GLM-5.3 Flash,a_matrix,sample_mean,1.0,3107,1276,528,0.15,0.5,live z-ai/fp8,1.41491811819057,1.697901741828684,smoke test 12 Dec 2026,,,
+glm,GLM-5.3 Flash,b_retest,sample_mean,1.0,239,1292,536,0.15,0.5,live z-ai/fp8,0.11032888318324785,0.13239465981989743,smoke test 12 Dec 2026,,,
+glm,GLM-5.3 Flash,c_components,sample_mean,1.0,1195,617,251,0.15,0.5,live z-ai/fp8,0.26061330241605246,0.3127359628992629,Stage 22 V-A-C-U-S calls (1221),reuses Stage 22 a1; elicits administration a2 with k = 5,,
+glm,GLM-5.3 Flash,d_weights,sample_mean,1.0,13,1152,835,0.15,0.5,live z-ai/fp8,0.0076726334410860166,0.00920716012930322,smoke test 12 Dec 2026; answer length scaled from the matrix,batches of at most 20 leaves,0.05076760812882829,
 v41flash,DeepSeek V4.1 Flash,e_forecasts_per_100,,,113,1589,7346,0.112,0.33599999999999997,live deepinfra/fp8/flex,0.29896664472573836,0.358759973670886,"Stage 22 forecasts (1071 paid calls, 948 forecasts)",,,1.13
 haiku,Claude Haiku 5.5,e_forecasts_per_100,,,100,2360,592,0.09999999999999999,0.5,live anthropic,0.05320268987341772,0.06384322784810126,"Stage 22 forecasts (948 paid calls, 948 forecasts)",,,1.0
 luna,GPT-6 Luna,e_forecasts_per_100,,,100,1571,676,0.049999999999999996,0.25,live openai/flex,0.024750864978902953,0.029701037974683542,"Stage 22 forecasts (948 paid calls, 948 forecasts)",,,1.0

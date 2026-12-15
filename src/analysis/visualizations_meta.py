@@ -67,6 +67,8 @@ _ROUTE_LABEL = {
     "pmc_efetch": "PMC",
     "unpaywall_pdf": "OA PDF",
     "unpaywall_html": "OA HTML",
+    "openalex_pdf": "OA PDF",
+    "openalex_html": "OA HTML",
     "cache": "cached",
 }
 
@@ -267,7 +269,7 @@ def fig4_meta_calibration() -> None:
                 f"{ag['pct_amplifying_empirical']:.0f}% of effects")
     _annot(axF, txt, loc="upper left", fontsize=7.2)
 
-    _save(fig, "fig4_meta_calibration")
+    _save(fig, "fig5_meta_benchmark")
 
 
 # ════════════════════════════════════════════════════════════════════════════
@@ -303,7 +305,8 @@ def figS_meta_prisma() -> None:
 
     src_names = {"europepmc": "Europe PMC", "crossref": "Crossref", "openalex": "OpenAlex"}
     route_names = {"europepmc_xml": "Europe PMC XML", "pmc_efetch": "PubMed Central",
-                   "unpaywall_pdf": "Unpaywall PDF", "unpaywall_html": "Unpaywall HTML"}
+                   "unpaywall_pdf": "Unpaywall PDF", "unpaywall_html": "Unpaywall HTML",
+                   "openalex_pdf": "Open-access PDF", "openalex_html": "Open-access HTML"}
     reason_names = {
         "no_bias_construct": "No bias construct",
         "no_emotion_construct": "No emotion construct",
@@ -320,7 +323,9 @@ def figS_meta_prisma() -> None:
 
     sources = sorted(by_source.items(), key=lambda kv: -kv[1])
     reasons = sorted(sc.get("exclusion_reason_counts", {}).items(), key=lambda kv: -kv[1])
-    routes = sorted(ft.get("by_route", {}).items(), key=lambda kv: -kv[1])
+    # Since December 2026 the summary also gives routes with cached bodies resolved to
+    # the route that first retrieved them.
+    routes = sorted((ft.get("by_route_original") or ft.get("by_route", {})).items(), key=lambda kv: -kv[1])
     n_screened, n_kept = sc["n_screened"], sc["n_included_title_abstract"]
     n_sought, n_got = ft["n_attempted"], ft["n_retrieved"]
     n_assessed, n_excl_full = ex["n_records_assessed_full"], ex["n_records_excluded_full"]

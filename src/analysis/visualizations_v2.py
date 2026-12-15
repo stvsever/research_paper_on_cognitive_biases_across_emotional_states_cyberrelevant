@@ -1062,7 +1062,7 @@ def fig3_ecbss_heatmap(
     cbar.ax.tick_params(labelsize=7, length=2, width=0.5)
     cbar.outline.set_linewidth(0.5)
 
-    _save(fig, "fig3_ecbss_heatmap")
+    _save(fig, "fig4_cluster_family_heatmap")
 
 
 # ── Figure 4: Dimensional Sensitivity Profiles ──────────────────────────────
@@ -4049,9 +4049,11 @@ def run_all_figures(
     print("\n[Main Figures]")
     fig1_taxonomy_tree(taxonomy_df)
     fig2_emotion_landscape(emotion_df, umap_coords, cluster_labels, pca_coords, ecbss_df=ecbss_df)
+    import analysis.fig_mapping_detail as _fmd  # Figure 3: the map in detail
+    _fmd.make()
     fig3_ecbss_heatmap(cluster_ecbss, ecbss_df, cluster_labels, bootstrap_cis)
     fig4_dimensional_profiles(bias_profiles, regression_results, bootstrap_cis)
-    fig5_network(cluster_ecbss, cluster_labels, taxonomy_df, ecbss_df)
+    # the bipartite network (fig5_network) is no longer part of the paper
     fig6_regression(regression_results, permutation_results)
     fig7_hypothesis_evaluation(cluster_ecbss, ecbss_df, cluster_labels, cohen_d_results)
 

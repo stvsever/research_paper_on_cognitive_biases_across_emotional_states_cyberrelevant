@@ -22,8 +22,11 @@
 #   readout: logprob      -> one call at temperature 0 with top-20 log-probabilities; every value is
 #                            read with the probability-weighted readout and checked against the stated
 #                            JSON (count and each value)
-#   readout: sample_mean  -> k samples, each its own call with its own randomised batching; the cell
-#                            score is the sign-conditioned mean of the k values
+#   readout: sample_mean  -> k calls, each with its own randomised batching; the cell score is the
+#                            sign-conditioned mean of the k values. Muse Ember and GLM-5.3 Flash: k = 1 at
+#                            temperature 0 (deterministic). Claude Haiku 5.5 and GPT-6 Luna accept no
+#                            temperature on any endpoint, so k = 5 calls at the provider default estimate
+#                            their expected answer.
 #
 # Endpoints, temperatures and reasoning settings are those of config/full_rescore.yaml (checked
 # 12 Dec 2026). Prices are ceilings sent as max_price; `plan` reads the live prices.
@@ -103,8 +106,8 @@ models:
       readout: sample_mean
       k: 5
       endpoint: {provider: anthropic, prompt_usd_m: 0.10, completion_usd_m: 0.50}
-      temperature: null               # the endpoint does not accept temperature; samples at its default
-      reasoning: {enabled: false}
+      temperature: null               # no endpoint of this model accepts a temperature (checked 15 Dec 2026): the mean of
+      reasoning: {enabled: false}     # k calls estimates its expected answer
       max_tokens: 900
 
   - key: luna
@@ -126,10 +129,10 @@ models:
     developer: Meta
     workers: {scoring: 40}
     scoring:
-      readout: sample_mean
-      k: 5
+      readout: sample_mean            # k = 1: one deterministic call at temperature 0, the stated value
+      k: 1
       endpoint: {provider: meta, prompt_usd_m: 0.10, completion_usd_m: 0.50}
-      temperature: 1.0
+      temperature: 0.0
       reasoning: {effort: minimal}    # reasoning cannot be disabled
       max_tokens: 4000
 
@@ -139,10 +142,10 @@ models:
     developer: Z.ai
     workers: {scoring: 40}
     scoring:
-      readout: sample_mean            # the tokenizer splits numbers (780 -> 7 + 80): no readout
-      k: 5
+      readout: sample_mean            # k = 1 at temperature 0; the tokenizer splits numbers (780 -> 7 + 80), so no readout
+      k: 1
       endpoint: {provider: z-ai, quantizations: [fp8], prompt_usd_m: 0.15, completion_usd_m: 0.50}
-      temperature: 1.0
+      temperature: 0.0
       reasoning: {effort: minimal}    # reasoning cannot be disabled
       max_tokens: 3000
 

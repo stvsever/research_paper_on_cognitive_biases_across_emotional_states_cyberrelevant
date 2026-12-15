@@ -1,5 +1,5 @@
 {
-  "checked_utc": "2026-12-15T12:40:26Z",
+  "checked_utc": "2026-12-15T16:05:55Z",
   "cap_usd": 50.0,
   "margin": 0.2,
   "instrument_hash": "a0bf1e0bb8",
@@ -11,13 +11,13 @@
   "retest_leaves_per_emotion": 19,
   "smoke_spent_usd": 0.029921,
   "parts_usd": {
-    "a_matrix": 23.971753232016738,
-    "b_retest": 1.8713970343624693,
+    "a_matrix": 12.309000161364464,
+    "b_retest": 0.9630727123420799,
     "c_components": 1.0281808664119885,
-    "d_weights": 0.1355913187733859
+    "d_weights": 0.07228563464400911
   },
-  "planned_usd": 27.006922451564584,
-  "planned_usd_with_margin": 32.4083069418775,
+  "planned_usd": 14.372539374762543,
+  "planned_usd_with_margin": 17.24704724971505,
   "benchmark": {
     "per_100_usd": {
       "e_forecasts_per_100": 0.4678565603375527,
@@ -30,34 +30,34 @@
     "totals": [
       {
         "contrasts": 300,
-        "leaf_stage_usd": 27.006922451564584,
+        "leaf_stage_usd": 14.372539374762543,
         "benchmark_usd": 2.3227865593746793,
         "smoke_spent_usd": 0.029921,
-        "total_usd": 29.359630010939266,
-        "total_usd_with_margin": 35.22557181312712,
+        "total_usd": 16.725246934137225,
+        "total_usd_with_margin": 20.064312120964665,
         "within_cap": true
       },
       {
         "contrasts": 600,
-        "leaf_stage_usd": 27.006922451564584,
+        "leaf_stage_usd": 14.372539374762543,
         "benchmark_usd": 4.6455731187493585,
         "smoke_spent_usd": 0.029921,
-        "total_usd": 31.682416570313944,
-        "total_usd_with_margin": 38.01291568437673,
+        "total_usd": 19.048033493511902,
+        "total_usd_with_margin": 22.85165599221428,
         "within_cap": true
       },
       {
         "contrasts": 1000,
-        "leaf_stage_usd": 27.006922451564584,
+        "leaf_stage_usd": 14.372539374762543,
         "benchmark_usd": 7.742621864582264,
         "smoke_spent_usd": 0.029921,
-        "total_usd": 34.77946531614685,
-        "total_usd_with_margin": 41.729374179376215,
+        "total_usd": 22.14508223934481,
+        "total_usd_with_margin": 26.568114487213766,
         "within_cap": true
       }
     ]
   },
-  "committed_usd": 41.729374179376215,
+  "committed_usd": 26.568114487213766,
   "within_cap": true,
   "endpoints": [
     {
@@ -343,15 +343,15 @@
       "label": "Muse Ember",
       "part": "a_matrix",
       "readout": "sample_mean",
-      "k": 5,
-      "calls": 15535,
-      "prompt_tokens_per_call": 1262,
+      "k": 1,
+      "calls": 3107,
+      "prompt_tokens_per_call": 1264,
       "completion_tokens_per_call": 715,
       "prompt_usd_m": 0.09999999999999999,
       "completion_usd_m": 0.5,
       "price_source": "live meta",
-      "usd": 7.515713263552921,
-      "usd_with_margin": 9.018855916263504,
+      "usd": 1.5036984291543098,
+      "usd_with_margin": 1.8044381149851718,
       "token_source": "smoke test 12 Dec 2026",
       "note": "",
       "usd_one_leaf_per_call": NaN
@@ -361,15 +361,15 @@
       "label": "Muse Ember",
       "part": "b_retest",
       "readout": "sample_mean",
-      "k": 5,
-      "calls": 1195,
-      "prompt_tokens_per_call": 1278,
+      "k": 1,
+      "calls": 239,
+      "prompt_tokens_per_call": 1280,
       "completion_tokens_per_call": 723,
       "prompt_usd_m": 0.09999999999999999,
       "completion_usd_m": 0.5,
       "price_source": "live meta",
-      "usd": 0.5846849970635143,
-      "usd_with_margin": 0.7016219964762171,
+      "usd": 0.11698029067030741,
+      "usd_with_margin": 0.1403763488043689,
       "token_source": "smoke test 12 Dec 2026",
       "note": "",
       "usd_one_leaf_per_call": NaN
@@ -379,7 +379,7 @@
       "label": "Muse Ember",
       "part": "c_components",
       "readout": "sample_mean",
-      "k": 5,
+      "k": 1,
       "calls": 1195,
       "prompt_tokens_per_call": 622,
       "completion_tokens_per_call": 368,
@@ -397,33 +397,33 @@
       "label": "Muse Ember",
       "part": "d_weights",
       "readout": "sample_mean",
-      "k": 5,
-      "calls": 65,
-      "prompt_tokens_per_call": 1140,
+      "k": 1,
+      "calls": 13,
+      "prompt_tokens_per_call": 1142,
       "completion_tokens_per_call": 1028,
       "prompt_usd_m": 0.09999999999999999,
       "completion_usd_m": 0.5,
       "price_source": "live meta",
-      "usd": 0.04081376948268707,
-      "usd_with_margin": 0.048976523379224486,
+      "usd": 0.008164854319913643,
+      "usd_with_margin": 0.009797825183896372,
       "token_source": "smoke test 12 Dec 2026; answer length scaled from the matrix",
       "note": "batches of at most 20 leaves",
-      "usd_one_leaf_per_call": 0.32909635572507495
+      "usd_one_leaf_per_call": 0.06583805441439507
     },
     {
       "model": "glm",
       "label": "GLM-5.3 Flash",
       "part": "a_matrix",
       "readout": "sample_mean",
-      "k": 5,
-      "calls": 15535,
-      "prompt_tokens_per_call": 1272,
+      "k": 1,
+      "calls": 3107,
+      "prompt_tokens_per_call": 1276,
       "completion_tokens_per_call": 528,
       "prompt_usd_m": 0.15,
       "completion_usd_m": 0.5,
       "price_source": "live z-ai/fp8",
-      "usd": 7.065656354444234,
-      "usd_with_margin": 8.47878762533308,
+      "usd": 1.41491811819057,
+      "usd_with_margin": 1.697901741828684,
       "token_source": "smoke test 12 Dec 2026",
       "note": "",
       "usd_one_leaf_per_call": NaN
@@ -433,15 +433,15 @@
       "label": "GLM-5.3 Flash",
       "part": "b_retest",
       "readout": "sample_mean",
-      "k": 5,
-      "calls": 1195,
-      "prompt_tokens_per_call": 1288,
+      "k": 1,
+      "calls": 239,
+      "prompt_tokens_per_call": 1292,
       "completion_tokens_per_call": 536,
       "prompt_usd_m": 0.15,
       "completion_usd_m": 0.5,
       "price_source": "live z-ai/fp8",
-      "usd": 0.5509484988104302,
-      "usd_with_margin": 0.6611381985725162,
+      "usd": 0.11032888318324785,
+      "usd_with_margin": 0.13239465981989743,
       "token_source": "smoke test 12 Dec 2026",
       "note": "",
       "usd_one_leaf_per_call": NaN
@@ -451,7 +451,7 @@
       "label": "GLM-5.3 Flash",
       "part": "c_components",
       "readout": "sample_mean",
-      "k": 5,
+      "k": 1,
       "calls": 1195,
       "prompt_tokens_per_call": 617,
       "completion_tokens_per_call": 251,
@@ -469,18 +469,18 @@
       "label": "GLM-5.3 Flash",
       "part": "d_weights",
       "readout": "sample_mean",
-      "k": 5,
-      "calls": 65,
-      "prompt_tokens_per_call": 1149,
+      "k": 1,
+      "calls": 13,
+      "prompt_tokens_per_call": 1152,
       "completion_tokens_per_call": 835,
       "prompt_usd_m": 0.15,
       "completion_usd_m": 0.5,
       "price_source": "live z-ai/fp8",
-      "usd": 0.038329402407689374,
-      "usd_with_margin": 0.045995282889227246,
+      "usd": 0.0076726334410860166,
+      "usd_with_margin": 0.00920716012930322,
       "token_source": "smoke test 12 Dec 2026; answer length scaled from the matrix",
       "note": "batches of at most 20 leaves",
-      "usd_one_leaf_per_call": 0.25353609518937953
+      "usd_one_leaf_per_call": 0.05076760812882829
     }
   ],
   "benchmark_by_model": [
@@ -593,8 +593,8 @@
   "matrix_formula": {
     "emotions": 239,
     "max_batch_size": 20,
-    "F_usd_per_batch": 0.003147339169136229,
-    "V_usd_per_leaf": 0.0002464100146445333,
+    "F_usd_per_batch": 0.0012581957874727974,
+    "V_usd_per_leaf": 0.00014583214725405791,
     "by_model": [
       {
         "model": "v41flash",
@@ -613,38 +613,38 @@
       },
       {
         "model": "muse",
-        "F_usd_per_batch": 0.0013255686372443433,
-        "V_usd_per_leaf": 5.897969596060255e-05
+        "F_usd_per_batch": 0.0002652042364892729,
+        "V_usd_per_leaf": 1.1800706025836196e-05
       },
       {
         "model": "glm",
-        "F_usd_per_batch": 0.001036337464641405,
-        "V_usd_per_leaf": 6.676775381175693e-05
+        "F_usd_per_batch": 0.00020755848373304366,
+        "V_usd_per_leaf": 1.3368876356047902e-05
       }
     ],
     "fixed_prompt_chars_per_call": 3097.284518828452,
     "mean_item_chars": 163.12448132780082,
     "usd_at": {
-      "150": 14.851511516394988,
-      "200": 19.300539314244276,
-      "241": 23.971753232016734,
-      "300": 28.950808971366417,
-      "400": 38.60107862848855
+      "150": 7.633752824705965,
+      "200": 9.977864570803954,
+      "241": 12.309000161364462,
+      "300": 14.966796856205931,
+      "400": 19.955729141607907
     },
     "usd_at_with_margin": {
-      "150": 17.821813819673984,
-      "200": 23.16064717709313,
-      "241": 28.76610387842008,
-      "300": 34.7409707656397,
-      "400": 46.32129435418626
+      "150": 9.160503389647157,
+      "200": 11.973437484964744,
+      "241": 14.770800193637355,
+      "300": 17.96015622744712,
+      "400": 23.94687496992949
     }
   },
   "weights_batching": {
     "chosen_max_batch_size": 20,
-    "usd_batched": 0.1355913187733859,
-    "usd_one_leaf_per_call": 0.7838535270954932,
-    "calls_batched": 273,
-    "calls_one_leaf_per_call": 5061
+    "usd_batched": 0.07228563464400911,
+    "usd_one_leaf_per_call": 0.31782673872426215,
+    "calls_batched": 169,
+    "calls_one_leaf_per_call": 3133
   },
   "token_calibration": {
     "v41flash": {
@@ -666,13 +666,13 @@
       "source": "smoke test 12 Dec 2026"
     },
     "muse": {
-      "chars_per_token": 4.849833610648918,
+      "chars_per_token": 4.842970049916805,
       "completion_per_item": 16.864864864864863,
       "reasoning_per_call": 402.5,
       "source": "smoke test 12 Dec 2026"
     },
     "glm": {
-      "chars_per_token": 4.813559322033898,
+      "chars_per_token": 4.799090533278214,
       "completion_per_item": 16.54054054054054,
       "reasoning_per_call": 221.5,
       "source": "smoke test 12 Dec 2026"
