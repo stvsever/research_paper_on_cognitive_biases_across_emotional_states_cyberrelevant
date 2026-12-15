@@ -659,7 +659,7 @@ def figS_meta_calibration_diagnostics() -> None:
     # ── B: design-restricted subsets ────────────────────────────────────────
     axE = fig.add_subplot(gs[0, 1])
     _panel_label(axE, "B", x=-0.15, y=1.06)
-    axE.set_title("Criterion validity within design subsets", fontsize=9, loc="left", pad=6)
+    axE.set_title("Agreement with the observed effects within design subsets", fontsize=9, loc="left", pad=6)
     subs = cal.get("subsets", {})
     names = [("all", "all effects"), ("experimental_induction", "experimental inductions"),
              ("measured_or_correlational", "measured or correlational"),
@@ -1034,7 +1034,7 @@ def figS_cross_provider() -> None:
     for i, k in enumerate(keys):
         vals = [res["std_coefficients"][k][d] for d in dims]
         xs = np.arange(len(dims)) - 0.4 + width * (i + 0.5)
-        axB.bar(xs, vals, width=width * 0.86, color=col[k], label=lab[k] + (" (primary)" if i == 0 else ""),
+        axB.bar(xs, vals, width=width * 0.86, color=col[k], label=lab[k],
                 zorder=3, edgecolor="white", linewidth=0.4)
     axB.axhline(0, color=INK, lw=0.6)
     axB.set_xticks(range(len(dims)), [DIM_LABELS.get(d, d) if isinstance(DIM_LABELS, dict) else d for d in dims], fontsize=8)
@@ -1060,7 +1060,7 @@ def figS_cross_provider() -> None:
     axC.grid(axis="y", lw=0.4, color=GRID, zorder=0)
     rhos = [v for k, v in res["family_mean_rank_rho_with_primary"].items() if k != keys[0]]
     if rhos:
-        axC.text(0.01, 0.95, f"rank agreement with the primary coder: $\\rho$ = {min(rhos):.2f} to {max(rhos):.2f}".replace("0.", "."),
+        axC.text(0.01, 0.95, f"rank agreement with DeepSeek V4.1 Flash: $\\rho$ = {min(rhos):.2f} to {max(rhos):.2f}".replace("0.", "."),
                  transform=axC.transAxes, fontsize=7, va="top", color=INK)
     _despine(axC)
 
