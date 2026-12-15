@@ -1,4 +1,4 @@
 record_id,contrast_id,action,g,var_g,note
-RE6EBB6054,105,pending,,,"Robinson 2015: known extraction error. Audit the source, then set action to exclude, or to correct with g (and var_g when it changes)."
-R982F7F673,298,pending,,,"Schmidt 2014: known extraction error. Audit the source, then set action to exclude, or to correct with g (and var_g when it changes)."
-RBB6327D1F,304,pending,,,"Englich 2009: known extraction error. Audit the source, then set action to exclude, or to correct with g (and var_g when it changes)."
+RE6EBB6054,105,exclude,,,"Robinson 2015, audited 16 Dec 2026 against the full text: the coded stress-by-frame interaction is F(1, 82) = 0.13, p = .72, with no direction reported; no usable focal contrast."
+R982F7F673,298,correct,-0.6543,0.06434,"Schmidt 2014, audited 16 Dec 2026 against the full text: the focal contrast is TSST stress against a no-stress control on misinformation endorsement, F(1, 62) = 6.80, stressed participants endorsing fewer misinformation items (direction away from the bias pole); g recomputed from F with n = 32 per group."
+RBB6327D1F,304,exclude,,,"Englich 2009, audited 16 Dec 2026 against the full text: the mood-by-anchor effect is significant only within low-expertise subgroups whose sizes are not reported; the full-sample effect is not significant and not isolable; no usable focal contrast."

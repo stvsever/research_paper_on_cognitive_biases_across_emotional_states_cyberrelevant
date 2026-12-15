@@ -173,6 +173,11 @@ def _readable(key: str) -> str:
     return s[:1].upper() + s[1:]
 
 
+TERM_ALIASES = {"sad": "unhappy", "sadness": "unhappy", "depressed": "dejected", "irritable": "irritated",
+                "fear": "afraid", "anger": "angry", "happiness": "happy", "disgust": "disgusted",
+                "anxiety": "anxious", "stress": "stressed"}
+
+
 class Codebook:
     """The two vocabularies and the system prompt (identical for every contrast). `hash` covers the
     system prompt and the user template and is part of every cache id."""
@@ -185,6 +190,12 @@ class Codebook:
         self.families = list(dict.fromkeys(self.fam_of.values()))
         self.terms = list(m09.emotions_list())
         self.term_index = {t.lower(): t for t in self.terms}
+        # Fixed aliases for common state words that are not lexicon terms, each mapped to its closest
+        # lexicon term; applied identically to both coders and recorded with the mapping. A state with
+        # no close lexicon term (for example boredom) is left unmapped and its contrast is not scored.
+        for alias, term in TERM_ALIASES.items():
+            if term.lower() in self.term_index and alias not in self.term_index:
+                self.term_index[alias] = self.term_index[term.lower()]
         self.leaf_index = {lf.lower(): lf for lf in self.leaves}
         mp = CV["mapping"]
         self.max_terms, self.max_leaves = int(mp["max_emotion_terms"]), int(mp["max_leaves"])

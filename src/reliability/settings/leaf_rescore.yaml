@@ -82,7 +82,7 @@ smoke:
   readout_emotions: [alarmed, amused]   # readout model: these emotions x all batches of the matrix, plus one retest call each
   coder_emotion: curious                # sampled coders: this emotion x these batches (1-based) of sample 1, plus one retest call
   coder_batches: [1, 2, 12, 13]         # two of 19 and two of 18 leaves
-  sensitivity_batches: [1, 13]          # every model: these weight batches of pass 1 (one of 19 and one of 18 leaves)
+  sensitivity_batches: []               # the sensitivity weights are not part of the study design
 
 models:
   - key: v41flash

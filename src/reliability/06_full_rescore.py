@@ -467,9 +467,23 @@ def main() -> None:
     ap.add_argument("--only", default="", help="comma-separated model keys")
     ap.add_argument("--parts", default="scoring,forecasts")
     ap.add_argument("--key-file", default="", help="env file holding OPENROUTER_API_KEY (read, never printed)")
+    ap.add_argument("--out-dir", default="", help="write to this stage folder instead of Stage 22 (e.g. the "
+                    "forecasts of the rebuilt benchmark: src/review_stages/23_leaf_rescore/forecasts)")
+    ap.add_argument("--contrasts", default="", help="contrast file to forecast (default: contrasts_file of the settings)")
+    ap.add_argument("--regimes", default="", help="forecast regimes for every model, e.g. deliberative:1")
     a = ap.parse_args()
     if a.key_file:
         eng.load_key_file(a.key_file)
+    global OUT, PLAN, SMOKE
+    if a.out_dir:
+        base = ROOT / a.out_dir
+        OUT, PLAN, SMOKE = base / "outputs", base / "plan", base / "smoke"
+    if a.contrasts:
+        CFG["contrasts_file"] = a.contrasts
+    if a.regimes:
+        reg = {k: int(v) for k, v in (x.split(":") for x in a.regimes.split(","))}
+        for m in CFG["models"]:
+            m["forecasts"]["regimes"] = dict(reg)
     if a.part == "plan":
         plan()
         return

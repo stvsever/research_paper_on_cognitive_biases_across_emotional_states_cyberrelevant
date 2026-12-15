@@ -76,6 +76,7 @@ TASK, TASK_RETEST, TASK_SENS = "leaf_ecbss", "leaf_retest", "leaf_sensitivity"
 TITLE = "STAGE 23  LEAF-LEVEL ECBSS"
 DIMS = list(rl.DIMS)
 PARTS = ("matrix", "retest", "components", "sensitivity")
+DEFAULT_PARTS = ("matrix", "retest", "components")   # the sensitivity weights are not part of the study design
 SENS_DRAW = "__leaf_sensitivity__"           # the emotion slot of the sensitivity draws (no lexicon term)
 
 # Failed attempts by model and kind (count, split number, order, parse, HTTP ...), for diagnostics.
@@ -737,7 +738,7 @@ def _noop(job: eng.Job) -> None:
 
 
 def _parts(parts: str | None) -> list[str]:
-    want = [p for p in (parts or ",".join(PARTS)).split(",") if p]
+    want = [p for p in (parts or ",".join(DEFAULT_PARTS)).split(",") if p]
     bad = [p for p in want if p not in PARTS]
     if bad:
         raise SystemExit(f"unknown part(s) {bad}; choose from {', '.join(PARTS)}")
@@ -1621,7 +1622,7 @@ def main() -> None:
                     help="hard cap over all runs of this stage, benchmark reservation included (required for smoke and run)")
     ap.add_argument("--reserve-usd", type=float, default=None, help="keep this amount on the OpenRouter account")
     ap.add_argument("--only", default="", help="comma-separated model keys")
-    ap.add_argument("--parts", default="", help="comma-separated parts: " + ",".join(PARTS) + " (default: all)")
+    ap.add_argument("--parts", default="", help="comma-separated parts: " + ",".join(PARTS) + " (default: " + ",".join(DEFAULT_PARTS) + ")")
     ap.add_argument("--key-file", default="", help="env file holding OPENROUTER_API_KEY (read, never printed)")
     a = ap.parse_args()
     if a.key_file:
