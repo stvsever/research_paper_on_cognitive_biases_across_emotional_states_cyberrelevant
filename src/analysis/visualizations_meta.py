@@ -72,7 +72,7 @@ _ROUTE_LABEL = {
 
 
 # ════════════════════════════════════════════════════════════════════════════
-# MAIN FIGURE: meta-analytic benchmark and forecast validity (six panels)
+# MAIN FIGURE: meta-analytic benchmark and forecast recovery (four panels)
 # ════════════════════════════════════════════════════════════════════════════
 
 TRACK_STYLE = {
@@ -106,10 +106,10 @@ def fig4_meta_calibration() -> None:
     stR = cal["effect_resolution_preserved"]
     ov = meta["overall"]
 
-    fig = plt.figure(figsize=(10.4, 12.2))
-    gs = gridspec.GridSpec(3, 2, figure=fig, hspace=0.36, wspace=0.34,
-                           height_ratios=[1.08, 1.0, 1.0],
-                           left=0.10, right=0.975, top=0.965, bottom=0.045)
+    fig = plt.figure(figsize=(10.4, 8.6))
+    gs = gridspec.GridSpec(2, 2, figure=fig, hspace=0.34, wspace=0.34,
+                           height_ratios=[1.08, 1.0],
+                           left=0.10, right=0.975, top=0.955, bottom=0.065)
 
     # ── A: forest plot over the raw effect distribution ─────────────────────
     axA = fig.add_subplot(gs[0, 0])
@@ -203,76 +203,9 @@ def fig4_meta_calibration() -> None:
                 f"Lin's CCC = {stR['lins_ccc']:.2f}; {int(ok.sum())} independent effects",
            loc="upper left", fontsize=7.6)
 
-    # ── C: recovery error against two baselines ─────────────────────────────
-    axC = fig.add_subplot(gs[1, 0])
-    _panel_label(axC, "C", x=-0.19, y=1.06)
-    axC.set_title("Forecast error against uninformed baselines", fontsize=9, loc="left", pad=6)
-    labels = ["as forecast", "recalibrated", "5-fold CV", "leave-family-\nout CV"]
-    vals = [stR["mae_uncalibrated"], stR["mae_calibrated"], stR["kfold_mae"], stR["leave_one_family_out_mae"]]
-    xpos = np.arange(len(labels))
-    bars = axC.bar(xpos, vals, width=0.56, color=TRACK_STYLE["rp"]["color"], ec="white", lw=0.7, zorder=3)
-    for rct, v in zip(bars, vals):
-        axC.text(rct.get_x() + rct.get_width() / 2, v + 0.006, f"{v:.3f}", ha="center",
-                 va="bottom", fontsize=7.5, color=INK)
-    base_c, base_f = stR["constant_predictor_mae"], stR["family_mean_loo_mae"]
-    axC.axhline(base_c, color="#7a7a7a", lw=1.0, ls="--", zorder=4)
-    axC.axhline(base_f, color="#7a7a7a", lw=1.0, ls=":", zorder=4)
-    axC.set_xticks(xpos)
-    axC.set_xticklabels(labels, fontsize=7.6)
-    axC.set_ylabel("Mean absolute error (Hedges' $g$)", fontsize=8)
-    axC.set_ylim(0, max(vals + [base_c, base_f]) * 1.75)
-    axC.set_xlim(-0.6, len(labels) - 0.4)
-    _despine(axC)
-    axC.grid(axis="y", lw=0.4, color=GRID, zorder=0)
-    axC.set_axisbelow(True)
-    axC.legend(handles=[
-        plt.Rectangle((0, 0), 1, 1, fc=TRACK_STYLE["rp"]["color"], label="per-contrast forecast"),
-        Line2D([], [], color="#7a7a7a", lw=1.0, ls="--", label=f"constant predictor ({base_c:.3f})"),
-        Line2D([], [], color="#7a7a7a", lw=1.0, ls=":", label=f"family-mean predictor ({base_f:.3f})")],
-        fontsize=7.5, loc="upper left", frameon=True, borderpad=0.3, labelspacing=0.25, handlelength=1.6)
-    txt = f"ICC(2,1), as forecast = {stR['icc_raw']['icc21']:.2f}"
-    if "sign_probability" in stR:
-        sp = stR["sign_probability"]
-        txt += f"\nsign AUC = {sp['auc']:.2f} from stated probability\nBrier {sp['brier']:.3f} (base rate {sp['brier_base_rate']:.3f})"
-    axC.text(0.985, 0.97, txt, transform=axC.transAxes, fontsize=7.4, ha="right", va="top",
-             linespacing=1.35,
-             bbox=dict(boxstyle="round,pad=0.35", fc="white", ec="#b0b0b0", lw=0.5, alpha=0.94))
-
-    # ── D: what resolution, metric and deliberation each add ────────────────
-    axD = fig.add_subplot(gs[1, 1])
-    _panel_label(axD, "D", x=-0.17, y=1.06)
-    axD.set_title("Generation regimes on identical inputs", fontsize=9, loc="left", pad=6)
-    regimes = [("effect_rp_rubric", "rubric,\nstated pole", "#8d6e9e"),
-               ("effect_rp_direct", "$g$ forecast", "#d9a25f"),
-               ("effect_rp_deliberative", "$g$ forecast,\ndeliberative", "#c9651f"),
-               ("effect_rp_composite", "$g$ forecast,\ncomposite of 3", "#a03d13")]
-    regimes = [(k, lab, col) for k, lab, col in regimes if k in cal]
-    xs = np.arange(len(regimes))
-    rs = np.array([cal[k]["pearson_r"] for k, _, _ in regimes])
-    half = np.array([1.96 * np.sqrt((1 - cal[k]["pearson_r"] ** 2) / max(cal[k]["n_cells"] - 2, 1))
-                     for k, _, _ in regimes])
-    axD.bar(xs, rs, color=[c for _, _, c in regimes], ec="white", lw=0.7, width=0.6, zorder=3)
-    axD.errorbar(xs, rs, yerr=half, fmt="none", ecolor=INK, elinewidth=0.9, capsize=3, zorder=4)
-    for i, (k, _, _) in enumerate(regimes):
-        axD.text(i, rs[i] + half[i] + 0.015, f"{rs[i]:.2f}\n{int(cal[k]['n_distinct_predictions'])} values",
-                 ha="center", va="bottom", fontsize=7.0)
-    axD.axhline(0, color=INK, lw=0.8)
-    ceil = stR.get("r_ceiling", np.nan)
-    if np.isfinite(ceil):
-        axD.axhline(ceil, color="#7a7a7a", lw=0.9, ls=":", zorder=2)
-        axD.text(len(regimes) - 0.55, ceil - 0.02, f"ceiling from criterion reliability, $r$ = {ceil:.2f}",
-                 fontsize=7.0, color="#555", ha="right", va="top")
-    axD.set_xticks(xs)
-    axD.set_xticklabels([lab for _, lab, _ in regimes], fontsize=7.4)
-    axD.set_ylabel("Pearson $r$ with observed $g$ (95% CI)", fontsize=8)
-    axD.set_ylim(0, 1.02)
-    _despine(axD)
-    axD.grid(axis="y", lw=0.4, color=GRID, zorder=0)
-    axD.set_axisbelow(True)
-
-    # ── E: affective components in the human literature ─────────────────────
-    axE = fig.add_subplot(gs[2, 0])
-    _panel_label(axE, "E", x=-0.26, y=1.06)
+    # ── C: affective components in the human literature ─────────────────────
+    axE = fig.add_subplot(gs[1, 0])
+    _panel_label(axE, "C", x=-0.26, y=1.06)
     axE.set_title("Affective components in the empirical record", fontsize=9, loc="left", pad=6)
     mr = meta["meta_regression_vacus"]
     dims = ["V", "A", "C", "U", "S"]
@@ -298,9 +231,9 @@ def fig4_meta_calibration() -> None:
     _annot(axE, f"weighted meta-regression, $k$ = {mr['k']}; heterogeneity explained "
                 f"$R^2$ = {mr['r2_heterogeneity_explained']:.2f}", loc="upper left", fontsize=7.4)
 
-    # ── F: family marginals, empirical against forecast ─────────────────────
-    axF = fig.add_subplot(gs[2, 1])
-    _panel_label(axF, "F", x=-0.24, y=1.06)
+    # ── D: family marginals, empirical against forecast ─────────────────────
+    axF = fig.add_subplot(gs[1, 1])
+    _panel_label(axF, "D", x=-0.24, y=1.06)
     axF.set_title("Family means: empirical and forecast", fontsize=9, loc="left", pad=6)
     ag = cal["aggregate_agreement"]
     fc = ag.get("family_forecast_means", {})
