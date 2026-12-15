@@ -6,7 +6,7 @@ Scores how one emotional state shifts susceptibility to each bias of a randomise
 | --- | --- |
 | Paper | Methods 2.3.1 |
 | Source | `src/reliability/09_leaf_rescore.py` (`LEAF_SYSTEM_PROMPT`, `USER_TEMPLATE`) |
-| Settings | see `config/` (endpoints, temperature, reasoning, providers) |
+| Settings | [model settings](README.md#emotion-conditioned-bias-shift-scores-bias-level): model id, provider, readout, temperature, reasoning |
 
 Placeholders in braces are filled per call by the source script.
 

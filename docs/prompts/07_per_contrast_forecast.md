@@ -6,7 +6,7 @@ Blinded forecast of the harmonised effect size of one extracted contrast, with a
 | --- | --- |
 | Paper | Methods 2.5.2 |
 | Source | `src/meta_analysis/09_elicit_resolution_preserved.py` (`FORECAST_SYSTEM_PROMPT`, `FORECAST_USER_TEMPLATE`) |
-| Settings | see `config/` (endpoints, temperature, reasoning, providers) |
+| Settings | [model settings](README.md#per-contrast-forecast-of-hedges-g): model id, provider, readout, temperature, reasoning |
 
 Placeholders in braces are filled per call by the source script.
 

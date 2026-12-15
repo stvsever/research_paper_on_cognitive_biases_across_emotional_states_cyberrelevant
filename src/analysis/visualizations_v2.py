@@ -4002,7 +4002,8 @@ def run_all_figures(
     variance_results: Optional[dict] = None,
 ) -> None:
     """
-    Generate all available figures (7 main + 11 supplementary).
+    Generate the figures of this module that the manuscript uses (Figures 1 to 4 and the
+    supplementary figures below); figures the manuscript does not use are not written.
 
     Parameters
     ----------
@@ -4052,10 +4053,10 @@ def run_all_figures(
     import analysis.fig_mapping_detail as _fmd  # Figure 3: the map in detail
     _fmd.make()
     fig3_ecbss_heatmap(cluster_ecbss, ecbss_df, cluster_labels, bootstrap_cis)
-    fig4_dimensional_profiles(bias_profiles, regression_results, bootstrap_cis)
+    # fig4_dimensional_profiles(bias_profiles, regression_results, bootstrap_cis)  # not used by the manuscript or README
     # the bipartite network (fig5_network) is no longer part of the paper
-    fig6_regression(regression_results, permutation_results)
-    fig7_hypothesis_evaluation(cluster_ecbss, ecbss_df, cluster_labels, cohen_d_results)
+    # fig6_regression(regression_results, permutation_results)  # not used by the manuscript or README
+    # fig7_hypothesis_evaluation(cluster_ecbss, ecbss_df, cluster_labels, cohen_d_results)  # not used by the manuscript or README
 
     # ── Supplementary figures ────────────────────────────────────────────────
     print("\n[Supplementary Figures]")
@@ -4070,10 +4071,7 @@ def run_all_figures(
     else:
         print("  Skipping S6 — analytical_df / direct_df not provided.")
 
-    if bootstrap_cis is not None:
-        figS7_bootstrap_uncertainty(bootstrap_cis)
-    else:
-        print("  Skipping S7 — bootstrap_cis not provided.")
+    # figS7_bootstrap_uncertainty(bootstrap_cis)  # not used by the manuscript (the intervals are marked in Figure 4)
 
     if composite_df is not None:
         figS8_composite_emotions(composite_df, ecbss_df)
@@ -4084,11 +4082,7 @@ def run_all_figures(
     figS9_combined(bias_profiles, regression_results, ecbss_df, cluster_labels, bootstrap_cis,
                    variance_results=variance_results)
 
-    # Keep standalone figS9_variance_decomposition for backward compatibility if needed
-    if variance_results is not None:
-        figS9_variance_decomposition(variance_results)
-    else:
-        print("  Skipping variance decomposition standalone — variance_results not provided.")
+    # figS9_variance_decomposition(variance_results)  # superseded by figS9_combined, which holds the decomposition
 
     figS10_emotion_profiles(ecbss_df, cluster_labels, emotion_df)
 

@@ -406,9 +406,9 @@ def test_no_primary_model() -> None:
     the same retest cells; the word does not occur in the Stage 23 configuration or scripts."""
     for m in BASE_CFG["models"]:
         assert "role" not in m and "administrations" not in m, m["key"]
-        assert [t for _, t in m09.pass_tags(m, "a1")] == (["a1"] if m["scoring"]["readout"] == "logprob"
-                                                           else [f"a1s{s}" for s in range(1, int(m["scoring"]["k"]) + 1)])
-    for rel in ("config/leaf_rescore.yaml", "src/reliability/09_leaf_rescore.py", "src/reliability/10_leaf_analysis.py",
+        k = 1 if m["scoring"]["readout"] == "logprob" else int(m["scoring"].get("k", 1))
+        assert [t for _, t in m09.pass_tags(m, "a1")] == (["a1"] if k == 1 else [f"a1s{s}" for s in range(1, k + 1)])
+    for rel in ("src/reliability/settings/leaf_rescore.yaml", "src/reliability/09_leaf_rescore.py", "src/reliability/10_leaf_analysis.py",
                 "src/reliability/11_leaf_criterion_validity.py"):
         assert not re.search(r"primary", (ROOT / rel).read_text(), re.I), f"'primary' still occurs in {rel}"
     setup_stage23("noprim", k=2)

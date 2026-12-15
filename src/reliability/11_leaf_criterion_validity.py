@@ -6,14 +6,14 @@
     python3 src/reliability/11_leaf_criterion_validity.py analyse [--allow-pending] [--n-perm N] [--cv loso|K]
     python3 src/reliability/11_leaf_criterion_validity.py synthetic [--reps 100]
 
-Configuration: config/leaf_rescore.yaml, section criterion_validity. Outputs:
+Configuration: src/reliability/settings/leaf_rescore.yaml, section criterion_validity. Outputs:
 src/review_stages/23_leaf_rescore/criterion_validity/.
 
 map       Blinded coding of every benchmark contrast (07_effects_harmonised.csv) onto the units of
           the instrument: the emotion terms among the 239 that the manipulation instantiates, the
           comparison side (neutral, a lower level of the same state, or other emotion terms), and the
           leaf biases of the configured taxonomy that the outcome measures, each side with weights that sum to 1.
-          Two independent coders: DeepSeek V4.1 Flash and Claude Haiku 5.5 of config/full_rescore.yaml. The
+          Two independent coders: DeepSeek V4.1 Flash and Claude Haiku 5.5 of src/reliability/settings/full_rescore.yaml. The
           coder sees the manipulation, the induction, the comparison, the outcome, the bias pole and
           the design; never g, the direction, a statistic, the sample size, the title, the authors,
           the year or the DOI. Per-call cache, spend ledger, cap and account reserve of the shared
@@ -66,9 +66,9 @@ def _load(name: str, rel: str):
 
 m09 = _load("leaf_rescore_cv", "src/reliability/09_leaf_rescore.py")    # taxonomy, definitions, lexicon
 
-CFG = yaml.safe_load((ROOT / "config/leaf_rescore.yaml").read_text())
+CFG = yaml.safe_load((ROOT / "src/reliability/settings/leaf_rescore.yaml").read_text())
 CV = CFG["criterion_validity"]
-FULL = yaml.safe_load((ROOT / "config/full_rescore.yaml").read_text())
+FULL = yaml.safe_load((ROOT / "src/reliability/settings/full_rescore.yaml").read_text())
 TASK = "leaf_mapping"
 TITLE = "STAGE 23.3  BLINDED MAPPING OF THE BENCHMARK CONTRASTS"
 LOG2PI = math.log(2 * math.pi)
@@ -322,7 +322,7 @@ def chars_per_token() -> dict[str, dict]:
 
 
 def coder_models(only: str | None = None) -> list[dict]:
-    """The two coders: model, endpoint and price ceiling from config/full_rescore.yaml."""
+    """The two coders: model, endpoint and price ceiling from src/reliability/settings/full_rescore.yaml."""
     full = {m["key"]: m for m in FULL["models"]}
     keys = [k for k in (only or "").split(",") if k]
     out = []

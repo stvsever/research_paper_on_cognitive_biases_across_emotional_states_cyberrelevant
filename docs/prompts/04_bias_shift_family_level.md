@@ -6,7 +6,7 @@ Family-level instrument of the administrations reported in the current results a
 | --- | --- |
 | Paper | Results; Supplementary Results S5 |
 | Source | `src/analysis/ecbss_scorer.py` (`SYSTEM_PROMPT`, `USER_PROMPT_TEMPLATE`) |
-| Settings | see `config/` (endpoints, temperature, reasoning, providers) |
+| Settings | [model settings](README.md#emotion-conditioned-bias-shift-scores-bias-family-level): model id, provider, readout, temperature, reasoning |
 
 Placeholders in braces are filled per call by the source script.
 

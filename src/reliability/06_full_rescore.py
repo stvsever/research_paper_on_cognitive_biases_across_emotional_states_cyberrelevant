@@ -4,7 +4,7 @@
     python3 src/reliability/06_full_rescore.py smoke --max-usd 0.10       # a few real calls per model and task
     python3 src/reliability/06_full_rescore.py run --max-usd 25 [--only v41flash,glm] [--parts scoring,forecasts]
 
-Configuration: config/full_rescore.yaml. Outputs: src/review_stages/22_full_rescore/.
+Configuration: src/reliability/settings/full_rescore.yaml. Outputs: src/review_stages/22_full_rescore/.
 
 Resolution. Every ECBSS cell and every component rating is an expectation over the model's
 answer distribution, not a rounded integer:
@@ -45,7 +45,7 @@ from _rescore_engine import (SPEND, STOP, STOP_WHY, Stopped, _account, _answer_t
                              _json, _py, call, live_endpoints, match_endpoint, retry)
 from cbias.scoring import probability_weighted as pw  # noqa: E402
 
-CFG = yaml.safe_load((ROOT / "config/full_rescore.yaml").read_text())
+CFG = yaml.safe_load((ROOT / "src/reliability/settings/full_rescore.yaml").read_text())
 STAGE = ROOT / "src/review_stages/22_full_rescore"
 OUT, PLAN, SMOKE = STAGE / "outputs", STAGE / "plan", STAGE / "smoke"
 DIMS = rl.DIMS

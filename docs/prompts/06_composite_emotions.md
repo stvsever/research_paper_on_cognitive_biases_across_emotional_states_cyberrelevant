@@ -6,7 +6,7 @@ Scores blended emotional states for the non-additivity analysis.
 | --- | --- |
 | Paper | Supplementary Methods S2 |
 | Source | `src/analysis/statistical_analysis.py` (`COMPOSITE_SYSTEM_PROMPT`, `COMPOSITE_USER_PROMPT_TEMPLATE`) |
-| Settings | see `config/` (endpoints, temperature, reasoning, providers) |
+| Settings | [model settings](README.md#composite-blended-emotional-states): model id, provider, readout, temperature, reasoning |
 
 Placeholders in braces are filled per call by the source script.
 

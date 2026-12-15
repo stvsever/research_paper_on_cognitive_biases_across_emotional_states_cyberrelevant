@@ -28,7 +28,7 @@ import pandas as pd
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
-CFG = yaml.safe_load((ROOT / "config/full_rescore.yaml").read_text())
+CFG = yaml.safe_load((ROOT / "src/reliability/settings/full_rescore.yaml").read_text())
 S22 = ROOT / "src/review_stages/22_full_rescore/outputs"
 MA_OUT = ROOT / "src/review_stages/18_meta_analytic_calibration/outputs"
 

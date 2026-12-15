@@ -6,7 +6,7 @@
     python3 src/reliability/09_leaf_rescore.py run --max-usd 50 --reserve-usd 2.70 --key-file <env file> [--only v41flash,glm] [--parts matrix,retest]
     python3 src/reliability/09_leaf_rescore.py assemble                # rebuild outputs from the caches; no call
 
-Configuration: config/leaf_rescore.yaml. Outputs: src/review_stages/23_leaf_rescore/.
+Configuration: src/reliability/settings/leaf_rescore.yaml. Outputs: src/review_stages/23_leaf_rescore/.
 
 Design (decided 15 Dec 2026). No model has a special role: the five models (DeepSeek V4.1 Flash with
 the probability-weighted readout at temperature 0; Claude Haiku 5.5, GPT-6 Luna, Muse Ember and
@@ -69,7 +69,7 @@ import _rescore_engine as eng  # noqa: E402
 from _rescore_engine import SPEND, STOP_WHY, _answer_tokens, _json, _py, call, retry  # noqa: E402
 from cbias.scoring import probability_weighted as pw  # noqa: E402
 
-CFG = yaml.safe_load((ROOT / "config/leaf_rescore.yaml").read_text())
+CFG = yaml.safe_load((ROOT / "src/reliability/settings/leaf_rescore.yaml").read_text())
 STAGE = ROOT / "src/review_stages/23_leaf_rescore"
 OUT, PLAN, SMOKE = STAGE / "outputs", STAGE / "plan", STAGE / "smoke"
 TASK, TASK_RETEST, TASK_SENS = "leaf_ecbss", "leaf_retest", "leaf_sensitivity"
@@ -995,7 +995,7 @@ def assemble_components(j: eng.Job, emotions: list[str]) -> dict | None:
     m22 = stage22_model(j.m["key"])
     meta = {"model": j.m["key"], "label": j.m["label"], "model_id": m22["model"], "part": "components",
             "administration": j.tag, "instrument": "Stage 22 V-A-C-U-S instrument, unchanged (06_full_rescore.score_emotion)",
-            "settings_from": "config/full_rescore.yaml", "readout": m22["scoring"]["readout"],
+            "settings_from": "src/reliability/settings/full_rescore.yaml", "readout": m22["scoring"]["readout"],
             "samples_k": k_of(m22) if m22["scoring"]["readout"] == "sample_mean" else None,
             "endpoint": m22["scoring"]["endpoint"], "temperature": m22["scoring"].get("temperature"),
             "reasoning": m22["scoring"].get("reasoning"),

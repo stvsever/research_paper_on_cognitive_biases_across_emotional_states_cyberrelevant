@@ -1,6 +1,6 @@
 # Stage 22: full rescoring with the five-model set
 
-Run on 12 December 2026 (15:52 to 17:26), complete. Script: `src/reliability/06_full_rescore.py`. Configuration: `config/full_rescore.yaml`. Promotion: `src/reliability/07_promote_full_rescore.py`. Analysis: `src/reliability/08_full_rescore_analysis.py`.
+Run on 12 December 2026 (15:52 to 17:26), complete. Script: `src/reliability/06_full_rescore.py`. Configuration: `src/reliability/settings/full_rescore.yaml`. Promotion: `src/reliability/07_promote_full_rescore.py`. Analysis: `src/reliability/08_full_rescore_analysis.py`.
 
 ## Design
 

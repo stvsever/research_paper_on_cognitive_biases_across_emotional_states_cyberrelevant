@@ -27,7 +27,7 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "src/reliability"))
 import _lib as rl  # noqa: E402
 
-CFG = yaml.safe_load((ROOT / "config/full_rescore.yaml").read_text())
+CFG = yaml.safe_load((ROOT / "src/reliability/settings/full_rescore.yaml").read_text())
 S22 = ROOT / "src/review_stages/22_full_rescore"
 OUT_DIR, AN = S22 / "outputs", S22 / "analysis"
 MA_OUT = ROOT / "src/review_stages/18_meta_analytic_calibration/outputs"

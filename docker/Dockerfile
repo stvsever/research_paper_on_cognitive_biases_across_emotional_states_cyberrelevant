@@ -8,7 +8,6 @@ RUN apt-get update \
 
 COPY pyproject.toml README.md /workspace/
 COPY src /workspace/src
-COPY config /workspace/config
 
 RUN pip install --no-cache-dir --upgrade pip \
 	&& pip install --no-cache-dir -e .

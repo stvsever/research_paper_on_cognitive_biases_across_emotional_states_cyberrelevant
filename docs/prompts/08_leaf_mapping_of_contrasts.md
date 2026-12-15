@@ -6,7 +6,7 @@ Codes the emotion and the bias of each extracted contrast onto the lexicon and t
 | --- | --- |
 | Paper | Supplementary Methods S1 |
 | Source | `src/reliability/11_leaf_criterion_validity.py` (`SYSTEM_TEMPLATE`, `USER_TEMPLATE`) |
-| Settings | see `config/` (endpoints, temperature, reasoning, providers) |
+| Settings | [model settings](README.md#blinded-mapping-of-extracted-contrasts-onto-emotions-and-biases): model id, provider, readout, temperature, reasoning |
 
 Placeholders in braces are filled per call by the source script.
 

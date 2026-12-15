@@ -6,7 +6,7 @@ Family-level sensitivity weights of the analytical benchmark in the current resu
 | --- | --- |
 | Paper | Supplementary Results S4 |
 | Source | `src/analysis/bias_profiler.py` (`SYSTEM_PROMPT`, `USER_PROMPT_TEMPLATE`) |
-| Settings | see `config/` (endpoints, temperature, reasoning, providers) |
+| Settings | [model settings](README.md#dimensional-sensitivity-weights-bias-family-level): model id, provider, readout, temperature, reasoning |
 
 Placeholders in braces are filled per call by the source script.
 

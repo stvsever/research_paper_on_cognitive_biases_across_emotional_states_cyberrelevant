@@ -6,7 +6,7 @@ Rates one emotion term on valence, arousal, control/coping, uncertainty and soci
 | --- | --- |
 | Paper | Methods 2.2 |
 | Source | `src/cbias/scoring/semantic_dimensions.py; src/cbias/scoring/emotion_semantic_scoring.py` (`build_dimension_system_prompt`, `_build_user_prompt`) |
-| Settings | see `config/` (endpoints, temperature, reasoning, providers) |
+| Settings | [model settings](README.md#affective-component-ratings-v-a-c-u-s): model id, provider, readout, temperature, reasoning |
 
 Placeholders in braces are filled per call by the source script.
 

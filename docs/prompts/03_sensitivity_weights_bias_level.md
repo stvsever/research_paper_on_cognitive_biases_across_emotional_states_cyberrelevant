@@ -6,7 +6,7 @@ Rates how each affective component modulates susceptibility to each bias (analyt
 | --- | --- |
 | Paper | Methods 2.3.3 |
 | Source | `src/reliability/09_leaf_rescore.py` (`SENS_SYSTEM_PROMPT`, `SENS_USER_TEMPLATE`) |
-| Settings | see `config/` (endpoints, temperature, reasoning, providers) |
+| Settings | [model settings](README.md#dimensional-sensitivity-weights-bias-level): model id, provider, readout, temperature, reasoning |
 
 Placeholders in braces are filled per call by the source script.
 

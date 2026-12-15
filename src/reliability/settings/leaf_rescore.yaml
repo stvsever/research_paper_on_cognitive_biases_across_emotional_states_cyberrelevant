@@ -28,7 +28,7 @@
 #                            temperature on any endpoint, so k = 5 calls at the provider default estimate
 #                            their expected answer.
 #
-# Endpoints, temperatures and reasoning settings are those of config/full_rescore.yaml (checked
+# Endpoints, temperatures and reasoning settings are those of src/reliability/settings/full_rescore.yaml (checked
 # 12 Dec 2026). Prices are ceilings sent as max_price; `plan` reads the live prices.
 
 # Taxonomy and leaf definitions. The v3 taxonomy (241 leaves, 41 clusters, 11 families) stays the
@@ -178,7 +178,7 @@ criterion_validity:
     corrections_file: src/review_stages/23_leaf_rescore/criterion_validity/extraction_corrections.csv
     adjudications_file: src/review_stages/23_leaf_rescore/criterion_validity/adjudications.csv
   mapping:
-    coders:                             # model id, endpoint and price ceiling from config/full_rescore.yaml
+    coders:                             # model id, endpoint and price ceiling from src/reliability/settings/full_rescore.yaml
       - {key: v41flash, endpoint_from: forecasts, temperature: 0.0, reasoning: {enabled: false}, max_tokens: 700, workers: 16}
       - {key: haiku, endpoint_from: forecasts, temperature: null, reasoning: {enabled: false}, max_tokens: 700, workers: 16}
     max_emotion_terms: 4                # per side

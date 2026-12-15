@@ -66,7 +66,7 @@ from scipy import linalg, optimize, sparse, stats
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
-CFG = yaml.safe_load((ROOT / "config/leaf_rescore.yaml").read_text())
+CFG = yaml.safe_load((ROOT / "src/reliability/settings/leaf_rescore.yaml").read_text())
 STAGE = ROOT / "src/review_stages/23_leaf_rescore"
 S23_OUT = STAGE / "outputs"
 S22_OUT = ROOT / "src/review_stages/22_full_rescore/outputs"

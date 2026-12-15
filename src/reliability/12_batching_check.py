@@ -8,7 +8,7 @@ sample of emotions and, per emotion, a seeded random set of 19 leaves, three con
   single   every leaf alone, one call per leaf
   batch5   the same 19 leaves in four calls of at most five, in the order of `batch`
 Models: DeepSeek V4.1 Flash (probability-weighted readout, temperature 0) and GLM-5.3 Flash (stated
-value, temperature 0), with the Stage 23 instrument, prompts and endpoints (config/leaf_rescore.yaml).
+value, temperature 0), with the Stage 23 instrument, prompts and endpoints (src/reliability/settings/leaf_rescore.yaml).
 Both are deterministic, so differences between conditions are effects of the batch context.
 
 Outputs: src/review_stages/23_leaf_rescore/batching_check/ (scores_long.csv, results.json,
