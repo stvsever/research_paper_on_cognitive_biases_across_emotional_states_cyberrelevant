@@ -2,7 +2,7 @@
 
 ## Elicited Emotion-by-Bias Estimates, a Meta-Analytic Benchmark, and a Prospective Test of Their Agreement with Observed Effects
 
-**Study protocol, working draft v0.4.1 (not registered), 15 December 2026**
+**Study protocol, working draft v0.4.2 (not registered), 16 December 2026**
 
 Stijn Van Severen<sup>1,2</sup> ([ORCID 0009-0003-9181-966X](https://orcid.org/0009-0003-9181-966X)), Salvatore Lo Bue<sup>2</sup> ([ORCID 0000-0001-7521-3404](https://orcid.org/0000-0001-7521-3404)), Tijl De Bie<sup>1</sup> ([ORCID 0000-0002-2692-7504](https://orcid.org/0000-0002-2692-7504))
 
@@ -17,7 +17,7 @@ Corresponding author: stijn.vanseveren@ugent.be
 
 | Field | Entry |
 |-------|-------|
-| Status | Working draft v0.4.1, not registered. Phase 1 (development) is partly complete: the family-level development rounds and the first meta-analytic benchmark have been run and their results inspected; the bias-level stage, the benchmark rerun and the third round of the taxonomy review are specified in this version (Sections 5 to 7), and the bias-level stage runs after registration, so that H3 is tested on its matrices (Section 8.4). Section 9 discloses the state of each part. Phase 2 (confirmatory) has not started. |
+| Status | Working draft v0.4.2, not registered. Phase 1 (development) is partly complete: the family-level development rounds and the first meta-analytic benchmark have been run and their results inspected; the benchmark rerun and the third round of the taxonomy review are complete (Sections 5.1 and 6), the bias-level stage is specified in this version (Sections 5 and 7), and it runs after registration, so that H3 is tested on its matrices (Section 8.4). Section 9 discloses the state of each part. Phase 2 (confirmatory) has not started. |
 | Registration target | OSF Registries, as a registration of the associated OSF project (https://osf.io/46tnm), with this file frozen at a named repository commit. Registration precedes every Phase 2 step that generates or inspects data. |
 | Study type | Computational elicitation study with five large language models, with a systematic search and meta-analysis of published human experiments as the benchmark. No new human participants and no personal data. |
 | Data status | Phase 1: family-level development rounds and first benchmark complete (April to December 2026); benchmark rerun and taxonomy review round 3 in progress; bias-level stage planned to run after registration, with no bias-level score generated apart from the pipeline checks and the batching check (Section 9.1), which are not part of it. Phase 2 not started: no report made public after registration has been searched, coded or forecast. |
@@ -525,6 +525,7 @@ This section follows guidance for preregistering analyses of data that already e
 | 15 December 2026 | Refreshed benchmark search and screening, and a first full-text retrieval; searches of taxonomy review round 3 | Record counts and a spot-check of screening decisions |
 | 15 December 2026 | Batching check of the bias-level instrument (Section 5.3): 20 emotional states × 19 biases, scored by DeepSeek V4.1 Flash and GLM-5.3 Flash at temperature 0 under four batching conditions | Agreement between the batching conditions; the scores are not part of the bias-level stage |
 | 15 December 2026 | Protocol v0.4.1: funding statement corrected; H3 tested in the bias-level matrix of each of the five models, generated after registration; rule for missing forecasts; Phase 2 coders as two independent extraction agents with an adjudication pass; deterministic decoding wherever the endpoint allows it; batching check documented (Sections 0, 3 to 5, 7 to 9 and 12; deviations log) | n/a |
+| 16 December 2026 | Protocol v0.4.2: taxonomy adopted after review round 3 (258 biases; Section 5.1, specific-construct screening rule); benchmark rebuilt with the codability threshold and the coverage sample (468 contrasts; Sections 6.4 and 6.5); cost plan for 258 biases and 468 contrasts | n/a |
 | 16 December 2026 | Taxonomy adopted after review round 3 (258 biases, 41 clusters; Section 5.1); meta-analytic benchmark rebuilt (468 contrasts, 393 studies; Section 6) | n/a |
 | After T0 | Bias-level stage (H3) and the rest of Phase 2 | No |
 
