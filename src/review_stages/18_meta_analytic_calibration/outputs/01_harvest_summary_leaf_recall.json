@@ -1,0 +1,40 @@
+{
+  "phase": "leaf_recall",
+  "run_date": "2026-12-15",
+  "settings": {
+    "run_date": "2026-12-15",
+    "update_from": "2026-07-01",
+    "indexed_from": "2026-08-01",
+    "epmc_cap": 2000,
+    "epmc_update_cap": 5000,
+    "leaf_epmc_cap": 2000,
+    "crossref_rows": 100,
+    "leaf_crossref_rows": 50,
+    "sources": "europepmc,crossref",
+    "user_agent": "cbias-meta-analysis/3.0",
+    "emotion_block_leaf_layer": "\"anger\" OR \"angry\" OR \"frustration\" OR \"provocation\" OR \"fear\" OR \"anxiety\" OR \"anxious\" OR \"threat\" OR \"worry\" OR \"sadness\" OR \"sad mood\" OR \"dysphoria\" OR \"grief\" OR \"depressed mood\" OR \"happiness\" OR \"positive mood\" OR \"positive affect\" OR \"happy mood\" OR \"excitement\" OR \"enthusiasm\" OR \"exhilaration\" OR \"elation\" OR \"relaxation\" OR \"calmness\" OR \"serenity\" OR \"relief\" OR \"disgust\" OR \"revulsion\" OR \"moral disgust\" OR \"guilt\" OR \"shame\" OR \"embarrassment\" OR \"humiliation\" OR \"pride\" OR \"gratitude\" OR \"hope\" OR \"optimism\" OR \"surprise\" OR \"awe\" OR \"curiosity\" OR \"astonishment\" OR \"amusement\" OR \"humor\" OR \"nostalgia\" OR \"affection\" OR \"compassion\" OR \"empathy\" OR \"romantic love\" OR \"envy\" OR \"jealousy\" OR \"contempt\" OR \"schadenfreude\" OR \"interpersonal trust\" OR \"distrust\" OR \"suspicion\" OR \"mistrust\" OR \"acute stress\" OR \"psychosocial stress\" OR \"time pressure\" OR \"tension\" OR \"loneliness\" OR \"social exclusion\" OR \"ostracism\" OR \"rejection\" OR \"helplessness\" OR \"powerlessness\" OR \"perceived control\" OR \"loss of control\" OR \"boredom\" OR \"mental fatigue\" OR \"ego depletion\" OR \"sleep deprivation\" OR \"uncertainty\" OR \"ambiguity\" OR \"confusion\" OR \"vulnerability\" OR \"insecurity\" OR \"perceived vulnerability\" OR \"mood induction\" OR \"emotion induction\" OR \"incidental emotion\" OR \"affective state\" OR \"regret\" OR \"disappointment\" OR \"counterfactual thinking\" OR \"anticipated regret\" OR \"craving\" OR \"desire\" OR \"anticipation\" OR \"appetitive motivation\" OR \"moral outrage\" OR \"moral emotion\" OR \"indignation\" OR \"righteous anger\" OR \"emotional arousal\" OR \"physiological arousal\" OR \"affective arousal\" OR \"autonomic arousal\" OR emotion* OR mood OR affect* OR feeling* OR stress OR arousal",
+    "design_block_leaf_layer": "experiment* OR induc* OR manipulat* OR random*",
+    "crossref_leaf_anchor": "emotion"
+  },
+  "n_queries_logged": 734,
+  "queries_by_source_and_status": {
+    "crossref:ok": 618,
+    "europepmc:ok": 116
+  },
+  "europepmc_hit_count_total": 20960,
+  "europepmc_queries_over_cap": 1,
+  "n_raw_records": 51046,
+  "by_source": {
+    "crossref": 30607,
+    "europepmc": 20439
+  },
+  "by_window": {
+    "full": 51046
+  },
+  "n_unique_doi": 36216,
+  "year_range": [
+    1861,
+    2027
+  ],
+  "elapsed_seconds": 6331.4
+}

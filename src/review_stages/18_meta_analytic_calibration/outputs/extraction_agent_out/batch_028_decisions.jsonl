@@ -1,0 +1,10 @@
+{"record_id": "R8E8A805AB", "decision": "excluded", "reason": "trait_not_state: social anxiety (SPIN) is a trait-like predictor; the threat-related goal is a cognitive task manipulation, not an affective state", "n_rows": 0}
+{"record_id": "R1F3BF1173", "decision": "excluded", "reason": "trait_not_state: groups formed by median split on trait anxiety (STAI-T), a stable disposition", "n_rows": 0}
+{"record_id": "RD3D4E6D4C", "decision": "excluded", "reason": "non_affective_predictor: alcohol cue exposure manipulates craving, a motivational state rather than an emotion, mood, affect or stress state", "n_rows": 0}
+{"record_id": "R2CE1D91F3", "decision": "included", "reason": "1 contrast: Experiment 1 correlation of state disgust (pre-block self-report) with oculomotor avoidance; low quality proxy outcome", "n_rows": 1}
+{"record_id": "R0407FD30E", "decision": "excluded", "reason": "no_bias_outcome: don't-know responses to affective versus cognitive risk items; the predictor is item wording, not a measured or induced state", "n_rows": 0}
+{"record_id": "RAC9979ABE", "decision": "included", "reason": "1 contrast: threatening versus neutral information, disgust manipulation check, memory bias for threat-related items", "n_rows": 1}
+{"record_id": "R9F500DCCA", "decision": "included", "reason": "1 contrast: state anger (STAXI-2 state) correlated with negative attribution to neutral faces, Table 4; secondary to the trait anger focus", "n_rows": 1}
+{"record_id": "RD361BD2EE", "decision": "excluded", "reason": "trait_not_state: parental and infant anxiety dispositions (DASS, infant temperament questionnaire) are trait-like predictors", "n_rows": 0}
+{"record_id": "R88602C2FB", "decision": "excluded", "reason": "stimulus_not_state: predictor is infant attention to emotional faces; the infant's own affective state is not manipulated or measured, and the outcome is attachment classification", "n_rows": 0}
+{"record_id": "R62CCF7BF5", "decision": "excluded", "reason": "affect_is_outcome: family violence exposure is a history, not a state; observed fear is analysed as the outcome of attention-bias groups", "n_rows": 0}

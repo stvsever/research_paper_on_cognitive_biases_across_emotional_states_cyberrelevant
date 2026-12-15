@@ -1,0 +1,9 @@
+{"record_id": "R68B9D888A", "decision": "excluded", "reason": "non_affective_predictor: service canine presence is not an affective state of the participant; the emotional content is in the stimuli only", "n_rows": 0}
+{"record_id": "RE2A4D2167", "decision": "excluded", "reason": "stimulus_not_state: emotional facial images and words are feedback stimuli; the participant's own state is not manipulated or measured", "n_rows": 0}
+{"record_id": "R343662EF4", "decision": "excluded", "reason": "stimulus_not_state: chemosensory anxiety signals and fearful faces are stimulus context; outcomes are startle and ERP measures, not bias judgments", "n_rows": 0}
+{"record_id": "RB82A18E31", "decision": "excluded", "reason": "diagnosis_not_state: predictor is bipolar patients versus healthy controls; film clips are stimuli", "n_rows": 0}
+{"record_id": "R99AE7ED7C", "decision": "excluded", "reason": "trait_not_state: attachment security is a trait; loneliness is well-being and no cognitive bias outcome is measured", "n_rows": 0}
+{"record_id": "RA2477A19B", "decision": "excluded", "reason": "stimulus_not_state: emotional intensity of face pairs; the participant's own state is not manipulated or measured", "n_rows": 0}
+{"record_id": "R432A643C1", "decision": "excluded", "reason": "affect_is_outcome: psychological distress is the outcome; the predictor is residual physical COVID-19 symptoms and no named bias is measured", "n_rows": 0}
+{"record_id": "R8DF38E0CF", "decision": "excluded", "reason": "stimulus_not_state: emotional content of T1 and distractor words; the participant's own state is not manipulated or measured", "n_rows": 0}
+{"record_id": "R69F033B1C", "decision": "excluded", "reason": "no_bias_outcome: the awe induction is eligible, but the outcome is money allocated in the dictator game (prosocial giving), not a named cognitive bias", "n_rows": 0}

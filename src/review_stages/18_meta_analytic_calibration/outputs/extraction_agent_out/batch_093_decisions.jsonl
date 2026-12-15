@@ -1,0 +1,9 @@
+{"record_id": "R470616D22", "decision": "excluded", "reason": "trait_not_state: long-term Tai Chi practice versus controls; no affective state induced or measured as the predictor", "n_rows": 0}
+{"record_id": "RDCC8019AD", "decision": "excluded", "reason": "trait_not_state: childhood abuse history and alexithymia are trait-level measures; no state induced or measured", "n_rows": 0}
+{"record_id": "RF67441050", "decision": "excluded", "reason": "non_affective_predictor: inoculation priming and inoculation game; no affective state manipulated or measured as the predictor", "n_rows": 0}
+{"record_id": "R193FD5576", "decision": "excluded", "reason": "diagnosis_not_state: problem-gambler versus control group; transdiagnostic symptom dimensions are trait-level", "n_rows": 0}
+{"record_id": "R5F03B096C", "decision": "excluded", "reason": "trait_not_state: high versus low trait anxiety groups; the state anxiety control analysis reports no statistic", "n_rows": 0}
+{"record_id": "R1FE7B5052", "decision": "excluded", "reason": "stimulus_not_state: neutral, angry and happy faces rated by youth; participant state not manipulated or measured", "n_rows": 0}
+{"record_id": "RF786C9B3D", "decision": "included", "reason": "1 contrast: Experiment 3 negative versus neutral video, false memory for critical lures, t(38); Experiments 1, 2 and 4 give accuracy or p values only for the video effect", "n_rows": 1}
+{"record_id": "R82A7A9729", "decision": "excluded", "reason": "packet_incomplete: Study 1 condition x image-type interaction F(1, 102) = 5.39 is in the packet, but the number of participants analysed for it is not stated; read full text for N", "n_rows": 0}
+{"record_id": "RA8E4406E3", "decision": "excluded", "reason": "affect_is_outcome: anxiety and happiness are regressed on perceived risk; affect is the outcome, not the predictor", "n_rows": 0}

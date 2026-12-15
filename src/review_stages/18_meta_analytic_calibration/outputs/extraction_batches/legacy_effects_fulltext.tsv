@@ -1,0 +1,317 @@
+record_id	first_author	year	doi	emotion_construct	bias_construct	es_type	es_value	has_fulltext	fulltext_route	prefilter	batch	known_wrong
+RBB2F65542	Ommen	2010	10.1080/20932685.2010.10593061	joy (IAPS prime)	halo/heuristic product evaluation	eta2p	0.108	False	none	no packet		
+R9CF30D5A0	Ellis	2018	10.1177/0272989x18806493	induced fear	willingness to take a preventive medication that carries side-effect risk	beta	0.14	True	cache:pmc_efetch	kept	batch_001	
+R12D46DAD4	Alfeo	2025	10.1038/s41598-025-16277-x	induced state anger	incidental-emotion carryover into responsibility judgment	eta2p	0.03	True	cache:europepmc_xml	kept	batch_043	
+R35D58DCB6	Suo	2021	10.3389/fnins.2021.638989	anger prime	present bias / immediate-reward choice	eta2p	0.153	True	cache:europepmc_xml	kept	batch_050	
+R1A72ADE5B	Deng	2022	10.11621/pir.2022.0110	negative affective word context	DRM critical-lure false alarms	eta2p	0.2	True	cache:europepmc_xml	kept	batch_264	
+R20722CB5C	Kochanowska	2024	10.1038/s41598-024-83935-x	positive affective prime	affect misattribution in choice	or	1.11	True	cache:europepmc_xml	kept	batch_168	
+R20722CB5C	Kochanowska	2024	10.1038/s41598-024-83935-x	positive affective prime	affect misattribution in choice	or	1.08	True	cache:europepmc_xml	kept	batch_168	
+R402604756	Mirandola	2016	10.1371/journal.pone.0148716	positive mood before retrieval	causal inferential false memory	or	0.52	True	cache:europepmc_xml	kept	batch_087	
+R402604756	Mirandola	2016	10.1371/journal.pone.0148716	negative mood before retrieval	causal inferential false memory	or	0.35	True	cache:europepmc_xml	kept	batch_087	
+RF4DD6F143	Chao	2022	10.31234/osf.io/sbgj4	induced boredom (peg-turning)	impulsive intertemporal choice	eta2p	0.07	False	none	no packet		
+R49FEEE644	Martinie	2017	10.1371/journal.pone.0180531	positive incidental mood	dissonance-driven attitude change (heuristic processing)	eta2p	0.06	True	cache:europepmc_xml	kept	batch_090	
+R0DB8D61CD	Jung	2024	10.3389/fpsyg.2024.1411747	high vs low state anxiety	attentional capture by warning stimuli	eta2p	0.03	True	cache:europepmc_xml	kept	batch_094	
+R9F97EEC51	Winkielman	2022	10.3389/fpsyg.2022.958918	happy facial prime	choice of riskiest gamble	t_paired	2.67	True	cache:europepmc_xml	kept	batch_001	
+R6134FAF23	Kopaeva	2026	10.3758/s13415-025-01394-x	induced negative mood	mood-congruent facilitation of valenced word processing	t_paired	2.15	True	cache:europepmc_xml	kept	batch_624	
+RA7CE4AD53	Fiorenzato	2024	10.1371/journal.pone.0299591	induced fear	delay discounting steepness	d	0.45	True	cache:europepmc_xml	kept	batch_061	
+R82CDA13E5	Yang	2024	10.3390/bs14121186	acute psychosocial stress	risk-adjustment calibration	d	0.6	True	cache:europepmc_xml	kept	batch_001	
+RE1300EB03	Alexeeva	2018	10.1007/s10865-018-9919-6	depressed mood induction	attentional bias toward health-threat cues	d	1.06	True	cache:europepmc_xml	kept	batch_007	
+RF9051A69E	Manuel	2019	10.1038/s41598-019-55157-z	positive emotional pictures	delay discounting (high-magnitude rewards)	eta2p	0.217	True	cache:europepmc_xml	kept	batch_001	
+R3A2E63DD6	Zhao	2024	10.1002/brb3.3491	incidental positive emotion	risk-seeking rate	eta2p	0.11	True	cache:europepmc_xml	kept	batch_041	
+RDEE009EA5	Carfora	2021	10.3389/fpsyg.2021.583209	message-induced anger	heuristic (vs systematic) message processing	beta	0.38	True	cache:europepmc_xml	kept	batch_056	
+RDEE009EA5	Carfora	2021	10.3389/fpsyg.2021.583209	message-induced fear	message evaluation favourability	beta	0.79	True	cache:europepmc_xml	kept	batch_056	
+R72BBE1417	Savulich	2019	10.1038/s41398-019-0634-z	CO2-induced acute anxiety	heuristic search strategy in information search	d	0.45	True	cache:europepmc_xml	kept	batch_086	
+RD4004BDEB	Sambrano	2022	10.1007/s42761-022-00109-6	threat of shock	risk aversion parameter	d	0.023	True	cache:europepmc_xml	kept	batch_086	
+RC2D2197B0	Hengen	2021	10.3389/fpsyg.2021.578293	high vs low social anxiety under stress	risk-avoidant choice	eta2p	0.18	True	cache:europepmc_xml	kept	batch_003	
+RB09077E80	Pardilla-Delgado	2016	10.1101/lm.039354.115	cortisol response to psychosocial stress	DRM critical-lure response bias	r	0.42	True	cache:europepmc_xml	kept	batch_008	
+R8CF7E02F3	Gangemi	2025	10.3389/fpsyg.2025.1518752	induced guilt	preference for the riskless option	t_ind	4.9	True	cache:europepmc_xml	kept	batch_054	
+R41A13F908	Haushofer	2013	10.1371/journal.pone.0078597	psychosocial stress	intertemporal choice consistency	beta	0.0764	True	cache:europepmc_xml	kept	batch_276	
+R892ECC8DC	Mermin-Bunnell	2022	10.1371/journal.pone.0267735	disgust-image priming	compliance with public-health messaging	eta2p	0.014	True	cache:europepmc_xml	kept	batch_005	
+R0334292E2	Liu	2026	10.1186/s40359-026-04543-0	positive valence anticipation	affective forecasting bias	d	0.24	True	cache:europepmc_xml	kept	batch_005	
+R3C6017E7C	Hu	2025	10.1093/scan/nsaf123	trait anxiety level	distractor-evoked attentional bias to angry faces	r	0.392	True	cache:europepmc_xml	kept	batch_056	
+RDC82880A4	Lempert	2012	10.3389/fpsyg.2012.00251	acute anticipatory stress	delay discounting rate	f	1.8	True	cache:europepmc_xml	kept	batch_005	
+R52B71E830	Fujita	2026	10.3389/frai.2026.1716094	emotionally framed dispute content	preference for human over algorithmic adjudication	t_ind	5.89	True	cache:europepmc_xml	kept	batch_006	
+R52B71E830	Fujita	2026	10.3389/frai.2026.1716094	emotionally framed dispute content	preference for human over algorithmic adjudication	t_ind	2.18	True	cache:europepmc_xml	kept	batch_006	
+RDBB75FFFF	Banire	2025	10.1038/s41598-025-20351-9	anxiety symptoms	dwell-time bias to threat faces	r	0.15	True	cache:europepmc_xml	kept	batch_104	
+R4CD57C7A3	Ponferrada	2025	10.1057/s41599-025-05652-8	negatively valenced framing	self-assessment of own performance	eta2p	0.007	True	cache:europepmc_xml	kept	batch_007	
+R7FC0E8B27	Heerema	2025	10.1038/s44271-025-00241-6	induced happiness (vs sadness)	risky costly-choice rate	beta	0.07	True	cache:europepmc_xml	kept	batch_060	
+R7FC0E8B27	Heerema	2025	10.1038/s44271-025-00241-6	induced happiness (vs sadness)	delay-costly choice rate	beta	0.06	True	cache:europepmc_xml	kept	batch_060	
+R509DE3BF0	Leenaerts	2025	10.1192/bjo.2025.10821	Montreal Imaging Stress Task	food delay discounting log(k)	t_paired	2.14	True	cache:europepmc_xml	kept	batch_111	
+R195FC1E79	Paul	2012	10.1371/journal.pone.0037011	subliminal smiling-face prime	affective misattribution onto neutral targets	f	3.107	True	cache:europepmc_xml	kept	batch_008	
+R195FC1E79	Paul	2012	10.1371/journal.pone.0037011	trait social anxiety	affective priming magnitude	r	0.323	True	cache:europepmc_xml	kept	batch_008	
+R57CBB5AD3	Touloupis	2023	10.1007/s13278-023-01073-0	loneliness	self-disclosure to unknown online contacts	r	0.14	True	cache:europepmc_xml	kept	batch_018	
+R728E9C97E	Wroblewski	2026	10.1038/s41598-026-48156-4	technology anxiety	acceptance of autonomous systems	beta	0.1	True	cache:europepmc_xml	kept	batch_618	
+R9A23158B5	von Kalckreuth	2026	10.2196/71124	disease-related stigma	willingness to upload records to an EHR	or	0.13	True	cache:europepmc_xml	kept	batch_1140	
+R5DE2E835E	Zhu	2026	10.3389/fpsyg.2026.1768759	depressive affect	intention to adopt an AI system	beta	0.128	True	cache:europepmc_xml	kept	batch_191	
+R9B5651F8A	Copping	2022	10.1016/j.paid.2022.111604	state anxiety	compliance with authority guidance	r	0.157	True	cache:europepmc_xml	kept	batch_213	
+R70362F1D1	Krekel	2023	10.1038/s41598-023-33136-9	life satisfaction	compliance with preventive guidance	beta	0.02	True	cache:europepmc_xml	kept	batch_597	
+RA4298EDB5	Stump	2025	10.3758/s13415-025-01266-4	corrugator-indexed negative affect	illusory truth / truth judgement	or	0.89	True	cache:europepmc_xml	kept	batch_278	
+R7DD458D73	Koellinger	2015	10.1371/journal.pone.0143263	induced joy (unexpected good news)	absolute overconfidence	d	0.37	True	cache:europepmc_xml	kept	batch_008	
+R8CF7E02F3	Gangemi	2025	10.3389/fpsyg.2025.1518752	induced guilt	fairness evaluation of a penalty	f	77.79	True	cache:europepmc_xml	kept	batch_054	
+R32A18727A	Habib	2015	10.3389/fpsyg.2015.00253	incidental anger	framing effect on risky choice	d	0.6	True	cache:europepmc_xml	kept	batch_132	
+R46FCC351B	Pabst	2013	10.3389/fnbeh.2013.00142	acute psychosocial stress	framing effect in the loss domain	eta2p	0.06	True	cache:europepmc_xml	kept	batch_106	
+R05F714246	Czekalla	2021	10.1038/s41598-021-96264-0	increase in negative affect	self-beneficial belief updating	r	0.217	True	cache:europepmc_xml	kept	batch_1115	
+R05F714246	Czekalla	2021	10.1038/s41598-021-96264-0	social-evaluative stress	negativity bias in belief updating	r	0.242	True	cache:europepmc_xml	kept	batch_1115	
+RE1C561CB7	Gagne	2022	10.1371/journal.pcbi.1010176	anxiety-specific factor score	negatively biased belief updating	r	0.32	True	cache:europepmc_xml	kept	batch_014	
+R2AE17012E	Roberts	2022	10.1177/09567976211026983	time pressure / urgency	framing effect magnitude	d	1.46	True	cache:europepmc_xml	kept	batch_248	
+R16DD19CBA	Provenzano	2019	10.1093/scan/nsz065	negative mood induction	mood-congruent emotional Stroop interference	f	4.69	True	cache:europepmc_xml	kept	batch_055	
+RFE682CDA3	Tamera	2022	10.3389/fnbeh.2022.944363	positive mood induction	valence bias in emotional memory	eta2p	0.028	True	cache:europepmc_xml	kept	batch_003	
+R6751B39FA	Surber	2024	10.3389/fpsyt.2024.1338194	emotional face prime	deployment of attention to emotional targets	eta2p	0.016	True	cache:europepmc_xml	kept	batch_172	
+R70E6988C3	Gong	2025	10.1186/s40359-025-02440-6	post-traumatic stress	belief in online misinformation	beta	0.31	True	cache:europepmc_xml	kept	batch_241	
+RF13D10A83	He	2025	10.3389/fpsyg.2025.1537658	negative emotionality	overconfidence	beta	0.216	True	cache:europepmc_xml	kept	batch_010	
+RA1E89B695	Sheehan	2024	10.1007/s10802-024-01194-w	positive affect	impulsive intertemporal decision-making	r	0.202	True	cache:europepmc_xml	kept	batch_608	
+RBC09637A3	Mayiwar	2021	10.3389/fpsyg.2021.674059	immersed (vs distanced) fear	optimistic risk estimation	d	0.25	True	cache:europepmc_xml	kept	batch_065	
+RBC09637A3	Mayiwar	2021	10.3389/fpsyg.2021.674059	immersed (vs distanced) anger	optimistic risk estimation	d	0.19	True	cache:europepmc_xml	kept	batch_065	
+R4831B23BB	She	2017	10.3389/fpsyg.2017.01371	induced fear strength	preference shift toward the riskless option	r	0.221	True	cache:europepmc_xml	kept	batch_120	
+R4831B23BB	She	2017	10.3389/fpsyg.2017.01371	induced anger strength	preference shift toward the risky option	r	0.276	True	cache:europepmc_xml	kept	batch_120	
+R5012EFF53	Kaczmarek	2017	10.3389/fpsyg.2017.00239	fear-then-relief emotional seesaw	mindless compliance and impaired message recall	eta2p	0.19	True	cache:europepmc_xml	kept	batch_123	
+REDF750283	Song	2023	10.1016/j.chb.2022.107439	positive emotion toward the message	intention to share misinformation	beta	0.47	True	cache:europepmc_xml	kept	batch_196	
+R0E3FF29E0	Xu	2024	10.1186/s12889-024-18019-6	loneliness	bedtime procrastination	beta	0.5	True	cache:europepmc_xml	kept	batch_254	
+R151FA8678	Bord	2023	10.3390/healthcare11040601	negative emotions	compliance with authority regulations	t_ind	0.2	True	cache:europepmc_xml	kept	batch_399	
+R151FA8678	Bord	2023	10.3390/healthcare11040601	positive emotions	compliance with authority regulations	t_ind	1.75	True	cache:europepmc_xml	kept	batch_399	
+RA9D53C396	Xu	2022	10.3389/fpsyg.2022.592584	trait anger	risk preference under gain/loss framing	or	0.5	True	cache:europepmc_xml	kept	batch_056	
+R31B4283C3	Ma	2019	10.1177/1474704919897601	romantic love priming	attentional capture by attractive alternatives	eta2p	0.09	True	cache:europepmc_xml	kept	batch_032	
+RE19E66822	Lu	2025	10.3389/fpsyg.2025.1597502	crisis / mortality salience	conformity	d	1.38	True	cache:europepmc_xml	kept	batch_111	
+RC8A9DCAB1	Van	2013	10.1080/17470218.2012.727837	high-arousal induced mood	gist-based false recall in the DRM paradigm	eta2p	0.02	True	cache:unpaywall_pdf	kept	batch_001	
+R1BFEEB122	Minton	2021	10.1037/emo0000798	positive affective image context	mood-congruent positive evaluation of the medication	eta2p	0.029	True	cache:pmc_efetch	kept	batch_001	
+RA4E345263	Zhou	2021	10.3389/fpsyg.2021.782472	positive incidental affect from video clips	delay discounting rate in intertemporal choice	eta2p	0.05	True	cache:europepmc_xml	kept	batch_001	
+R2CA410837	Charpentier	2016	10.1038/srep24746	threat of shock (induced state anxiety)	working memory for mood-congruent fearful faces	eta2p	0.059	True	cache:europepmc_xml	kept	batch_002	
+R3DF2E07DD	Parker	2025	10.1007/s12144-025-08397-4	induced negative mood	mood-congruent attentional bias in spatial cuing	d	0.15	True	cache:unpaywall_pdf	kept	batch_002	
+RDA9E58891	Taylor	2011	10.1037/a0021301	social anxiety symptom level	shift of attention toward positive versus threat cues	beta	0.44	True	cache:pmc_efetch	kept	batch_002	
+RDB434422C	Zoladz	2017	10.1016/j.yhbeh.2017.04.003	acute pre-learning stress (cold pressor)	misinformation effect in a forced confabulation paradigm	eta2p	0.08	True	cache:pmc_efetch	kept	batch_002	
+R6055F7DE5	Singh	2023	10.3389/fnins.2023.1214271	negative-then-positive emotional recall	short-term disadvantageous deck selection in the Iowa Gambling Task	eta2p	0.03	True	cache:europepmc_xml	kept	batch_003	
+R0F478117D	Duke	2014	10.3389/fpsyg.2014.00328	happy-face affective prime	liberal response bias in familiarity-based recognition	t_paired	1.746	True	cache:europepmc_xml	kept	batch_003	
+R873429AA0	Schneider	2017	10.1371/journal.pone.0188781	anticipated pride	affect-congruent shift in pro-environmental choice	beta	0.23	True	cache:europepmc_xml	kept	batch_003	
+RB0981FEA7	Miendlarzewska	2013	10.3389/fpsyg.2013.00112	threat of shock (induced anxiety)	response criterion in recognition memory	eta2p	0.12	True	cache:europepmc_xml	kept	batch_004	
+R42E8E1BB4	Griskevicius	2009	10.1509/jmkr.46.3.384	fear-inducing television context	persuasiveness of social-proof appeals	d	0.22	True	cache:pmc_efetch	kept	batch_004	
+R42E8E1BB4	Griskevicius	2009	10.1509/jmkr.46.3.384	fear-inducing television context	persuasiveness of scarcity appeals	d	0.30	True	cache:pmc_efetch	kept	batch_004	
+R6EAD1C32F	Hu	2025	10.1101/2025.04.24.25326135	trait anxiety level	distractor-evoked attentional bias toward threat	r	0.392	True	cache:unpaywall_pdf	kept	batch_004	
+RE16E0F355	Chang	2025	10.26828/cannabis/2024/000275	acute stress induction	delay discounting rate	eta2p	0.04	True	cache:europepmc_xml	kept	batch_005	
+R3A202D894	Ille	2013	10.4236/ojd.2013.24012	major depressive episode (depressed mood)	negative bias in emotion intensity estimation	t_ind	3.48	True	cache:unpaywall_pdf	kept	batch_005	
+R28F5B5B30	Leventon	2014	10.1016/j.dcn.2014.07.007	high-arousal emotional scenes	selective memory enhancement for emotionally arousing content	eta2p	0.24	True	cache:europepmc_xml	kept	batch_006	
+RB44DC44E6	Jakubowski	2023	10.1177/17470218221129793	positively evaluated musical cue	valence of the retrieved autobiographical memory	beta	0.47	True	cache:europepmc_xml	kept	batch_006	
+RAC57B1026	Efimov	2021	10.3389/fpsyg.2021.796016	joyful induced mood	risky option choice under gain and loss framing	eta2p	0.002	True	cache:europepmc_xml	kept	batch_006	
+RFDA0CD241	Lemoult	2012	10.3389/fnint.2012.00076	major depressive disorder	mood-congruent affective priming of friendliness judgments	eta2p	0.01	True	cache:europepmc_xml	kept	batch_007	
+RDEBA848EE	Crandall	2022	10.1186/s12889-022-13969-1	increase in perceived life stress during the pandemic	delay discounting rate	beta	0.03	True	cache:europepmc_xml	kept	batch_007	
+R55FD4D99F	Sablottny	2026	10.1016/j.appet.2026.108472	acute psychosocial stress induction	dwell-time attentional bias toward food cues	r	0.248	True	cache:unpaywall_pdf	kept	batch_008	
+RE4E356657	Stamatis	2020	10.1016/j.brat.2020.103609	post-hurricane repetitive negative thinking	loss-averse decision making during acute stress	beta	0.30	True	cache:pmc_efetch	kept	batch_009	
+R0246AE811	Grossheinrich	2018	10.3389/fpsyg.2018.02577	induced sad mood	mood-congruent attentional bias toward sad adult faces	eta2p	0.39	True	cache:europepmc_xml	kept	batch_009	
+RB7CE85175	Andreotti	2015	10.1007/s10608-014-9659-z	acute laboratory social stress	attentional bias to unmasked social threat words	d	0.08	True	cache:pmc_efetch	kept	batch_009	
+RE693A50DB	Bachmann	2024	10.1037/emo0001322	state anxiety level	threat-related versus positive attentional bias index	r	0.206	True	cache:pmc_efetch	kept	batch_010	
+REF6ECAE9D	Paolini	2021	10.3389/fpsyg.2021.588944	integral sadness toward the outgroup	interethnic ingroup-favouring bias	eta2p	0.08	True	cache:europepmc_xml	kept	batch_010	
+R863B7EBC5	Russo	2006	10.1080/09658210500343166	high trait anxiety	mood-congruent free recall of threat-related words	t_ind	5.46	True	cache:pmc_efetch	kept	batch_010	
+RE4D8B1ED1	Storbeck	2014	10.1371/journal.pone.0092024	induced high arousal	overestimation of height and target size	eta2p	0.03	True	cache:europepmc_xml	kept	batch_011	
+R2B9538CEF	Aktar	2018	10.1111/desc.12772	child anxiety level	attentional bias to threat in visual search	beta	0.28	True	cache:europepmc_xml	kept	batch_012	
+RB074DCC40	Woody	2017	10.1016/j.bpsc.2016.12.007	negative mood induction	difficulty inhibiting attention to sad faces	eta2p	0.30	True	cache:pmc_efetch	kept	batch_012	
+RED9E3B704	Bohne	2021	10.3389/fpsyg.2021.657269	major depression or depressive symptoms	attentional bias toward sad infant faces	eta2p	0.095	True	cache:europepmc_xml	kept	batch_012	
+RE6EBB6054	Robinson	2015	10.3389/fpsyg.2015.01315	threat of shock (induced anxiety)	framing effect on risky choice	eta2p	0.017	True	cache:europepmc_xml	kept	batch_012	Robinson 2015
+RC2B445990	Hengen	2019	10.3389/fpsyg.2019.01676	fear of the target object	overestimation of the probability of a negative outcome	beta	0.32	True	cache:europepmc_xml	kept	batch_013	
+RCE72953A1	Sambrano	2024	10.21203/rs.3.rs-3873970/v1	trait anxiety level	affect-driven shift in ambiguity aversion	r	0.190	True	cache:unpaywall_pdf	kept	batch_013	
+R9A3B1FF02	Jonkman	2017	10.1371/journal.pone.0181213	induced dysphoric mood	task-unrelated mind wandering during sustained attention	eta2p	0.16	True	cache:europepmc_xml	kept	batch_014	
+RDF5CC5522	Cooper	2019	10.1177/0956797619836093	viewing negative emotional images	remembered visual-salience bias	d	0.44	True	cache:unpaywall_html	kept	batch_018	
+RAAA0A9FF3	Song	2024	10.3390/jcm13144206	trait anxiety level	attentional bias toward angry faces	r	0.36	True	cache:europepmc_xml	kept	batch_018	
+RC55CA9215	Brainerd	2010	10.1016/j.jecp.2010.04.013	negative-valence event material	false-memory distortion	eta2p	0.12	True	cache:pmc_efetch	kept	batch_015	
+R0A1E91789	Greenberg	2014	10.3389/fpsyg.2014.00083	sad mood induction	latency to retrieve a mood-incongruent autobiographical memory	t_ind	0.30	True	cache:europepmc_xml	kept	batch_018	
+R834B921B8	Kubota	2014	10.1016/j.biopsycho.2014.07.020	acute stress	dispositional weighting in the fundamental attribution error	eta2p	0.07	True	cache:pmc_efetch	kept	batch_018	
+R54A3C56CC	van Dijke	2017	10.1177/1948550617722198	induced disgust	severity of purity-related moral judgment	d	0.26	True	cache:europepmc_xml	kept	batch_018	
+R131FD6F85	Humphreys	2016	10.1111/jcpp.12607	high early-life stress exposure	attentional bias away from fearful facial expressions	d	0.54	True	cache:pmc_efetch	kept	batch_019	
+RB2B047C1E	Satmarean	2022	10.1371/journal.pone.0261882	reactive aggression and trait anger	attentional bias toward angry faces	beta	0.22	True	cache:europepmc_xml	kept	batch_019	
+RE14906DE2	Pascal	2023	10.3389/fpsyg.2023.1177263	incidental disgust induction	cognitive prejudice toward the ethnic minority target	f	58.81	True	cache:europepmc_xml	kept	batch_018	
+RC186FE034	Barnato	2013	10.1097/ccm.0b013e31828a233d	emotion-arousing surrogate decision scenario	confidence in the code-status decision	or	0.45	True	cache:pmc_efetch	kept	batch_019	
+R08B0EFC3C	Ao	2020	10.3389/fnhum.2020.593010	depressive symptom severity	early attentional bias toward sad cues	r	0.366	True	cache:europepmc_xml	kept	batch_020	
+R224FEBF1E	Olatunji	2011	10.1002/da.20806	worry symptom level	attentional interference from emotional distractors	r	0.31	True	cache:pmc_efetch	kept	batch_021	
+REE064DDEA	Lin	2014	10.1037/a0035705	positive-valence episodic future thinking	delay discounting rate	f	5.97	True	cache:pmc_efetch	kept	batch_022	
+RA45367083	Manuel	2020	10.1093/scan/nsaa085	negative emotion induction	delay discounting rate	eta2p	0.131	True	cache:europepmc_xml	kept	batch_022	
+R4328B9D51	Jin	2024	10.3390/bs14040299	recalled own joyful experience as anchor	egocentric anchoring in interpersonal emotion-intensity judgment	eta2p	0.039	True	cache:europepmc_xml	kept	batch_022	
+R067753737	Fantoni	2016	10.7717/peerj.1677	comfortable reaching posture (positive hedonic state)	sensitivity to happiness in facial expressions	d	1.94	True	cache:europepmc_xml	kept	batch_023	
+RCFCE5E840	Kim	2016	10.3389/fpsyg.2016.01841	state anxiety level	attentional bias toward angry faces	beta	0.43	True	cache:europepmc_xml	kept	batch_023	
+R08BDFB1D2	Ni	2023	10.3390/ijerph20043772	fear evoked by the AI-voiced message	climate risk perception	beta	0.15	True	cache:europepmc_xml	kept	batch_023	
+RBAF1683CB	Ladd	2015	10.3389/fpsyg.2015.00701	state anxiety level	mere-exposure preference for studied items	beta	0.26	True	cache:europepmc_xml	kept	batch_023	
+R14E9C1C53	Kumar	2026	10.1016/j.cognition.2026.106487	larger valence-related affective surprise	item recognition memory the next day	beta	0.088	True	cache:pmc_efetch	kept	batch_024	
+R3B7F5F44F	Iacoviello	2014	10.1002/jts.21899	anxiety symptom level	attention-bias variability	r	0.43	True	cache:pmc_efetch	kept	batch_023	
+R508060156	Gladwin	2020	10.1080/20445911.2020.1805453	trait verbal aggression	spatial attentional bias for angry expressions	r	0.20	True	cache:unpaywall_pdf	kept	batch_024	
+RBF5BE97C2	Wirth	2018	10.1371/journal.pone.0207695	trait anxiety level	attentional bias toward angry faces	r	0.441	True	cache:europepmc_xml	kept	batch_024	
+R73C145450	Knobel	2024	10.3389/fpsyg.2024.1348079	higher acute arousal	flanker interference effect on accuracy	r	0.415	True	cache:europepmc_xml	kept	batch_024	
+RE77BE9626	Mogg	2007	10.1016/j.biopsycho.2007.07.005	high trait anxiety	gaze-orienting bias toward intense angry faces	d	0.91	True	cache:europepmc_xml	kept	batch_025	
+R30A6C5377	Rennung	2015	10.1371/journal.pone.0136750	shared sorrow (negative mood) induction	group identification and cohesion	eta2p	0.05	True	cache:europepmc_xml	kept	batch_025	
+R6F71A3C72	Kafkas	2025	10.3389/fpsyg.2025.1652428	high state anxiety	memory advantage for unexpected events	eta2p	0.04	True	cache:europepmc_xml	kept	batch_025	
+RD4BB5631B	Han	2024	10.1038/s41598-024-76701-6	high pandemic-threat priming	temporal discounting rate	eta2p	0.018	True	cache:europepmc_xml	kept	batch_026	
+R21C56946A	Shen	2021	10.21203/rs.3.rs-132305/v1	higher negative emotion during the pandemic	reduced adoption of preventive measures	beta	0.28	True	cache:unpaywall_pdf	kept	batch_026	
+R5B4DE3B77	Boboc	2024	10.1177/17455057241259176	moderate-to-severe premenstrual dysphoric symptoms	detection threshold for negative facial emotion	eta2p	0.107	True	cache:europepmc_xml	kept	batch_027	
+R20EB5D6AA	Xie	2022	10.1016/j.jbusres.2022.04.073	high-threat pandemic advertising appeal	persuasive effect of the altruistic appeal on brand attitude	eta2p	0.06	True	cache:europepmc_xml	kept	batch_027	
+R8AC871B6C	Buelow	2013	10.3389/fpsyg.2013.00773	induced negative mood	disadvantageous deck selection under risk in the Iowa Gambling Task	eta2p	0.043	True	cache:europepmc_xml	kept	batch_027	
+R8E8A805AB	Vogt	2022	10.1371/journal.pone.0271752	social anxiety symptom level	attentional bias toward angry faces	r	0.164	True	cache:europepmc_xml	kept	batch_028	
+R0407FD30E	Janssen	2018	10.1111/bjhp.12296	affective feelings-based risk appraisal	do-not-know responding on risk perception items	or	0.64	True	cache:pmc_efetch	kept	batch_028	
+R10FA1D451	Williams	2024	10.1007/s12144-024-05641-1	high trait anxiety	accuracy cost for threat-relevant target faces	d	0.58	True	cache:unpaywall_pdf	kept	batch_029	
+RFE025A3CA	Mancone	2025	10.3389/fpsyt.2025.1527168	higher boredom susceptibility	engagement in hazardous online games	or	1.50	True	cache:europepmc_xml	kept	batch_030	
+R7C22AFCAB	Beck	2011	10.1016/j.pain.2011.01.029	pain-related anxiety in functional abdominal pain	attentional bias toward pain-threat words	d	1.42	True	cache:pmc_efetch	kept	batch_030	
+RC558A0212	Hoerger	2016	10.1037/hea0000324	favourable affective forecast about the medication	medication uptake decision driven by the forecast	or	1.34	True	cache:pmc_efetch	kept	batch_030	
+RC5ECEC7D8	Clerkin	2009	10.1016/j.janxdis.2008.12.002	high height fear with falling imagery	overestimation of vertical extent	eta2p	0.16	True	cache:pmc_efetch	kept	batch_031	
+R10C0B5609	Mei	2021	10.3389/fpsyg.2021.736353	higher negative emotional experience	financial risk-taking propensity	r	0.065	True	cache:europepmc_xml	kept	batch_030	
+R998C3BD71	Staugaard	2011	10.4081/mi.2011.e5	state anxiety level	avoidance of the eye region of happy faces	r	0.302	True	cache:europepmc_xml	kept	batch_033	
+RD6E586CA8	Motoki	2018	10.3389/fpsyg.2018.00076	incidental disgust	affect-congruent devaluation of food products	eta2p	0.50	True	cache:europepmc_xml	kept	batch_035	
+R502A62782	Chen	2023	10.3389/fpubh.2023.980880	higher negative emotion	pandemic risk perception	beta	0.02	True	cache:europepmc_xml	kept	batch_034	
+R1B7B3D656	Jin	2023	10.1186/s40359-023-01101-w	judging negative emotional content	anchoring effect on numerical emotion-intensity judgment	eta2p	0.053	True	cache:europepmc_xml	kept	batch_035	
+R9529621F1	Makhanova	2023	10.1093/emph/eoad036	higher pathogen disgust sensitivity	endorsement of binding ingroup-favouring moral foundations	r	0.24	True	cache:europepmc_xml	kept	batch_037	
+R34189ECCF	Haj-Ali	2025	10.1038/s44271-025-00319-1	faster habituation of anxiety across trials	escalation to maximum risk taking	beta	0.265	True	cache:europepmc_xml	kept	batch_038	
+R87FF34FEF	Byrne	2019	10.1016/j.bandc.2019.02.005	higher perceived life stress	long-term reward maximisation under uncertainty	r	0.152	True	cache:pmc_efetch	kept	batch_038	
+R2CE6F7B5A	Jacoby	2023	10.1016/j.jocrd.2023.100842	obsessive-compulsive distress and felt uncertainty	felt uncertainty under known probabilistic risk	d	0.59	True	cache:pmc_efetch	kept	batch_038	
+R83443F35A	Harris	2017	10.1371/journal.pone.0173136	negatively valenced future-event framing	unrealistic comparative optimism	f	1.32	True	cache:europepmc_xml	kept	batch_033	
+RCEC12977F	van Dijk	2019	10.1371/journal.pone.0211018	relief following a non-threat cue	risk taking with higher expected value	d	0.44	True	cache:europepmc_xml	kept	batch_039	
+R3335335BB	Disner	2014	10.3758/s13415-014-0267-x	greater sad-mood reactivity to the induction	mood-congruent gaze bias toward dysphoric stimuli	beta	0.173	True	cache:pmc_efetch	kept	batch_039	
+R0C005803C	Schofield	2011	10.1080/02699931.2011.602050	social anxiety symptom level	dwell time on angry facial expressions	r	0.44	True	cache:pmc_efetch	kept	batch_040	
+REA31B56E6	Zhang	2023	10.21203/rs.3.rs-2747427/v1	higher anxiety symptoms	self-reported attention to negative information	r	0.68	True	cache:unpaywall_pdf	kept	batch_040	
+R626B87DC6	Dillard	2023	10.1016/j.socscimed.2023.115723	higher anticipated negative emotion	affective-forecast-driven vaccination intention	beta	0.39	True	cache:europepmc_xml	kept	batch_035	
+R036D1D373	Cody	2011	10.1016/j.beth.2011.01.004	high social anxiety	negatively biased self-evaluation of speech performance	d	0.10	True	cache:pmc_efetch	kept	batch_041	
+RC597FA033	Brown	2017	10.1038/s41598-017-14846-3	larger cortisol response to the stressor	negative valence bias for ambiguous surprise faces	r	0.50	True	cache:europepmc_xml	kept	batch_042	
+RD72087A79	Hominski	2026	10.3390/vaccines14020150	threat-then-hope emotional flow message	persuasive shift in vaccination intention	beta	0.19	True	cache:europepmc_xml	kept	batch_042	
+RB516DCED0	Wei	2025	10.3390/jemr18060072	major depressive disorder	initial attentional bias toward emotional faces	d	0.341	True	cache:europepmc_xml	kept	batch_045	
+RB574204B6	Jamieson	2011	10.1037/a0025719	arousal reappraised as functional under stress	attentional bias for emotionally negative information	d	0.77	True	cache:pmc_efetch	kept	batch_047	
+R2E3672CF7	Hess	2012	10.1080/13825585.2011.622740	higher negative affect	misinformation effect	r	0.19	True	cache:pmc_efetch	kept	batch_047	
+R50D5F0223	Brand	2026	10.1371/journal.pone.0342572	negative news exposure raising negative affect	cumulative fixation bias toward food and alcohol cues	beta	0.14	True	cache:europepmc_xml	kept	batch_048	
+RC9F944003	Carim-Todd	2016	10.1093/ntr/ntv210	higher perceived chronic stress	delay discounting rate	r	0.604	True	cache:unpaywall_html	kept	batch_048	
+R654677F73	Vartanian	2026	10.1007/s44202-026-00681-z	recalled past unethical behaviour	moral-ethical choice in a contextually rich dilemma	d	0.26	True	cache:unpaywall_html	kept	batch_049	
+R618A54186	Qiu	2025	10.3389/fpsyt.2025.1592132	higher anxiety	negative attentional bias	beta	0.111	True	cache:europepmc_xml	kept	batch_050	
+R89B7D8C47	Han	2026	10.21203/rs.3.rs-10610265/v1	higher health-related fear	perceived vaccine risk	beta	0.463	True	cache:unpaywall_pdf	kept	batch_050	
+R2D7142F9F	Wolff	2022	10.3390/ijerph19063479	higher boredom proneness	risk taking on the Balloon Analogue Risk Task	beta	0.017	True	cache:europepmc_xml	kept	batch_051	
+RF214C4B9C	Leblanc-Sirois	2022	10.3389/fpsyg.2022.883995	more intense pandemic-related fear	compliance with public health directives	beta	0.169	True	cache:europepmc_xml	kept	batch_051	
+R573C2C1DD	Fan	2025	10.1186/s40359-025-03783-w	high positive emotional granularity	attentional vigilance toward national-symbol cues	d	0.54	True	cache:europepmc_xml	kept	batch_053	
+R6F670C3D1	Raio	2021	10.1007/s42761-021-00059-5	acute stress exposure	negativity bias in valence ratings of ambiguous faces	beta	0.59	True	cache:europepmc_xml	kept	batch_053	
+RA70620301	Zhang	2021	10.3389/fpsyg.2021.591312	induced anger	trusting behaviour in the trust game	d	0.55	True	cache:europepmc_xml	kept	batch_054	
+R5501FC8F9	Rapp	2024	10.5334/cpsy.100	higher trait anxiety	excessive information sampling before deciding	r	0.29	True	cache:europepmc_xml	kept	batch_054	
+R734D65B8A	Kim	2025	10.1101/2025.10.07.680973	arousal induced by isometric handgrip	sensitivity advantage for negative-valence faces	d	0.472	True	cache:unpaywall_pdf	kept	batch_054	
+R9E18EAE29	Niu	2020	10.3390/ijerph17217898	positively valenced user comments	affective trust in the social-media post	beta	0.33	True	cache:europepmc_xml	kept	batch_055	
+R44BDA07D8	Milosavljevic	2017	10.1007/s10803-016-3012-1	higher parent-reported child anxiety	threat-positive attentional engagement index	r	0.35	True	cache:europepmc_xml	kept	batch_055	
+RCFB8E7FEB	Neta	2021	10.1038/s41598-020-80471-2	higher negative affect	negativity bias in interpreting emotional ambiguity	r	0.19	True	cache:europepmc_xml	kept	batch_057	
+R070ED2A36	Xian	2020	10.1155/2020/8859231	emotionally valenced prospective-memory cues	selective prospective-memory advantage for emotional cues	eta2p	0.10	True	cache:europepmc_xml	kept	batch_057	
+R060DD4C9A	Faul	2023	10.31234/osf.io/utd7p	positive post-encoding mood change	mood-congruent recognition advantage	r	0.123	True	cache:unpaywall_pdf	kept	batch_059	
+RFAA857FDA	Kessling	2025	10.1111/add.70099	acute psychosocial stress	attentional bias toward social-network cues	eta2p	0.025	True	cache:europepmc_xml	kept	batch_059	
+R77425D7DE	Forte	2021	10.3390/brainsci11040480	negative emotional stimuli	detection-speed advantage for negative stimuli	eta2p	0.12	True	cache:europepmc_xml	kept	batch_060	
+RDEB61BBF6	Lei	2026	10.3389/fpsyt.2026.1826113	higher fear of medical imaging radiation	subjective radiation risk perception	beta	0.687	True	cache:europepmc_xml	kept	batch_060	
+R497766726	Marici	2025	10.3389/fpsyg.2025.1613073	teacher displaying joy	willingness to engage with the teacher's request	d	1.14	True	cache:europepmc_xml	kept	batch_060	
+R9095C0549	Wan	2024	10.1016/j.heliyon.2024.e30401	high loneliness	halo effect of endorser attractiveness on product attitude	beta	0.243	True	cache:europepmc_xml	kept	batch_060	
+RB8E3899E0	Lee	2009	10.2139/ssrn.1512493	higher anticipated regret	disposition-effect selling of winning positions	beta	0.187	True	cache:unpaywall_pdf	kept	batch_061	
+RE03C7F4E8	Ling	2023	10.1037/emo0001241	positive incidental affect induction	affect infusion into evaluation of the experience	d	0.21	True	cache:unpaywall_pdf	kept	batch_059	
+RFB74938CD	Wang	2021	10.1101/2021.01.04.424701	positive emotional memory updating	change in false memory for the aversive episode	eta2p	0.081	True	cache:unpaywall_pdf	kept	batch_061	
+R8A8291A99	Schmid	2023	10.1038/s44271-023-00041-w	hostile tone in the online science debate	persuasive shift in vaccination intention	d	0.26	True	cache:europepmc_xml	kept	batch_062	
+R097EDCEEA	Dehghani	2018	10.3389/fpsyg.2018.00786	greater fear of pain	attentional bias away from pain-related pictures	r	0.39	True	cache:europepmc_xml	kept	batch_063	
+R5F8C30732	Young	2017	10.1371/journal.pone.0186312	higher depressed mood	self-reported eating for external affect-driven reasons	eta2p	0.113	True	cache:europepmc_xml	kept	batch_064	
+R0945A9042	Clark-Elford	2014	10.1093/ijnp/pyu012	high social anxiety	attentional bias toward threat cues	d	0.67	True	cache:europepmc_xml	kept	batch_064	
+R8D30A1B69	Gregoire	2024	10.1037/emo0001291	higher state anxiety	threat-related attentional capture after instructed fear	r	0.323	True	cache:pmc_efetch	kept	batch_066	
+R015FABAC9	Feldman	2023	10.1016/j.bbi.2023.05.011	positive affective image context	trustworthiness rating of neutral target faces	beta	0.40	True	cache:pmc_efetch	kept	batch_089	
+R0F2B6DA48	Guled	2026	10.56879/ijbm.v5i2.68	stronger nostalgic response to influencer content	perceived influencer credibility	beta	0.487	True	cache:unpaywall_pdf	kept	batch_096	
+RE358D8B4B	Stel	2020	10.3389/fpsyg.2020.01331	induced distrust	judging a truthful target as deceptive	eta2p	0.18	True	cache:europepmc_xml	kept	batch_114	
+R1029B3605	Guo	2022	10.1177/03010066211065230	higher trait anxiety	shift in face trustworthiness judgments when the face is masked	r	0.21	True	cache:europepmc_xml	kept	batch_116	
+R61303157E	Pecchinenda	2014	10.1371/journal.pone.0092685	positive affect from a symmetric prime	pleasantness judgment of a neutral pictogram	t_paired	2.14	True	cache:europepmc_xml	kept	batch_151	
+RBD203CE0F	Babu	2025	10.1371/journal.pone.0338423	stronger emotional connection with the influencer	favourable consumer perception of the endorsed brand	beta	0.17	True	cache:europepmc_xml	kept	batch_153	
+RBCB1EDB7B	Tolby	2021	10.1007/s11764-020-00959-8	using social media when feeling lonely	decision regret about past disclosure and treatment choices	r	0.162	True	cache:pmc_efetch	kept	batch_070	
+R869DB0007	Zhu	2022	10.3389/fpsyt.2022.896762	higher fear of missing out	willingness to self-express and disclose online	or	2.852	True	cache:europepmc_xml	kept	batch_081	
+R6AE25A3A4	Xu	2026	10.1111/bjop.12740	higher decision regret after an agent error	propensity to continue relying on the intelligent agent	beta	0.43	True	cache:unpaywall_html	kept	batch_088	
+RB9799B973	Morr	2022	10.1002/advs.202105336	higher loneliness	intrusive memories of the traumatic film	eta2p	0.07	True	cache:europepmc_xml	kept	batch_116	
+R919276692	Richard	2025	10.1177/13591053251323502	higher parental anxiety	COVID-19 vaccine hesitancy	t_ind	2.12	True	cache:europepmc_xml	kept	batch_153	
+RF2D94F04A	Bogard	2022	10.21203/rs.3.rs-1466639/v1	higher expected regret	willingness to switch away from the algorithmic procedure	beta	0.43	True	cache:unpaywall_pdf	kept	batch_167	
+R345EA7BB6	Khalid	2025	10.7554/elife.101157	desirable good-news belief update	optimistically biased belief updating	t_paired	7.14	True	cache:europepmc_xml	kept	batch_068	
+R8980088D5	Chitsaz	2020	10.5709/acp-0296-6	induced hope	anchoring in estimating a rival's capability	f	78.408	True	cache:europepmc_xml	kept	batch_075	
+R8980088D5	Chitsaz	2020	10.5709/acp-0296-6	induced fear	anchoring in estimating a rival's capability	f	6.199	True	cache:europepmc_xml	kept	batch_075	
+R28B36A7B6	Gosling	2017	10.3389/fpsyg.2017.00081	positive feeling elicited by a high probability of gain	framing-driven risky choice in the loss frame	or	2.03	True	cache:europepmc_xml	kept	batch_079	
+R356296109	van der Meer	2022	10.1002/ijop.12805	negatively valenced misinformation	continued influence of corrected misinformation	eta2p	0.053	True	cache:europepmc_xml	kept	batch_109	
+R6A14FFA71	Yoshimura	2020	10.1186/s40359-020-0389-6	induced optimism	optimistic update bias	d	1.44	True	cache:europepmc_xml	kept	batch_112	
+R066BB3D58	Hoerger	2012	10.1080/02699931.2011.631985	high dysphoria	negatively biased affective forecast	d	1.10	True	cache:pmc_efetch	kept	batch_070	
+R0FA3233B8	Okur	2025	10.1002/brb3.71063	higher salivary cortisol	dysfunctional metacognitive beliefs about uncontrollability and danger	r	0.468	True	cache:europepmc_xml	kept	batch_076	
+R9C2154DED	Moeck	2025	10.31234/osf.io/sr9vj_v2	forecasting negative affect for the coming week	overestimation of forecast negative affect	d	0.31	True	cache:unpaywall_html	kept	batch_079	
+R3B0CEABF4	Fox	2024	10.1038/s41598-024-64900-0	higher anxious-depression	metacognitive confidence bias	beta	0.26	True	cache:europepmc_xml	kept	batch_087	
+R49AB0DA84	Smith	2023	10.21203/rs.3.rs-2625042/v1	acute stress induction	subjective confidence in item memory	d	0.02	True	cache:unpaywall_pdf	kept	batch_092	
+R76C31BC6F	Boeltzig	2026	10.1038/s44271-026-00423-w	partisan hope about the election outcome	self-serving misremembering of predicted valence	beta	0.14	True	cache:europepmc_xml	kept	batch_097	
+RC1F743DA3	Shekhar	2026	10.1093/nc/niag024	higher stimulus-evoked arousal	confidence in naturalistic perceptual decisions	t_paired	6.769	True	cache:europepmc_xml	kept	batch_105	
+RFD2AC75D3	Bertels	2013	10.1371/journal.pone.0059832	induced sad mood	implicit statistical learning and remember judgments	eta2p	0.064	True	cache:europepmc_xml	kept	batch_113	
+R0B8AA0065	Ishikawa	2016	10.3389/fpsyg.2016.00611	high social anxiety	overestimation of the subjective duration of faces	eta2p	0.08	True	cache:europepmc_xml	kept	batch_117	
+R2DA95F3AF	Yuan	2020	10.3389/fphys.2020.537778	greater reduction in arousal	overestimation of time for negative stimuli	r	0.53	True	cache:europepmc_xml	kept	batch_129	
+R41160ED59	Duan	2017	10.3389/fpsyg.2017.01007	greater frustration experience	temporal discounting rate	beta	0.12	True	cache:europepmc_xml	kept	batch_070	
+R41160ED59	Duan	2017	10.3389/fpsyg.2017.01007	higher optimism	temporal discounting rate	r	0.41	True	cache:europepmc_xml	kept	batch_070	
+R42A628341	Steinglass	2017	10.1002/da.22586	higher trait anxiety	temporal discount factor	r	0.366	True	cache:pmc_efetch	kept	batch_085	
+RAAEC9F5A6	Zhao	2022	10.3389/fpsyg.2022.837766	higher anxiety	compulsive social media use	beta	0.24	True	cache:europepmc_xml	kept	batch_067	
+R68B9D888A	Woodward	2017	10.1371/journal.pone.0179912	canine companionship as a calming presence	attentional bias toward aversive content	f	11.6	True	cache:europepmc_xml	kept	batch_069	
+RE2A4D2167	Gao	2024	10.1371/journal.pone.0310022	emotional facial feedback material	attentional capture during the judgment task	d	0.50	True	cache:europepmc_xml	kept	batch_069	
+RAF287A578	Wang	2026	10.3389/ijph.2026.1609017	higher negative emotions from chatbot use	reduced user trust in the chatbot	beta	0.062	True	cache:europepmc_xml	kept	batch_071	
+R91BE5C7B5	Uyanik	2025	10.1186/s12884-025-07792-w	higher pregnancy-related anxiety	perceived pregnancy risk	r	0.42	True	cache:europepmc_xml	kept	batch_070	
+RC0098BA3A	Alhabash	2022	10.3390/ijerph191912340	fear appeal message	favourability toward the persuasive message	eta2p	0.02	True	cache:europepmc_xml	kept	batch_071	
+R832104FC3	Dreyer	2022	10.3389/fpsyg.2022.810031	acute stress exposure	disadvantageous risky decision making	d	0.26	True	cache:europepmc_xml	kept	batch_071	
+RCD02A1AF3	Pasion	2020	10.3389/fpsyg.2020.561785	higher anxiety	perceived COVID-19 risk	beta	0.154	True	cache:europepmc_xml	kept	batch_072	
+RF1C850AE0	Huang	2026	10.3389/fpubh.2026.1718168	higher emotional arousal from the message	heuristic trust and purchase intention for the advertised product	beta	0.155	True	cache:europepmc_xml	kept	batch_072	
+RDE7CF4814	Zuo	2026	10.3389/fpsyg.2026.1832938	empathetic AI communication archetype	perceived relationship quality and behavioural intention	d	0.68	True	cache:europepmc_xml	kept	batch_073	
+R71AFCAB9B	Muller	2025	10.1556/2006.2025.00002	acute psychosocial stress	dot-probe attentional bias toward shopping cues	eta2p	0.01	True	cache:europepmc_xml	kept	batch_075	
+RB718289B7	Song	2023	10.1186/s40359-023-01310-3	subliminal exposure to others physical pain	attentional disengagement difficulty from distress cues	eta2p	0.26	True	cache:europepmc_xml	kept	batch_075	
+R450CDCAA2	Besser	2026	10.3390/ijerph23050577	higher perceived freedom threat	reactance-driven recognition-based preferences	r	0.211	True	cache:europepmc_xml	kept	batch_076	
+RFBC1ACBD0	Li	2025	10.21203/rs.3.rs-7156789/v1	higher general distress	behavioural epistemic mistrust	beta	0.23	True	cache:unpaywall_pdf	kept	batch_077	
+R09B2E374F	Sarlo	2026	10.1186/s12889-026-26782-x	higher early-pandemic anxiety and worry	perceived infection risk	or	1.31	True	cache:europepmc_xml	kept	batch_078	
+R09B2E374F	Sarlo	2026	10.1186/s12889-026-26782-x	trust and hope toward vaccination	adherence to the vaccination recommendation	or	1.76	True	cache:europepmc_xml	kept	batch_078	
+R6FAEBC29D	Paul	2017	10.1093/scan/nsx010	positive mood induction	mood-congruent tuning of reward expectation	d	0.12	True	cache:europepmc_xml	kept	batch_078	
+RFE0891C5A	Orehek	2011	10.1007/s11031-010-9197-2	positive affect as goal feedback	weakened commitment to the focal goal under competing goals	t_ind	2.39	True	cache:europepmc_xml	kept	batch_078	
+RE9CCC1113	Sui	2016	10.1080/17470218.2015.1122069	induced negative mood	self- and reward-prioritisation bias in perceptual matching	eta2p	0.20	True	cache:pmc_efetch	kept	batch_079	
+R0103EBE99	Lu	2018	10.3389/fpsyg.2018.00715	higher positive emotion	optimistically biased metaperception of others evaluations	r	0.37	True	cache:europepmc_xml	kept	batch_080	
+RE7A103890	Feng	2020	10.1186/s12992-020-00587-y	higher anxiety symptoms	perceived pandemic risk	r	0.17	True	cache:europepmc_xml	kept	batch_081	
+RB799947D0	Lee	2020	10.3390/ijerph17155393	increase in negative emotion toward graphic warnings	perceived risk of smoking	beta	0.36	True	cache:europepmc_xml	kept	batch_082	
+RB46B3F5B1	Thompson	2020	10.1111/desc.13055	higher state anxiety	accuracy bias for fearful faces under high perceptual load	r	0.31	True	cache:europepmc_xml	kept	batch_082	
+R62B590F11	Wise	2022	10.1007/s00426-021-01532-3	behaviourally inhibited temperament	attentional bias to threat	eta2p	0.01	True	cache:pmc_efetch	kept	batch_083	
+R01DD33C60	Vastfjall	2008	10.1017/s1930297500000176	recalling the tsunami disaster	estimates of the risk of future negative outcomes	t_ind	3.30	True	cache:unpaywall_pdf	kept	batch_085	
+R83C3DBBA6	Marotta	2023	10.3758/s13415-023-01122-3	high dispositional negative affect	attentional bias toward angry and away from sad faces	d	0.532	True	cache:europepmc_xml	kept	batch_084	
+R24799F816	Zhu	2026	10.3390/bs16050819	higher intergroup anxiety	doctor-patient trust	r	0.335	True	cache:europepmc_xml	kept	batch_085	
+RA99AD1B1C	Rosen	2016	10.1007/s10802-015-0098-4	clinically anxious children	risk-taking latency under peer observation	d	0.20	True	cache:pmc_efetch	kept	batch_087	
+RC938E85AC	Johnston	2023	10.1073/pnas.2308593120	more severe social anxiety symptoms	negativity bias in recalled social feedback	beta	0.25	True	cache:europepmc_xml	kept	batch_082	
+R6B11BBF68	Silverstein	2023	10.1177/0272989x221121134	negative affect toward breast cancer	choosing contralateral prophylactic mastectomy	or	0.66	True	cache:unpaywall_html	kept	batch_089	
+R9116365E1	Vogt	2010	10.1080/02699931.2010.532613	induced disgust	attentional bias toward disgust-relevant pictures	t_paired	2.50	True	cache:unpaywall_pdf	kept	batch_089	
+RCA8DF6456	Yang	2021	10.1016/j.chb.2021.106950	higher negative emotions about fake news	third-person perception of fake-news impact	r	0.20	True	cache:europepmc_xml	kept	batch_110	
+RD029B1298	Liu	2024	10.1371/journal.pone.0312522	higher real-world social anxiety	online self-presentation and virtual social trust	r	0.695	True	cache:europepmc_xml	kept	batch_122	
+RFE4C4C1E5	Ebert	2023	10.1080/13669877.2022.2142952	high-threat security warning	protective intention in response to the security warning	f	21.28	True	cache:europepmc_xml	kept	batch_239	
+R846C74F76	Langer	2026	10.1016/j.cpnec.2026.100351	instructed rumination after stress	lowered coping expectations in secondary appraisal	eta2p	0.259	True	cache:europepmc_xml	kept	batch_283	
+R66743C9DA	Garvelink	2014	10.1186/1472-6947-14-68	higher neuroticism as negative emotionality	decisional conflict when using the decision aid	r	0.18	True	cache:europepmc_xml	kept	batch_285	
+R9309C97A8	Iorio	2022	10.3390/brainsci12101352	seasonal affective disorder as a depressed state	emotional over-rating of affectively laden stories	f	10.185	True	cache:europepmc_xml	kept	batch_098	
+RB2A2655B6	Giles	2025	10.1080/08995605.2024.2370708	higher positive emotion	confidence ratings under acute stress and uncertainty	beta	0.51	True	cache:unpaywall_html	kept	batch_092	
+R76E2DED93	Sidhu	2025	10.1371/journal.pone.0318766	stronger nostalgic response to the song	affect-driven desire to move to the music	t_paired	4.18	True	cache:europepmc_xml	kept	batch_092	
+RF67441050	Ma	2023	10.3390/ijerph20020980	higher perceived threat from misinformation	resistance to COVID-19 misinformation	beta	0.009	True	cache:europepmc_xml	kept	batch_093	
+R5F03B096C	Kelly	2016	10.5127/jep.052915	high trait anxiety	misidentification of threatening facial expressions	d	0.73	True	cache:unpaywall_pdf	kept	batch_093	
+R0EC52F03E	Charpentier	2016	10.1093/scan/nsv139	emotional threat trials	emotion-induced increase in loss aversion	r	0.65	True	cache:europepmc_xml	kept	batch_094	
+R6F477E00E	Su	2026	10.3389/fpsyg.2026.1773144	high competitive trait anxiety	attentional bias toward negative faces	d	0.41	True	cache:europepmc_xml	kept	batch_095	
+R267CEFF01	Simon	2021	10.3390/brainsci11091148	acute stress exposure	stress-induced change in choice impulsivity	f	4.897	True	cache:europepmc_xml	kept	batch_096	
+R8ED28D17F	Sun	2024	10.1007/s00406-023-01608-8	major depressive disorder	mood-congruency gaze bias in free viewing	eta2p	0.03	True	cache:europepmc_xml	kept	batch_096	
+RD3747E6E8	Armstrong	2013	10.1037/a0034558	higher disgust sensitivity	oculomotor avoidance of the disgusting stimulus	r	0.47	True	cache:pmc_efetch	kept	batch_097	
+R3C13F73E1	Jessup	2025	10.1177/20438087251345874	higher distress during exposure	expectancy bias about future fear	r	0.69	True	cache:unpaywall_html	kept	batch_098	
+R592D825B7	Golbabaei	2026	10.64898/2026.06.27.734940	stronger empathic response to another's pain	judgmental conformity bias	r	0.267	True	cache:unpaywall_pdf	kept	batch_097	
+R2B16001CA	Yang	2015	10.1093/scan/nsu124	implicit emotion-regulation prime	rate of risky choices	t_ind	1.00	True	cache:unpaywall_html	kept	batch_099	
+R822F484F7	Martin	2011	10.1162/jocn.2011.21618	instructed relaxation regulation strategy	framing-driven risky choice	f	4.20	True	cache:pmc_efetch	kept	batch_101	
+R3BD51164D	Fung	2017	10.1016/j.psychres.2017.01.098	positive mood induction	attention to emotion in spontaneous word usage	eta2p	0.04	True	cache:pmc_efetch	kept	batch_101	
+R449F1D104	Imbir	2022	10.3390/brainsci12081093	automatic-origin emotional prime	affect misattribution in interpreting ambiguous stimuli	eta2p	0.35	True	cache:europepmc_xml	kept	batch_102	
+R3913A2213	Yao	2026	10.3389/fpubh.2026.1844615	higher fear of falling	self-awareness of fall risk	r	0.187	True	cache:unpaywall_pdf	kept	batch_102	
+R1172C2A45	Poon	2009	10.1093/geronb/gbn025	induced sad mood	attentional bias toward physical symptom words	eta2p	0.47	True	cache:unpaywall_html	kept	batch_103	
+RC77B715E8	Nuijs	2025	10.1016/j.jbtep.2025.102030	elevated state anxiety during training	attentional-bias change from bias-modification training	eta2p	0.001	True	cache:unpaywall_pdf	kept	batch_103	
+R7ACFAAC83	Kim	2026	10.3389/fpsyg.2026.1815433	stronger bittersweet emotional response	narrative-transportation persuasion of moral beliefs	beta	0.38	True	cache:unpaywall_pdf	kept	batch_103	
+R34227EB54	Du	2026	10.7717/peerj.20781	positive high-arousal music context	recognition discriminability for images	beta	0.108	True	cache:europepmc_xml	kept	batch_104	
+R29A576C64	McKeon	2012	10.1371/journal.pone.0049353	emotionally valenced word lists	false recall of critical lures	f	6.28	True	cache:europepmc_xml	kept	batch_101	
+RB343C38C6	Li	2024	10.3390/bs14100879	higher negative emotions about health risk	information seeking driven by risk perception	beta	0.67	True	cache:europepmc_xml	kept	batch_105	
+RCBCE670B7	Hoffmann	2023	10.7717/peerj.15286	negatively valenced angry cue faces	gaze-cueing attentional allocation	eta2p	0.177	True	cache:europepmc_xml	kept	batch_106	
+R804ADED2A	Alon	2023	10.1016/j.janxdis.2023.102715	posttraumatic stress disorder	dwell time on negatively valenced faces	d	1.03	True	cache:pmc_efetch	kept	batch_106	
+R4EE7B81CA	Sigurjonsdottir	2020	10.3390/bs10010028	social anxiety disorder	accuracy advantage for threatening targets	t_paired	3.78	True	cache:europepmc_xml	kept	batch_107	
+R6EAA9FB2D	Rued	2019	10.3758/s13423-018-1538-2	acute stress induction	anger-superiority attentional capture	eta2p	0.12	True	cache:pmc_efetch	kept	batch_108	
+R6E904D27A	Panno	2015	10.1371/journal.pone.0143147	higher anticipated regret	risk taking in a decision task	d	0.41	True	cache:europepmc_xml	kept	batch_108	
+RB4E2B423A	Mogg	2008	10.1016/j.brat.2008.02.011	high trait anxiety	attentional bias toward threat cues	t_ind	2.79	True	cache:europepmc_xml	kept	batch_109	
+R06DECF91A	Judah	2016	10.3758/s13415-015-0398-8	higher social anxiety	attention to self-focus cues	r	0.49	True	cache:unpaywall_pdf	kept	batch_109	
+R588760A57	Magee	2023	10.1016/j.jpsychires.2023.05.037	higher depressive symptoms	response bias in an emotional go/no-go task	f	3.11	True	cache:pmc_efetch	kept	batch_109	
+R087A2FC41	Rouhani	2019	10.1007/s00213-019-05322-z	higher depressive symptoms	prediction-error enhancement of memory for negative events	f	16.95	True	cache:pmc_efetch	kept	batch_110	
+R982F7F673	Schmidt	2014	10.1101/lm.033043.113	negative emotional movie content	susceptibility to post-event misinformation	eta2p	0.32	True	cache:europepmc_xml	kept	batch_111	Schmidt 2014
+REF4705E8D	Mueller	2008	10.1017/s0033291708004820	social anxiety disorder	attentional bias toward angry faces	eta2p	0.35	True	cache:pmc_efetch	kept	batch_112	
+R5B94FBB9D	Pirla	2022	10.1017/s1930297500009347	induced boredom	economic risk taking	d	0.05	True	cache:unpaywall_pdf	kept	batch_113	
+RFBF588177	Heckman	2017	10.1037/ccp0000197	self-control depletion and nicotine deprivation	delay discounting of rewards	d	0.36	True	cache:pmc_efetch	kept	batch_114	
+R8356B50AD	Eliyahu	2025	10.3389/fpsyt.2025.1665182	higher state anxiety	compulsive buying tendency	r	0.185	True	cache:europepmc_xml	kept	batch_115	
+RBE785D082	He	2014	10.1002/pchj.57	higher pain-related fear	hypervigilance toward pain-related stimuli	r	0.70	True	cache:pmc_efetch	kept	batch_117	
+RBB6327D1F	Englich	2009	10.1017/s1930297500000693	induced happy mood	judgmental anchoring of sentencing decisions	t_ind	3.65	True	cache:unpaywall_pdf	kept	batch_119	Englich 2009
+RD6A5DBA67	Stone	2023	10.3389/fpsyg.2023.1015676	lower state anxiety during play	unjustified confidence in blackjack strategy	r	0.35	True	cache:europepmc_xml	kept	batch_122	
+R7FC5E3191	Booth	2019	10.1371/journal.pone.0215399	higher anxiety	cognitive distortions in reasoning	r	0.51	True	cache:europepmc_xml	kept	batch_123	
+RF02E6E135	Sun	2025	10.3390/bs15091186	incidental fear induction	ingroup-favouring empathy bias for pain	f	4.28	True	cache:europepmc_xml	kept	batch_124	
+RB22BC40C6	Thomas	2022	10.1007/s10508-022-02292-w	COVID-19-related social isolation	willingness to engage in sexting	r	0.105	True	cache:europepmc_xml	kept	batch_1178	
+RB22BC40C6	Thomas	2022	10.1007/s10508-022-02292-w	COVID-19-related social isolation	willingness to engage in sexting	r	0.133	True	cache:europepmc_xml	kept	batch_1178	
+RE3D2FA384	Shabahang	2023	10.1186/s40359-023-01420-y	state anxiety	social-media sadfishing (exaggerated emotional disclosure to a public audience)	r	0.53	True	cache:europepmc_xml	kept	batch_232	
+RE3D2FA384	Shabahang	2023	10.1186/s40359-023-01420-y	depressive affect	social-media sadfishing (exaggerated emotional disclosure to a public audience)	r	0.55	True	cache:europepmc_xml	kept	batch_232	
+R10F2B15C6	Matthes	2021	10.2196/28700	fear of COVID-19 at wave 1	smartphone online self-disclosure at wave 2	r	0.146	True	cache:europepmc_xml	kept	batch_465	
+R3E984DC54	Li	2025	10.3390/bs15020168	fear of missing out	self-disclosure on a dating application	beta	0.194	True	cache:europepmc_xml	kept	batch_982	
+R0300F5975	Ho	2024	10.3389/fpsyg.2024.1448168	negative affect (PANAS)	offline and online self-presentation	r	0.47	True	cache:europepmc_xml	kept	batch_754	
+R0300F5975	Ho	2024	10.3389/fpsyg.2024.1448168	positive affect (PANAS)	offline and online self-presentation	r	0.51	True	cache:europepmc_xml	kept	batch_754	

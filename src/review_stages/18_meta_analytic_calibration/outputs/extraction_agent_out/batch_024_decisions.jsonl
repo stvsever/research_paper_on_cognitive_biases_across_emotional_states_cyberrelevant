@@ -1,0 +1,9 @@
+{"record_id": "R14E9C1C53", "decision": "excluded", "reason": "no_bias_outcome: outcome is episodic memory accuracy (temporal displacement, recognition) with no bias interpretation", "n_rows": 0}
+{"record_id": "RA6EDFE216", "decision": "excluded", "reason": "duplicate_report: OSF preprint of the study reported as R14E9C1C53; outcome is memory accuracy, no bias interpretation", "n_rows": 0}
+{"record_id": "R2556F37EE", "decision": "excluded", "reason": "no_bias_outcome: trust difference ratings for CAM versus conventional forum discussions not framed as a named bias; distress association with trust difference not significant (rho = -0.06, p = 0.279)", "n_rows": 0}
+{"record_id": "R508060156", "decision": "excluded", "reason": "stimulus_not_state: emotional facial expressions of the probe cues; no induction or state measure of participants, only trait questionnaires", "n_rows": 0}
+{"record_id": "R0BF95D796", "decision": "excluded", "reason": "diagnosis_not_state: contrasts are BPD versus healthy controls and face masks; happiness ratings are of stimulus faces, not the decision maker's state", "n_rows": 0}
+{"record_id": "RBF5BE97C2", "decision": "excluded", "reason": "trait_not_state: predictor is trait anxiety (STAI trait) on angry-face stimuli with exposed or concealed teeth", "n_rows": 0}
+{"record_id": "R2A0DAC0B3", "decision": "included", "reason": "2 contrasts: Experiment I threat induction on good-bad news asymmetry (F); Experiment II firefighter state anxiety on bias index (F)", "n_rows": 2}
+{"record_id": "R73C145450", "decision": "excluded", "reason": "no_bias_outcome: outcome is executive function performance (reaction time, accuracy, switch costs) with no bias interpretation", "n_rows": 0}
+{"record_id": "RBB26E6653", "decision": "included", "reason": "2 contrasts: Experiment 1 and Experiment 2 regret salience versus control on decoy effect target choice (chi2); regret coded as guilt, moderate quality", "n_rows": 2}

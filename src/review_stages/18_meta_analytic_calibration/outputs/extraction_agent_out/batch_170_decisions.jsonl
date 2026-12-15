@@ -1,0 +1,10 @@
+{"record_id": "RBCB467E85", "decision": "excluded", "reason": "no_human_participants: the subjects are three frontier language models in chat sessions, so E1 fails (no reason code in the protocol)", "n_rows": 0}
+{"record_id": "RF49DA1B32", "decision": "excluded", "reason": "trait_not_state: focal predictor is trait emotion-triggered impulsivity; outcome is speech disfluency, not a named bias", "n_rows": 0}
+{"record_id": "R6EE5A50C9", "decision": "excluded", "reason": "affect_is_outcome: imaginal retraining is tested for its effect on craving; no affective predictor and no bias outcome", "n_rows": 0}
+{"record_id": "R58FC3F1E4", "decision": "excluded", "reason": "diagnosis_not_state: depressed patients versus healthy controls; the emotional-picture contrasts are stimulus valence, not state", "n_rows": 0}
+{"record_id": "R5A5136950", "decision": "included", "reason": "4 contrasts: Study 1 correlation, Study 2 within-person beta, Study 3 and Study 4 betas for measured affective reaction", "n_rows": 4}
+{"record_id": "RF768F42C8", "decision": "excluded", "reason": "non_affective_predictor: attention bias modification training versus control; outcome is gray matter volume and connectivity, no affective state predictor", "n_rows": 0}
+{"record_id": "R7EC766869", "decision": "excluded", "reason": "non_affective_predictor: classroom crowding density; outcomes are heart rate variability and workload, no bias outcome", "n_rows": 0}
+{"record_id": "R6D7A1FF81", "decision": "excluded", "reason": "non_affective_predictor: working memory load manipulation; angry faces are stimuli and no state is induced or measured", "n_rows": 0}
+{"record_id": "R2B7303CB0", "decision": "excluded", "reason": "no_bias_outcome: neuropsychological test performance without bias interpretation; stereotype threat instruction is not an affect induction", "n_rows": 0}
+{"record_id": "R25FDECB7B", "decision": "excluded", "reason": "non_affective_predictor: scarcity induced by hint budget with no affect induced or measured (borderline, see problems)", "n_rows": 0}

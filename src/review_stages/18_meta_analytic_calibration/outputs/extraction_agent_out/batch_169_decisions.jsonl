@@ -1,0 +1,10 @@
+{"record_id": "RF188FB99A", "decision": "excluded", "reason": "affect_is_outcome: prosocial and self-focused activity conditions are the manipulation; affect and well-being are the outcomes, with no bias outcome", "n_rows": 0}
+{"record_id": "RC743F73D8", "decision": "excluded", "reason": "non_affective_predictor: pharmacological dopamine manipulation (amisulpride, L-DOPA); no affective state induced or measured", "n_rows": 0}
+{"record_id": "RF3E12092B", "decision": "excluded", "reason": "non_affective_predictor: predictors are perceived likelihood and confidence in knowledge, not an affective state of the decision maker", "n_rows": 0}
+{"record_id": "R70D8E366C", "decision": "included", "reason": "2 contrasts from the sad versus happy film induction: verbal sad-word Stroop and facial angry-face Stroop", "n_rows": 2}
+{"record_id": "RAF171D3AF", "decision": "excluded", "reason": "non_affective_predictor: offered financial incentives and a cognitive load task are the manipulations; no emotional state induced or measured", "n_rows": 0}
+{"record_id": "RDF7FF6581", "decision": "excluded", "reason": "non_affective_predictor: one-day educational programme in a single-group pre-post design; no affective state is the predictor", "n_rows": 0}
+{"record_id": "R0D1346521", "decision": "excluded", "reason": "non_affective_predictor: vignettes vary recommendation type and provider specialty; no affective state of the decision maker", "n_rows": 0}
+{"record_id": "R841B08B1E", "decision": "excluded", "reason": "no_bias_outcome: academic motivation is the outcome; no decision judgment instantiating a named cognitive bias is measured", "n_rows": 0}
+{"record_id": "R2934002AD", "decision": "excluded", "reason": "no_convertible_statistic: the behavioural dot-probe bias contrast is reported only as a 2-df Group x Cue Validity omnibus F(2, 53); the stress-group ERP effects are neural measures", "n_rows": 0}
+{"record_id": "R89285B66D", "decision": "excluded", "reason": "non_affective_predictor: stereotype threat induced by task framing; no emotion, mood or stress state is induced or measured, and aggression is not a named cognitive bias", "n_rows": 0}

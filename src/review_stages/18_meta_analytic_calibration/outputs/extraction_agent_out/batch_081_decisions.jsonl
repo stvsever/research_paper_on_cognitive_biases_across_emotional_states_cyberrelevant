@@ -1,0 +1,11 @@
+{"record_id": "R611742756", "decision": "included", "reason": "1 contrast: punishment cue x target interaction in accuracy (N=55, within design)", "n_rows": 1}
+{"record_id": "R2E581E188", "decision": "excluded", "reason": "trait_not_state: behavioral inhibition is a toddler temperament trait; no state induction or state measure", "n_rows": 0}
+{"record_id": "RFBD8950B2", "decision": "excluded", "reason": "stimulus_not_state: emotional picture content with no induced or measured participant state; outcome is ERP and rating data", "n_rows": 0}
+{"record_id": "RBD77D1209", "decision": "excluded", "reason": "no_bias_outcome: visual search times as performance with no bias interpretation", "n_rows": 0}
+{"record_id": "RE7A103890", "decision": "excluded", "reason": "no_bias_outcome: outcomes are negative affect and anxiety or depressive symptoms, not a named bias", "n_rows": 0}
+{"record_id": "R2A6E3CDE3", "decision": "excluded", "reason": "no_convertible_statistic: focal statistics are mediation and indirect effects only; bullying exposure predictor and trait-type anger scale", "n_rows": 0}
+{"record_id": "R869DB0007", "decision": "excluded", "reason": "trait_not_state: FoMO and social media addiction are trait-type survey scales; regression odds ratios only", "n_rows": 0}
+{"record_id": "RDF5290981", "decision": "excluded", "reason": "affect_is_outcome: mental distress is the outcome; interpersonal trust is a mediator, not a bias outcome", "n_rows": 0}
+{"record_id": "R7D15BE8CE", "decision": "excluded", "reason": "no_bias_outcome: information avoidance and compliance are behaviour and self-report, not a named cognitive bias", "n_rows": 0}
+{"record_id": "RB4B24D2F8", "decision": "excluded", "reason": "no_bias_outcome: compliance with lockdown directive and perceived barriers are behaviour and self-report, not a named bias", "n_rows": 0}
+{"record_id": "R083E5C851", "decision": "excluded", "reason": "stimulus_not_state: infant discrimination of happy and fear point-light displays; emotion is stimulus content, outcome is looking time", "n_rows": 0}

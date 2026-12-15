@@ -1,13 +1,70 @@
 {
-  "n_attempted": 5200,
-  "n_retrieved": 3711,
-  "retrieval_rate": 0.7136538461538462,
-  "by_route": {
-    "europepmc_xml": 2659,
-    "pmc_efetch": 485,
-    "unpaywall_pdf": 355,
-    "unpaywall_html": 212
+  "run_finished": true,
+  "updated": "2026-12-15T20:10:20",
+  "settings": {
+    "workers": 16,
+    "limit": 0,
+    "retry_failed": false,
+    "retry_transient": false,
+    "retry_pattern": "html:(pmc|www)\\.ncbi\\.nlm\\.nih\\.gov:(not_a_body|http_403)",
+    "routes": [
+      "europepmc_xml",
+      "pmc_efetch",
+      "openalex_pdf",
+      "openalex_html"
+    ],
+    "user_agent": "cbias-meta-analysis/3.0",
+    "ncbi_rate_per_s": 2.5,
+    "openalex_rate_per_s": 4.5
   },
-  "median_chars": 47890.0,
-  "elapsed_seconds": 2183.2
+  "n_pool": 37051,
+  "n_attempted": 37051,
+  "n_retrieved": 24601,
+  "retrieval_rate": 0.6639766807913416,
+  "n_without_fulltext": 12450,
+  "by_route": {
+    "pmc_efetch": 15927,
+    "openalex_pdf": 4052,
+    "cache:europepmc_xml": 2659,
+    "openalex_html": 780,
+    "cache:pmc_efetch": 485,
+    "cache:unpaywall_pdf": 355,
+    "europepmc_xml": 191,
+    "cache:unpaywall_html": 152
+  },
+  "by_route_original": {
+    "pmc_efetch": 16412,
+    "openalex_pdf": 4052,
+    "europepmc_xml": 2850,
+    "openalex_html": 780,
+    "unpaywall_pdf": 355,
+    "unpaywall_html": 152
+  },
+  "by_band": {
+    "A (>=2.5)": {
+      "n": 3042,
+      "attempted": 3042,
+      "retrieved": 2111
+    },
+    "B (1.5-2.5)": {
+      "n": 5756,
+      "attempted": 5756,
+      "retrieved": 3997
+    },
+    "C (0.5-1.5)": {
+      "n": 12696,
+      "attempted": 12696,
+      "retrieved": 8487
+    },
+    "D (<0.5)": {
+      "n": 15557,
+      "attempted": 15557,
+      "retrieved": 10006
+    }
+  },
+  "median_chars": 48951.0,
+  "europepmc_breaker_openings": 2,
+  "openalex_lookups_this_run": 448,
+  "openalex_disabled_reason": "",
+  "elapsed_seconds": 623.8
 }

@@ -1,0 +1,81 @@
+{
+  "min_score": 6.0,
+  "weights": {
+    "emotion": 2.0,
+    "bias": 2.5,
+    "design": 1.4,
+    "quant": 3.0,
+    "human": 0.8,
+    "title_bonus": 2.0,
+    "cyber_bonus": 1.5,
+    "citation_bonus": 0.6,
+    "predictor_bonus": 3.2,
+    "outcome_penalty": 3.0,
+    "core_paradigm_bonus": 4.5
+  },
+  "n_screened": 201158,
+  "n_included_title_abstract": 36818,
+  "n_excluded_title_abstract": 164340,
+  "exclusion_reason_counts": {
+    "no_bias_construct": 135383,
+    "non_primary_genre": 25900,
+    "no_emotion_construct": 62663,
+    "affect_is_outcome_not_predictor": 8040,
+    "non_human_subjects": 8004,
+    "offtarget_bias_sense": 861,
+    "no_primary_study_signal": 71,
+    "below_score_threshold": 2228
+  },
+  "score_quantiles_included": {
+    "p05": 6.9,
+    "p25": 9.12,
+    "p50": 11.55,
+    "p75": 14.9,
+    "p95": 21.5
+  },
+  "included_by_top_family": {
+    "social_influence_authority_affiliation_and_identity_biases": 7638,
+    "risk_probability_uncertainty_and_outcome_valuation_biases": 5752,
+    "attention_salience_and_signal_detection_biases": 5423,
+    "temporal_choice_default_action_and_commitment_biases": 3497,
+    "evidence_search_hypothesis_testing_and_belief_updating_biases": 3151,
+    "memory_familiarity_and_source_monitoring_biases": 3108,
+    "self_assessment_attribution_and_metacognitive_biases": 1972,
+    "trust_source_credibility_and_truth_judgment_biases": 1780,
+    "interface_choice_architecture_automation_and_warning_response_biases": 1623,
+    "privacy_disclosure_and_self_presentation_biases": 1317,
+    "catalogue_constructs": 802,
+    "affective_evaluation_and_mood_congruent_judgment_biases": 755
+  },
+  "included_with_quant_stat": 4785,
+  "included_with_predictor_design": 2170,
+  "included_core_paradigm": 3218,
+  "included_core_and_quant": 271,
+  "included_core_ge2": 614,
+  "included_cyber_context": 3096,
+  "included_year_median": 2022.0,
+  "revision": "2026-12-15",
+  "lexicon_alignment_R0": true,
+  "relaxation_R1": false,
+  "n_aligned_terms": 686,
+  "included_by_bias_construct_source": {
+    "august_lexicon": 32897,
+    "aligned_lexicon": 3921
+  },
+  "relaxation_note": "src/meta_analysis/data/screening_changelog.md",
+  "spotcheck": {
+    "below_threshold": {
+      "not_relevant": 30
+    },
+    "no_bias_induction": {
+      "not_relevant": 27,
+      "borderline": 2,
+      "relevant": 1
+    },
+    "r1_admitted": {
+      "relevant": 12,
+      "not_relevant": 11,
+      "borderline": 7
+    }
+  }
+}

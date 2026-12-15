@@ -1,0 +1,10 @@
+{"record_id": "R3FE896F5E", "decision": "included", "reason": "2 contrasts: whole-sample partial r of cortisol and affective reactivity with interpretation bias; HR versus LR group contrast not coded (diagnostic group, not a state)", "n_rows": 2}
+{"record_id": "R383071A89", "decision": "excluded", "reason": "no_bias_outcome: PASAT processing speed (inter-stimulus interval) and PANAS change; tDCS is non-affective and affect is the outcome", "n_rows": 0}
+{"record_id": "RE3690941A", "decision": "excluded", "reason": "other_person_state: emotional expressions and voices of an actress used as cues; the child's own state was not manipulated or measured", "n_rows": 0}
+{"record_id": "R59DF016BB", "decision": "excluded", "reason": "no_bias_outcome: pandemic stress predicts isolation, loneliness and wish for new friends; well-being and social preference, no named bias measured", "n_rows": 0}
+{"record_id": "R77ACC405B", "decision": "excluded", "reason": "stimulus_not_state: participants rated emotional expressions of avatars; no state of the participants was manipulated or measured", "n_rows": 0}
+{"record_id": "R6411F258D", "decision": "included", "reason": "2 contrasts: worry in Period 1 and tension in Period 2, the significant emotion predictors of risk perception (standardised betas)", "n_rows": 2}
+{"record_id": "R39B932DE0", "decision": "excluded", "reason": "packet_incomplete: stress versus control effect on the angry-face attentional bias score is reported only as p-values; ABS means sit in Table 2, not in the packet", "n_rows": 0}
+{"record_id": "R913B11FE5", "decision": "included", "reason": "1 contrast: perceived stress (PSS) with illusion of control, zero-order r", "n_rows": 1}
+{"record_id": "RCC8087644", "decision": "excluded", "reason": "trait_not_state: childhood maltreatment and habitual emotion regulation are traits; the only state measure (current stress) has no statistic in the packet", "n_rows": 0}
+{"record_id": "RABD7EFD8F", "decision": "excluded", "reason": "no_bias_outcome: attitudes toward singlehood and happiness belief are not a named cognitive bias; the writing task manipulated attitude, not affect", "n_rows": 0}

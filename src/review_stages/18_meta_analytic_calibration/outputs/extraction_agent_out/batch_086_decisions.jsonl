@@ -1,0 +1,9 @@
+{"record_id": "R916124CD4", "decision": "excluded", "reason": "no_bias_outcome: moral dilemma judgments (deontological versus utilitarian inclinations) are not a named cognitive bias or heuristic", "n_rows": 0}
+{"record_id": "R802DCEADD", "decision": "included", "reason": "2 contrasts: visual myside bias (PTS) and post-reading myside bias, both with negative epistemic emotions measured during reading", "n_rows": 2}
+{"record_id": "RC1F22185C", "decision": "excluded", "reason": "no_bias_outcome: attention bias is the moderator; outcomes are emotional insecurity and psychological problems", "n_rows": 0}
+{"record_id": "RD4004BDEB", "decision": "included", "reason": "2 contrasts: ambiguity aversion (beta) under threat of shock (Study 1) and TSST (Study 2); risk-attitude contrasts not coded (no direction in report)", "n_rows": 2}
+{"record_id": "RBF9B6F075", "decision": "excluded", "reason": "no_convertible_statistic: positive versus neutral updating effect on false memory is reported only as a Reactivation x Updating interaction, F(1, 76) = 3.724, p = .057", "n_rows": 0}
+{"record_id": "RE298D35BB", "decision": "excluded", "reason": "diagnosis_not_state: AUD patients versus healthy controls; neural resting-state connectivity outcome, not a bias", "n_rows": 0}
+{"record_id": "R3523D3BBF", "decision": "excluded", "reason": "trait_not_state: social anxiety symptoms used as a trait; no state manipulated or measured", "n_rows": 0}
+{"record_id": "R72BBE1417", "decision": "excluded", "reason": "no_bias_outcome: cognitive flexibility, working memory and go/no-go error counts without a bias interpretation (the authors state no negative attentional bias)", "n_rows": 0}
+{"record_id": "RA0980B726", "decision": "excluded", "reason": "trait_not_state: smoker versus non-smoker group comparison; the stress effect is only a non-significant Group x Stimulus x Time interaction", "n_rows": 0}

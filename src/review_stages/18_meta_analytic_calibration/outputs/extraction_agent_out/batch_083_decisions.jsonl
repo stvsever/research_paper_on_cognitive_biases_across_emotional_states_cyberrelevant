@@ -1,0 +1,9 @@
+{"record_id": "R2C633C697", "decision": "included", "reason": "3 contrasts from Studies 1-3: worry main effect on moral condemnation (F statistics)", "n_rows": 3}
+{"record_id": "R62B590F11", "decision": "excluded", "reason": "trait_not_state: predictor is behavioral inhibition (trait); angry-face cues are stimuli and participant state is not manipulated or measured", "n_rows": 0}
+{"record_id": "R4A773162E", "decision": "excluded", "reason": "stimulus_not_state: emotional facial expressions are stimuli; participant state not manipulated or measured; time-interval reproduction is not a named bias", "n_rows": 0}
+{"record_id": "RA3482AE6C", "decision": "excluded", "reason": "no_bias_outcome: gastric feelings intensity, valence and viscerality are interoceptive perception ratings, not a judgment instantiating a named bias", "n_rows": 0}
+{"record_id": "REB1E51FB3", "decision": "excluded", "reason": "stimulus_not_state: emotional valence of words is stimulus content, mood not manipulated; fibromyalgia versus control is a diagnostic group", "n_rows": 0}
+{"record_id": "R240400012", "decision": "excluded", "reason": "no_bias_outcome: outcomes are depression and anxiety symptoms (mental health), not a judgment instantiating a named bias", "n_rows": 0}
+{"record_id": "R197C9A3BD", "decision": "excluded", "reason": "no_bias_outcome: outcome is sense of control, a self-perception construct not a named cognitive bias", "n_rows": 0}
+{"record_id": "RC350A29C8", "decision": "excluded", "reason": "affect_is_outcome: tapping intervention changes valence, arousal and fear-of-flying ratings; neural activation outcomes are not judgments", "n_rows": 0}
+{"record_id": "R1DF345301", "decision": "excluded", "reason": "non_affective_predictor: false memory feedback manipulation, fear conditioning is common to both conditions; avoidance choice is not a named bias", "n_rows": 0}

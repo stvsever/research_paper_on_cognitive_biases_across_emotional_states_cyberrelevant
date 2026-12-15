@@ -1,0 +1,10 @@
+{"record_id": "R28BD9CC98", "decision": "excluded", "reason": "affect_is_outcome: post-cue negative affect is the outcome; the predictor is trait impulsivity (UPPS), and no bias outcome is coded", "n_rows": 0}
+{"record_id": "R8C4C63648", "decision": "excluded", "reason": "diagnosis_not_state: psoriasis patients versus matched controls; threat words are stimuli and no emotional state is manipulated or measured", "n_rows": 0}
+{"record_id": "REEBD412B3", "decision": "excluded", "reason": "non_affective_predictor: age and trait temperament (correlational); no affective state induced or measured", "n_rows": 0}
+{"record_id": "RDE7F55E2E", "decision": "excluded", "reason": "no_bias_outcome: outcomes are eyeblink startle (physiological) and self-reported anxiety; not a named cognitive bias", "n_rows": 0}
+{"record_id": "R991D2D049", "decision": "excluded", "reason": "no_bias_outcome: pain-intensity ratings of others' pain and ERP amplitudes measure empathy, not a named cognitive bias", "n_rows": 0}
+{"record_id": "RC54F4CD48", "decision": "included", "reason": "1 contrast: TSST stress versus no-stress control on false recognition of DRM critical lures, coded from Table 2 means (stress lower); main effect non-significant", "n_rows": 1}
+{"record_id": "RE357C3112", "decision": "excluded", "reason": "no_bias_outcome: observation (social presence) manipulation; outcome is face-recognition accuracy without a bias interpretation", "n_rows": 0}
+{"record_id": "R3A600E48E", "decision": "excluded", "reason": "trait_not_state: high versus low trait anxiety by median split; outcomes are saccade latency and peak velocity", "n_rows": 0}
+{"record_id": "R3B1FA3497", "decision": "included", "reason": "2 contrasts: Study 1 lab (N=240) OR 0.28 and Study 2 Goma lab-in-field (N=186) OR 0.125; Study 3 Bukavu (N=217) reports only a logistic coefficient, no odds ratio, so not coded", "n_rows": 2}
+{"record_id": "R4AA0DF9F5", "decision": "excluded", "reason": "stimulus_not_state: outcome is split-half reliability of dot-probe threat scores; anxiety is measured only as trait-like GAD-7 and hypervigilance groups; no emotional state manipulated", "n_rows": 0}

@@ -1,0 +1,8 @@
+{"record_id": "R25DD0CE5A", "decision": "included", "reason": "1 contrast: TSST stress versus no-stress control on risky IGT choices (F from trials 41-100)", "n_rows": 1}
+{"record_id": "R9E0ACFFA6", "decision": "excluded", "reason": "non_affective_predictor: problematic smartphone use is a behavioural predictor, not an affective state; academic procrastination is not a named cognitive bias", "n_rows": 0}
+{"record_id": "R3256EE96D", "decision": "excluded", "reason": "no_bias_outcome: outcomes are perceived warmth and competence and willingness to work with the manager, not a named bias; humour is a message-content manipulation", "n_rows": 0}
+{"record_id": "R22C4FCB31", "decision": "excluded", "reason": "no_bias_outcome: tinnitus-like percepts and their loudness and unpleasantness ratings are perceptual outcomes, not a named judgment bias", "n_rows": 0}
+{"record_id": "RCB7BFE390", "decision": "excluded", "reason": "non_affective_predictor: timing of brief high-intensity cycling exercise; state anxiety only a covariate; memory recall is not a judgment bias", "n_rows": 0}
+{"record_id": "RAA4D3788E", "decision": "excluded", "reason": "no_bias_outcome: the manipulated factor is a price discount (non-affective) and regret-intention correlations do not form an emotion-induced bias contrast", "n_rows": 0}
+{"record_id": "R650502CD7", "decision": "excluded", "reason": "trait_not_state: psychometric validation study; correlations are with trait rejection sensitivity and symptom scales, with no induced or measured state contrast on a bias", "n_rows": 0}
+{"record_id": "R851D170F8", "decision": "excluded", "reason": "non_affective_predictor: COMT and DRD2 genotype; the facial expressions are stimuli, not the decision maker's state", "n_rows": 0}

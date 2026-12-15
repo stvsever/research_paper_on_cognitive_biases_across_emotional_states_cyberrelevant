@@ -22,13 +22,49 @@ lib = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(lib)
 
 
+def _phase_of(path) -> str:
+    return path.stem.replace("01_records_raw_", "").replace("01_records_raw", "all")
+
+
+def _run_date(phase: str, path) -> str:
+    """Run date from the phase summary; for the August files, which predate the field,
+    the date the raw file was written."""
+    summ = lib.OUT / f"01_harvest_summary_{phase}.json"
+    if summ.exists():
+        rd = json.loads(summ.read_text()).get("run_date")
+        if rd:
+            return rd
+    import datetime as dt
+    return dt.date.fromtimestamp(path.stat().st_mtime).isoformat()
+
+
+def _first_nonempty(s: pd.Series) -> str:
+    for x in s:
+        if isinstance(x, str) and x.strip():
+            return x.strip()
+    return ""
+
+
 def main() -> None:
     parts = sorted(lib.OUT.glob("01_records_raw*.parquet"))
     if not parts:
         raise SystemExit("No harvest output found; run 01_harvest_records.py first")
-    raw = pd.concat([pd.read_parquet(f) for f in parts], ignore_index=True)
+    frames, phases = [], []
+    for f in parts:
+        ph = _phase_of(f)
+        d = pd.read_parquet(f)
+        d["harvest_phase"] = ph
+        d["run_date"] = _run_date(ph, f)
+        frames.append(d)
+        phases.append({"phase": ph, "file": f.name, "run_date": d["run_date"].iloc[0] if len(d) else "",
+                       "n_raw": int(len(d))})
+    raw = pd.concat(frames, ignore_index=True)
     n_raw = len(raw)
     print(f"Merged {len(parts)} harvest phase file(s): {[f.name for f in parts]} -> {n_raw:,} rows")
+    for c in ("pmcid", "pmid", "venue", "first_author"):
+        if c not in raw:
+            raw[c] = ""
+        raw[c] = raw[c].fillna("").astype(str)
 
     raw["doi"] = raw["doi"].fillna("").str.strip().str.lower()
     raw["title"] = raw["title"].fillna("").astype(str)
@@ -47,6 +83,10 @@ def main() -> None:
             q_families=("q_family", lambda s: sorted(set(s))),
             q_emotion_groups=("q_emotion_group", lambda s: sorted(set(s))),
             sources=("source_db", lambda s: sorted(set(s))),
+            phases=("harvest_phase", lambda s: sorted(set(s))),
+            pmcid_any=("pmcid", _first_nonempty),
+            pmid_any=("pmid", _first_nonempty),
+            venue_any=("venue", _first_nonempty),
         )
         .reset_index()
     )
@@ -60,7 +100,12 @@ def main() -> None:
         .drop(columns=["_len"])
     )
     dedup = best.merge(prov, on="dedup_key", how="left")
-    dedup = dedup.drop(columns=["query", "q_family", "q_emotion_group"], errors="ignore")
+    # Identifiers are pooled across duplicates: the richest abstract may come from a
+    # source that does not carry the PMCID the full-text routes need.
+    for c in ("pmcid", "pmid", "venue"):
+        dedup[c] = dedup[c].where(dedup[c].astype(str).str.strip() != "", dedup[f"{c}_any"])
+    dedup = dedup.drop(columns=["query", "q_family", "q_emotion_group", "pmcid_any", "pmid_any", "venue_any",
+                                "harvest_phase", "run_date", "qid", "window", "pub_date"], errors="ignore")
     # Content-addressed ids: a work keeps the same record_id when the search is
     # widened and new records enter, so the full-text cache and the curated
     # extraction table stay valid across harvest generations.
@@ -68,8 +113,13 @@ def main() -> None:
                           for k in dedup["dedup_key"]]
 
     dedup.to_parquet(lib.OUT / "02_records_dedup.parquet", index=False)
+    only = dedup["phases"].map(lambda p: p[0] if len(p) == 1 else "")
+    for ph in phases:
+        ph["n_unique_records"] = int(dedup["phases"].map(lambda p, x=ph["phase"]: x in p).sum())
+        ph["n_found_only_in_this_phase"] = int((only == ph["phase"]).sum())
     summary = {
         "harvest_phases": [f.name for f in parts],
+        "phases": phases,
         "n_raw_retrieved": int(n_raw),
         "n_dropped_no_abstract_or_title": int(len(unusable)),
         "n_screenable": int(len(work)),

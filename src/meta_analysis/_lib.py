@@ -29,7 +29,9 @@ OUT = STAGE / "outputs"
 OUT.mkdir(parents=True, exist_ok=True)
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 
-MAILTO = "stijn.vanseveren@ugent.be"
+# Every outgoing request carries this generic client name and nothing else: no
+# contact address, no mailto or email parameter, no personal identifier.
+USER_AGENT = "cbias-meta-analysis/3.0"
 DIMS = ["V", "A", "C", "U", "S"]
 
 

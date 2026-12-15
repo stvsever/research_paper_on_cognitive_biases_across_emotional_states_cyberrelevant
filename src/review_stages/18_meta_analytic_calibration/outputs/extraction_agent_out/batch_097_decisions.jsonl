@@ -1,0 +1,10 @@
+{"record_id": "R074AD8D4B", "decision": "excluded", "reason": "no_bias_outcome: CNI moral-judgment parameters C, N and I; no named cognitive bias is measured", "n_rows": 0}
+{"record_id": "RC46C4ECEA", "decision": "excluded", "reason": "duplicate_report: journal version of the same two-study design as R074AD8D4B (Zheng 2024), same sample sizes and CNI outcomes", "n_rows": 0}
+{"record_id": "R592D825B7", "decision": "included", "reason": "1 contrast: judgmental conformity bias, high versus low empathy (paired t)", "n_rows": 1}
+{"record_id": "R2206DD656", "decision": "excluded", "reason": "no_convertible_statistic: the threat-prime main effect on attention bias is F(1,22)<1 and the focal Group x Prime interaction has a trait moderator; no convertible focal statistic", "n_rows": 0}
+{"record_id": "R2F8084833", "decision": "excluded", "reason": "trait_not_state: trait anxiety and metacognitive beliefs measured as stable traits; no affective state and no bias outcome", "n_rows": 0}
+{"record_id": "R76C31BC6F", "decision": "excluded", "reason": "non_affective_predictor: predictor is the election outcome (winning or losing party); no affective state is induced or measured", "n_rows": 0}
+{"record_id": "RB77B4C644", "decision": "excluded", "reason": "no_bias_outcome: outcome is probabilistic learning rate and exploration parameter, without a bias interpretation", "n_rows": 0}
+{"record_id": "RD3747E6E8", "decision": "included", "reason": "1 contrast: post-extinction attentional avoidance of CS+ by induced disgust versus negative video condition (condition x CS interaction, F with df 1)", "n_rows": 1}
+{"record_id": "R7C258100D", "decision": "excluded", "reason": "no_bias_outcome: posttraumatic growth is a well-being outcome; predictors are self-reflection and self-disclosure, not affective states", "n_rows": 0}
+{"record_id": "RB8E97F99E", "decision": "excluded", "reason": "non_affective_predictor: predictors are AI-assisted decision-making, cognitive load and fatigue; no affective state and author-supplied summaries only", "n_rows": 0}

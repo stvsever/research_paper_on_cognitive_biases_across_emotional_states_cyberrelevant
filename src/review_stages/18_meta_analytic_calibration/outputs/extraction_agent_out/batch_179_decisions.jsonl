@@ -1,0 +1,9 @@
+{"record_id": "RFC045F6DC", "decision": "excluded", "reason": "non_affective_predictor: tDCS electrode montage (brain stimulation); no affective state of participants manipulated or measured as predictor", "n_rows": 0}
+{"record_id": "RD22FFDD8C", "decision": "excluded", "reason": "no_bias_outcome: oxytocin level and state trust across two sessions; the outcome is hormone and trust change, not a cognitive bias", "n_rows": 0}
+{"record_id": "RE3CB7574C", "decision": "included", "reason": "1 contrast: pre-post body dissatisfaction induction on attentional bias (complete fixation time)", "n_rows": 1}
+{"record_id": "R4E606A8A0", "decision": "excluded", "reason": "non_affective_predictor: AI social-intelligence framing; no affective state of the participant manipulated or measured", "n_rows": 0}
+{"record_id": "R58654F42D", "decision": "excluded", "reason": "non_affective_predictor: social class and discrimination-awareness manipulations; outrage and empathy are mediators only, and mediation is not convertible", "n_rows": 0}
+{"record_id": "R9275C5330", "decision": "excluded", "reason": "stimulus_not_state: reward- and shock-associated distractors; participant affect not manipulated or measured", "n_rows": 0}
+{"record_id": "RFC3F9AAE1", "decision": "excluded", "reason": "affect_is_outcome: loss framing raises anxiety, so anxiety is the outcome; framing effects on judgments have no affective predictor", "n_rows": 0}
+{"record_id": "R9382A1F54", "decision": "excluded", "reason": "non_affective_predictor: anthropomorphic agent design and prompt type; empathy and trust are mediators only", "n_rows": 0}
+{"record_id": "R592BA8A98", "decision": "excluded", "reason": "no_convertible_statistic: only the block x task interaction and a three-way NSSI interaction are reported; no criticism effect on risky choice level", "n_rows": 0}

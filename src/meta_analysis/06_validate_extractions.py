@@ -29,6 +29,16 @@ es_value          : the reported statistic on its own scale
 es_aux            : degrees of freedom / second statistic where the conversion
                     needs it (e.g. df2 for F), or blank
 quality           : high | moderate | low  (directness of the bias measure)
+bias_family       : the family by mechanism, as coded in round 1; the round-2
+                    ingest requires it. This validator accepts a blank value (a
+                    row awaiting family coding) but a non-blank value must be a
+                    known family. The mapping onto taxonomy leaves is a later,
+                    blinded step.
+
+Round-2 columns (written by _ingest_agent_extractions.py, passed through here):
+contrast_id, statistic_verbatim, m1, sd1, m2, sd2, bias_construct_definition,
+emotion_operationalisation, source_location, fulltext_verified, extraction_batch,
+ingest_flags. The coding rules are in EXTRACTION_PROTOCOL.md.
 
 Usage:  python3 src/meta_analysis/06_validate_extractions.py
 """
@@ -60,6 +70,30 @@ ES_TYPES = {"d", "g", "r", "eta2p", "f", "t_ind", "t_paired", "or", "beta", "smd
 DESIGNS = {"between", "within", "correlational", "quasi"}
 
 
+def validate_table(df: pd.DataFrame, blocks, fams) -> list[dict]:
+    """The coding rules every row must satisfy (numeric columns already coerced).
+    Shared with _ingest_agent_extractions.py."""
+    problems: list[dict] = []
+    for i, r in df.iterrows():
+        if r["es_type"] not in ES_TYPES:
+            problems.append({"row": int(i), "issue": f"bad es_type {r['es_type']}"})
+        if r["design"] not in DESIGNS:
+            problems.append({"row": int(i), "issue": f"bad design {r['design']}"})
+        if r["emotion_block"] not in blocks:
+            problems.append({"row": int(i), "issue": f"unknown emotion_block {r['emotion_block']}"})
+        if str(r["bias_family"]).strip() and r["bias_family"] not in fams:
+            problems.append({"row": int(i), "issue": f"unknown bias_family {r['bias_family']}"})
+        if r["outcome_direction"] not in (-1, 1):
+            problems.append({"row": int(i), "issue": f"bad outcome_direction {r['outcome_direction']}"})
+        if not np.isfinite(r["es_value"]):
+            problems.append({"row": int(i), "issue": "missing es_value"})
+        if not str(r["bias_pole"]).strip():
+            problems.append({"row": int(i), "issue": "missing bias_pole"})
+        if r["es_type"] == "f" and not np.isfinite(r["es_aux"]):
+            problems.append({"row": int(i), "issue": "F reported without df2 in es_aux"})
+    return problems
+
+
 def main() -> None:
     src = lib.DATA_DIR / "extractions_curated.tsv"
     df = pd.read_csv(src, sep="\t", dtype=str, keep_default_na=False)
@@ -70,27 +104,9 @@ def main() -> None:
     for c in ["year", "n_total", "n1", "n2", "es_value", "es_aux", "outcome_direction"]:
         df[c] = pd.to_numeric(df[c].replace("", np.nan), errors="coerce")
 
-    problems: list[dict] = []
     blocks = lib.load_emotion_lexicon_blocks()
     fams = list(get_family_short_labels().keys())
-
-    for i, r in df.iterrows():
-        if r["es_type"] not in ES_TYPES:
-            problems.append({"row": int(i), "issue": f"bad es_type {r['es_type']}"})
-        if r["design"] not in DESIGNS:
-            problems.append({"row": int(i), "issue": f"bad design {r['design']}"})
-        if r["emotion_block"] not in blocks:
-            problems.append({"row": int(i), "issue": f"unknown emotion_block {r['emotion_block']}"})
-        if r["bias_family"] not in fams:
-            problems.append({"row": int(i), "issue": f"unknown bias_family {r['bias_family']}"})
-        if r["outcome_direction"] not in (-1, 1):
-            problems.append({"row": int(i), "issue": f"bad outcome_direction {r['outcome_direction']}"})
-        if not np.isfinite(r["es_value"]):
-            problems.append({"row": int(i), "issue": "missing es_value"})
-        if not str(r["bias_pole"]).strip():
-            problems.append({"row": int(i), "issue": "missing bias_pole"})
-        if r["es_type"] == "f" and not np.isfinite(r["es_aux"]):
-            problems.append({"row": int(i), "issue": "F reported without df2 in es_aux"})
+    problems = validate_table(df, blocks, fams)
 
     if problems:
         lib.save_json(problems, "06_extraction_problems.json")

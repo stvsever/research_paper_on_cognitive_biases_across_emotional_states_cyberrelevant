@@ -1,0 +1,12 @@
+[
+ {
+  "batch": "batch_039",
+  "record_id": "R9652C0C88",
+  "contrast_id": "M1_negative_vs_positive_costly_choice",
+  "issue": "bad es_type '-1'; bad induction 'within'; bias_family must be one of the eleven families (code or key), got 'induced positive mood (happy feedback episodes)'; es_value not numeric; bad outcome_direction 'greater choice of costly, better-rewarded options'"
+ },
+ {
+  "file": "batch_193_decisions.jsonl",
+  "issue": "decisions file missing"
+ }
+]

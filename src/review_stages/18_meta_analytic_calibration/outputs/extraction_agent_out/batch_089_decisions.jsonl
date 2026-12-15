@@ -1,0 +1,9 @@
+{"record_id": "R15D2DC287", "decision": "excluded", "reason": "non_affective_predictor: probiotics intake and cTBS are non-affective manipulations; mood was only a control variable", "n_rows": 0}
+{"record_id": "RC105A9868", "decision": "included", "reason": "2 rows: Experiment 2 and Experiment 3 main effects of prior-outcome valence (win or loss feedback, affect measured as mediator); Experiment 1 not coded because its sample size is not in the packet", "n_rows": 2}
+{"record_id": "R6B11BBF68", "decision": "included", "reason": "2 rows: positive and negative affect narratives versus shared neutral control on CPM choice (OR and z)", "n_rows": 2}
+{"record_id": "RFB06EA5B5", "decision": "excluded", "reason": "diagnosis_not_state: the predictor is DID/DDNOS group membership versus controls, not a state", "n_rows": 0}
+{"record_id": "RBF55A26F9", "decision": "included", "reason": "2 rows: positive and negative affect (self-reported recent feelings) as standardised path coefficients on misinformation sharing", "n_rows": 2}
+{"record_id": "R015FABAC9", "decision": "included", "reason": "2 rows: positive and negative affective primes versus shared neutral prime on trustworthiness judgments (within-person t); n = 30 from abstract", "n_rows": 2}
+{"record_id": "RC24D838DF", "decision": "excluded", "reason": "no_bias_outcome: the outcome is pro-environmental intention, not a named bias; valence is an outcome of picture order", "n_rows": 0}
+{"record_id": "R9116365E1", "decision": "included", "reason": "1 row: disgust versus neutral control, cleanliness-attention congruency x condition interaction in dot-probe (F, non-significant, direction from text)", "n_rows": 1}
+{"record_id": "REF6984237", "decision": "excluded", "reason": "no_convertible_statistic: FCQ x frame (framing) and FCQ main effect on overall risk-taking are non-significant and the text gives no direction; the three-way fourfold-pattern interaction is not eligible", "n_rows": 0}

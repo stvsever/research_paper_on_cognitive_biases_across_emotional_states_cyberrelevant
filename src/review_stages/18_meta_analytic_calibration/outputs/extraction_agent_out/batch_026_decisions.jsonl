@@ -1,0 +1,9 @@
+{"record_id": "R9EB06ABF0", "decision": "excluded", "reason": "non_affective_predictor: online contextual intervention on attribution bias and emotion regulation; no affective state induced or measured as a state; Study 1 predictors are trait scales", "n_rows": 0}
+{"record_id": "RD4BB5631B", "decision": "included", "reason": "3 contrasts: Study 1a negative emotion (r), Study 1b high threat vs non-threat control (means), Study 2b American high vs low threat (t); Study 2a negative-emotion correlation not coded because its sample size is not stated", "n_rows": 3}
+{"record_id": "R7A043BD61", "decision": "excluded", "reason": "stimulus_not_state: emotional face arrays, participant state not manipulated; the DASS-21 mood measure is called trait mood by the authors and its correlations with PSE are null", "n_rows": 0}
+{"record_id": "R21C56946A", "decision": "excluded", "reason": "no_bias_outcome: outcomes are going-out frequency and preventive behaviour, not a judgment instantiating a named bias", "n_rows": 0}
+{"record_id": "R8EB206C6A", "decision": "excluded", "reason": "stimulus_not_state: target emotion is the search goal; participant state not manipulated or measured", "n_rows": 0}
+{"record_id": "R365DAB521", "decision": "excluded", "reason": "trait_not_state: self-esteem and social interaction anxiety (SIAS) are traits; the agent and audience factors are social, not affective", "n_rows": 0}
+{"record_id": "R18D82ED66", "decision": "excluded", "reason": "no_bias_outcome: fear ratings, skin conductance and avoidance are conditioning measures, not a named bias judgment", "n_rows": 0}
+{"record_id": "R68F589FC2", "decision": "excluded", "reason": "diagnosis_not_state: severe mood dysregulation versus healthy comparison group membership", "n_rows": 0}
+{"record_id": "R3B4B66893", "decision": "included", "reason": "2 contrasts from Study 2: positive and negative imagery each against the shared control", "n_rows": 2}

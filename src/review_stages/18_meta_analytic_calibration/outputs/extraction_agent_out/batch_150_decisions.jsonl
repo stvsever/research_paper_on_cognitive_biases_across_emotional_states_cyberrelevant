@@ -1,0 +1,10 @@
+{"record_id": "R4B4534CAC", "decision": "excluded", "reason": "diagnosis_not_state: MDD versus control group; no state induced or measured", "n_rows": 0}
+{"record_id": "R43123608A", "decision": "excluded", "reason": "stimulus_not_state: emotional arousal of pictures in the task; participant state not manipulated or measured", "n_rows": 0}
+{"record_id": "R1B7199323", "decision": "excluded", "reason": "non_affective_predictor: self, other or shared outcomes and partner identity; no affective state of the decision maker", "n_rows": 0}
+{"record_id": "R2ED2F4E53", "decision": "excluded", "reason": "trait_not_state: trait sadness and anger rumination (CRSS, CARS); outcome is executive function, not a bias", "n_rows": 0}
+{"record_id": "RF6E1FF2F3", "decision": "excluded", "reason": "trait_not_state: transdiagnostic trait dimensions from questionnaires; no state predictor", "n_rows": 0}
+{"record_id": "R75AAFD7ED", "decision": "excluded", "reason": "non_affective_predictor: working memory load (HWM versus LWM) after threat reactivation; no affective state contrast", "n_rows": 0}
+{"record_id": "RDD7761663", "decision": "excluded", "reason": "no_bias_outcome: outcome is self-esteem classification, not a named bias; predictor is trait-like PANAS", "n_rows": 0}
+{"record_id": "R3CE45538B", "decision": "excluded", "reason": "diagnosis_not_state: ASD versus typically developed group; framing paradigm with no affective state", "n_rows": 0}
+{"record_id": "R58718C150", "decision": "excluded", "reason": "no_bias_outcome: physiological cold shock response outcome; state anxiety predictor is eligible but outcome is not a bias", "n_rows": 0}
+{"record_id": "R40DCC021C", "decision": "included", "reason": "1 contrast: BDI-II depression symptoms and dot-probe attention bias to sad stimuli (borderline E2, flagged in sign_note)", "n_rows": 1}

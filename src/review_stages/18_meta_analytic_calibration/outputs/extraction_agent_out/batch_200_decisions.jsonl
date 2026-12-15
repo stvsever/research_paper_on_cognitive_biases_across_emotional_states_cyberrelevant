@@ -1,0 +1,11 @@
+{"record_id": "R2198FFD42", "decision": "excluded", "reason": "non_affective_predictor: harm versus help wording of the norm violation is the manipulation; anger and empathy appear only as mediators", "n_rows": 0}
+{"record_id": "R57F9B4D99", "decision": "excluded", "reason": "stimulus_not_state: NTP-cue versus neutral VR scenes; participant state not manipulated or measured as predictor, focal contrast is cue type", "n_rows": 0}
+{"record_id": "RE653462D2", "decision": "excluded", "reason": "affect_is_outcome: climate anxiety is the outcome of regressions on risk perceptions; no named cognitive bias", "n_rows": 0}
+{"record_id": "RD3FF0ADC2", "decision": "excluded", "reason": "stimulus_not_state: negative tone and emotion are properties of headlines; reader state not manipulated or measured", "n_rows": 0}
+{"record_id": "R9433EDE19", "decision": "excluded", "reason": "duplicate_report: OSF preprint of the same study as RD3FF0ADC2; headline content is also stimulus_not_state", "n_rows": 0}
+{"record_id": "R2C0FB2165", "decision": "excluded", "reason": "non_affective_predictor: concurrent visuospatial task (eye movements, visual noise, control) is the manipulation; outcome is image vividness and emotional rating, no bias outcome", "n_rows": 0}
+{"record_id": "R2085DAECF", "decision": "excluded", "reason": "non_affective_predictor: conflict between intuitive and normative answers in base-rate and conjunction problems; no affective state", "n_rows": 0}
+{"record_id": "R363B62B32", "decision": "excluded", "reason": "non_affective_predictor: neurocognitive task scores (facial emotion recognition as an ability) predict marijuana initiation; no affective state predictor and no bias outcome", "n_rows": 0}
+{"record_id": "R51784BE57", "decision": "excluded", "reason": "no_bias_outcome: outcome is mu-suppression (neural) and pain ratings; sexual orientation is group membership, not a state", "n_rows": 0}
+{"record_id": "RA43047955", "decision": "excluded", "reason": "affect_is_outcome: self-positivity bias training and false failure feedback; depressive mood is the outcome and the bias index is only a manipulation check", "n_rows": 0}
+{"record_id": "REA1C1A46A", "decision": "excluded", "reason": "stimulus_not_state: valence of person-related news headlines is stimulus content; participant state not manipulated or measured", "n_rows": 0}

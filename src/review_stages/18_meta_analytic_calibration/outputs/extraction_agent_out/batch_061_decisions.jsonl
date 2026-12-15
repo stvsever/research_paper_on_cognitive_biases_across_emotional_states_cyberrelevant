@@ -1,0 +1,9 @@
+{"record_id": "RB8E3899E0", "decision": "included", "reason": "4 contrasts from Experiments 1 to 4 on experienced regret and pride; anticipated emotions not coded (forecasts, not a current state); Experiment 4 experienced pride not coded (n.s., no direction given)", "n_rows": 4}
+{"record_id": "RA7CE4AD53", "decision": "included", "reason": "1 contrast: women, fear versus neutral film on delay discounting; no overall emotion effect reported, only a sex x emotion interaction", "n_rows": 1}
+{"record_id": "RFB74938CD", "decision": "excluded", "reason": "stimulus_not_state: positive versus neutral updating stories; the participant's own state is not manipulated or measured", "n_rows": 0}
+{"record_id": "RC4A614620", "decision": "excluded", "reason": "stimulus_not_state: emotional target images and facial social cues; the participant's own state is not manipulated or measured", "n_rows": 0}
+{"record_id": "R49645D692", "decision": "excluded", "reason": "non_affective_predictor: facial muscle restriction (tape, mouth guard); no affective state is linked to the risk outcome in the report", "n_rows": 0}
+{"record_id": "RAA771EBA7", "decision": "excluded", "reason": "trait_not_state: disgust sensitivity (Disgust Emotion Scale) is a trait measure", "n_rows": 0}
+{"record_id": "RC3FE668EB", "decision": "excluded", "reason": "trait_not_state: aging self-worth contingency is a stable trait; cue words are stimuli and no state is measured", "n_rows": 0}
+{"record_id": "R2B8DF4ADA", "decision": "excluded", "reason": "no_bias_outcome: stimulus-norming and validation study of photographs (excluded by E1)", "n_rows": 0}
+{"record_id": "R65196EF22", "decision": "excluded", "reason": "no_bias_outcome: outcome is laboratory alcohol consumption; mood had no direct effect and only a gender x mood x RT three-way interaction was significant", "n_rows": 0}

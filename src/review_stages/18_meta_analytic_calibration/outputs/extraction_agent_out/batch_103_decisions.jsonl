@@ -1,0 +1,11 @@
+{"record_id": "R76E08F6A5", "decision": "excluded", "reason": "no_bias_outcome: outcomes are brand attitude, purchase intention and disengagement, not a named bias; only SEM mediation paths", "n_rows": 0}
+{"record_id": "R1172C2A45", "decision": "included", "reason": "1 contrast: sad mood main effect on attentional bias to symptoms (modified Stroop), 2x2 design", "n_rows": 1}
+{"record_id": "R721319A77", "decision": "excluded", "reason": "no_bias_outcome: risk perception of infection, perceived effectiveness of measures and perceived COVID impact on teaching are not named biases", "n_rows": 0}
+{"record_id": "RC77B715E8", "decision": "included", "reason": "1 contrast: state anxiety by training interaction on dot-probe attentional bias (non-significant; direction from cell means)", "n_rows": 1}
+{"record_id": "R7AF5006AB", "decision": "excluded", "reason": "stimulus_not_state: valence of nouns and adjectives in sentences; participants' own state not manipulated or measured", "n_rows": 0}
+{"record_id": "RE43CDC049", "decision": "excluded", "reason": "no_bias_outcome: Stroop interference reaction times interpreted as inhibitory control, no bias interpretation", "n_rows": 0}
+{"record_id": "REEE8253B1", "decision": "excluded", "reason": "no_bias_outcome: decision fatigue outcome in a mediation and moderated mediation model; no named cognitive bias", "n_rows": 0}
+{"record_id": "R7ACFAAC83", "decision": "excluded", "reason": "no_bias_outcome: relational moral beliefs and behavioural intentions are not named biases; only serial path coefficients", "n_rows": 0}
+{"record_id": "R31B3EADC7", "decision": "excluded", "reason": "no_bias_outcome: COVID-19 adherence and vaccine motivation outcomes, not a named bias", "n_rows": 0}
+{"record_id": "R821E48F15", "decision": "excluded", "reason": "non_affective_predictor: technology acceptance constructs only, no emotion, mood or stress state of the user", "n_rows": 0}
+{"record_id": "RE04E2F6D8", "decision": "excluded", "reason": "stimulus_not_state: parental verbal threat information about strangers; the adolescent's own state is not induced or measured, and the attention-bias RT analysis has no stated sample size", "n_rows": 0}

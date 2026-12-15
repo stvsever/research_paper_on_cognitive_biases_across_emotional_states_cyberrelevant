@@ -14,7 +14,12 @@ block and taxonomy family it maps onto, which direction counts as amplification,
 and whether the outcome is a bias measure at all, are made by the human coder
 reading the packet.
 
-Usage:  python3 src/meta_analysis/05_build_evidence_packets.py [--limit 4500]
+Every record of the Stage 18.4 pool gets a packet (records without a retrieved
+body get an abstract-only packet, flagged as such); every record with a body also
+gets a rendered, line-wrapped packet text under `outputs/_packets/<record_id>.txt`,
+which the extraction agents read next to the full text.
+
+Usage:  python3 src/meta_analysis/05_build_evidence_packets.py [--limit 0]
 """
 
 from __future__ import annotations
@@ -22,7 +27,11 @@ from __future__ import annotations
 import argparse
 import importlib.util
 import json
+import os
 import re
+import textwrap
+import time
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import pandas as pd
@@ -33,6 +42,8 @@ lib = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(lib)
 
 CACHE = lib.OUT / "_fulltext_cache"
+PACKET_DIR = lib.OUT / "_packets"
+MIN_FULLTEXT_CHARS = 4000
 SENT_SPLIT = re.compile(r"(?<=[.!?;])\s+(?=[A-Z(\[])")
 
 # ── Structured statistic grammar ──────────────────────────────────────────────
@@ -157,12 +168,32 @@ def fmt_stats(stats: list[dict]) -> str:
     return "; ".join(parts)
 
 
+def split_sentences(text: str) -> list[str]:
+    """Sentences within lines: bodies cached since December 2026 keep paragraphs,
+    titles and table rows on their own lines, older bodies are a single line. Text
+    converted from PDF is hard-wrapped (short lines), so its lines are first joined
+    back into blank-line-separated blocks."""
+    lines = [ln for ln in text.split("\n") if ln.strip()]
+    if not lines:
+        return []
+    lens = sorted(len(ln) for ln in lines)
+    if len(lines) > 20 and lens[len(lens) // 2] < 120:
+        units = [" ".join(b.split()) for b in re.split(r"\n\s*\n", text)]
+    else:
+        units = [ln.strip() for ln in lines]
+    out: list[str] = []
+    for u in units:
+        if u:
+            out += SENT_SPLIT.split(u)
+    return out
+
+
 def rank_sentences(text: str, max_n: int, min_len: int = 45, max_len: int = 460) -> list[dict]:
     """Statistic-bearing sentences ranked by focal-contrast plausibility."""
     if not text:
         return []
     cands, seen = [], set()
-    for i, s in enumerate(SENT_SPLIT.split(text)):
+    for i, s in enumerate(split_sentences(text)):
         s = " ".join(s.split())
         if not (min_len <= len(s) <= max_len) or not STAT_ANY.search(s):
             continue
@@ -200,49 +231,107 @@ def sample_evidence(text: str, abstract: str) -> dict:
     }
 
 
+def render_packet(p: dict, width: int = 150, max_stats: int = 16) -> str:
+    """The packet as plain text for an extraction agent: short lines (no line longer
+    than `width`), provisional cues clearly marked as automatic, no taxonomy labels
+    (bias constructs are mapped onto the taxonomy later, blind to this step)."""
+    w = lambda txt, ind="  ": textwrap.fill(" ".join(str(txt).split()), width, initial_indent=ind,  # noqa: E731
+                                            subsequent_indent=ind + "  ", break_long_words=True)
+    out = [f"RECORD {p['record_id']} | {p['first_author']} {p['year']} | {str(p['venue'])[:80]} | doi:{p['doi']}",
+           w(f"TITLE: {p['title']}", ""),
+           "",
+           "AUTOMATIC CUES (provisional pattern matches; verify everything in the full text):",
+           w(f"emotion terms matched in title or abstract: {', '.join(p.get('emotion_terms_matched') or []) or 'none'}"),
+           w(f"bias terms matched in title or abstract: {', '.join(p.get('bias_terms_matched') or []) or 'none'}"),
+           w(f"sample-size candidates: {', '.join(str(n) for n in p['n_candidates'][:8]) or 'none'} | "
+             f"design markers: {', '.join(p['design_markers']) or 'none'} | "
+             f"induction markers: {', '.join(p['induction_markers']) or 'none'} | "
+             f"core-paradigm matches: {p['core_paradigm']} | cyber context: {'yes' if p['cyber_context'] else 'no'}"),
+           "",
+           "ABSTRACT:",
+           w(p["abstract"]),
+           ""]
+    cands = p["fulltext_stats"][:max_stats]
+    out.append("RESULT SENTENCES FROM THE FULL TEXT, ranked by how likely they carry the focal contrast "
+               "(statistics parsed automatically; confirm each value in the full text):" if cands else
+               "NO STATISTIC-BEARING SENTENCE WAS PARSED FROM THE FULL TEXT; read the results section directly.")
+    for i, c in enumerate(cands, 1):
+        out.append(w(f"{i}. [{fmt_stats(c['stats'])}] {c['sentence']}"))
+    return "\n".join(out) + "\n"
+
+
+def _s(x) -> str:
+    """A string field, with missing values (None, NaN) as ''."""
+    if x is None or (isinstance(x, float) and x != x):
+        return ""
+    return str(x)
+
+
+def build_packet(r: dict, max_stats: int) -> dict:
+    """One record's packet (runs in a worker process)."""
+    rid = r["record_id"]
+    cached = CACHE / f"{rid}.txt"
+    ft = cached.read_text(errors="replace") if cached.exists() else ""
+    if len(ft) < MIN_FULLTEXT_CHARS:
+        ft = ""
+    abstract = _s(r.get("abstract"))
+    year = r.get("year")
+    return {
+        "record_id": rid,
+        "doi": _s(r.get("doi")),
+        "first_author": _s(r.get("first_author")),
+        "year": None if year is None or pd.isna(year) else int(year),
+        "title": _s(r.get("title")),
+        "venue": _s(r.get("venue")),
+        "citations": int(r.get("citations") or 0),
+        "screen_score": float(r.get("score") or 0.0),
+        "emotion_blocks": list(r.get("emotion_blocks") if r.get("emotion_blocks") is not None else []),
+        "bias_families": list(r.get("bias_families") if r.get("bias_families") is not None else []),
+        "top_bias_family": _s(r.get("top_bias_family")),
+        "cyber_context": int(r.get("n_cyber") or 0) > 0,
+        "predictor_design": int(r.get("n_predictor") or 0) > 0,
+        "core_paradigm": int(r.get("n_core_paradigm") or 0),
+        "pmcid": _s(r.get("pmcid")),
+        "emotion_terms_matched": list(r.get("emotion_terms_matched") if r.get("emotion_terms_matched") is not None else []),
+        "bias_terms_matched": list(r.get("bias_terms_matched") if r.get("bias_terms_matched") is not None else []),
+        "abstract": abstract,
+        "fulltext_available": bool(ft),
+        "fulltext_path": str(cached) if ft else "",
+        "fulltext_chars": len(ft),
+        **sample_evidence(ft, abstract),
+        "abstract_stats": rank_sentences(abstract, 6),
+        "fulltext_stats": rank_sentences(ft, max_stats) if ft else [],
+    }
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--limit", type=int, default=4500)
+    ap.add_argument("--limit", type=int, default=0, help="0 = every record of the Stage 18.4 pool")
     ap.add_argument("--max-stats", type=int, default=16)
     args = ap.parse_args()
 
     screened = pd.read_parquet(lib.OUT / "03_records_screened.parquet")
     pool_ids = pd.read_parquet(lib.OUT / "04_fulltext_pool.parquet")["record_id"].tolist()
-    inc = screened[screened["record_id"].isin(set(pool_ids[: args.limit]))].copy()
+    if args.limit:
+        pool_ids = pool_ids[: args.limit]
+    inc = screened[screened["record_id"].isin(set(pool_ids))].copy()
     order = {r: i for i, r in enumerate(pool_ids)}
     inc["_o"] = inc["record_id"].map(order)
     inc = inc.sort_values("_o")
 
+    cols = ["record_id", "doi", "first_author", "year", "title", "venue", "citations", "score",
+            "emotion_blocks", "bias_families", "top_bias_family", "n_cyber", "n_predictor", "n_core_paradigm",
+            "pmcid", "emotion_terms_matched", "bias_terms_matched", "abstract"]
+    rows = [{c: (r[c] if c in r else None) for c in cols} for r in inc.to_dict("records")]
+    t0 = time.time()
+    # Packet construction is regex-bound and independent per record: one process per core.
+    workers = max(1, (os.cpu_count() or 2) - 1)
     packets = []
-    for _, r in inc.iterrows():  # noqa: PLR1702 - flat construction is clearer here
-        rid = r["record_id"]
-        cached = CACHE / f"{rid}.txt"
-        ft = cached.read_text() if cached.exists() else ""
-        ranked = rank_sentences(ft, args.max_stats) if ft else []
-        abs_ranked = rank_sentences(r["abstract"], 6)
-        ev = sample_evidence(ft, r["abstract"])
-        packets.append({
-            "record_id": rid,
-            "doi": r["doi"],
-            "first_author": r["first_author"],
-            "year": None if pd.isna(r["year"]) else int(r["year"]),
-            "title": r["title"],
-            "venue": r["venue"],
-            "citations": int(r["citations"]),
-            "screen_score": float(r["score"]),
-            "emotion_blocks": list(r["emotion_blocks"]),
-            "bias_families": list(r["bias_families"]),
-            "top_bias_family": r["top_bias_family"],
-            "cyber_context": int(r["n_cyber"]) > 0,
-            "predictor_design": int(r["n_predictor"]) > 0,
-            "core_paradigm": int(r["n_core_paradigm"]),
-            "abstract": r["abstract"],
-            "fulltext_available": bool(ft),
-            "fulltext_chars": len(ft),
-            **ev,
-            "abstract_stats": abs_ranked,
-            "fulltext_stats": ranked,
-        })
+    with ProcessPoolExecutor(max_workers=workers) as ex:
+        for k, pk in enumerate(ex.map(build_packet, rows, [args.max_stats] * len(rows), chunksize=32), 1):
+            packets.append(pk)
+            if k % 2000 == 0:
+                print(f"  {k}/{len(rows)} packets | {time.time() - t0:.0f}s", flush=True)
 
     # Codability ranking. Reading order matters at this volume: a packet that
     # carries a full text, a directly usable effect-size statistic, and a result
@@ -255,6 +344,9 @@ def main() -> None:
         types = {s["type"] for c in cands for s in c["stats"]}
         n_focal = sum(1 for c in cands
                       if OUTCOME_RE.search(c["sentence"]) and EMOTION_RE.search(c["sentence"]))
+        p["n_focal"] = int(n_focal)
+        p["n_focal_fulltext"] = int(sum(1 for c in p["fulltext_stats"]
+                                        if OUTCOME_RE.search(c["sentence"]) and EMOTION_RE.search(c["sentence"])))
         p["codability"] = float(
             3.0 * p["fulltext_available"]
             + 2.5 * bool(types & {"d", "g", "eta2p", "r", "or", "beta"})
@@ -266,6 +358,15 @@ def main() -> None:
             + 0.04 * p["screen_score"]
         )
     packets.sort(key=lambda p: -p["codability"])
+
+    PACKET_DIR.mkdir(parents=True, exist_ok=True)
+    for p in packets:
+        if p["fulltext_available"]:
+            pp = PACKET_DIR / f"{p['record_id']}.txt"
+            pp.write_text(render_packet(p))
+            p["packet_path"] = str(pp)
+        else:
+            p["packet_path"] = ""
 
     path = lib.OUT / "05_evidence_packets.jsonl"
     with open(path, "w") as fh:
@@ -289,6 +390,8 @@ def main() -> None:
             for q, v in [("p10", .10), ("p50", .50), ("p90", .90)]
         },
         "n_codability_ge8": int(sum(p["codability"] >= 8.0 for p in packets)),
+        "n_packet_texts": int(sum(bool(p["packet_path"]) for p in packets)),
+        "elapsed_seconds": round(time.time() - t0, 1),
     }
     lib.save_json(summary, "05_evidence_summary.json")
     print(json.dumps(summary, indent=2))

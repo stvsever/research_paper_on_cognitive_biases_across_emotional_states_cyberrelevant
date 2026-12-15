@@ -1,0 +1,10 @@
+{
+  "phase": "abstract_enrichment",
+  "run_date": "2026-12-15",
+  "n_dois_without_abstract": 6228,
+  "n_promising_titles": 900,
+  "n_found_in_openalex": 899,
+  "n_abstracts_recovered": 408,
+  "stopped": "",
+  "elapsed_seconds": 205.5
+}

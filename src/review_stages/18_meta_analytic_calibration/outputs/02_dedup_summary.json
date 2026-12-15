@@ -1,19 +1,64 @@
 {
   "harvest_phases": [
+    "01_records_raw_abstract_enrichment.parquet",
     "01_records_raw_epmc_crossref.parquet",
+    "01_records_raw_grid_update.parquet",
+    "01_records_raw_leaf_recall.parquet",
     "01_records_raw_openalex.parquet"
   ],
-  "n_raw_retrieved": 183519,
-  "n_dropped_no_abstract_or_title": 22069,
-  "n_screenable": 161450,
-  "n_unique_records": 70600,
-  "n_duplicates_removed": 90850,
-  "median_queries_per_record": 1.0,
-  "n_with_doi": 69614,
-  "n_openalex_only": 2077,
-  "n_europepmc": 66771,
+  "phases": [
+    {
+      "phase": "abstract_enrichment",
+      "file": "01_records_raw_abstract_enrichment.parquet",
+      "run_date": "2026-12-15",
+      "n_raw": 408,
+      "n_unique_records": 408,
+      "n_found_only_in_this_phase": 376
+    },
+    {
+      "phase": "epmc_crossref",
+      "file": "01_records_raw_epmc_crossref.parquet",
+      "run_date": "2026-08-22",
+      "n_raw": 177744,
+      "n_unique_records": 68523,
+      "n_found_only_in_this_phase": 289
+    },
+    {
+      "phase": "grid_update",
+      "file": "01_records_raw_grid_update.parquet",
+      "run_date": "2026-12-15",
+      "n_raw": 453259,
+      "n_unique_records": 167194,
+      "n_found_only_in_this_phase": 96937
+    },
+    {
+      "phase": "leaf_recall",
+      "file": "01_records_raw_leaf_recall.parquet",
+      "run_date": "2026-12-15",
+      "n_raw": 51046,
+      "n_unique_records": 36597,
+      "n_found_only_in_this_phase": 31409
+    },
+    {
+      "phase": "openalex",
+      "file": "01_records_raw_openalex.parquet",
+      "run_date": "2026-08-22",
+      "n_raw": 5775,
+      "n_unique_records": 2734,
+      "n_found_only_in_this_phase": 1741
+    }
+  ],
+  "n_raw_retrieved": 688232,
+  "n_dropped_no_abstract_or_title": 23473,
+  "n_screenable": 664759,
+  "n_unique_records": 201158,
+  "n_duplicates_removed": 463601,
+  "median_queries_per_record": 2.0,
+  "n_with_doi": 198938,
+  "n_openalex_only": 2117,
+  "n_europepmc": 169546,
   "year_range": [
-    1910,
+    1861,
     2027
   ]
 }

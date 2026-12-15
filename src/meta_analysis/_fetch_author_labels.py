@@ -16,7 +16,6 @@ import json
 import time
 import urllib.parse
 import urllib.request
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import pandas as pd
@@ -35,8 +34,10 @@ def _family(a: dict) -> str:
 
 
 def fetch(doi: str) -> list[str]:
-    url = f"https://api.crossref.org/works/{urllib.parse.quote(doi)}?mailto={lib.MAILTO}"
-    req = urllib.request.Request(url, headers={"User-Agent": f"cbias/1.0 (mailto:{lib.MAILTO})"})
+    # Generic client name, no contact address or mailto parameter (privacy rule in _lib.py).
+    url = f"https://api.crossref.org/works/{urllib.parse.quote(doi)}"
+    req = urllib.request.Request(url, headers={"User-Agent": lib.USER_AGENT})
+    time.sleep(1.1)  # Crossref public pool: one request at a time, at most one per second
     for attempt in range(3):
         try:
             with urllib.request.urlopen(req, timeout=25) as r:
@@ -61,8 +62,7 @@ def main() -> None:
     df = pd.read_csv(lib.OUT / "06_extractions_validated.csv")
     keys = df[["record_id", "doi", "first_author", "year"]].drop_duplicates("doi")
     keys = keys[keys["doi"].astype(str).str.startswith("10.")]
-    with ThreadPoolExecutor(max_workers=12) as pool:
-        lists = list(pool.map(fetch, keys["doi"].tolist()))
+    lists = [fetch(d) for d in keys["doi"].tolist()]  # sequential: public-pool concurrency is 1
     keys = keys.assign(
         n_authors=[len(a) for a in lists],
         authors_label=[label(a, f) for a, f in zip(lists, keys["first_author"])],

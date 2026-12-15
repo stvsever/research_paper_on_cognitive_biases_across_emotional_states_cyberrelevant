@@ -1,0 +1,9 @@
+{"record_id": "R04F79FDD1", "decision": "excluded", "reason": "trait_not_state: symptom scales (eating disorder, depression, social anxiety) and continuous predictors, no induced or state-measured affect", "n_rows": 0}
+{"record_id": "R694887510", "decision": "excluded", "reason": "no_bias_outcome: stress effect on recognition hit rates for single and adjacent items is memory accuracy, no named bias interpretation", "n_rows": 0}
+{"record_id": "RF6A9438D8", "decision": "excluded", "reason": "stimulus_not_state: negative versus neutral word lists, participant mood not manipulated or measured", "n_rows": 0}
+{"record_id": "RF6FC71F74", "decision": "excluded", "reason": "trait_not_state: longitudinal social anxiety symptom scale and non-affective digital media preference as predictors; attention bias only moderates", "n_rows": 0}
+{"record_id": "RC597FA033", "decision": "included", "reason": "1 contrast: stress-group cortisol reactivity and negative valence ratings of ambiguous faces (r, stress group)", "n_rows": 1}
+{"record_id": "RD0229A36E", "decision": "excluded", "reason": "non_affective_predictor: attentional mindfulness state inductions (focused attention, open monitoring) versus control, no emotion, mood or stress state", "n_rows": 0}
+{"record_id": "RCEA1117DD", "decision": "excluded", "reason": "non_affective_predictor: excitatory versus sham vmPFC tDCS as the manipulation; affective ratings are outcome", "n_rows": 0}
+{"record_id": "RD72087A79", "decision": "excluded", "reason": "no_bias_outcome: vaccination intention and vaccine perceptions, no named cognitive bias outcome", "n_rows": 0}
+{"record_id": "RC70EC3393", "decision": "excluded", "reason": "no_bias_outcome: craving, quit intentions and recognition or signal-detection measures, no named cognitive bias outcome", "n_rows": 0}

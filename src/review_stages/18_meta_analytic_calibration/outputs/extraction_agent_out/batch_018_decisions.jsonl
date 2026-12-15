@@ -1,0 +1,8 @@
+{"record_id": "RDF5CC5522", "decision": "excluded", "reason": "stimulus_not_state: negative and neutral images varied the stimuli; the participant's own state was neither manipulated nor measured", "n_rows": 0}
+{"record_id": "RE14906DE2", "decision": "included", "reason": "1 contrast: main effect of incidental disgust on cognitive prejudice, F(1, 208); affective and behavioural components not coded as extra rows", "n_rows": 1}
+{"record_id": "R57CBB5AD3", "decision": "included", "reason": "1 contrast: current loneliness and self-disclosure to unknown online friends, zero-order r", "n_rows": 1}
+{"record_id": "RAAA0A9FF3", "decision": "excluded", "reason": "trait_not_state: attentional bias correlated with trait anxiety; state anxiety showed no significant correlation; angry-face distractors are stimulus content and the group contrast is diagnostic", "n_rows": 0}
+{"record_id": "R834B921B8", "decision": "included", "reason": "3 contrasts: study 1 attributions and evaluations (cold pressor, n = 56); study 2 current stress and legal attributions (n = 204)", "n_rows": 3}
+{"record_id": "R12E2E4971", "decision": "excluded", "reason": "no_bias_outcome: post-encoding video effects on item and source memory accuracy and d'; response criterion C not significant, no bias interpretation", "n_rows": 0}
+{"record_id": "R0A1E91789", "decision": "excluded", "reason": "no_bias_outcome: retrieval fluency of mood-incongruent autobiographical memories framed as emotion regulation; no named bias measured", "n_rows": 0}
+{"record_id": "R54A3C56CC", "decision": "included", "reason": "1 contrast: Study 4 incidental disgust and purity-related moral judgment (main effect); Study 2 not coded (sign conflict); trait-based Studies 1 and 3 excluded", "n_rows": 1}

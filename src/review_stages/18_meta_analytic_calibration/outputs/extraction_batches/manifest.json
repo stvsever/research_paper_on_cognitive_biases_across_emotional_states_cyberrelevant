@@ -1,0 +1,79 @@
+{
+  "supplement": "",
+  "n_packets_05": 37051,
+  "n_with_fulltext_processed": 24601,
+  "prefilter_kept": 16596,
+  "prefilter_dropped": 8005,
+  "prefilter_drop_reasons": {
+    "no_affective_state_term_with_induction_or_measure": 2764,
+    "no_comparison_with_statistic": 808,
+    "no_statistic_in_body": 5666,
+    "no_bias_or_judgment_outcome_term": 6
+  },
+  "round1_validation": {
+    "round1_records": 298,
+    "round1_records_with_fulltext_processed": 296,
+    "round1_records_dropped_by_prefilter": []
+  },
+  "batch_tokens_target": 60000,
+  "chars_per_token_estimate": 3.5,
+  "n_batches": 1498,
+  "n_records": 16596,
+  "records_per_batch": {
+    "median": 11.0,
+    "max": 17
+  },
+  "packet_tokens_per_batch": {
+    "median": 57413.0,
+    "max": 59990,
+    "total": 85634092
+  },
+  "packet_tokens_per_record": {
+    "median": 4938.0,
+    "max": 11148
+  },
+  "protocol_tokens": 5237,
+  "estimated_input_tokens_total": 93479118,
+  "by_band": {
+    "A (>=12)": 1064,
+    "B (9-12)": 4881,
+    "C (6-9)": 5969,
+    "D (<6)": 4682
+  },
+  "batches_by_band": {
+    "A (>=12)": 115,
+    "B (9-12)": 494,
+    "C (6-9)": 533,
+    "D (<6)": 359
+  },
+  "first_batch_of_band": {
+    "A (>=12)": "batch_001",
+    "B (9-12)": "batch_115",
+    "C (6-9)": "batch_1000",
+    "D (<6)": "batch_1140"
+  },
+  "by_prior_status": {
+    "new": 16139,
+    "round1_coded": 296,
+    "round1_rejected": 161
+  },
+  "round1_effects": 316,
+  "round1_effects_with_fulltext": 314,
+  "round1_effects_in_batches": 314,
+  "known_wrong": {
+    "Robinson 2015": {
+      "record_id": "RE6EBB6054",
+      "batch": "batch_012"
+    },
+    "Schmidt 2014": {
+      "record_id": "R982F7F673",
+      "batch": "batch_111"
+    },
+    "Englich 2009": {
+      "record_id": "RBB6327D1F",
+      "batch": "batch_119"
+    }
+  },
+  "protocol": "src/meta_analysis/EXTRACTION_PROTOCOL.md",
+  "agent_output_dir": "src/review_stages/18_meta_analytic_calibration/outputs/extraction_agent_out"
+}

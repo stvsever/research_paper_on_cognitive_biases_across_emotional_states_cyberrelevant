@@ -1,0 +1,11 @@
+{"record_id": "RE58466AF3", "decision": "excluded", "reason": "no_bias_outcome: Stroop interference and video-choice time measure self-regulation and consumption, not a named bias", "n_rows": 0}
+{"record_id": "RA9FA57988", "decision": "excluded", "reason": "non_affective_predictor: attention training is the manipulation; both groups receive stress tasks and no emotion contrast on the bias is tested", "n_rows": 0}
+{"record_id": "R5A9B5E317", "decision": "excluded", "reason": "stimulus_not_state: emotional expressions in the video stimuli; the participant's own state is not manipulated or measured", "n_rows": 0}
+{"record_id": "RC6885CA3E", "decision": "excluded", "reason": "trait_not_state: FOMO/JOMO is an emotional predisposition; the reported emotion effects are interactions with this moderator", "n_rows": 0}
+{"record_id": "R8C690179A", "decision": "excluded", "reason": "no_bias_outcome: the stress induction is eligible but the outcomes are blood pressure, cortisol and stress ratings", "n_rows": 0}
+{"record_id": "R1BD06CA7B", "decision": "included", "reason": "1 contrast: simple effect of trauma versus neutral script on IGT risk-taking in the PTSD subgroup (no overall script effect reported)", "n_rows": 1}
+{"record_id": "RB0B2EEF47", "decision": "excluded", "reason": "no_convertible_statistic: sharing outcome is a condition x recipient-group interaction with 2 numerator df; no 1-df emotion contrast on ingroup favoritism is reported", "n_rows": 0}
+{"record_id": "R250ED952A", "decision": "excluded", "reason": "no_bias_outcome: outcome is general mental illness (GHQ-12), not a named bias", "n_rows": 0}
+{"record_id": "R0897D428B", "decision": "excluded", "reason": "no_bias_outcome: change detection accuracy and reaction time with no bias interpretation", "n_rows": 0}
+{"record_id": "RCCC033525", "decision": "excluded", "reason": "trait_not_state: attitudes and group affect ratings are stable attitudes, not current state", "n_rows": 0}
+{"record_id": "R8F1C7B254", "decision": "excluded", "reason": "stimulus_not_state: ambiguous morphed expressions; the participant's own state is not manipulated or measured", "n_rows": 0}

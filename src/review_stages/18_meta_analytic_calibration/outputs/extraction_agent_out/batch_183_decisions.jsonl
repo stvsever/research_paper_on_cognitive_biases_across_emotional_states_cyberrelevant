@@ -1,0 +1,10 @@
+{"record_id": "R4137C2854", "decision": "excluded", "reason": "stimulus_not_state: disease-threat slideshows; own valence and arousal did not differ between primes (Exp. 1), and recent illness (Exp. 3) is a health status, not an affective state", "n_rows": 0}
+{"record_id": "R0D55CEF04", "decision": "excluded", "reason": "stimulus_not_state: white noise paired with fearful face stimuli, own state not manipulated; LPP is a neural measure", "n_rows": 0}
+{"record_id": "RBC31B443C", "decision": "excluded", "reason": "non_affective_predictor: manipulations are embodiment (body transfer) and number of victims, not an induced or measured affective state", "n_rows": 0}
+{"record_id": "R4524F0F64", "decision": "excluded", "reason": "stimulus_not_state: food pictures on IGT card decks; craving is not a manipulated emotion; IGT net score is decision performance without a named bias", "n_rows": 0}
+{"record_id": "RFD8AECB8C", "decision": "excluded", "reason": "non_affective_predictor: auricular point acupressure; outcomes are pain intensity and interference, not a bias", "n_rows": 0}
+{"record_id": "RF138D1FE0", "decision": "excluded", "reason": "no_bias_outcome: outcome is self-reported alcohol craving, a state, not a judgment instantiating a named bias", "n_rows": 0}
+{"record_id": "RB32EC1535", "decision": "excluded", "reason": "stimulus_not_state: CBM-I trains interpretation with positive or neutral scenarios; own state not manipulated or measured as predictor", "n_rows": 0}
+{"record_id": "RC462B355F", "decision": "excluded", "reason": "non_affective_predictor: one week of chocolate deprivation; startle is a physiological outcome and wanting or consumption are not named biases", "n_rows": 0}
+{"record_id": "RDEE4CB974", "decision": "included", "reason": "1 contrast: threat-appeal video vs non-threatening video, delay discounting AUC (Cohen's d reported)", "n_rows": 1}
+{"record_id": "R0D5C7CDA0", "decision": "excluded", "reason": "non_affective_predictor: self-persuasion (writing arguments) vs direct persuasion (graphics); no induced or measured affective state", "n_rows": 0}

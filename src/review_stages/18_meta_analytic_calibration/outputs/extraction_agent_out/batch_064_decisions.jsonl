@@ -1,0 +1,9 @@
+{"record_id": "RBC91CEB08", "decision": "excluded", "reason": "non_affective_predictor: violent versus non-violent video gameplay over 2 months; no affect induction or state measure as predictor (mood is an outcome)", "n_rows": 0}
+{"record_id": "R9AC98C84E", "decision": "included", "reason": "2 contrasts from Study 2 (social rejection versus acceptance): Columbia Card Task risk-taking and perceived condom benefits, both F(1, 96) ANCOVAs", "n_rows": 2}
+{"record_id": "RAC878C1CD", "decision": "excluded", "reason": "affect_is_outcome: negative interpretation bias is the predictor; the outcome is self-reported affect after positive film clips", "n_rows": 0}
+{"record_id": "R79F8050FE", "decision": "excluded", "reason": "non_affective_predictor: deepfake video and transparency warning are informational manipulations; no affect induced or measured", "n_rows": 0}
+{"record_id": "R593F8946C", "decision": "excluded", "reason": "trait_not_state: groups pre-selected on trait anxiety; the angry versus happy face difference is stimulus content only", "n_rows": 0}
+{"record_id": "R4CC548544", "decision": "excluded", "reason": "non_affective_predictor: HIV status of the prospective landlord is a social-information manipulation; threat perception is only a mediator", "n_rows": 0}
+{"record_id": "RA67ED4FD5", "decision": "excluded", "reason": "non_affective_predictor: exposure to other-race faces (familiarity manipulation); no affect induced or measured", "n_rows": 0}
+{"record_id": "R5F8C30732", "decision": "excluded", "reason": "non_affective_predictor: interoceptive accuracy and awareness are the predictors; emotional eating (DEBQ) is an eating-behaviour score, not a named bias", "n_rows": 0}
+{"record_id": "R0945A9042", "decision": "excluded", "reason": "trait_not_state: groups defined by social anxiety (trait or diagnosis); oxytocin is a non-affective manipulation; emotional faces are stimuli", "n_rows": 0}

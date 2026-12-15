@@ -1,0 +1,11 @@
+{"record_id": "R097FFBDB3", "decision": "excluded", "reason": "affect_is_outcome: compassion meditation intervention changes anger and pain; no affective predictor of a bias outcome", "n_rows": 0}
+{"record_id": "R090436084", "decision": "excluded", "reason": "non_affective_predictor: external cue validity manipulates memory expectations, not the decision maker's affect", "n_rows": 0}
+{"record_id": "R9BF110A12", "decision": "included", "reason": "1 contrast: BDI-II depressive symptoms main effect on delay discounting (regression beta)", "n_rows": 1}
+{"record_id": "R8EDB09630", "decision": "excluded", "reason": "trait_not_state: social anxiety (LSAS) used as a trait; working memory load is non-affective", "n_rows": 0}
+{"record_id": "REE5C42DF8", "decision": "excluded", "reason": "trait_not_state: social anxiety (SIAS) as the predictor in a psychometric validation study", "n_rows": 0}
+{"record_id": "RD43E32989", "decision": "excluded", "reason": "non_affective_predictor: perceived COVID-19 threat is a cognitive risk appraisal; no affective state measured", "n_rows": 0}
+{"record_id": "R5CB3BA4FB", "decision": "excluded", "reason": "affect_is_outcome: interpretation training valence changes negative affect as an outcome; no affective state predictor", "n_rows": 0}
+{"record_id": "R7ED586437", "decision": "excluded", "reason": "no_convertible_statistic: arousal is manipulated, but the salience bias is reported only as age x arousal x salience interactions and simple-effect p values", "n_rows": 0}
+{"record_id": "R069AC9D38", "decision": "excluded", "reason": "no_bias_outcome: outcomes are neural activity, skin conductance, subjective ratings and behavioural inhibition; group contrast concerns familial risk", "n_rows": 0}
+{"record_id": "RD3DED65B9", "decision": "excluded", "reason": "stimulus_not_state: emotional expressions of face distractors; the participant's own emotion is not manipulated or measured", "n_rows": 0}
+{"record_id": "RF58D188E5", "decision": "excluded", "reason": "diagnosis_not_state: problematic pornography use group versus healthy controls; negative images are stimuli", "n_rows": 0}

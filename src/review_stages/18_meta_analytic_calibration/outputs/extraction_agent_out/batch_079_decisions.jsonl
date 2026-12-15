@@ -1,0 +1,9 @@
+{"record_id": "R2B0C078BF", "decision": "excluded", "reason": "stimulus_not_state: warning labels differ by threat level and intended gender; the participant's own affective state is neither manipulated nor measured", "n_rows": 0}
+{"record_id": "R28B36A7B6", "decision": "included", "reason": "1 contrast from Study 2 (loss frame): measured immediate emotion and risky choice (framing effect)", "n_rows": 1}
+{"record_id": "RFF1BEE1C1", "decision": "excluded", "reason": "affect_is_outcome: negative and positive emotions are the outcome of COVID risk perception; the mental-health outcome is not a bias", "n_rows": 0}
+{"record_id": "R13BDD5329", "decision": "excluded", "reason": "trait_not_state: self-discrepancy indices are dispositional self-perception measures; the mediation models are not an eligible state predictor", "n_rows": 0}
+{"record_id": "RF4DA13B7E", "decision": "excluded", "reason": "non_affective_predictor: media-source clusters are not an affective state, and the outcome is symptom prevalence, not a bias", "n_rows": 0}
+{"record_id": "R5228FA931", "decision": "excluded", "reason": "affect_is_outcome: forecast and experienced affect ratings are both affect; no affective state predicts a bias, and the forecast-minus-experience difference is not an emotion contrast", "n_rows": 0}
+{"record_id": "R9C2154DED", "decision": "excluded", "reason": "affect_is_outcome: same affective forecasting design as R5228FA931 (later version of the same preprint); no affective state predicts a bias outcome", "n_rows": 0}
+{"record_id": "RE9CCC1113", "decision": "included", "reason": "1 contrast: induced negative mood vs neutral session, RT high-saliency (self and reward) bias, primary measure", "n_rows": 1}
+{"record_id": "RE123E705D", "decision": "excluded", "reason": "non_affective_predictor: the manipulation is smoked marijuana (drug), not an induced or measured affective state", "n_rows": 0}

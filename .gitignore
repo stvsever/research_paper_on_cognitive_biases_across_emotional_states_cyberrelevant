@@ -53,6 +53,15 @@ src/review_stages/analysis_outputs/ecbss_direct_raw.jsonl
 src/review_stages/18_meta_analytic_calibration/outputs/*.parquet
 src/review_stages/18_meta_analytic_calibration/outputs/_fulltext_cache/
 src/review_stages/18_meta_analytic_calibration/outputs/05_evidence_packets.jsonl
+# round 2 (December 2026): per-query harvest cache, rendered packets, run logs,
+# the append-only attempt log, and batch files (they carry absolute local paths)
+src/review_stages/18_meta_analytic_calibration/outputs/_harvest_cache/
+src/review_stages/18_meta_analytic_calibration/outputs/_packets/
+src/review_stages/18_meta_analytic_calibration/outputs/_logs/
+src/review_stages/18_meta_analytic_calibration/outputs/04_fulltext_attempts.jsonl
+src/review_stages/18_meta_analytic_calibration/outputs/extraction_batches/batch_*.jsonl
+# the screening spot-check sample carries abstracts (licence terms); the judgments are in data/
+src/review_stages/18_meta_analytic_calibration/outputs/03_spotcheck_sample.csv
 
 # ── Run logs ──────────────────────────────────────────────────────────────────
 logs/
@@ -84,3 +93,20 @@ src/review_stages/21_taxonomy_review_round2/manuscript_swap_in/backup/
 src/review_stages/21_taxonomy_review_round2/manuscript_swap_in/*.pdf
 src/review_stages/21_taxonomy_review_round2/manuscript_swap_in/*.log
 src/review_stages/21_taxonomy_review_round2/manuscript_swap_in/assets/
+# taxonomy review round 3 (December 2026): raw harvests, record tables with abstracts, agent
+# inputs and outputs that carry abstract text, embeddings and the dry run (as for round 2)
+src/review_stages/24_taxonomy_review_round3/outputs/raw/
+src/review_stages/24_taxonomy_review_round3/outputs/records.csv.gz
+src/review_stages/24_taxonomy_review_round3/outputs/records_identified.csv.gz
+src/review_stages/24_taxonomy_review_round3/outputs/records_without_abstract.csv
+src/review_stages/24_taxonomy_review_round3/outputs/extraction.jsonl
+src/review_stages/24_taxonomy_review_round3/outputs/extraction_batches/
+src/review_stages/24_taxonomy_review_round3/outputs/extraction_agent_outputs/
+src/review_stages/24_taxonomy_review_round3/outputs/_partial_stopped/
+src/review_stages/24_taxonomy_review_round3/outputs/dry_run_round2/
+src/review_stages/24_taxonomy_review_round3/outputs/logs/
+src/review_stages/24_taxonomy_review_round3/outputs/**/*.npz
+# benchmark: agent outputs of reports outside the codability threshold and the coverage sample are kept locally
+src/review_stages/18_meta_analytic_calibration/outputs/extraction_agent_out_reread/
+src/review_stages/18_meta_analytic_calibration/outputs/extraction_batches_reread/
+paper/report/PRINT_*.pdf

@@ -1,0 +1,10 @@
+{"record_id": "R2E36BFC86", "decision": "excluded", "reason": "affect_is_outcome: attention bias modification via smartphone; mood is the outcome, not the predictor", "n_rows": 0}
+{"record_id": "R2050AF9B3", "decision": "excluded", "reason": "diagnosis_not_state: autistic versus control groups; the conformity manipulation is social, not affective", "n_rows": 0}
+{"record_id": "RF8383F4E5", "decision": "excluded", "reason": "non_affective_predictor: mental fatigue induced by a Stroop task; outcome is map-memory accuracy and reaction time without a bias interpretation", "n_rows": 0}
+{"record_id": "R02FEE717E", "decision": "excluded", "reason": "no_bias_outcome: emotion-regulation instructions and image valence on remember/know hit rates; memory accuracy without a bias interpretation", "n_rows": 0}
+{"record_id": "RB85EBBCDE", "decision": "excluded", "reason": "duplicate_report: same study and data as R02FEE717E (DOI 10.32920/ryerson.14649834.v1, version of the same record)", "n_rows": 0}
+{"record_id": "R9A96A8D63", "decision": "excluded", "reason": "no_bias_outcome: outcome is self-reported information security policy compliance, a behaviour without a named cognitive bias", "n_rows": 0}
+{"record_id": "R524718B19", "decision": "excluded", "reason": "non_affective_predictor: reflection instruction and source attribution; no affective state manipulated or measured", "n_rows": 0}
+{"record_id": "RED8F1F2BF", "decision": "excluded", "reason": "trait_not_state: childhood maltreatment history (CTQ) is a retrospective, trait-like predictor, not a current state", "n_rows": 0}
+{"record_id": "RB646C1EF9", "decision": "included", "reason": "1 contrast: iCUD Decrease versus Look reappraisal on drug-cue gaze duration (simple effect, overall instruction effect n.s.)", "n_rows": 1}
+{"record_id": "R0B736A2AE", "decision": "excluded", "reason": "no_bias_outcome: willingness to pay a premium is a purchase measure with no named bias; brand emotions are brand evaluations, not a measured state", "n_rows": 0}
