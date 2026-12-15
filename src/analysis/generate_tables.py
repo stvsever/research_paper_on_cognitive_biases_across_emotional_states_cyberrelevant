@@ -83,48 +83,72 @@ def _fmt_p(p: float) -> str:
     return "$<.001$" if p < 0.001 else "$" + f"{p:.3f}".lstrip("0") + "$"
 
 
-def make_mixed_effects_table(reg: dict, perm: dict) -> str:
+def make_mixed_effects_table(reg: dict, perm: dict | None = None) -> str:
     """Table 1: standardised and rubric coefficients from the crossed random-intercepts model.
 
     Intervals and p-values come from the model with crossed random intercepts for emotion
-    and family (REML). The Freedman-Lane p is the preregistered emotion-level permutation
-    test; the profile permutation shuffles whole component profiles across emotions. The
-    family random-intercept variance is from the family-intercept model (ML) with its
-    boundary-corrected likelihood-ratio test against OLS.
+    and family (REML). The family random-intercept variance is from the family-intercept model
+    (ML) with its boundary-corrected likelihood-ratio test against OLS. The emotion-level
+    permutation tests are reported in a separate supplementary table
+    (make_permutation_table).
     """
     cs, cr = reg["crossed_standardised"], reg["crossed_rubric"]
-    fl = perm.get("freedman_lane", {}).get("p_values", {})
-    pp = perm.get("p_values", {})
     names = {"V": "Valence (V)", "A": "Arousal (A)", "C": "Control (C)", "U": "Uncertainty (U)",
              "S": "Social orientation (S)"}
     lines = [
-        r"\begin{tabular}{@{}lrrrrrr@{}}",
+        r"\begin{tabular}{@{}lrrrr@{}}",
         r"\toprule",
-        r"Predictor & $\beta^{*}$ [95\% CI] & $p$ & Freedman--Lane $p$ & Profile perm.\ $p$ & $\beta$ (rubric) & $SE$ \\",
+        r"Predictor & $\beta^{*}$ [95\% CI] & $p$ & $\beta$ (rubric) & $SE$ \\",
         r"\midrule",
         (rf"Intercept\textsuperscript{{a}} & ${cs['params']['Intercept']:+.2f}$ "
          rf"$[{cs['ci_low']['Intercept']:+.2f}, {cs['ci_high']['Intercept']:+.2f}]$ & "
-         rf"{_fmt_p(cs['pvalues']['Intercept'])} & n/a & n/a & ${cr['params']['Intercept']:+.1f}$ & "
+         rf"{_fmt_p(cs['pvalues']['Intercept'])} & ${cr['params']['Intercept']:+.1f}$ & "
          rf"{cr['bse']['Intercept']:.1f} \\"),
     ]
     for d in DIMS:
         lines.append(
             rf"{names[d]} & ${cs['params'][d]:+.2f}$ $[{cs['ci_low'][d]:+.2f}, {cs['ci_high'][d]:+.2f}]$ & "
-            rf"{_fmt_p(cs['pvalues'][d])} & {_fmt_p(fl[d]) if d in fl else 'n/a'} & "
-            rf"{_fmt_p(pp[d]) if d in pp else 'n/a'} & ${cr['params'][d]:+.1f}$ & {cr['bse'][d]:.1f} \\"
+            rf"{_fmt_p(cs['pvalues'][d])} & ${cr['params'][d]:+.1f}$ & {cr['bse'][d]:.1f} \\"
         )
     ri = reg["standardised"]["random_intercept"]
     vc = cs["variance_components"]
     lrt_p = "p < .001" if ri["lrt_p_boundary"] < 0.001 else f"p = {ri['lrt_p_boundary']:.3f}".replace("0.", ".")
     lines += [
         r"\midrule",
-        (rf"Random intercept (family) & \multicolumn{{6}}{{l}}{{$\hat{{\tau}}^2 = {ri['tau2']:.3f}$; "
+        (rf"Random intercept (family) & \multicolumn{{4}}{{l}}{{$\hat{{\tau}}^2 = {ri['tau2']:.3f}$; "
          rf"likelihood-ratio $\chi^2(1) = {ri['lrt_chi2']:.1f}$, ${lrt_p}$}} \\"),
-        (rf"Random intercepts (crossed) & \multicolumn{{6}}{{l}}{{emotion ${vc['emotion']:.3f}$; family "
+        (rf"Random intercepts (crossed) & \multicolumn{{4}}{{l}}{{emotion ${vc['emotion']:.3f}$; family "
          rf"${vc['family']:.3f}$; residual ${cs['residual_variance']:.3f}$}} \\"),
         r"\bottomrule",
         r"\end{tabular}",
     ]
+    return "\n".join(lines)
+
+
+def make_permutation_table(reg: dict, perm: dict) -> str:
+    """Supplementary table: emotion-level permutation tests of the component coefficients.
+
+    Freedman-Lane: the reduced model's residuals are permuted across emotions (exchangeable
+    under the null of no effect of that component). Profile permutation: whole component
+    profiles are shuffled across emotions, a null in which no component matters.
+    """
+    cs = reg["crossed_standardised"]
+    fl = perm.get("freedman_lane", {}).get("p_values", {})
+    pp = perm.get("p_values", {})
+    names = {"V": "Valence (V)", "A": "Arousal (A)", "C": "Control (C)", "U": "Uncertainty (U)",
+             "S": "Social orientation (S)"}
+    lines = [
+        r"\begin{tabular}{@{}lrrrr@{}}",
+        r"\toprule",
+        r"Predictor & $\beta^{*}$ & Model $p$ & Freedman--Lane $p$ & Profile permutation $p$ \\",
+        r"\midrule",
+    ]
+    for d in DIMS:
+        lines.append(
+            rf"{names[d]} & ${cs['params'][d]:+.2f}$ & {_fmt_p(cs['pvalues'][d])} & "
+            rf"{_fmt_p(fl[d]) if d in fl else 'n/a'} & {_fmt_p(pp[d]) if d in pp else 'n/a'} \\"
+        )
+    lines += [r"\bottomrule", r"\end{tabular}"]
     return "\n".join(lines)
 
 
@@ -266,8 +290,9 @@ def main() -> None:
     # Main Table 1: component model with crossed random intercepts for emotion and family
     perm_path = OUTPUTS / "permutation_test_regression.json"
     if "crossed_standardised" in regression_results and perm_path.exists():
-        write_table("table_mixed_effects.tex", make_mixed_effects_table(
-            regression_results, json.loads(perm_path.read_text())))
+        perm = json.loads(perm_path.read_text())
+        write_table("table_mixed_effects.tex", make_mixed_effects_table(regression_results, perm))
+        write_table("tableS_permutation.tex", make_permutation_table(regression_results, perm))
 
     # Table 4 / Supplementary Table S8: dimensional sensitivity profiles
     lines = [
