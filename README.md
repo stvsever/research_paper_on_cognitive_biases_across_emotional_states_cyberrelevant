@@ -179,7 +179,7 @@ Pooled Hedges' *g* per bias family with every independent effect (A); the per-co
 
 ## Agent skill: cognitive vulnerability patching
 
-The folder [`skill/`](skill/) applies the map to design work and is usable on its own, without the rest of this repository. [`COGNITIVE_VULNERABILITY_PATCH.md`](skill/COGNITIVE_VULNERABILITY_PATCH.md) is a playbook for coding and design agents: from the decision points of an interface, flow, warning, prompt or AI output and the emotional states likely at each, it rates the cognitive vulnerabilities and turns them into design patches and user tests. [`ecbss_matrix.csv`](skill/ecbss_matrix.csv) is the complete bias-level map (239 states x 258 biases, five-model mean). To use it, copy the folder into a project or into an agent's skills folder (where the agent expects `SKILL.md`, rename the playbook). Defensive use only.
+The folder [`skill/`](skill/) applies the map to design work and is usable on its own, without the rest of this repository. [`COGNITIVE_VULNERABILITY_PATCH.md`](skill/COGNITIVE_VULNERABILITY_PATCH.md) is a playbook for coding and design agents: from the decision points of an interface, flow, warning, prompt or AI output and the emotional states likely at each, it rates the cognitive vulnerabilities and turns them into design patches and user tests. [`ecbss_matrix.csv`](skill/ecbss_matrix.csv) is the complete bias-level map (239 states x 258 biases, five-model mean). To use it, copy the folder into a project or into an agent's skills folder (where the agent expects `SKILL.md`, rename the playbook); [`skill/README.md`](skill/README.md) gives the steps. Defensive use only.
 
 ## Citation
 
