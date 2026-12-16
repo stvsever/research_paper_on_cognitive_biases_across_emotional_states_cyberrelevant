@@ -5,7 +5,7 @@ A  every emotion ranked by its mean shift over the 258 biases (dot), with the in
 B  the distribution of all cells of each bias family (emotions x biases of the family), with the
    median, the interquartile range and the share of amplifying cells
 C  the biases inside each family: every bias at its mean shift over the 239 emotions, in the family's
-   colour (the colours of Figure 1); the three most and least amplified biases overall are named
+   colour (the colours of Figure 1); the five most and least amplified biases overall are named
 D  the profiles of the 12 emotions with the largest and the 12 with the smallest mean shift over the
    families, each labelled with its mean and SD over the 258 biases
 Values are bias shifts in SD units (each cell divided by the SD of all elicited cells).
@@ -141,7 +141,9 @@ def make(path: Path = LEAF_MATRIX, name: str = "fig3_mapping_detail") -> None:
     axb.set_xlabel("Bias shift (SD units)")
     axb.set_title("All cells of each family (emotions × biases)", fontsize=7.5, loc="left", color=GREY)
     vz._despine(axb)
-    vz._panel_label(axb, "B", x=-0.53, y=1.08)
+    pb = axb.get_position()   # a little to the left; the panel letter keeps its place
+    axb.set_position([pb.x0 - 0.02, pb.y0, pb.width, pb.height])
+    vz._panel_label(axb, "B", x=-0.53 + 0.02 / pb.width, y=1.08)
 
     axc = fig.add_subplot(mid[0, 1], sharey=axb)
     leaf_mean = z.mean(axis=0)
@@ -154,7 +156,7 @@ def make(path: Path = LEAF_MATRIX, name: str = "fig3_mapping_detail") -> None:
                     edgecolors="white", zorder=3)
     def _key(lfs) -> list[str]:
         return [f"{tax.loc[lf, 'leaf_label']}  {fmt(leaf_mean[lf])}" for lf in lfs]
-    hi_l, lo_l = list(leaf_mean.nlargest(3).index), list(leaf_mean.nsmallest(3).index)
+    hi_l, lo_l = list(leaf_mean.nlargest(5).index), list(leaf_mean.nsmallest(5).index)
     for lf in hi_l + lo_l:
         i = order.index(fam_of[lf]) + 1
         axc.scatter([leaf_mean[lf]], [i], s=26, facecolors="none", edgecolors="#222222", linewidths=0.7, zorder=4)

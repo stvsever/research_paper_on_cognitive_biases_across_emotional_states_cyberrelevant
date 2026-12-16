@@ -89,6 +89,13 @@ COHEN_BANDS = [(0.0, 0.2, "#fbfbfb", "negligible"), (0.2, 0.5, "#fdf1ee", "small
                (0.5, 0.8, "#fbdfd7", "medium"), (0.8, 3.0, "#f7c6b8", "large")]
 
 
+def _nudge(ax, dx: float, label: str, lx: float, ly: float) -> None:
+    """Move a panel sideways by dx (figure fraction) while its panel letter keeps its place."""
+    p = ax.get_position()
+    ax.set_position([p.x0 + dx, p.y0, p.width, p.height])
+    _panel_label(ax, label, x=lx - dx / p.width, y=ly)
+
+
 def _wls_line(x, y, w, ax, color, lw=2.0, zorder=5, pad=0.03, ls="-"):
     """Inverse-variance-weighted line with a 95% band, returned for legends."""
     import statsmodels.api as sm
@@ -215,7 +222,7 @@ def fig4_meta_calibration() -> None:
                     f"slope = {ag['slope']:.2f} [{ag['slope_ci'][0]:.2f}, {ag['slope_ci'][1]:.2f}]\n"
                     f"within families $r$ = {ag['within_family_r']:.2f}; {len(eff)} effects",
                loc="upper left", fontsize=fs - 0.2)
-        _panel_label(axB, "B", x=-0.30, y=1.07)
+        _nudge(axB, -0.025, "B", -0.30, 1.07)
 
         # C: affective components of the emotional states in the record
         axC = fig.add_subplot(gs[1, 0])
@@ -244,7 +251,7 @@ def fig4_meta_calibration() -> None:
         axC.set_axisbelow(True)
         _annot(axC, f"meta-regression, $k$ = {mr['k']}; $R^2$ = {mr['r2_heterogeneity_explained']:.2f}",
                loc="lower right", fontsize=fs - 0.2)
-        _panel_label(axC, "C", x=-0.56, y=1.07)
+        _nudge(axC, -0.025, "C", -0.56, 1.07)
 
         # D: family means, observed against forecast
         axD = fig.add_subplot(gs[1, 1])
