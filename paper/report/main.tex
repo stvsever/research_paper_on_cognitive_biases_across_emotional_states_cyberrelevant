@@ -144,7 +144,7 @@
 \begin{center}
 \begin{minipage}{0.92\textwidth}
 \small
-Human-centred cybersecurity failures are increasingly traced to transient emotional states, yet no framework maps how those states shift cognitive-bias vulnerability across the range of cyber-relevant biases, and none has tested such elicited judgments against the empirical record. A PRISMA-informed systematic review yielded a three-layer taxonomy of 258 cyber-relevant biases in 41 clusters and 11 families. All 61,662 pairings of 239 emotional states with these biases were scored by five large language models from five developers. The resulting map was assessed for test-retest and cross-model reliability and benchmarked against a meta-analysis of human experiments. Most pairings amplified susceptibility (79.8\%); arousal raised it ($\beta^{*} = 0.29$ $SD$ per $SD$), and perceived control ($-0.27$) and uncertainty ($-0.18$) attenuated it as partial effects, whereas valence carried no effect at given levels of the other components. The structure replicated in each of the five models, and three-quarters of the variance within a bias family lay between its biases. The meta-analysis comprised 468 effects from 393 studies (175,781 participants), each coded with an explicit bias-consistent pole ($g = 0.39$, 95\% CI $[0.34, 0.44]$, $I^2 = 94.3\%$). Given each contrast as a blinded forecasting problem, the models' mean forecast tracked the observed effects ($r = .47$; calibration slope $0.96$), also within bias families ($r = .45$). The map identifies where and when human judgment in digital environments needs support, which informs the design of interfaces, warnings and security training.
+Human-centred cybersecurity failures are increasingly traced to transient emotional states, yet no framework maps how those states shift cognitive-bias vulnerability across the range of cyber-relevant biases, and none has tested such elicited judgments against the empirical record. A PRISMA-informed systematic review yielded a three-layer taxonomy of 258 cyber-relevant biases in 41 clusters and 11 families. All 61,662 pairings of 239 emotional states with these biases were scored by five large language models from five developers. The resulting map was assessed for test-retest and cross-model reliability and benchmarked against a meta-analysis of human experiments. Most pairings amplified susceptibility (79.8\%); arousal raised it ($\beta^{*} = 0.29$ $SD$ per $SD$), and perceived control ($-0.27$) and uncertainty ($-0.18$) attenuated it as partial effects, whereas valence carried no effect at given levels of the other components. The structure replicated in each of the five models, and three-quarters of the variance within a bias family lay between its biases. The meta-analysis comprised 468 effects from 393 studies (175,781 participants), each coded with an explicit bias-consistent pole ($g = 0.39$, 95\% CI $[0.34, 0.44]$, $I^2 = 94.3\%$). Given each contrast as a blinded forecasting problem, the models' mean forecast tracked the observed effects ($r = .47$; calibration slope $0.96$), also within bias families ($r = .45$). The map identifies where and when human judgment in digital environments needs support, which can be leveraged to inform the design of digital interfaces, warnings and security training.
 
 \vspace{0.6em}
 \noindent\textit{Keywords:} cognitive bias, emotional states, cybersecurity, human factors, social engineering, large language models, meta-analysis
@@ -183,7 +183,7 @@ The elicited judgments were therefore validated in two steps. The first concerns
 Five research questions (RQs) guided the analyses. RQ1--RQ4 concern the structure of the elicited map and are answered as exploratory analyses; RQ5 is the validation question that determines how that map may be read.
 
 \begin{enumerate}[label=RQ\arabic*.,leftmargin=2.8em]
-  \item Which emotion--bias pairings shift cognitive-bias vulnerability in cyber-relevant decision contexts, in which direction, and how are these shifts organised across emotion clusters and bias families?
+  \item Which emotion--bias pairings shift cognitive-bias vulnerability, in which direction, and how are these shifts organised across emotion clusters and bias families?
   \item Which affective dimensions (valence, arousal, control/coping, uncertainty, social orientation) are the primary predictors of vulnerability amplification or attenuation?
   \item Do distinct emotion clusters produce qualitatively different vulnerability profiles across the bias taxonomy?
   \item Does the dimension-based account outperform a simple valence-based model in explaining vulnerability variance?
@@ -234,7 +234,7 @@ Generation remains stochastic at zero temperature. A random subsample of the pro
 
 \subsubsection{Cross-provider agreement}
 
-The agreement between the five models is itself a reliability estimate: agreement indicates a judgment shared by independently trained models rather than the idiosyncrasy of one. It is reported for single models (ICC$(2,1)$) and for the five-model mean (ICC$(2,5)$), for every model against the mean of the other four, and at conclusion level by fitting Equation~\ref{eq:mixedeffects} to each model's matrix with that model's own component ratings. The design, the agreement metrics and the five-model mean were fixed before any call (\hyperref[sec:supp-reliability]{Supplementary Results~S4}).
+The agreement between the five models is itself a reliability estimate: agreement indicates a judgment shared by independently trained models rather than the idiosyncrasy of one. It is reported for single models (ICC$(2,1)$) and for the five-model mean (ICC$(2,5)$), for every model against the mean of the other four, and at conclusion level by fitting Equation~\ref{eq:mixedeffects} to each model's matrix with that model's own component ratings. The design, the agreement metrics and the five-model mean were fixed before any call (\hyperref[sec:supp-reliability]{Supplementary Results~S4}). As a check of the answer format, five structured decision models, which answer with a probability distribution instead of text, were compared with the language-model map in the same way (\hyperref[sec:supp-decision]{Supplementary Methods~S1}).
 
 \subsection{Meta-Analytic Benchmark}
 \label{sec:methods-meta}
@@ -287,7 +287,7 @@ The non-parametric checks of the component model, the family- and bias-specific 
 \subsection{Code and Data Availability}
 \label{sec:code}
 
-The complete analysis codebase, taxonomy, scored emotion lexicon, the five models' \ecbss{} matrices and retest administrations, the meta-analytic extraction table, and every prompt and response schema (collected in \texttt{docs/prompts/}, one file per instrument) are publicly available at \url{https://github.com/stvsever/research_paper_on_cognitive_biases_across_emotional_states_cyberrelevant} under the MIT Licence. The bias-level map was elicited on 15 and 16 December 2026 through OpenRouter from the model snapshots \texttt{deepseek-v4.1-flash-20260910}, \texttt{claude-haiku-5.5-20261007}, \texttt{gpt-6-luna-20260922}, \texttt{muse-ember-20261109} and \texttt{glm-5.3-flash-20260826}; the serving provider of every call is stored with its response. The study protocol was registered on the Open Science Framework before the bias-level elicitation (\url{https://osf.io/36q5c}; project \url{https://osf.io/46tnm}).
+The complete analysis codebase, taxonomy, scored emotion lexicon, the five models' \ecbss{} matrices and retest administrations, the meta-analytic extraction table, and every prompt and response schema (collected in \texttt{docs/prompts/}, one file per instrument) are publicly available at \url{https://github.com/stvsever/research_paper_on_cognitive_biases_across_emotional_states_cyberrelevant} under the MIT Licence. The bias-level map was elicited through OpenRouter from the model snapshots \texttt{deepseek-v4.1-flash-20260910}, \texttt{claude-haiku-5.5-20261007}, \texttt{gpt-6-luna-20260922}, \texttt{muse-ember-20261109} and \texttt{glm-5.3-flash-20260826}; the serving provider of every call is stored with its response. The study protocol was registered on the Open Science Framework before the bias-level elicitation (\url{https://osf.io/36q5c}; project \url{https://osf.io/46tnm}).
 
 %% ============================================================
 \section{Results}
@@ -365,7 +365,7 @@ Clustering the emotions directly on their bias-level profiles, after the mapping
 
 \subsection{Variance Structure and Factor Analysis}
 
-Factor analysis of the 41 bias clusters, the finest level at which it is identifiable, retained four correlated factors by parallel analysis (eigenvalues 18.5, 8.3, 5.9 and 2.1): an affect-driven interpretation factor (confirmatory processing, causal story completion, attribution, group identity, incidental affect), a social-trust and familiarity factor (liking and reciprocity, source credibility, conformity, fluency and repetition, reconstructive memory, privacy trade-offs), a self-assessment factor that contrasts confidence calibration and protective action with inertia and reference dependence, and a vigilance factor (routine alert response, threat and warning processing, bounded search, automation reliance). At family level the same matrix reduces to two factors (\hyperref[sec:supp-factor]{Supplementary Results~S5}).
+Factor analysis of the 41 bias clusters, the finest level at which it is identifiable, retained four correlated factors by parallel analysis (eigenvalues 18.5, 8.3, 5.9 and 2.1): an affect-driven interpretation factor (confirmatory processing, causal story completion, attribution, group identity, incidental affect), a social-trust and familiarity factor (liking and reciprocity, source credibility, conformity, fluency and repetition, reconstructive memory, privacy trade-offs), a self-assessment factor that contrasts confidence calibration and protective action with inertia and reference dependence, and a vigilance factor (routine alert response, threat and warning processing, bounded search, automation reliance). At family level the same matrix reduces to two factors (\hyperref[sec:supp-factor]{Supplementary Results~S5}); the similarity of the families' emotion profiles is shown in Supplementary Figure~\ref{fig:s6}.
 
 %% ------------------------------------------------------------------
 \subsection{Meta-Analytic Benchmark}
@@ -500,7 +500,7 @@ This work was supported by the European Research Council (ERC) under the Europea
 \subsection*{S1. Structured decision models}
 \phantomsection\label{sec:supp-decision}
 
-As a comparison with the language-model instrument, the matrix, the retest subsample and the benchmark forecasts were also obtained, on 15 and 16 December 2026, from five structured decision models accessed through the OpenRouter Decisions API: Jev 1.14 (TypeSafe), Decider V1.2 (Perplexity), GPT-6 Luna Decisions (OpenAI), Gemini Decision 1 (Google) and d1.3-ultra (Liquid). These models return no text: every question is answered with a probability distribution over a fixed set of ordered levels. Each request presented one emotion with a batch of at most 20 biases, drawn by the randomisation scheme of the main instrument with its own seed per model (for the retest, the retest biases of Section~\ref{sec:methods-reliability} in a new order), the cyber-relevant decision context and the neutral referent of the main prompt, and one ordered question per bias with seven levels that mirror the anchor bands of the rubric, from strong attenuation to strong amplification. The cell is the probability-weighted mean of the level midpoints ($-750$, $-450$, $-200$, $0$, $+200$, $+450$, $+750$), so the readout is continuous by construction. For the benchmark, every harmonised contrast was presented with the blinded description used for the language-model forecasts and one ordered question over nine bands of Hedges' $g$ (midpoints from $-1.00$ to $+1.00$); the forecast is the probability-weighted band midpoint, averaged into independent effects as for the language models (\hyperref[sec:supp-meta]{Supplementary Methods~S2}). The decision models were compared with the language-model map on the cells and the cluster-by-family profiles, on test-retest agreement, on Equation~\ref{eq:mixedeffects} fitted with the language models' component ratings, and on recovery of the benchmark (Supplementary Figure~\ref{fig:s-decision}); code and outputs are in the repository (Stage 25).
+As a comparison with the language-model instrument, the matrix, the retest subsample and the benchmark forecasts were also obtained from five structured decision models accessed through the OpenRouter Decisions API: Jev 1.14 (TypeSafe), Decider V1.2 (Perplexity), GPT-6 Luna Decisions (OpenAI), Gemini Decision 1 (Google) and d1.3-ultra (Liquid). These models return no text: every question is answered with a probability distribution over a fixed set of ordered levels. Each request presented one emotion with a batch of at most 20 biases, drawn by the randomisation scheme of the main instrument with its own seed per model (for the retest, the retest biases of Section~\ref{sec:methods-reliability} in a new order), the cyber-relevant decision context and the neutral referent of the main prompt, and one ordered question per bias with seven levels that mirror the anchor bands of the rubric, from strong attenuation to strong amplification. The cell is the probability-weighted mean of the level midpoints ($-750$, $-450$, $-200$, $0$, $+200$, $+450$, $+750$), so the readout is continuous by construction. For the benchmark, every harmonised contrast was presented with the blinded description used for the language-model forecasts and one ordered question over nine bands of Hedges' $g$ (midpoints from $-1.00$ to $+1.00$); the forecast is the probability-weighted band midpoint, averaged into independent effects as for the language models (\hyperref[sec:supp-meta]{Supplementary Methods~S2}). The decision models were compared with the language-model map on the cells and the cluster-by-family profiles, on test-retest agreement, on Equation~\ref{eq:mixedeffects} fitted with the language models' component ratings, and on recovery of the benchmark (Supplementary Figure~\ref{fig:s-decision}); code and outputs are in the repository (Stage 25).
 
 \subsection*{S2. Meta-analytic benchmark: search, extraction, harmonisation, pooling and calibration}
 \phantomsection\label{sec:supp-meta}
@@ -659,6 +659,14 @@ The emotion-level Freedman--Lane tests agreed with the model: $p < .001$ for aro
   \fignote{Mean bias shift in $SD$ units of all 61,662 cells (colour scale clipped at $\pm 2.5$). Rows of panels go from the 11 bias families (A, B) through the 41 bias clusters (C, D) to the 258 single biases (E, F); the left column averages the emotions within the six affective clusters, the right column shows the 239 single emotions, so Panel~F is the full map. Columns follow the taxonomy, with the biases of a cluster ordered by mean shift; rows follow the emotion clusters and, within a cluster, the emotions' mean shift. Colour strips give the bias family of every column and the emotion cluster of every row (cluster colours as in Figure~\ref{fig:mapdetail}). Att: attention and salience; Tru: trust and credibility; Evi: evidence and belief; Mem: memory and source; Ris: risk and probability; Tem: temporal choice and commitment; Soc: social influence and authority; Slf: self-assessment; Int: interface and automation; Pri: privacy and disclosure; Aff: affect and mood.}
 \end{figure}
 
+\begin{figure}[!t]
+  \raggedright
+  \caption{Cosine similarity structure of bias families}
+  \label{fig:s6}
+  \includegraphics[width=\textwidth]{../assets/figures/figS5_bias_similarity.pdf}
+  \fignote{Panel A: Pairwise cosine similarity of the 11 bias families computed from their 239-emotion \ecbss{} response profiles, with hierarchical clustering (average linkage, optimal leaf ordering) and aligned dendrograms. Panel B: PCA scatter of the 11 families in the space of their \ecbss{} profiles, showing the two dimensions of dominant between-family variation. Panel C: Normalized (z-scored per family) cluster-by-family \ecbss{} profile heatmap, revealing family-specific sensitivity patterns across emotion clusters independent of overall magnitude. Panel D: Scree plot of the eigenstructure of the $11 \times 11$ cosine-similarity matrix, showing how many principal components are needed to account for the bias-family similarity space.}
+\end{figure}
+
 \begin{figure}[p]
   \raggedright
   \caption{Forest plot of every contributing effect estimate}
@@ -675,13 +683,7 @@ The emotion-level Freedman--Lane tests agreed with the model: $p < .001$ for aro
   \fignote{Panel A: funnel plot with pseudo 95\% and 99\% contours, Egger intercept and Duval--Tweedie trim-and-fill result. Panel B: heterogeneity ($I^2$) by family with conventional low/moderate/high reference lines. Panel C: pooled estimate by emotion cluster. Panel D: composition of the extracted contrasts by design, reported statistic and directness of the bias measure. Panel E: publication year, with the distribution of analysed sample sizes inset. Panel F: moderator contrasts for design, directness and cyber context; the dotted line is the overall estimate.}
 \end{figure}
 
-\begin{figure}[!t]
-  \raggedright
-  \caption{Cosine similarity structure of bias families}
-  \label{fig:s6}
-  \includegraphics[width=\textwidth]{../assets/figures/figS5_bias_similarity.pdf}
-  \fignote{Panel A: Pairwise cosine similarity of the 11 bias families computed from their 239-emotion \ecbss{} response profiles, with hierarchical clustering (average linkage, optimal leaf ordering) and aligned dendrograms. Panel B: PCA scatter of the 11 families in the space of their \ecbss{} profiles, showing the two dimensions of dominant between-family variation. Panel C: Normalized (z-scored per family) cluster-by-family \ecbss{} profile heatmap, revealing family-specific sensitivity patterns across emotion clusters independent of overall magnitude. Panel D: Scree plot of the eigenstructure of the $11 \times 11$ cosine-similarity matrix, showing how many principal components are needed to account for the bias-family similarity space.}
-\end{figure}
+
 
 \clearpage
 \subsection*{Supplementary Tables}
@@ -697,6 +699,14 @@ The emotion-level Freedman--Lane tests agreed with the model: $p < .001$ for aro
 \tabnote{Full leaf-level taxonomy inventory grouped by bias family and mechanistic cluster. The cluster name appears on the first row of its block only. Cluster $n$ is the number of cognitive biases in that cluster and family $n$ the total in the family.}
 
 
+\clearpage
+\begingroup
+\footnotesize
+\raggedright
+\input{../assets/tables/tableS8_emotion_lexicon.tex}
+\endgroup
+\tabnote{Full 239-emotion lexicon with affective component scores. \textbf{V} = Valence; \textbf{A} = Arousal; \textbf{C} = Control/Coping; \textbf{U} = Uncertainty; \textbf{S} = Social orientation.}
+
 \begin{table}[t]
   \raggedright
   \footnotesize
@@ -706,14 +716,15 @@ The emotion-level Freedman--Lane tests agreed with the model: $p < .001$ for aro
   \tabnote{Mean \vacus{} scores per cluster (scale $-1000$ to $+1000$) and centroid-nearest representative emotions. \textbf{V} = valence; \textbf{A} = arousal; \textbf{C} = control/coping; \textbf{U} = uncertainty; \textbf{S} = social orientation.}
 \end{table}
 
-\clearpage
-\begingroup
-\footnotesize
-\raggedright
-\input{../assets/tables/tableS8_emotion_lexicon.tex}
-\endgroup
-\tabnote{Full 239-emotion lexicon with affective component scores. \textbf{V} = Valence; \textbf{A} = Arousal; \textbf{C} = Control/Coping; \textbf{U} = Uncertainty; \textbf{S} = Social orientation.}
 
+\begin{table}[t]
+  \raggedright
+  \footnotesize
+  \caption{Family-specific component slopes and variance explained}
+  \label{tab:s3-regression}
+  \input{../assets/tables/table3_regression.tex}
+  \tabnote{Standardised slopes ($\beta^{*}$, bias shift in $SD$ per $SD$ of the component) from the model with family-specific intercepts and slopes, five-model mean; the number of biases in parentheses. $R^2$: within-family variance explained by the five components; $R^2_{V}$: by valence alone. Valence and control correlate at $r = .77$ across emotions, so their slopes are partial effects. * $p < .05$, ** $p < .01$, *** $p < .001$.}
+\end{table}
 
 \begin{table}[t]
   \raggedright
@@ -723,15 +734,6 @@ The emotion-level Freedman--Lane tests agreed with the model: $p < .001$ for aro
   \renewcommand{\arraystretch}{0.94}
   \fittable{\input{../assets/tables/table2_top_pairs.tex}}
   \tabnote{Bias shifts of the five-model mean in $SD$ units of all 61,662 cells, with the family of the bias and the cluster of the emotion.}
-\end{table}
-
-\begin{table}[t]
-  \raggedright
-  \footnotesize
-  \caption{Family-specific component slopes and variance explained}
-  \label{tab:s3-regression}
-  \input{../assets/tables/table3_regression.tex}
-  \tabnote{Standardised slopes ($\beta^{*}$, bias shift in $SD$ per $SD$ of the component) from the model with family-specific intercepts and slopes, five-model mean; the number of biases in parentheses. $R^2$: within-family variance explained by the five components; $R^2_{V}$: by valence alone. Valence and control correlate at $r = .77$ across emotions, so their slopes are partial effects. * $p < .05$, ** $p < .01$, *** $p < .001$.}
 \end{table}
 
 \begin{table}[t]
