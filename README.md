@@ -10,7 +10,7 @@
 [![Paper](https://img.shields.io/badge/Paper-PDF-8A2BE2)](paper/report/main.pdf)
 [![Registration](https://img.shields.io/badge/Registration-OSF%2036q5c-0F766E)](https://osf.io/36q5c)
 [![Prompts](https://img.shields.io/badge/Prompts-docs%2Fprompts-2563EB)](docs/prompts/README.md)
-[![Playbook](https://img.shields.io/badge/Playbook-cognitive%20vulnerability%20patching-B45309)](COGNITIVE_VULNERABILITY_PATCH.md)
+[![Agent skill](https://img.shields.io/badge/Agent%20skill-cognitive%20vulnerability%20patching-B45309)](skill/COGNITIVE_VULNERABILITY_PATCH.md)
 [![MIT License](https://img.shields.io/badge/License-MIT-16A34A)](LICENSE)
 
 </div>
@@ -18,10 +18,10 @@
 ## Contents
 
 - [Summary](#summary)
-- [Using the map: cognitive vulnerability patching](#using-the-map-cognitive-vulnerability-patching)
 - [Repository map](#repository-map)
 - [Reproduce](#reproduce)
 - [Main figures](#main-figures)
+- [Agent skill: cognitive vulnerability patching](#agent-skill-cognitive-vulnerability-patching)
 - [Citation](#citation)
 - [Licence](#licence)
 - [Funding](#funding)
@@ -40,10 +40,6 @@ Human-centred failures in cybersecurity are increasingly traced to transient emo
 
 The manuscript is [`paper/report/main.pdf`](paper/report/main.pdf) (source: [`main.tex`](paper/report/main.tex)). The study protocol was registered on the Open Science Framework before the bias-level elicitation: [osf.io/36q5c](https://osf.io/36q5c) (project [osf.io/46tnm](https://osf.io/46tnm); protocol and deviations log in [`src/protocol/`](src/protocol/)).
 
-## Using the map: cognitive vulnerability patching
-
-[`COGNITIVE_VULNERABILITY_PATCH.md`](COGNITIVE_VULNERABILITY_PATCH.md) is a playbook for coding and design agents, and for the people who brief them, that applies the bias-level map to interfaces, flows, warnings, prompts and AI outputs at which people make security, privacy or trust decisions. It explains where the map and its companion files are, gives a query helper that reads them from this repository, and sets out a workflow from decision points and likely emotional states to rated cognitive vulnerabilities, design patches and user tests. It carries agent-skill frontmatter, so it can also be placed in an agent's skills folder as `SKILL.md`. Defensive use only.
-
 ## Repository map
 
 | Folder or file | Contents | Paper section |
@@ -61,6 +57,7 @@ The manuscript is [`paper/report/main.pdf`](paper/report/main.pdf) (source: [`ma
 | [`src/meta_analysis/`](src/meta_analysis/README.md) | Meta-analytic benchmark (Stage 18), scripts `01_` to `11_`: search, deduplication, screening, full text, evidence packets, hand-coded extraction (`data/extractions_curated.tsv`), harmonisation to Hedges' *g*, random-effects models, per-contrast forecasts, agreement with the observed effects, tables | Methods: Meta-Analytic Benchmark; Results: Meta-Analytic Benchmark and Recovery of the Observed Effects; Supplementary Methods (meta-analytic benchmark) |
 | [`src/review_stages/`](src/review_stages/) | One folder per numbered stage with its inputs and outputs (see below) | As per stage |
 | [`src/protocol/`](src/protocol/) | Study protocol (`preregistration.md`) and the log of departures from it (`methodological_deviations.md`); the protocol is also on [OSF](https://osf.io/46tnm) | Code and Data Availability |
+| [`skill/`](skill/) | Agent skill for cognitive vulnerability patching: the playbook and the complete bias-level map, usable on its own ([below](#agent-skill-cognitive-vulnerability-patching)) | Applies the map |
 | [`docker/`](docker/), `Makefile`, `pyproject.toml` | Container image, convenience targets and package definition | |
 | `.env.example` | Template of the local `.env` file (API key and paths) | |
 
@@ -179,6 +176,10 @@ Mean bias shift for each emotion cluster (rows) and bias family (columns), each 
 ![Meta-analytic benchmark and recovery of the observed effects](paper/assets/figures/fig5_meta_benchmark.png)
 
 Pooled Hedges' *g* per bias family with every independent effect (A); the per-contrast forecast against the observed effect (B); affective-component coefficients from the weighted meta-regression of the observed effects (C); bias-family means, observed against forecast (D).
+
+## Agent skill: cognitive vulnerability patching
+
+The folder [`skill/`](skill/) applies the map to design work and is usable on its own, without the rest of this repository. [`COGNITIVE_VULNERABILITY_PATCH.md`](skill/COGNITIVE_VULNERABILITY_PATCH.md) is a playbook for coding and design agents: from the decision points of an interface, flow, warning, prompt or AI output and the emotional states likely at each, it rates the cognitive vulnerabilities and turns them into design patches and user tests. [`ecbss_matrix.csv`](skill/ecbss_matrix.csv) is the complete bias-level map (239 states x 258 biases, five-model mean). To use it, copy the folder into a project or into an agent's skills folder (where the agent expects `SKILL.md`, rename the playbook). Defensive use only.
 
 ## Citation
 
