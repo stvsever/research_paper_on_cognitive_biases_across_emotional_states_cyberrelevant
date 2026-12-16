@@ -2,7 +2,7 @@
 
 # Cognitive Bias Vulnerability Across Emotional States in Cyber-Relevant Decision Contexts
 
-**Stijn Van Severen**<sup>1,2</sup> <a href="https://orcid.org/0009-0003-9181-966X"><img src="https://orcid.org/sites/default/files/images/orcid_16x16.png" alt="ORCID iD" width="14" height="14"></a> &nbsp;&nbsp; **Salvatore Lo Bue**<sup>2</sup> <a href="https://orcid.org/0000-0001-7521-3404"><img src="https://orcid.org/sites/default/files/images/orcid_16x16.png" alt="ORCID iD" width="14" height="14"></a> &nbsp;&nbsp; **Tijl De Bie**<sup>1</sup> <a href="https://orcid.org/0000-0002-2692-7504"><img src="https://orcid.org/sites/default/files/images/orcid_16x16.png" alt="ORCID iD" width="14" height="14"></a>
+**Stijn Van Severen**<sup>1</sup> <a href="https://orcid.org/0009-0003-9181-966X"><img src="https://orcid.org/sites/default/files/images/orcid_16x16.png" alt="ORCID iD" width="14" height="14"></a> &nbsp;&nbsp; **Salvatore Lo Bue**<sup>2</sup> <a href="https://orcid.org/0000-0001-7521-3404"><img src="https://orcid.org/sites/default/files/images/orcid_16x16.png" alt="ORCID iD" width="14" height="14"></a> &nbsp;&nbsp; **Tijl De Bie**<sup>1</sup> <a href="https://orcid.org/0000-0002-2692-7504"><img src="https://orcid.org/sites/default/files/images/orcid_16x16.png" alt="ORCID iD" width="14" height="14"></a>
 
 <sup>1</sup> Department of Electronics and Information Systems, Ghent University, Ghent, Belgium<br>
 <sup>2</sup> Department of Life Sciences, Royal Military Academy, Brussels, Belgium

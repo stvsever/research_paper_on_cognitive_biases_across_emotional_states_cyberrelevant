@@ -4,7 +4,7 @@
 
 **Study protocol v1.0, registered on OSF Registries on 16 December 2026**
 
-Stijn Van Severen<sup>1,2</sup> ([ORCID 0009-0003-9181-966X](https://orcid.org/0009-0003-9181-966X)), Salvatore Lo Bue<sup>2</sup> ([ORCID 0000-0001-7521-3404](https://orcid.org/0000-0001-7521-3404)), Tijl De Bie<sup>1</sup> ([ORCID 0000-0002-2692-7504](https://orcid.org/0000-0002-2692-7504))
+Stijn Van Severen<sup>1</sup> ([ORCID 0009-0003-9181-966X](https://orcid.org/0009-0003-9181-966X)), Salvatore Lo Bue<sup>2</sup> ([ORCID 0000-0001-7521-3404](https://orcid.org/0000-0001-7521-3404)), Tijl De Bie<sup>1</sup> ([ORCID 0000-0002-2692-7504](https://orcid.org/0000-0002-2692-7504))
 
 <sup>1</sup> Department of Electronics and Information Systems, Ghent University, Ghent, Belgium<br>
 <sup>2</sup> Department of Life Sciences, Royal Military Academy, Brussels, Belgium
