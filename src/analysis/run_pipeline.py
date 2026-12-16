@@ -15,7 +15,7 @@ Stage order
     7  network analysis           bipartite cluster-family graph
     8  figures                    main + supplementary (incl. meta-analysis)
     9  tables                     manuscript and supplementary LaTeX
-   10  results summary            results_for_paper.json
+   10  auxiliary summary          pipeline_summary.json (family-mean matrix; paper statistics: Stage 23 analysis)
 
 Usage:  python3 src/analysis/run_pipeline.py [--force] [--skip-figures]
 """
@@ -299,8 +299,8 @@ def run_pipeline(force: bool = False, skip_figures: bool = False) -> None:
     if rel.exists():
         results["reliability"] = json.loads(rel.read_text())
 
-    (OUTPUTS / "results_for_paper.json").write_text(json.dumps(results, indent=2, default=float))
-    print(f"  Written to {OUTPUTS / 'results_for_paper.json'}")
+    (OUTPUTS / "pipeline_summary.json").write_text(json.dumps(results, indent=2, default=float))
+    print(f"  Written to {OUTPUTS / 'pipeline_summary.json'}")
 
     print("\n" + "=" * 72)
     print(f"PIPELINE COMPLETE in {time.time() - t0:.0f}s")

@@ -69,7 +69,7 @@ The manuscript is [`paper/report/main.pdf`](paper/report/main.pdf) (source: [`ma
 | 22 | `22_full_rescore` | Family-level development rounds of the five models and their V-A-C-U-S ratings (the component scores of the paper are the five-model mean, `outputs/emotion_vacus_five_model_mean.csv`) (`src/reliability/06` to `08`) |
 | 23 | `23_leaf_rescore` | The map of the paper: bias-level elicitation (239 emotions x 258 biases, five models), retest subsample, component retest, the five models' forecasts of the benchmark, the blinded mapping of its contrasts, the batching check and the analysis (`src/reliability/09` to `12`; matrices in `analysis/matrices/`) |
 | 24 | `24_taxonomy_review_round3` | Taxonomy review, round 3: bottom-up construction (`src/taxonomy_review/`, run with `--stage 24_taxonomy_review_round3`) |
-| | `analysis_outputs` | Canonical datasets and every statistic the manuscript reports (`results_for_paper.json`), written by `src/analysis/run_pipeline.py` |
+| | `analysis_outputs` | Canonical datasets written by `src/analysis/run_pipeline.py`: the bias-level map (`ecbss_leaf.csv`), its family means, emotion clusters, profile groups, factor analysis and PCA. The statistics the manuscript reports come from `23_leaf_rescore/analysis/results.md` (map, components, reliability), `23_leaf_rescore/forecasts/reference_values.json` (agreement with the observed effects) and `18_meta_analytic_calibration/outputs/08_meta_results.json` (benchmark) |
 
 ## Reproduce
 

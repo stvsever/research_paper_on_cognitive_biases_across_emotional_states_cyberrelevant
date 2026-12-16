@@ -54,14 +54,14 @@ def table_meta_family(meta: dict) -> None:
         e = egg.get(fam, {})
         out.append(
             f"{esc(fam)} & {int(v['k'])} & {int(v['n_studies'])} & {int(v['n_participants']):,} & "
-            f"${v['estimate']:+.2f}$ [{v['ci_low']:+.2f}, {v['ci_high']:+.2f}] & "
+            f"${v['estimate']:+.2f}$ [${v['ci_low_kh']:+.2f}$, ${v['ci_high_kh']:+.2f}$] & "
             f"{v['I2']:.0f}\\% & {v['tau2']:.3f} & {_p(e.get('p'))} \\\\"
         )
     ov = meta["overall"]
     out += [r"\midrule",
             f"\\textit{{Overall (random effects)}} & {int(ov['k'])} & {int(ov['n_studies'])} & "
             f"{int(ov['n_participants']):,} & ${ov['estimate']:+.2f}$ "
-            f"[{ov['ci_low']:+.2f}, {ov['ci_high']:+.2f}] & {ov['I2']:.0f}\\% & {ov['tau2']:.3f} & "
+            f"[${ov.get('ci_low_kh', ov['ci_low']):+.2f}$, ${ov.get('ci_high_kh', ov['ci_high']):+.2f}$] & {ov['I2']:.0f}\\% & {ov['tau2']:.3f} & "
             f"{_p(meta['small_study_effects']['egger'].get('p'))} \\\\",
             r"\bottomrule", r"\end{tabular*}"]
     (TABLES / "tableM1_meta_family.tex").write_text("\n".join(out) + "\n")
