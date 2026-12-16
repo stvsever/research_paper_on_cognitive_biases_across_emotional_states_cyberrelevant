@@ -194,7 +194,6 @@ def fig4_meta_calibration() -> None:
             axB.plot(gx, fit.params[0] + fit.params[1] * gx, color=fcol.get(f, "#888888"), lw=0.45, alpha=0.85, zorder=5)
         _wls_line(x, y, w, axB, "#1f2a36", lw=2.4, zorder=7)
         lo, hi = min(x.min(), -0.3) - 0.1, x.max() + 0.1
-        axB.plot([lo, hi], [lo, hi], color="#9a9a9a", lw=0.8, ls=":", zorder=3)
         axB.axhline(0, color="#bbbbbb", lw=0.5, zorder=1)
         axB.axvline(0, color="#bbbbbb", lw=0.5, zorder=1)
         axB.set_xlim(lo, hi)
@@ -209,8 +208,7 @@ def fig4_meta_calibration() -> None:
         axB.legend(handles=[
             Line2D([], [], color="#1f2a36", lw=2.4, label="all effects: weighted fit, 95% band"),
             Line2D([], [], color="#8a8a8a", lw=0.45, label="per family (colours of A)"),
-            Line2D([], [], marker="o", ls="none", color="#8a8a8a", alpha=0.6, ms=3.2, label="effect; size: log $N$"),
-            Line2D([], [], color="#9a9a9a", lw=0.8, ls=":", label="identity")],
+            Line2D([], [], marker="o", ls="none", color="#8a8a8a", alpha=0.6, ms=3.2, label="effect; size: log $N$")],
             fontsize=fs - 0.4, loc="lower right", frameon=True, borderpad=0.35, labelspacing=0.25, framealpha=0.95,
             handlelength=1.8)
         _annot(axB, f"$r$ = {ag['pearson_r']:.2f} ({_fmt_p(ag['pearson_perm_p'])}), $\\rho$ = {ag['spearman_rho']:.2f}\n"

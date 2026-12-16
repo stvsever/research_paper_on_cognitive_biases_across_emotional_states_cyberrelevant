@@ -40,6 +40,25 @@ def fmt(v: float, nd: int = 2) -> str:
     return f"{v:+.{nd}f}".replace("-", MINUS)
 
 
+def listing(ax, x: float, y: float, head: str, items: list[str], ha: str, va: str, fs_head: float,
+            fs_item: float, color: str = "#1d1d1d", box: bool = False, zorder: int = 6) -> None:
+    """A short ranked list in a panel: the heading in regular type, the items smaller and in italics.
+    (x, y) is the anchor in axes coordinates; va is "top", "bottom" or "center" for the whole block."""
+    ls = 1.25
+    head_h, item_h = fs_head * ls, len(items) * fs_item * ls
+    if va == "top":
+        dy_head, dy_items = 0.0, -head_h
+    elif va == "bottom":
+        dy_head, dy_items = item_h + head_h + 0.5, item_h
+    else:
+        dy_head, dy_items = (head_h + item_h) / 2, (head_h + item_h) / 2 - head_h
+    bb = dict(facecolor="white", alpha=0.88, edgecolor="none", pad=1.1) if box else None
+    common = dict(xycoords="axes fraction", textcoords="offset points", ha=ha, va="top", color=color,
+                  linespacing=ls, zorder=zorder, annotation_clip=False)
+    ax.annotate(head, (x, y), xytext=(0, dy_head), fontsize=fs_head, bbox=bb, **common)
+    ax.annotate("\n".join(items), (x, y), xytext=(0, dy_items), fontsize=fs_item, style="italic", bbox=bb, **common)
+
+
 def load(path: Path) -> tuple[pd.DataFrame, pd.DataFrame, pd.Series]:
     m = pd.read_csv(path, index_col=0)
     m.index.name = "emotion"
@@ -84,11 +103,10 @@ def make(path: Path = LEAF_MATRIX, name: str = "fig3_mapping_detail") -> None:
     ax.scatter(x, mean_e.values, s=7, c=[col[e] for e in mean_e.index], zorder=3, linewidths=0)
     ax.axhline(0, color="#7f7f7f", lw=0.6)
     top, bot = mean_e.index[:5], mean_e.index[-5:]
-    ax.text(0.995, 0.97, "Largest mean shift\n" + "\n".join(f"{e}  {fmt(mean_e[e])}" for e in top),
-            transform=ax.transAxes, ha="right", va="top", fontsize=6.3, linespacing=1.25)
-    ax.text(0.008, 0.04, "Smallest mean shift\n" + "\n".join(f"{e}  {fmt(mean_e[e])}" for e in bot),
-            transform=ax.transAxes, ha="left", va="bottom", fontsize=6.3, linespacing=1.25, zorder=6,
-            bbox=dict(facecolor="white", alpha=0.85, edgecolor="none", pad=1.0))
+    listing(ax, 0.995, 0.97, "Largest mean shift", [f"{e}  {fmt(mean_e[e])}" for e in top],
+            ha="right", va="top", fs_head=6.3, fs_item=5.7)
+    listing(ax, 0.008, 0.04, "Smallest mean shift", [f"{e}  {fmt(mean_e[e])}" for e in bot],
+            ha="left", va="bottom", fs_head=6.3, fs_item=5.7, box=True)
     ax.set_xlim(-2, n_e + 1)
     ax.set_xticks([])
     ax.set_xlabel(f"{n_e} emotional states, ranked by their mean shift over the {n_l} biases")
@@ -134,18 +152,16 @@ def make(path: Path = LEAF_MATRIX, name: str = "fig3_mapping_detail") -> None:
         axc.hlines(i, v.min(), v.max(), color=fcol[f], lw=0.8, alpha=0.55, zorder=2)
         axc.scatter(v, i + rng.uniform(-0.2, 0.2, len(v)), s=10, color=fcol[f], alpha=0.9, linewidths=0.3,
                     edgecolors="white", zorder=3)
-    def _key(lfs) -> str:
-        return "\n".join(f"{tax.loc[lf, 'leaf_label']}  {fmt(leaf_mean[lf])}" for lf in lfs)
+    def _key(lfs) -> list[str]:
+        return [f"{tax.loc[lf, 'leaf_label']}  {fmt(leaf_mean[lf])}" for lf in lfs]
     hi_l, lo_l = list(leaf_mean.nlargest(3).index), list(leaf_mean.nsmallest(3).index)
     for lf in hi_l + lo_l:
         i = order.index(fam_of[lf]) + 1
         axc.scatter([leaf_mean[lf]], [i], s=26, facecolors="none", edgecolors="#222222", linewidths=0.7, zorder=4)
-    axc.text(0.015, 0.50, "Most amplified\n" + _key(hi_l), transform=axc.transAxes, ha="left", va="center",
-             fontsize=5.9, linespacing=1.25, color="#333333",
-             bbox=dict(facecolor="white", alpha=0.88, edgecolor="none", pad=1.2), zorder=6)
-    axc.text(0.015, 0.97, "Least amplified\n" + _key(lo_l), transform=axc.transAxes, ha="left", va="top",
-             fontsize=5.9, linespacing=1.25, color="#333333",
-             bbox=dict(facecolor="white", alpha=0.88, edgecolor="none", pad=1.2), zorder=6)
+    listing(axc, 0.015, 0.50, "Most amplified", _key(hi_l), ha="left", va="center", fs_head=5.9, fs_item=5.3,
+            color="#333333", box=True)
+    listing(axc, 0.015, 0.97, "Least amplified", _key(lo_l), ha="left", va="top", fs_head=5.9, fs_item=5.3,
+            color="#333333", box=True)
     span = float(leaf_mean.max() - leaf_mean.min())
     axc.set_xlim(float(leaf_mean.min()) - 0.95 * span, float(leaf_mean.max()) + 0.06 * span)
     axc.axvline(0, color="#7f7f7f", lw=0.6)
