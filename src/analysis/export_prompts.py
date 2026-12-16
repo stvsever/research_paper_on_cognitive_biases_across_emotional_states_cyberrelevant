@@ -62,12 +62,12 @@ INSTRUMENTS = [
      "Methods 2.5.2", "src/meta_analysis/09_elicit_resolution_preserved.py", "FORECAST_SYSTEM_PROMPT", "FORECAST_USER_TEMPLATE"),
     ("05_bias_mapping_of_contrasts", "Blinded mapping of extracted contrasts onto emotions and biases",
      "Codes the emotion and the bias of each extracted contrast onto the lexicon and the taxonomy, blind to the result.",
-     "Supplementary Methods S1", "src/reliability/11_leaf_criterion_validity.py", "SYSTEM_TEMPLATE", "USER_TEMPLATE"),
+     "Supplementary Methods S2", "src/reliability/11_leaf_criterion_validity.py", "SYSTEM_TEMPLATE", "USER_TEMPLATE"),
 ]
 
 PROTOCOLS = [
     ("Taxonomy review: construct extraction (extraction agents)", "src/taxonomy_review/EXTRACTION_PROTOCOL.md", "Methods 2.1"),
-    ("Meta-analytic benchmark: effect extraction from full texts (extraction agents)", "src/meta_analysis/EXTRACTION_PROTOCOL.md", "Methods 2.5.1; Supplementary Methods S1"),
+    ("Meta-analytic benchmark: effect extraction from full texts (extraction agents)", "src/meta_analysis/EXTRACTION_PROTOCOL.md", "Methods 2.5.1; Supplementary Methods S2"),
 ]
 
 

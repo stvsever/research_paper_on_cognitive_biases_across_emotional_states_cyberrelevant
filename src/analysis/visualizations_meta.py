@@ -47,6 +47,9 @@ def _load(path: Path):
     return json.loads(path.read_text()) if path.exists() else None
 
 
+KEY_EFF = ["study_key", "bias_family", "emotion_block"]
+
+
 def _fmt_p(p: float) -> str:
     if p is None or not np.isfinite(p):
         return "n.s."
@@ -129,8 +132,8 @@ def fig4_meta_calibration() -> None:
         fs, fst = 6.6, 7.5
 
         fig = plt.figure(figsize=(7.2, 6.9))
-        gs = gridspec.GridSpec(2, 2, figure=fig, hspace=0.42, wspace=0.62, height_ratios=[1.12, 1.0],
-                               left=0.17, right=0.985, top=0.955, bottom=0.075)
+        gs = gridspec.GridSpec(2, 2, figure=fig, hspace=0.42, wspace=0.64, height_ratios=[1.12, 1.0],
+                               left=0.142, right=0.988, top=0.955, bottom=0.075)
 
         # A: pooled effect per family over the independent effects
         axA = fig.add_subplot(gs[0, 0])
@@ -170,15 +173,17 @@ def fig4_meta_calibration() -> None:
         axA.set_axisbelow(True)
         _annot(axA, f"$g$ = {ov['estimate']:.2f} [{ov['ci_low_kh']:.2f}, {ov['ci_high_kh']:.2f}]\n"
                     f"$I^2$ = {ov['I2']:.0f}%, {int(ov['n_studies'])} studies", loc="lower right", fontsize=fs - 0.2)
-        _panel_label(axA, "A", x=-0.62, y=1.07)
+        _panel_label(axA, "A", x=-0.56, y=1.07)
 
         # B: five-model mean forecast against the observed effect
         axB = fig.add_subplot(gs[0, 1])
         x, y = eff["F"].to_numpy(), eff["g"].to_numpy()
         w = 1.0 / (eff["var_g"].to_numpy() + float(ov["tau2"]))
-        sz = 3 + 22 * (w - w.min()) / max(w.max() - w.min(), 1e-9)
-        axB.scatter(x, y, s=sz, c=[fcol.get(f, "#888888") for f in eff["family_label"]], alpha=0.55, ec="white",
-                    lw=0.25, zorder=4)
+        n_eff = eff.merge(agg[KEY_EFF + ["n_analysis"]], on=KEY_EFF, how="left")["n_analysis"].to_numpy(dtype=float)
+        logn = np.log10(np.clip(np.nan_to_num(n_eff, nan=np.nanmedian(n_eff)), 10, None))
+        sz = 1.5 + 9.0 * (logn - logn.min()) / max(logn.max() - logn.min(), 1e-9)
+        axB.scatter(x, y, s=sz, c=[fcol.get(f, "#888888") for f in eff["family_label"]], alpha=0.38, ec="none",
+                    zorder=4)
         import statsmodels.api as sm
         for f, sub in eff.groupby("family_label"):
             if len(sub) < 5:
@@ -186,7 +191,7 @@ def fig4_meta_calibration() -> None:
             ws = 1.0 / (sub["var_g"].to_numpy() + float(ov["tau2"]))
             fit = sm.WLS(sub["g"].to_numpy(), sm.add_constant(sub["F"].to_numpy()), weights=ws).fit()
             gx = np.linspace(sub["F"].min(), sub["F"].max(), 50)
-            axB.plot(gx, fit.params[0] + fit.params[1] * gx, color=fcol.get(f, "#888888"), lw=0.7, alpha=0.9, zorder=5)
+            axB.plot(gx, fit.params[0] + fit.params[1] * gx, color=fcol.get(f, "#888888"), lw=0.45, alpha=0.85, zorder=5)
         _wls_line(x, y, w, axB, "#1f2a36", lw=2.4, zorder=7)
         lo, hi = min(x.min(), -0.3) - 0.1, x.max() + 0.1
         axB.plot([lo, hi], [lo, hi], color="#9a9a9a", lw=0.8, ls=":", zorder=3)
@@ -203,7 +208,8 @@ def fig4_meta_calibration() -> None:
         axB.set_axisbelow(True)
         axB.legend(handles=[
             Line2D([], [], color="#1f2a36", lw=2.4, label="all effects: weighted fit, 95% band"),
-            Line2D([], [], color="#8a8a8a", lw=0.7, label="per family (colours of A)"),
+            Line2D([], [], color="#8a8a8a", lw=0.45, label="per family (colours of A)"),
+            Line2D([], [], marker="o", ls="none", color="#8a8a8a", alpha=0.6, ms=3.2, label="effect; size: log $N$"),
             Line2D([], [], color="#9a9a9a", lw=0.8, ls=":", label="identity")],
             fontsize=fs - 0.4, loc="lower right", frameon=True, borderpad=0.35, labelspacing=0.25, framealpha=0.95,
             handlelength=1.8)
@@ -240,7 +246,7 @@ def fig4_meta_calibration() -> None:
         axC.set_axisbelow(True)
         _annot(axC, f"meta-regression, $k$ = {mr['k']}; $R^2$ = {mr['r2_heterogeneity_explained']:.2f}",
                loc="lower right", fontsize=fs - 0.2)
-        _panel_label(axC, "C", x=-0.62, y=1.07)
+        _panel_label(axC, "C", x=-0.56, y=1.07)
 
         # D: family means, observed against forecast
         axD = fig.add_subplot(gs[1, 1])
@@ -257,7 +263,7 @@ def fig4_meta_calibration() -> None:
         axD.set_yticks(range(len(fam2)))
         axD.set_yticklabels(fam2.index, fontsize=fs)
         axD.set_ylim(-0.7, len(fam2) - 0.3)
-        axD.set_xlim(-0.05, max(0.9, float(np.nanmax(fam2.values)) + 0.15))
+        axD.set_xlim(-0.05, max(1.05, float(np.nanmax(fam2.values)) + 0.15))
         axD.set_xlabel("Hedges' $g$", fontsize=fs + 0.2)
         axD.set_title("Family means: observed and forecast", fontsize=fst, loc="left", color="#444444")
         axD.tick_params(labelsize=fs)
@@ -267,9 +273,10 @@ def fig4_meta_calibration() -> None:
         axD.legend(handles=[
             Line2D([], [], marker="o", ls="none", color="#555555", ms=4.2, label="observed (random effects)"),
             Line2D([], [], marker="^", ls="none", mfc="white", mec="#555555", ms=4.6, label="forecast, family mean")],
-            fontsize=fs - 0.4, loc="center right", frameon=True, borderpad=0.35, labelspacing=0.25, framealpha=0.95)
-        _annot(axD, f"rank agreement $\\rho$ = {ag['family_rank_rho']:.2f} ({_fmt_p(ag['family_rank_p'])})",
-               loc="upper right", fontsize=fs - 0.2)
+            fontsize=fs - 0.4, loc="lower right", frameon=True, borderpad=0.35, labelspacing=0.25, framealpha=0.95)
+        axD.text(0.97, 0.47, f"rank agreement\n$\\rho$ = {ag['family_rank_rho']:.2f} ({_fmt_p(ag['family_rank_p'])})",
+                 transform=axD.transAxes, fontsize=fs - 0.2, ha="right", va="center", linespacing=1.35,
+                 bbox=dict(boxstyle="round,pad=0.35", fc="white", ec="#b0b0b0", lw=0.5, alpha=0.92))
         _panel_label(axD, "D", x=-0.47, y=1.07)
 
         _save(fig, "fig5_meta_benchmark")

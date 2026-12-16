@@ -208,21 +208,21 @@ def main() -> None:
     names = {"intercept": "Intercept", "V": "Valence (V)", "A": "Arousal (A)", "C": "Control (C)",
              "U": "Uncertainty (U)", "S": "Social orientation (S)"}
     lines = [
-        r"\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrr@{}}",
+        r"\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}",
         r"\toprule",
-        r"Predictor & $\beta^{*}$ [95\% CI] & $p$ & Permutation $p$ & $\beta$ (points per $SD$) & $SE$ \\",
+        r"Predictor & $\beta^{*}$ & $SE$ & 95\% CI & $p$ & Permutation $p$ & $\beta$ (points per $SD$) \\",
         r"\midrule",
     ]
     for t in ["intercept"] + DIMS:
         r = coef.loc[t]
         lo, hi = r["ci_low"] / sd_leaf, r["ci_high"] / sd_leaf
         perm = "" if t == "intercept" or pd.isna(r["freedman_lane_p"]) else _fmt_p(float(r["freedman_lane_p"]))
-        lines.append(rf"{names[t]} & ${r['standardised']:+.2f}$ $[{lo:+.2f}, {hi:+.2f}]$ & {_fmt_p(float(r['p']))} & "
-                     rf"{perm} & ${r['estimate']:+.1f}$ & {r['se']:.1f} \\")
+        lines.append(rf"{names[t]} & ${r['standardised']:+.2f}$ & {r['se'] / sd_leaf:.3f} & $[{lo:+.2f}, {hi:+.2f}]$ & "
+                     rf"{_fmt_p(float(r['p']))} & {perm} & ${r['estimate']:+.1f}$ \\")
     shares = "; ".join(f"{lab} {100 * vc.loc[k, 'share']:.1f}\\%" for k, lab in
                        (("emotion", "emotion"), ("family", "family"), ("cluster", "cluster"), ("leaf", "bias"),
                         ("residual", "residual")))
-    lines += [r"\midrule", rf"Variance shares & \multicolumn{{5}}{{l}}{{{shares}}} \\", r"\bottomrule",
+    lines += [r"\midrule", rf"Variance shares & \multicolumn{{6}}{{l}}{{{shares}}} \\", r"\bottomrule",
               r"\end{tabular*}"]
     write_table("table_mixed_effects.tex", "\n".join(lines))
 

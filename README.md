@@ -51,6 +51,7 @@ The manuscript is [`paper/report/main.pdf`](paper/report/main.pdf) (source: [`ma
 | [`src/cbias/`](src/cbias/) | Python package: command-line interface, OpenRouter client, affective component scoring, probability-weighted readout (`scoring/probability_weighted.py`) | Methods: Emotion Lexicon and Affective Component Scoring; Probability-weighted readout |
 | [`src/reliability/`](src/reliability/README.md) | Elicitation runners and reliability: Stage 19 (test-retest), Stage 22 (five-model rescoring of the family-level instrument), Stage 23 (bias-level elicitation and benchmark mapping), the batching check, their settings (`settings/`) and offline tests (`tests/`) | Methods: Emotion-Conditioned Bias Shift Scores; Reliability of the Elicitation Protocol; Results: Reliability; Supplementary Results |
 | [`src/analysis/`](src/analysis/) | Statistical analysis, figures and tables: `run_pipeline.py` (entry point), `statistical_analysis.py`, `advanced_analysis.py`, `visualizations_v2.py`, `visualizations_meta.py`, `fig_mapping_detail.py`, `generate_tables.py`, `export_prompts.py` | Methods: Statistical Analysis; Results; Supplementary Methods and Results |
+| [`src/decision_models/`](src/decision_models/) | Structured decision models (Stage 25): `01_score_matrix.py` (matrix and retest), `02_benchmark_forecasts.py` (benchmark), `03_analysis.py` (comparison and Supplementary Figure S2) | Supplementary Methods S1 |
 | [`src/meta_analysis/`](src/meta_analysis/README.md) | Meta-analytic benchmark (Stage 18), scripts `01_` to `11_`: search, deduplication, screening, full text, evidence packets, hand-coded extraction (`data/extractions_curated.tsv`), harmonisation to Hedges' *g*, random-effects models, per-contrast forecasts, agreement with the observed effects, tables | Methods: Meta-Analytic Benchmark; Results: Meta-Analytic Benchmark and Recovery of the Observed Effects; Supplementary Methods (meta-analytic benchmark) |
 | [`src/review_stages/`](src/review_stages/) | One folder per numbered stage with its inputs and outputs (see below) | As per stage |
 | [`src/protocol/`](src/protocol/) | Study protocol (`preregistration.md`) and the log of departures from it (`methodological_deviations.md`); the protocol is also on [OSF](https://osf.io/46tnm) | Code and Data Availability |
@@ -69,6 +70,7 @@ The manuscript is [`paper/report/main.pdf`](paper/report/main.pdf) (source: [`ma
 | 22 | `22_full_rescore` | Family-level development rounds of the five models and their V-A-C-U-S ratings (the component scores of the paper are the five-model mean, `outputs/emotion_vacus_five_model_mean.csv`) (`src/reliability/06` to `08`) |
 | 23 | `23_leaf_rescore` | The map of the paper: bias-level elicitation (239 emotions x 258 biases, five models), retest subsample, component retest, the five models' forecasts of the benchmark, the blinded mapping of its contrasts, the batching check and the analysis (`src/reliability/09` to `12`; matrices in `analysis/matrices/`; elicited on 15 and 16 Dec 2026 from the snapshots `deepseek-v4.1-flash-20260910`, `claude-haiku-5.5-20261007`, `gpt-6-luna-20260922`, `muse-ember-20261109` and `glm-5.3-flash-20260826`) |
 | 24 | `24_taxonomy_review_round3` | Taxonomy review, round 3: bottom-up construction (`src/taxonomy_review/`, run with `--stage 24_taxonomy_review_round3`) |
+| 25 | `25_structured_decision_models` | Supplementary comparison: the matrix, the retest subsample and the benchmark forecasts of five structured decision models (OpenRouter Decisions API), with the comparison against the language-model map (`src/decision_models/01` to `03`; Supplementary Methods S1, Supplementary Figure S2) |
 | | `analysis_outputs` | Canonical datasets written by `src/analysis/run_pipeline.py`: the bias-level map (`ecbss_leaf.csv`), its family means, emotion clusters, profile groups, factor analysis and PCA. The statistics the manuscript reports come from `23_leaf_rescore/analysis/results.md` (map, components, reliability), `23_leaf_rescore/forecasts/reference_values.json` (agreement with the observed effects) and `18_meta_analytic_calibration/outputs/08_meta_results.json` (benchmark) |
 
 ## Reproduce
@@ -117,6 +119,9 @@ make paper                                                          # compiles p
 | `figS_meta_prisma`, `figS_meta_forest`, `figS_meta_evidence` | `src/analysis/visualizations_meta.py` | yes |
 | `figS_readout_investigation` | `src/analysis/fig_readout_investigation.py` | no |
 | `figS_batching_check` | `src/reliability/12_batching_check.py` (calls the models) | no |
+| `figS_reliability` (test-retest and cross-provider agreement) | `src/analysis/fig_reliability_leaf.py` | no |
+| `figS_multilevel_map` (the map at every level of both hierarchies) | `src/analysis/fig_multilevel_map.py` | no |
+| `figS_decision_models` (structured decision models) | `src/decision_models/03_analysis.py` | no |
 | `table_mixed_effects`, `table2_top_pairs`, `table3_regression`, `tableS5_*`, `tableS8_*`, `tableS10_*`, `tableS_test_retest` | `src/analysis/generate_tables.py` | yes |
 | `tableM1_meta_family`; study inventory [`src/meta_analysis/data/benchmark_studies.csv`](src/meta_analysis/data/benchmark_studies.csv) | `src/meta_analysis/11_generate_tables.py` | yes |
 
@@ -126,6 +131,7 @@ The Stage 22 and Stage 23 runners read their settings from `src/reliability/sett
 
 - Family-level instrument with five models (Stage 22): `src/reliability/06_full_rescore.py`, then `07_promote_full_rescore.py` and `08_full_rescore_analysis.py`; sequence in [`src/reliability/README.md`](src/reliability/README.md).
 - Bias-level instrument (Stage 23): `src/reliability/09_leaf_rescore.py`, `10_leaf_analysis.py` and `11_leaf_criterion_validity.py`; runbook in [`src/review_stages/23_leaf_rescore/README.md`](src/review_stages/23_leaf_rescore/README.md).
+- Structured decision models (Stage 25): `src/decision_models/01_score_matrix.py --run` (and `--retest`, then `--assemble`), `02_benchmark_forecasts.py`, then `03_analysis.py` (no calls; writes the comparison and its figure).
 - Meta-analytic benchmark (Stage 18): eleven scripts run in order; runbook in [`src/meta_analysis/README.md`](src/meta_analysis/README.md).
 - Taxonomy review: [`src/taxonomy_review/README.md`](src/taxonomy_review/README.md).
 

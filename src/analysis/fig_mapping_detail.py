@@ -201,10 +201,10 @@ def make(path: Path = LEAF_MATRIX, name: str = "fig3_mapping_detail") -> None:
             t.set_color(col[e])
     for i, e in enumerate(rows_e):
         j = fam_order.index(sel_f[e])
-        axe.add_patch(plt.Rectangle((j - 0.5, i - 0.5), 1, 1, fill=False, edgecolor="#111111", lw=1.0, zorder=5))
+        axe.scatter([j], [i], s=7, c="#111111", linewidths=0, zorder=5)
     axd.set_title("12 highest and 12 lowest emotions by mean shift\n(label: mean ± SD over the biases)",
                   fontsize=7.0, loc="left", color=GREY)
-    axe.set_title("Strongest amplifier and attenuator of each family\n(outlined cell; label: its value)",
+    axe.set_title("Strongest amplifier and attenuator of each family\n(dot: the selected cell; label: its value)",
                   fontsize=7.0, loc="left", color=GREY)
     cax = fig.add_axes([0.948, box.y0 + box.height * 0.25, 0.010, box.height * 0.5])
     cb = fig.colorbar(im, cax=cax)

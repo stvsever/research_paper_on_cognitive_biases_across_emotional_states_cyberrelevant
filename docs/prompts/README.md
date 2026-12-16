@@ -8,9 +8,9 @@ Every instruction given to a language model in this study, one file per instrume
 | [Emotion-conditioned bias shift scores, bias level](02_bias_shift_bias_level.md) | Scores how one emotional state shifts susceptibility to each bias of a randomised batch (at most 20 per call). | Methods 2.3.1 |
 | [Emotion-conditioned bias shift scores, bias-family level](03_bias_shift_family_level.md) | Family-level instrument of the development rounds; used for the readout and batching checks. | Supplementary Figures S2 and S3 |
 | [Per-contrast forecast of Hedges' g](04_per_contrast_forecast.md) | Blinded forecast of the harmonised effect size of one extracted contrast, with an 80% prediction interval and a sign probability. | Methods 2.5.2 |
-| [Blinded mapping of extracted contrasts onto emotions and biases](05_bias_mapping_of_contrasts.md) | Codes the emotion and the bias of each extracted contrast onto the lexicon and the taxonomy, blind to the result. | Supplementary Methods S1 |
+| [Blinded mapping of extracted contrasts onto emotions and biases](05_bias_mapping_of_contrasts.md) | Codes the emotion and the bias of each extracted contrast onto the lexicon and the taxonomy, blind to the result. | Supplementary Methods S2 |
 | [Taxonomy review: construct extraction (extraction agents)](../../src/taxonomy_review/EXTRACTION_PROTOCOL.md) | Written protocol followed by the extraction agents | Methods 2.1 |
-| [Meta-analytic benchmark: effect extraction from full texts (extraction agents)](../../src/meta_analysis/EXTRACTION_PROTOCOL.md) | Written protocol followed by the extraction agents | Methods 2.5.1; Supplementary Methods S1 |
+| [Meta-analytic benchmark: effect extraction from full texts (extraction agents)](../../src/meta_analysis/EXTRACTION_PROTOCOL.md) | Written protocol followed by the extraction agents | Methods 2.5.1; Supplementary Methods S2 |
 
 ## Model settings
 
