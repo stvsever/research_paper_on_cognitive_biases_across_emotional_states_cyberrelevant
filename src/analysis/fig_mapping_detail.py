@@ -71,7 +71,7 @@ def make(path: Path = LEAF_MATRIX, name: str = "fig3_mapping_detail") -> None:
     sd_e = z.std(axis=1, ddof=1)
     zf = z.T.groupby(fam_of).mean().T            # emotion x family: mean over the family's biases
 
-    fig = plt.figure(figsize=(7.2, 9.4))
+    fig = plt.figure(figsize=(7.2, 9.8))
     outer = fig.add_gridspec(3, 1, height_ratios=[0.80, 1.05, 1.30], hspace=0.36,
                              left=0.215, right=0.985, top=0.955, bottom=0.075)
 
@@ -140,14 +140,14 @@ def make(path: Path = LEAF_MATRIX, name: str = "fig3_mapping_detail") -> None:
     for lf in hi_l + lo_l:
         i = order.index(fam_of[lf]) + 1
         axc.scatter([leaf_mean[lf]], [i], s=26, facecolors="none", edgecolors="#222222", linewidths=0.7, zorder=4)
-    axc.text(0.99, 0.03, "Most amplified\n" + _key(hi_l), transform=axc.transAxes, ha="right", va="bottom",
+    axc.text(0.015, 0.50, "Most amplified\n" + _key(hi_l), transform=axc.transAxes, ha="left", va="center",
              fontsize=5.9, linespacing=1.25, color="#333333",
              bbox=dict(facecolor="white", alpha=0.88, edgecolor="none", pad=1.2), zorder=6)
     axc.text(0.015, 0.97, "Least amplified\n" + _key(lo_l), transform=axc.transAxes, ha="left", va="top",
              fontsize=5.9, linespacing=1.25, color="#333333",
              bbox=dict(facecolor="white", alpha=0.88, edgecolor="none", pad=1.2), zorder=6)
     span = float(leaf_mean.max() - leaf_mean.min())
-    axc.set_xlim(float(leaf_mean.min()) - 0.42 * span, float(leaf_mean.max()) + 0.05 * span)
+    axc.set_xlim(float(leaf_mean.min()) - 0.95 * span, float(leaf_mean.max()) + 0.06 * span)
     axc.axvline(0, color="#7f7f7f", lw=0.6)
     plt.setp(axc.get_yticklabels(), visible=False)
     axc.tick_params(axis="y", length=0)
@@ -156,38 +156,63 @@ def make(path: Path = LEAF_MATRIX, name: str = "fig3_mapping_detail") -> None:
     vz._despine(axc)
     vz._panel_label(axc, "C", x=-0.085, y=1.08)
 
-    # D: profiles of the extreme emotions, families as columns
-    axd = fig.add_subplot(outer[2])
-    rows = list(mean_e.index[:12]) + list(mean_e.index[-12:])
+    # D and E: per-family profiles of selected emotions, families as columns, one colour scale
     fam_order = zf.mean().sort_values(ascending=False).index.tolist()
-    H = zf.loc[rows, fam_order]
-    vmax = float(np.ceil(np.abs(H.values).max() * 2) / 2)
-    im = axd.imshow(H.values, aspect="auto", cmap=vz.ECBSS_CMAP, norm=TwoSlopeNorm(vmin=-vmax, vcenter=0, vmax=vmax),
-                    interpolation="nearest")
-    for i in range(1, len(rows)):
-        axd.axhline(i - 0.5, color="white", lw=0.5 if i != 12 else 2.2)
-    for j in range(1, len(fam_order)):
-        axd.axvline(j - 0.5, color="white", lw=0.5)
-    axd.set_yticks(range(len(rows)))
-    axd.set_yticklabels([f"{e}  {fmt(mean_e[e])} ± {sd_e[e]:.2f}" for e in rows], fontsize=6.1)
-    for t, e in zip(axd.get_yticklabels(), rows):
-        t.set_color(col[e])
-    axd.set_xticks(range(len(fam_order)))
-    axd.set_xticklabels([short[f] for f in fam_order], fontsize=6.5, rotation=28, ha="right", rotation_mode="anchor")
-    axd.tick_params(length=0)
-    for s in axd.spines.values():
-        s.set_visible(False)
-    axd.set_title("Per-family profiles of the 12 highest and the 12 lowest emotions (label: mean ± SD over the biases)",
-                  fontsize=7.5, loc="left", color=GREY)
-    pos = axd.get_position()
-    axd.set_position([pos.x0, pos.y0, pos.width - 0.06, pos.height])
-    pos = axd.get_position()
-    cax = fig.add_axes([pos.x1 + 0.015, pos.y0 + pos.height * 0.25, 0.012, pos.height * 0.5])
+    rows_d = list(mean_e.index[:12]) + list(mean_e.index[-12:])
+
+    def _extremes(high: bool) -> list[tuple[str, str]]:
+        """For every family the emotion with its largest (or smallest) value, each emotion used once."""
+        st = zf.stack().sort_values(ascending=not high)
+        picked, used_f, used_e = [], set(), set()
+        for (e, f), _ in st.items():
+            if f in used_f or e in used_e:
+                continue
+            picked.append((e, f)); used_f.add(f); used_e.add(e)
+            if len(used_f) == len(fam_order):
+                break
+        picked.sort(key=lambda ef: zf.loc[ef[0], ef[1]], reverse=True)
+        return picked
+
+    hi_e, lo_e = _extremes(True), _extremes(False)
+    rows_e = [e for e, _ in hi_e] + [e for e, _ in lo_e]
+    sel_f = dict(hi_e + lo_e)
+    vmax = float(np.ceil(np.abs(zf.loc[rows_d + rows_e, fam_order].values).max() * 2) / 2)
+    norm = TwoSlopeNorm(vmin=-vmax, vcenter=0, vmax=vmax)
+    tmp = fig.add_subplot(outer[2]); box = tmp.get_position(); tmp.remove()
+    axd = fig.add_axes([0.150, box.y0, 0.305, box.height])
+    axe = fig.add_axes([0.625, box.y0, 0.305, box.height])
+    for axh, rows, split in ((axd, rows_d, 12), (axe, rows_e, len(hi_e))):
+        H = zf.loc[rows, fam_order]
+        im = axh.imshow(H.values, aspect="auto", cmap=vz.ECBSS_CMAP, norm=norm, interpolation="nearest")
+        for i in range(1, len(rows)):
+            axh.axhline(i - 0.5, color="white", lw=0.5 if i != split else 2.2)
+        for j in range(1, len(fam_order)):
+            axh.axvline(j - 0.5, color="white", lw=0.5)
+        axh.set_yticks(range(len(rows)))
+        axh.set_xticks(range(len(fam_order)))
+        axh.set_xticklabels([short[f] for f in fam_order], fontsize=5.7, rotation=40, ha="right", rotation_mode="anchor")
+        axh.tick_params(length=0)
+        for sp in axh.spines.values():
+            sp.set_visible(False)
+    axd.set_yticklabels([f"{e}  {fmt(mean_e[e])} ± {sd_e[e]:.2f}" for e in rows_d], fontsize=5.6)
+    axe.set_yticklabels([f"{e}  {fmt(zf.loc[e, sel_f[e]])}" for e in rows_e], fontsize=5.6)
+    for axh, rows in ((axd, rows_d), (axe, rows_e)):
+        for t, e in zip(axh.get_yticklabels(), rows):
+            t.set_color(col[e])
+    for i, e in enumerate(rows_e):
+        j = fam_order.index(sel_f[e])
+        axe.add_patch(plt.Rectangle((j - 0.5, i - 0.5), 1, 1, fill=False, edgecolor="#111111", lw=1.0, zorder=5))
+    axd.set_title("12 highest and 12 lowest emotions by mean shift\n(label: mean ± SD over the biases)",
+                  fontsize=7.0, loc="left", color=GREY)
+    axe.set_title("Strongest amplifier and attenuator of each family\n(outlined cell; label: its value)",
+                  fontsize=7.0, loc="left", color=GREY)
+    cax = fig.add_axes([0.948, box.y0 + box.height * 0.25, 0.010, box.height * 0.5])
     cb = fig.colorbar(im, cax=cax)
-    cb.set_label("SD units", fontsize=6.6)
-    cb.ax.tick_params(labelsize=6.2, length=2)
+    cb.set_label("SD units", fontsize=6.4)
+    cb.ax.tick_params(labelsize=6.0, length=2)
     cb.outline.set_linewidth(0.4)
-    vz._panel_label(axd, "D", x=-0.215, y=1.06)
+    vz._panel_label(axd, "D", x=-0.47, y=1.09)
+    vz._panel_label(axe, "E", x=-0.40, y=1.09)
 
     handles = [Line2D([], [], marker="o", ls="", ms=4.5, color=vz.CLUSTER_COLORS[c % len(vz.CLUSTER_COLORS)],
                       label=vz.CLUSTER_LABELS.get(c, f"C{c}")) for c in sorted(cl.unique())]

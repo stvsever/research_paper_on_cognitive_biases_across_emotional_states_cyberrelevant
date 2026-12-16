@@ -154,13 +154,13 @@ UMAP projection of the emotion lexicon in V-A-C-U-S space, coloured by mean bias
 
 ![The emotion-by-bias map in detail](paper/assets/figures/fig3_mapping_detail.png)
 
-Bias shifts in standard-deviation units: every emotion ranked by its mean shift, the distribution of shifts within each bias family, the strongest attenuating and amplifying pairings, each emotion's mean shift against its spread over families, and the family profiles of the emotions with the largest and smallest mean shift.
+Bias shifts in standard-deviation units: every emotion ranked by its mean shift over the 258 biases (A), all cells of each bias family (B), every bias at its mean shift within its family (C), the family profiles of the 12 emotions with the largest and the 12 with the smallest mean shift (D), and for each family its strongest amplifying and attenuating emotion (E).
 
 **Figure 4. Cluster-by-family mean bias shift**
 
 ![Cluster-by-family mean bias shift](paper/assets/figures/fig4_cluster_family_heatmap.png)
 
-Mean bias shift for each emotion cluster (rows) and bias family (columns), both margins hierarchically clustered. Red indicates amplification and blue attenuation relative to a neutral state; asterisks mark cells whose bootstrap interval excludes zero.
+Mean bias shift for each emotion cluster (rows) and bias family (columns), each cell the mean over the cluster's emotions and the family's biases, both margins hierarchically clustered. Attenuation of single biases is diluted in these means; it is shown per bias in Figure 3. Red indicates amplification and blue attenuation relative to a neutral state; asterisks mark cells whose bootstrap interval excludes zero.
 
 **Figure 5. Meta-analytic benchmark and recovery of the observed effects by the per-contrast forecasts**
 
