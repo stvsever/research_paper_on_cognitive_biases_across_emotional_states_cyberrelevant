@@ -4,11 +4,11 @@
 
 **Stijn Van Severen**<sup>1,2</sup> <a href="https://orcid.org/0009-0003-9181-966X"><img src="https://orcid.org/sites/default/files/images/orcid_16x16.png" alt="ORCID iD" width="14" height="14"></a> &nbsp;&nbsp; **Salvatore Lo Bue**<sup>2</sup> <a href="https://orcid.org/0000-0001-7521-3404"><img src="https://orcid.org/sites/default/files/images/orcid_16x16.png" alt="ORCID iD" width="14" height="14"></a> &nbsp;&nbsp; **Tijl De Bie**<sup>1</sup> <a href="https://orcid.org/0000-0002-2692-7504"><img src="https://orcid.org/sites/default/files/images/orcid_16x16.png" alt="ORCID iD" width="14" height="14"></a>
 
-<sup>1</sup> AIDA-IDLab, Department of Electronics and Information Systems, Ghent University, Ghent, Belgium<br>
+<sup>1</sup> Department of Electronics and Information Systems, Ghent University, Ghent, Belgium<br>
 <sup>2</sup> Department of Life Sciences, Royal Military Academy, Brussels, Belgium
 
 [![Paper](https://img.shields.io/badge/Paper-PDF-8A2BE2)](paper/report/main.pdf)
-[![Protocol](https://img.shields.io/badge/Protocol-OSF%2046tnm-0F766E)](https://osf.io/46tnm)
+[![Registration](https://img.shields.io/badge/Registration-OSF%2036q5c-0F766E)](https://osf.io/36q5c)
 [![Prompts](https://img.shields.io/badge/Prompts-docs%2Fprompts-2563EB)](docs/prompts/README.md)
 [![MIT License](https://img.shields.io/badge/License-MIT-16A34A)](LICENSE)
 
@@ -34,7 +34,9 @@ Human-centred failures in cybersecurity are increasingly traced to transient emo
 4. **Reliability.** Repeated administrations of the same protocol give test-retest agreement, and the five models give agreement across models and developers.
 5. **Meta-analytic benchmark.** A structured search and full-text extraction of human experiments that manipulate or measure an emotional state and measure a bias give 468 contrasts from 393 studies, pooled per bias family. The models also forecast the effect of each extracted contrast without seeing its result, and the forecasts are compared with the observed effects.
 
-The manuscript is [`paper/report/main.pdf`](paper/report/main.pdf) (source: [`main.tex`](paper/report/main.tex)). The study protocol is on the Open Science Framework: [osf.io/46tnm](https://osf.io/46tnm).
+**Main results.** Across the 61,662 emotion-by-bias cells, 79.8% amplify susceptibility. Arousal amplifies ($\beta^{*}$ = 0.29 SD per SD), and perceived control (-0.27) and uncertainty (-0.18) attenuate as partial effects; valence carries no effect at given levels of the other components, and the structure replicates in each of the five models. Three-quarters of the variance within a bias family lies between its biases. The five-model map is reliable on re-administration (ICC(2,1) = .95). The human benchmark pools to g = 0.39 [0.34, 0.44], and the models' mean forecast of each contrast tracks the observed effects (r = .47 over 430 independent effects; calibration slope 0.96; within families r = .45).
+
+The manuscript is [`paper/report/main.pdf`](paper/report/main.pdf) (source: [`main.tex`](paper/report/main.tex)). The study protocol was registered on the Open Science Framework before the bias-level elicitation: [osf.io/36q5c](https://osf.io/36q5c) (project [osf.io/46tnm](https://osf.io/46tnm); protocol and deviations log in [`src/protocol/`](src/protocol/)).
 
 ## Repository map
 
@@ -64,8 +66,8 @@ The manuscript is [`paper/report/main.pdf`](paper/report/main.pdf) (source: [`ma
 | 19 | `19_reliability_test_retest` | Test-retest administrations and agreement metrics (`src/reliability/01` to `03` and `05`) |
 | 20 | (not included) | Development panel on a subsample, superseded by Stage 22 |
 | 21 | `21_taxonomy_review_round2` | Taxonomy review on open bibliographic databases (`src/taxonomy_review/`) |
-| 22 | `22_full_rescore` | Five-model rescoring of the family-level instrument: V-A-C-U-S ratings, ECBSS matrix, sensitivity profiles, per-contrast forecasts and cross-model agreement (`src/reliability/06` to `08`) |
-| 23 | `23_leaf_rescore` | Bias-level elicitation (every emotion against every leaf bias, five models), its plan and smoke tests, the batching check and the benchmark mapping (`src/reliability/09` to `12`) |
+| 22 | `22_full_rescore` | Family-level development rounds of the five models and their V-A-C-U-S ratings (the component scores of the paper are the five-model mean, `outputs/emotion_vacus_five_model_mean.csv`) (`src/reliability/06` to `08`) |
+| 23 | `23_leaf_rescore` | The map of the paper: bias-level elicitation (239 emotions x 258 biases, five models), retest subsample, component retest, the five models' forecasts of the benchmark, the blinded mapping of its contrasts, the batching check and the analysis (`src/reliability/09` to `12`; matrices in `analysis/matrices/`) |
 | 24 | `24_taxonomy_review_round3` | Taxonomy review, round 3: bottom-up construction (`src/taxonomy_review/`, run with `--stage 24_taxonomy_review_round3`) |
 | | `analysis_outputs` | Canonical datasets and every statistic the manuscript reports (`results_for_paper.json`), written by `src/analysis/run_pipeline.py` |
 
@@ -83,16 +85,27 @@ cp .env.example .env        # then set OPENROUTER_API_KEY
 
 `make setup` does the same. The API key is needed only for the steps that call a language model; it is read from the local `.env` file, which is listed in `.gitignore` and never committed. A container definition is in [`docker/`](docker/) (`docker compose -f docker/docker-compose.yml up --build`).
 
+### Bias-level elicitation (calls the models; already run, results included)
+
+```bash
+.venv/bin/python src/reliability/09_leaf_rescore.py plan                      # live cost plan, no call
+.venv/bin/python src/reliability/09_leaf_rescore.py run --max-usd 17.4         # matrix, retest subsample, component retest
+.venv/bin/python src/reliability/06_full_rescore.py run --max-usd 3 --out-dir src/review_stages/23_leaf_rescore/forecasts \
+    --contrasts src/review_stages/18_meta_analytic_calibration/outputs/07_effects_harmonised.csv --regimes deliberative:1 --parts forecasts
+.venv/bin/python src/reliability/11_leaf_criterion_validity.py map --max-usd 2.6   # blinded mapping of the contrasts onto the biases
+```
+
 ### Analysis, figures and tables (offline)
 
 These steps make no network call and are deterministic.
 
 ```bash
-.venv/bin/python src/analysis/run_pipeline.py                # statistics, main and supplementary figures, tables, results_for_paper.json
-.venv/bin/python src/analysis/fig_readout_investigation.py   # supplementary figure on the readout
-.venv/bin/python src/analysis/assumption_checks.py           # supplementary figure on the model assumptions
-.venv/bin/python src/analysis/export_prompts.py              # docs/prompts/ with the model settings
-make paper                                                   # compiles paper/report/main.tex with tectonic
+.venv/bin/python src/reliability/10_leaf_analysis.py                # bias-level matrices, mixed models, reliability, agreement
+.venv/bin/python src/reliability/12_forecast_reference_values.py    # agreement of the forecasts with the observed effects
+.venv/bin/python src/analysis/run_pipeline.py                       # clusters, profiles, factor analysis, figures, tables
+.venv/bin/python src/analysis/profile_clustering.py --matrix src/review_stages/analysis_outputs/ecbss_leaf.csv
+.venv/bin/python src/analysis/export_prompts.py                     # docs/prompts/ with the model settings
+make paper                                                          # compiles paper/report/main.tex with tectonic
 ```
 
 | Output (in `paper/assets/`) | Script | Run by `run_pipeline.py` |
@@ -100,13 +113,12 @@ make paper                                                   # compiles paper/re
 | Figure 1 (`fig1_taxonomy_tree`), Figure 2 (`fig2_emotion_landscape`), Figure 4 (`fig4_cluster_family_heatmap`) | `src/analysis/visualizations_v2.py` | yes |
 | Figure 3 (`fig3_mapping_detail`) | `src/analysis/fig_mapping_detail.py` | yes |
 | Figure 5 (`fig5_meta_benchmark`) | `src/analysis/visualizations_meta.py` | yes |
-| `figSPRISMA_review_flow`, `figS1_*` to `figS10_*` | `src/analysis/visualizations_v2.py` | yes |
-| `figS_meta_*`, `figS_test_retest`, `figS_cross_provider` | `src/analysis/visualizations_meta.py` | yes |
+| `figSPRISMA_review_flow`, `figS1_*`, `figS2_*`, `figS4_*`, `figS5_*` | `src/analysis/visualizations_v2.py` | yes |
+| `figS_meta_prisma`, `figS_meta_forest`, `figS_meta_evidence` | `src/analysis/visualizations_meta.py` | yes |
 | `figS_readout_investigation` | `src/analysis/fig_readout_investigation.py` | no |
-| `figS_model_assumptions` | `src/analysis/assumption_checks.py` | no |
-| `figS_batching_check` | `src/reliability/12_batching_check.py`, written as `fig_batching_check` in `src/review_stages/23_leaf_rescore/batching_check/` (calls the models) | no |
-| `table1_*`, `table2_*`, `table3_*`, `table_mixed_effects`, `tableS4*` to `tableS10_*`, `tableS_permutation` | `src/analysis/generate_tables.py` | yes |
-| `tableM1_meta_family`, `tableS_meta_studies`, `tableS_test_retest` | `src/meta_analysis/11_generate_tables.py` | yes |
+| `figS_batching_check` | `src/reliability/12_batching_check.py` (calls the models) | no |
+| `table_mixed_effects`, `table2_top_pairs`, `table3_regression`, `tableS5_*`, `tableS8_*`, `tableS10_*`, `tableS_test_retest` | `src/analysis/generate_tables.py` | yes |
+| `tableM1_meta_family`; study inventory [`src/meta_analysis/data/benchmark_studies.csv`](src/meta_analysis/data/benchmark_studies.csv) | `src/meta_analysis/11_generate_tables.py` | yes |
 
 ### Elicitation and benchmark (calls language models)
 

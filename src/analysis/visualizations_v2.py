@@ -371,7 +371,10 @@ def _ecbss_sd(fallback: Optional[pd.DataFrame] = None) -> float:
     Read from the frozen direct matrix so that every figure divides by the same
     constant; ``fallback`` is used only when that file is missing.
     """
-    if ECBSS_DIRECT_PATH.exists():
+    leaf_path = ECBSS_DIRECT_PATH.with_name("ecbss_leaf.csv")
+    if leaf_path.exists():                 # the bias-level map: SD of all emotion x bias cells
+        mat = pd.read_csv(leaf_path, index_col="emotion")
+    elif ECBSS_DIRECT_PATH.exists():
         mat = pd.read_csv(ECBSS_DIRECT_PATH, index_col="emotion")
     elif fallback is not None:
         mat = fallback
@@ -4066,24 +4069,8 @@ def run_all_figures(
     figS4_cluster_validation(emotion_df)
     figS5_bias_similarity(ecbss_df)
 
-    if analytical_df is not None and direct_df is not None:
-        figS6_validation_analysis(analytical_df, direct_df, regression_results)
-    else:
-        print("  Skipping S6 — analytical_df / direct_df not provided.")
-
-    # figS7_bootstrap_uncertainty(bootstrap_cis)  # not used by the manuscript (the intervals are marked in Figure 4)
-
-    if composite_df is not None:
-        figS8_composite_emotions(composite_df, ecbss_df)
-    else:
-        print("  Skipping S8 — composite_df not provided.")
-
-    # Combined S9 figure (includes E+F panels from former S10)
-    figS9_combined(bias_profiles, regression_results, ecbss_df, cluster_labels, bootstrap_cis,
-                   variance_results=variance_results)
-
-    # figS9_variance_decomposition(variance_results)  # superseded by figS9_combined, which holds the decomposition
-
+    # S6 (analytical benchmark), S8 (composite blends) and S9 (sensitivity profiles) are not part of
+    # the bias-level design.
     figS10_emotion_profiles(ecbss_df, cluster_labels, emotion_df)
 
     print("\n" + "=" * 60)

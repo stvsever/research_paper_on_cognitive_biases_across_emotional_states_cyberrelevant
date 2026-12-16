@@ -101,8 +101,14 @@ def load_taxonomy() -> tuple[dict, pd.DataFrame]:
     return root, df
 
 
+EMOTION_SCORES_MEAN_PATH = ROOT / "src/review_stages/22_full_rescore/outputs/emotion_vacus_five_model_mean.csv"
+
+
 def load_emotion_scores() -> pd.DataFrame:
-    """Load emotion dimension scores from Stage 12 outputs."""
+    """The V-A-C-U-S scores of the 239 emotions: the mean of the five models' ratings (Stage 22,
+    first administration). Falls back to the Stage 12 ratings of the first model when the mean is absent."""
+    if EMOTION_SCORES_MEAN_PATH.exists():
+        return pd.read_csv(EMOTION_SCORES_MEAN_PATH, index_col="emotion")[["V", "A", "C", "U", "S"]]
     df = pd.read_csv(EMOTION_SCORES_PATH)
     df = df[df["status"] == "ok"].copy()
 

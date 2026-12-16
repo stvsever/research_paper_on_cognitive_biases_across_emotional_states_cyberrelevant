@@ -234,20 +234,17 @@ def table_test_retest(rel: dict, forecast_retest: dict | None = None) -> None:
 
 
 def main() -> None:
+    """The pooled family table (main text) and the study inventory, which is released as a CSV in the
+    repository (src/meta_analysis/data/benchmark_studies.csv) rather than printed in the paper."""
     meta = json.loads((lib.OUT / "08_meta_results.json").read_text())
-    cal = json.loads((lib.OUT / "10_calibration_results.json").read_text())
     agg = pd.read_csv(lib.OUT / "07_effects_aggregated.csv")
-    raw = pd.read_csv(lib.OUT / "07_effects_harmonised.csv")
-
     table_meta_family(meta)
-    table_track_validity(cal)
-    table_studies(agg, raw)
-
-    rel_path = REL / "test_retest_metrics.json"
-    if rel_path.exists():
-        table_test_retest(json.loads(rel_path.read_text()), cal.get("forecast_retest"))
-        print("  wrote tableS_test_retest.tex")
-    print(f"Tables written to {TABLES}")
+    cols = ["first_author", "year", "study_key", "family_label", "emotion_block", "design", "induction",
+            "cyber_context", "n_effects", "n_analysis", "g", "se_g"]
+    inv = agg[[c for c in cols if c in agg.columns]].sort_values(["family_label", "first_author", "year"])
+    inv.rename(columns={"study_key": "doi_or_key", "family_label": "bias_family", "n_analysis": "n"}).to_csv(
+        lib.ROOT / "src/meta_analysis/data/benchmark_studies.csv", index=False)
+    print(f"Tables written to {TABLES}; study inventory: {len(inv)} independent effects")
 
 
 if __name__ == "__main__":

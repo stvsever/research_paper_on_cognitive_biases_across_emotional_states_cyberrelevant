@@ -1,0 +1,30 @@
+{
+  "model": "glm",
+  "label": "GLM-5.3 Flash",
+  "model_id": "z-ai/glm-5.3-flash",
+  "part": "components",
+  "administration": "a2",
+  "instrument": "Stage 22 V-A-C-U-S instrument, unchanged (06_full_rescore.score_emotion)",
+  "settings_from": "src/reliability/settings/full_rescore.yaml",
+  "readout": "sample_mean",
+  "samples_k": 5,
+  "endpoint": {
+    "provider": "z-ai",
+    "quantizations": [
+      "fp8"
+    ],
+    "prompt_usd_m": 0.15,
+    "completion_usd_m": 0.5
+  },
+  "temperature": 1.0,
+  "reasoning": {
+    "effort": "minimal"
+  },
+  "reused_stage22_administrations": [
+    "a1"
+  ],
+  "emotions_done": 239,
+  "emotions": 239,
+  "complete": true,
+  "assembled_utc": "2026-12-16T00:04:44Z"
+}

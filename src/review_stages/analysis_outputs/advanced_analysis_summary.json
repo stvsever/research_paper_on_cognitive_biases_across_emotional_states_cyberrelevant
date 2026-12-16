@@ -1,12 +1,13 @@
 {
   "factor_analysis": {
     "method": "maximum likelihood (sklearn FactorAnalysis) on the family correlation matrix; promax rotation (power 4); factors by parallel analysis (95th percentile)",
-    "n_factors": 2,
-    "n_factors_parallel_analysis": 2,
-    "n_factors_kaiser": 2,
+    "n_factors": 4,
+    "n_factors_parallel_analysis": 4,
+    "n_factors_kaiser": 5,
     "n_obs": 239,
     "parallel_analysis_n_sims": 1000,
-    "total_common_variance": 6.6430365680073
+    "total_common_variance": 34.15657245905237,
+    "level": "cluster"
   },
   "canonical_correlation": {
     "n_pairs": 239,
@@ -26,56 +27,36 @@
     "seed": 42
   },
   "variance_decomposition": {
-    "grand_mean": 151.4923925446938,
+    "grand_mean": 122.29794598706732,
     "n_emotions": 239,
     "n_families": 11
   },
   "cohen_d": {
     "family_key": "social_influence_authority_affiliation_and_identity_biases",
-    "cohen_d": 1.4635425147916554,
-    "mean_group": 360.96000000000004,
-    "mean_reference": -111.51999999999998,
-    "std_group": 425.0778787469421,
-    "std_reference": 166.5870553194335,
-    "pooled_std": 322.83312252617446,
+    "cohen_d": 4.355686908269387,
+    "mean_group": 156.38000000000002,
+    "mean_reference": 7.452,
+    "std_group": 26.73241571575603,
+    "std_reference": 40.292827773686966,
+    "pooled_std": 34.19162192701598,
     "n_group": 5,
     "n_reference": 5,
-    "t_statistic": 2.3140638996161504,
-    "t_p_value": 0.0665546763578643,
+    "t_statistic": 6.88694570235408,
+    "t_p_value": 0.00024180716769729228,
     "interpretation": "very large"
   },
   "pca_with_loadings": {
     "n_components": 5,
     "n_emotions": 239,
-    "biplot_scale": 1.5648539284585248
+    "biplot_scale": 1.5671431540189549
   },
-  "icc_across_models": {
-    "icc2": 0.22959609673606743,
-    "icc3": 0.24240388863575751,
-    "icc2_ci_lower": 0.19470871940113063,
-    "icc2_ci_upper": 0.26401522725819954,
-    "icc3_ci_lower": 0.20609097062638682,
-    "icc3_ci_upper": 0.2780500867650088,
-    "n_raters": 2,
-    "n_subjects": 2629,
-    "interpretation": "poor",
-    "f_value": 1.6399290730234828,
-    "df1": 2628,
-    "df2": 2628,
-    "ms_rows": 68347.59724201851,
-    "ms_error": 41677.16663258388,
-    "ms_cols": 8109582.574259702,
-    "primary_path": "/Users/stijnvanseveren/PythonProjects/research_paper_on_cognitive_biases_across_emotional_states/src/review_stages/analysis_outputs/ecbss_direct.csv",
-    "analytical_path": "/Users/stijnvanseveren/PythonProjects/research_paper_on_cognitive_biases_across_emotional_states/src/review_stages/analysis_outputs/ecbss_analytical.csv",
-    "n_common_emotions": 239,
-    "n_common_families": 11
-  },
+  "icc_across_models": {},
   "cluster_contrasts": {
     "unit": "emotion means in SD units of all cells"
   },
   "cluster_k7_comparison": {
     "k": 7,
     "seed": 42,
-    "adjusted_rand_index_with_k6": 0.8240646828157546
+    "adjusted_rand_index_with_k6": 0.864382764755535
   }
 }

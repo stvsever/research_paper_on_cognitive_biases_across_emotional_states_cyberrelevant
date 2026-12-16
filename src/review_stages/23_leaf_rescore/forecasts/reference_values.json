@@ -1,0 +1,105 @@
+{
+  "n_contrasts": 468,
+  "n_independent_effects": 430,
+  "baselines": {
+    "constant_g": 0.3900354727754508,
+    "mae_constant": 0.4319896060385765,
+    "family_g": {
+      "Affect & Mood": 0.49429436850004466,
+      "Attention & Salience": 0.5337973142968381,
+      "Evidence & Belief": 0.4117033513451354,
+      "Interface & Automation": 0.21725046176520219,
+      "Memory & Source": 0.4010398858395868,
+      "Privacy & Disclosure": 0.4020104930933939,
+      "Risk & Probability": 0.24988152682085304,
+      "Self-Assessment": 0.34892002149706036,
+      "Social & Authority": 0.40482670982590163,
+      "Temporal & Commitment": 0.16468337572830424,
+      "Trust & Credibility": 0.5321371250261655
+    },
+    "mae_family": 0.420749785650987
+  },
+  "five_model_mean": {
+    "r": 0.46845135370466173,
+    "r_ci95": [
+      0.3749559403951523,
+      0.5616431669834813
+    ],
+    "mae": 0.37330437388591686,
+    "dz_vs_constant": 0.2341916607482686,
+    "dz_vs_family": 0.18780541473422807
+  },
+  "models": {
+    "v41flash": {
+      "label": "DeepSeek V4.1 Flash",
+      "n": 430,
+      "r": 0.4061071856271684,
+      "mae": 0.38654665118248377
+    },
+    "haiku": {
+      "label": "Claude Haiku 5.5",
+      "n": 430,
+      "r": 0.43921303912602044,
+      "mae": 0.39441600775226926
+    },
+    "luna": {
+      "label": "GPT-6 Luna",
+      "n": 430,
+      "r": 0.393185577615581,
+      "mae": 0.39555538116885325
+    },
+    "muse": {
+      "label": "Muse Ember",
+      "n": 430,
+      "r": 0.39463575612414625,
+      "mae": 0.38596239851950515
+    },
+    "glm": {
+      "label": "GLM-5.3 Flash",
+      "n": 430,
+      "r": 0.4312238591532176,
+      "mae": 0.38328390645204924
+    }
+  },
+  "model_intercorrelation": {
+    "min": 0.6521793198274511,
+    "max": 0.7690346866537954
+  },
+  "agreement": {
+    "pearson_r": 0.46845135370466173,
+    "pearson_perm_p": 0.0001999600079984003,
+    "spearman_rho": 0.4571820221029242,
+    "spearman_p": 1.3492465834330814e-23,
+    "slope": 0.9581153469624395,
+    "slope_ci": [
+      0.7822432209205593,
+      1.1339874730043196
+    ],
+    "intercept": 0.04998875426207625,
+    "lins_ccc": 0.3598814765953175,
+    "sign_agreement": 0.858139534883721,
+    "sign_base_rate": 0.8232558139534883,
+    "sign_auc": 0.8235950044603032,
+    "coverage_80": 0.686046511627907,
+    "pct_positive_forecasts": 0.8906976744186047,
+    "pct_positive_effects": 0.8232558139534883,
+    "within_family_r": 0.4544550732330096,
+    "between_family_r": 0.6138469903050475,
+    "n_families": 11,
+    "family_rank_rho": 0.4090909090909091,
+    "family_rank_p": 0.211545010342096,
+    "family_forecast_means": {
+      "Affect & Mood": 0.4636180555555556,
+      "Attention & Salience": 0.45401075268817204,
+      "Evidence & Belief": 0.26,
+      "Interface & Automation": 0.07744444444444445,
+      "Memory & Source": 0.36847368421052634,
+      "Privacy & Disclosure": 0.28875,
+      "Risk & Probability": 0.3325991561181435,
+      "Self-Assessment": 0.2795294117647059,
+      "Social & Authority": 0.3517241379310345,
+      "Temporal & Commitment": 0.3196578947368421,
+      "Trust & Credibility": 0.29664705882352943
+    }
+  }
+}

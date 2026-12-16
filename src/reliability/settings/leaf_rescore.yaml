@@ -73,7 +73,7 @@ workers: 24                           # default per model; models run in paralle
 # `reserve_contrasts` contrasts (with margin) exceed cap_usd, and its spend cap keeps that reservation.
 benchmark:
   contrast_sizes: [468]
-  reserve_contrasts: 468
+  reserve_contrasts: 0                  # forecasts and mapping of the 468 contrasts ran in their own steps (16 Dec 2026)
   forecast_regime: deliberative
   forecast_administrations: 1
   stage22_outputs: src/review_stages/22_full_rescore/outputs   # spend_ledger.jsonl and <model>/forecast_deliberative_r*.csv

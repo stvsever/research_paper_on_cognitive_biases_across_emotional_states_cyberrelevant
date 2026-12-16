@@ -1,0 +1,46 @@
+{
+  "model": "luna",
+  "label": "GPT-6 Luna",
+  "model_id": "openai/gpt-6-luna",
+  "readout": "sample_mean",
+  "endpoint": {
+    "provider": "openai",
+    "service_tier": "flex",
+    "prompt_usd_m": 0.05,
+    "completion_usd_m": 0.25
+  },
+  "temperature": null,
+  "reasoning": {
+    "enabled": false
+  },
+  "seed": 20261213,
+  "instrument_hash": "5c7abdb20e",
+  "taxonomy_file": "src/ontologies/taxonomy/taxonomy_cognitive_biases_cyberrelevant.json",
+  "taxonomy_sha1": "6744ca5c8d12",
+  "definitions_file": "src/ontologies/taxonomy/leaf_definitions.json",
+  "definitions_sha1": "3acc30136fa6",
+  "leaves": 258,
+  "emotions": 239,
+  "part": "matrix",
+  "pass": "a1",
+  "samples_k": 5,
+  "max_batch_size": 20,
+  "batches_per_emotion": 13,
+  "retest_leaves_per_emotion": null,
+  "randomisation_tags": [
+    "a1s1",
+    "a1s2",
+    "a1s3",
+    "a1s4",
+    "a1s5"
+  ],
+  "calls_done": 15535,
+  "calls_planned": 15535,
+  "cells_long_rows": 308310,
+  "cells_complete": true,
+  "providers": [
+    "OpenAI"
+  ],
+  "assembled_utc": "2026-12-16T00:04:30Z",
+  "matrix_complete": true
+}

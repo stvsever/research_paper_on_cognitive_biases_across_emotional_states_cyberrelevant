@@ -1,0 +1,1106 @@
+{
+  "created_utc": "2026-12-16T03:24:31Z",
+  "mapping": {
+    "sha256": "474a2ef3683a88084e32fe8b8b067af84ca31f7bf511c94432eca075c464a4a8",
+    "frozen_utc": "2026-12-16T03:22:21Z",
+    "codebook_hash": "b8fb295779",
+    "coders": [
+      {
+        "key": "v41flash",
+        "label": "DeepSeek V4.1 Flash",
+        "model": "deepseek/deepseek-v4.1-flash",
+        "endpoint": {
+          "provider": "deepinfra",
+          "quantizations": [
+            "fp8"
+          ],
+          "prompt_usd_m": 0.14,
+          "completion_usd_m": 0.42
+        },
+        "temperature": 0.0
+      },
+      {
+        "key": "haiku",
+        "label": "Claude Haiku 5.5",
+        "model": "anthropic/claude-haiku-5.5",
+        "endpoint": {
+          "provider": "anthropic",
+          "prompt_usd_m": 0.1,
+          "completion_usd_m": 0.5
+        },
+        "temperature": null
+      }
+    ]
+  },
+  "corrections": [
+    {
+      "record_id": "RE6EBB6054",
+      "contrast_ids": [
+        105
+      ],
+      "action": "exclude",
+      "g": "",
+      "var_g": "",
+      "note": "Robinson 2015, audited 16 Dec 2026 against the full text: the coded stress-by-frame interaction is F(1, 82) = 0.13, p = .72, with no direction reported; no usable focal contrast."
+    },
+    {
+      "record_id": "R982F7F673",
+      "contrast_ids": [
+        298
+      ],
+      "action": "correct",
+      "g": "-0.6543",
+      "var_g": "0.06434",
+      "note": "Schmidt 2014, audited 16 Dec 2026 against the full text: the focal contrast is TSST stress against a no-stress control on misinformation endorsement, F(1, 62) = 6.80, stressed participants endorsing fewer misinformation items (direction away from the bias pole); g recomputed from F with n = 32 per group."
+    },
+    {
+      "record_id": "RBB6327D1F",
+      "contrast_ids": [
+        304
+      ],
+      "action": "exclude",
+      "g": "",
+      "var_g": "",
+      "note": "Englich 2009, audited 16 Dec 2026 against the full text: the mood-by-anchor effect is significant only within low-expertise subgroups whose sizes are not reported; the full-sample effect is not significant and not isolable; no usable focal contrast."
+    }
+  ],
+  "n_contrasts": 461,
+  "n_unmapped_or_excluded": 5,
+  "n_lower_level_comparison": 200,
+  "lower_level_comparison": "neutral",
+  "agreed_only": false,
+  "random_effect_levels": {
+    "study": 388,
+    "leaf": 147,
+    "family": 11,
+    "emotion": 132
+  },
+  "k_per_leaf": {
+    "median": 3.0,
+    "max": 111,
+    "share_with_one_contrast": 0.2925170068027211
+  },
+  "x_scale": 1000,
+  "sets": {
+    "five_model_mean": {
+      "n": 461,
+      "n_studies": 388,
+      "models": {
+        "M0": {
+          "n": 461,
+          "terms": {
+            "intercept": {
+              "estimate": 0.3697184479532908,
+              "se": 0.06360910798779071,
+              "z": 5.8123507725380374,
+              "p_z": 6.160159030974411e-09,
+              "df_satterthwaite": 101.85584357559571,
+              "p_satterthwaite": 7.103923882332589e-08,
+              "ci95_satterthwaite": [
+                0.24354794053830173,
+                0.4958889553682798
+              ],
+              "se_kh": 0.06988471331246339,
+              "df_kh": 460,
+              "p_kh": 1.8918445026191185e-07,
+              "ci95_kh": [
+                0.23238558952277782,
+                0.5070513063838038
+              ]
+            }
+          },
+          "kh_s2": 1.2070514027513428,
+          "tau2": {
+            "study": 0.25702971027394667,
+            "leaf": 0.07461281630549361,
+            "family": 0.0,
+            "emotion": 0.13611496463480854
+          },
+          "tau2_total": 0.4677574912142488,
+          "pseudo_r2": 0.0,
+          "neg2_reml": 810.7191752983127,
+          "converged": true,
+          "ml": {
+            "loglik": -403.520138932303,
+            "aic": 817.040277864606,
+            "bic": 837.7072680795892,
+            "tau2": {
+              "study": 0.256804391155698,
+              "leaf": 0.07258967341611937,
+              "family": 0.0,
+              "emotion": 0.1330294986854571
+            }
+          },
+          "label": "random effects only",
+          "predictors": [],
+          "sd_predictors": {},
+          "tau2_profile_ci95": {
+            "study": [
+              0.21566768148664087,
+              0.30723166428000853
+            ],
+            "leaf": [
+              0.026171170569035,
+              0.1699756879200286
+            ],
+            "family": [
+              0.0,
+              0.037625030238743466
+            ],
+            "emotion": [
+              0.05163514937890732,
+              0.30532446565840776
+            ]
+          }
+        },
+        "M1": {
+          "n": 461,
+          "terms": {
+            "intercept": {
+              "estimate": 0.3242098251881321,
+              "se": 0.06467875118772981,
+              "z": 5.012617269729194,
+              "p_z": 5.369463084302799e-07,
+              "df_satterthwaite": 133.72933761590863,
+              "p_satterthwaite": 1.6708709411910067e-06,
+              "ci95_satterthwaite": [
+                0.19628416595734297,
+                0.45213548441892115
+              ],
+              "se_kh": 0.07089940936521165,
+              "df_kh": 459,
+              "p_kh": 6.197786020531768e-06,
+              "ci95_kh": [
+                0.18488215184648654,
+                0.4635374985297776
+              ]
+            },
+            "x_family": {
+              "estimate": 0.4527287868077659,
+              "se": 0.16161941259411286,
+              "z": 2.8012030209807666,
+              "p_z": 0.005091247796794272,
+              "df_satterthwaite": 299.78556477949854,
+              "p_satterthwaite": 0.005422288976351241,
+              "ci95_satterthwaite": [
+                0.1346765366394116,
+                0.7707810369761202
+              ],
+              "se_kh": 0.17716360759063143,
+              "df_kh": 459,
+              "p_kh": 0.010927051007660511,
+              "ci95_kh": [
+                0.10457647542156395,
+                0.8008810981939678
+              ]
+            }
+          },
+          "kh_s2": 1.2016057075727862,
+          "tau2": {
+            "study": 0.2557559993121206,
+            "leaf": 0.06781744906821431,
+            "family": 0.0,
+            "emotion": 0.13486738956898547
+          },
+          "tau2_total": 0.4584408379493204,
+          "pseudo_r2": 0.019917699748096762,
+          "neg2_reml": 804.7280338136735,
+          "converged": true,
+          "ml": {
+            "loglik": -399.6004887341795,
+            "aic": 811.200977468359,
+            "bic": 836.0013657263389,
+            "tau2": {
+              "study": 0.2551319100033922,
+              "leaf": 0.0653704893311199,
+              "family": 0.0,
+              "emotion": 0.1291598177428967
+            }
+          },
+          "label": "family prediction (Stage 22)",
+          "predictors": [
+            "x_family"
+          ],
+          "sd_predictors": {
+            "x_family": 0.19377662613770597
+          },
+          "permutation": {
+            "term": "x_family",
+            "reduced_model": "M0",
+            "z_obs": 2.781598048584068,
+            "p_two_sided": 0.018196360727854428,
+            "p_one_sided_positive": 0.015596880623875225,
+            "n_perm": 5000,
+            "scheme": "study-level, within strata of equal study size; residualised predictor (Kennedy)"
+          }
+        },
+        "M2": {
+          "n": 461,
+          "terms": {
+            "intercept": {
+              "estimate": 0.2776018353018796,
+              "se": 0.06415572004328954,
+              "z": 4.327000540475046,
+              "p_z": 1.511535908319559e-05,
+              "df_satterthwaite": 133.75984678847547,
+              "p_satterthwaite": 2.936277347552897e-05,
+              "ci95_satterthwaite": [
+                0.15071092386775528,
+                0.4044927467360039
+              ],
+              "se_kh": 0.07044559737329015,
+              "df_kh": 459,
+              "p_kh": 9.391378843369125e-05,
+              "ci95_kh": [
+                0.1391659686696985,
+                0.4160377019340607
+              ]
+            },
+            "x_leaf": {
+              "estimate": 0.6089876887573115,
+              "se": 0.13599456382638994,
+              "z": 4.478029647822853,
+              "p_z": 7.5335140821769825e-06,
+              "df_satterthwaite": 459.0,
+              "p_satterthwaite": 9.518083672408384e-06,
+              "ci95_satterthwaite": [
+                0.3417385489592587,
+                0.8762368285553642
+              ],
+              "se_kh": 0.14932757799001792,
+              "df_kh": 459,
+              "p_kh": 5.350360363023518e-05,
+              "ci95_kh": [
+                0.3155372327750791,
+                0.9024381447395438
+              ]
+            }
+          },
+          "kh_s2": 1.2056935715040396,
+          "tau2": {
+            "study": 0.24861415986859123,
+            "leaf": 0.060912512559087056,
+            "family": 0.0,
+            "emotion": 0.12457432931059192
+          },
+          "tau2_total": 0.4341010017382702,
+          "pseudo_r2": 0.07195286042049254,
+          "neg2_reml": 793.2250760913317,
+          "converged": true,
+          "ml": {
+            "loglik": -393.649102874407,
+            "aic": 799.298205748814,
+            "bic": 824.0985940067939,
+            "tau2": {
+              "study": 0.24791555417067082,
+              "leaf": 0.05880183727152998,
+              "family": 0.0,
+              "emotion": 0.12063118255901652
+            }
+          },
+          "label": "leaf prediction (Stage 23)",
+          "predictors": [
+            "x_leaf"
+          ],
+          "sd_predictors": {
+            "x_leaf": 0.19701309296061056
+          },
+          "permutation": {
+            "term": "x_leaf",
+            "reduced_model": "M0",
+            "z_obs": 4.38243848648783,
+            "p_two_sided": 0.0001999600079984003,
+            "p_one_sided_positive": 0.0001999600079984003,
+            "n_perm": 5000,
+            "scheme": "study-level, within strata of equal study size; residualised predictor (Kennedy)"
+          },
+          "tau2_profile_ci95": {
+            "study": [
+              0.20878871832461213,
+              0.2970322614569238
+            ],
+            "leaf": [
+              0.0206719596128524,
+              0.139906291510879
+            ],
+            "family": [
+              0.0,
+              0.027934503240811478
+            ],
+            "emotion": [
+              0.04711612429358773,
+              0.28166527369236627
+            ]
+          }
+        },
+        "M3": {
+          "n": 461,
+          "terms": {
+            "intercept": {
+              "estimate": 0.2955037229008335,
+              "se": 0.06305048848974888,
+              "z": 4.6867792776717065,
+              "p_z": 2.7753800556951293e-06,
+              "df_satterthwaite": 131.34997243365981,
+              "p_satterthwaite": 6.8483670115655065e-06,
+              "ci95_satterthwaite": [
+                0.17077791459802538,
+                0.4202295312036416
+              ],
+              "se_kh": 0.06946889239912497,
+              "df_kh": 458,
+              "p_kh": 2.5500166314760293e-05,
+              "ci95_kh": [
+                0.1589864358931794,
+                0.4320210099084876
+              ]
+            },
+            "x_family": {
+              "estimate": 0.3030436594687089,
+              "se": 0.16275718552516538,
+              "z": 1.8619372072015374,
+              "p_z": 0.06261194171959264,
+              "df_satterthwaite": 263.56745370373307,
+              "p_satterthwaite": 0.06372482967258476,
+              "ci95_satterthwaite": [
+                -0.01742611406764827,
+                0.6235134330050661
+              ],
+              "se_kh": 0.1793255164116678,
+              "df_kh": 458,
+              "p_kh": 0.09172600250181244,
+              "ci95_kh": [
+                -0.04935915201005586,
+                0.6554464709474737
+              ]
+            },
+            "x_dev": {
+              "estimate": 0.5638741067085989,
+              "se": 0.16474039021967832,
+              "z": 3.4228042434322457,
+              "p_z": 0.0006197869460144295,
+              "df_satterthwaite": 458.0,
+              "p_satterthwaite": 0.0006754337165988197,
+              "ci95_satterthwaite": [
+                0.2401333594953033,
+                0.8876148539218947
+              ],
+              "se_kh": 0.1815106070720036,
+              "df_kh": 458,
+              "p_kh": 0.0020103530369890384,
+              "ci95_kh": [
+                0.2071772488082942,
+                0.9205709646089038
+              ]
+            }
+          },
+          "kh_s2": 1.213958493166164,
+          "tau2": {
+            "study": 0.2487446354976744,
+            "leaf": 0.06131069775270764,
+            "family": 0.0,
+            "emotion": 0.1150030408965693
+          },
+          "tau2_total": 0.42505837414695136,
+          "pseudo_r2": 0.09128473165967921,
+          "neg2_reml": 795.0765496623162,
+          "converged": true,
+          "ml": {
+            "loglik": -393.81948178840014,
+            "aic": 801.6389635768003,
+            "bic": 830.5727498777768,
+            "tau2": {
+              "study": 0.2476251284592588,
+              "leaf": 0.05866081296909071,
+              "family": 0.0,
+              "emotion": 0.10891814639547917
+            }
+          },
+          "label": "family prediction plus within-family leaf deviation",
+          "predictors": [
+            "x_family",
+            "x_dev"
+          ],
+          "sd_predictors": {
+            "x_family": 0.19377662613770597,
+            "x_dev": 0.1518429189211876
+          },
+          "permutation": {
+            "term": "x_dev",
+            "reduced_model": "M1",
+            "z_obs": 3.331674289195525,
+            "p_two_sided": 0.009798040391921616,
+            "p_one_sided_positive": 0.0033993201359728054,
+            "n_perm": 5000,
+            "scheme": "study-level, within strata of equal study size; residualised predictor (Kennedy)"
+          },
+          "tau2_profile_ci95": {
+            "study": [
+              0.20889491693117257,
+              0.2971955066587383
+            ],
+            "leaf": [
+              0.021049624416567474,
+              0.14048151497740813
+            ],
+            "family": [
+              0.0,
+              0.02883294375050464
+            ],
+            "emotion": [
+              0.04246302355134399,
+              0.26708876992017316
+            ]
+          }
+        },
+        "M3b": {
+          "n": 461,
+          "terms": {
+            "intercept": {
+              "estimate": 0.27683556245962404,
+              "se": 0.06621673510817767,
+              "z": 4.180749201955673,
+              "p_z": 2.9055019074555014e-05,
+              "df_satterthwaite": 170.40593161927507,
+              "p_satterthwaite": 4.637425987457661e-05,
+              "ci95_satterthwaite": [
+                0.14612485321082752,
+                0.40754627170842056
+              ],
+              "se_kh": 0.07268647790374151,
+              "df_kh": 458,
+              "p_kh": 0.00015878052775217884,
+              "ci95_kh": [
+                0.13399521445825624,
+                0.41967591046099184
+              ]
+            },
+            "x_fammean": {
+              "estimate": 0.6293756198982667,
+              "se": 0.3194240813743402,
+              "z": 1.9703449320112074,
+              "p_z": 0.048798852167117594,
+              "df_satterthwaite": 247.68099196056394,
+              "p_satterthwaite": 0.04991270990373239,
+              "ci95_satterthwaite": [
+                0.0002417526454806529,
+                1.258509487151053
+              ],
+              "se_kh": 0.35063358824333735,
+              "df_kh": 458,
+              "p_kh": 0.07331822282177967,
+              "ci95_kh": [
+                -0.059674464932828464,
+                1.318425704729362
+              ]
+            },
+            "x_dev": {
+              "estimate": 0.6032035553907167,
+              "se": 0.16098354780625554,
+              "z": 3.746988829670191,
+              "p_z": 0.00017897005262109536,
+              "df_satterthwaite": 458.0,
+              "p_satterthwaite": 0.0002018291267545961,
+              "ci95_satterthwaite": [
+                0.28684559371327084,
+                0.9195615170681626
+              ],
+              "se_kh": 0.1767125345483881,
+              "df_kh": 458,
+              "p_kh": 0.0006983903481368834,
+              "ci95_kh": [
+                0.2559356637682478,
+                0.9504714470131856
+              ]
+            }
+          },
+          "kh_s2": 1.2049574835393342,
+          "tau2": {
+            "study": 0.24905214576502988,
+            "leaf": 0.06146958942353682,
+            "family": 0.0,
+            "emotion": 0.12772661741517158
+          },
+          "tau2_total": 0.4382483526037383,
+          "pseudo_r2": 0.06308640516671993,
+          "neg2_reml": 793.3501591949263,
+          "converged": true,
+          "ml": {
+            "loglik": -393.64803002777256,
+            "aic": 801.2960600555451,
+            "bic": 830.2298463565216,
+            "tau2": {
+              "study": 0.2479601535053884,
+              "leaf": 0.05877989371493593,
+              "family": 0.0,
+              "emotion": 0.12107605782017834
+            }
+          },
+          "label": "leaf prediction split into its family mean and within-family deviation",
+          "predictors": [
+            "x_fammean",
+            "x_dev"
+          ],
+          "sd_predictors": {
+            "x_fammean": 0.1049773466871988,
+            "x_dev": 0.1518429189211876
+          }
+        },
+        "F": {
+          "n": 461,
+          "terms": {
+            "intercept": {
+              "estimate": 0.34462839603572054,
+              "se": 0.06913152600087108,
+              "z": 4.985111944894404,
+              "p_z": 6.192594836009505e-07,
+              "df_satterthwaite": 131.0470641000634,
+              "p_satterthwaite": 1.922814320163796e-06,
+              "ci95_satterthwaite": [
+                0.2078702048811977,
+                0.4813865871902434
+              ],
+              "se_kh": 0.07608473206690754,
+              "df_kh": 459,
+              "p_kh": 7.545950705235747e-06,
+              "ci95_kh": [
+                0.19511080779885456,
+                0.4941459842725865
+              ]
+            },
+            "x_forced": {
+              "estimate": 0.13074200259488666,
+              "se": 0.14809089954650415,
+              "z": 0.8828496754037914,
+              "p_z": 0.3773174968659676,
+              "df_satterthwaite": 459.0,
+              "p_satterthwaite": 0.37777963102321904,
+              "ci95_satterthwaite": [
+                -0.16027819999385146,
+                0.4217622051836248
+              ],
+              "se_kh": 0.16298579049739353,
+              "df_kh": 459,
+              "p_kh": 0.4228708378115519,
+              "ci95_kh": [
+                -0.1895488317162537,
+                0.451032836906027
+              ]
+            }
+          },
+          "kh_s2": 1.2112749730316836,
+          "tau2": {
+            "study": 0.25864111451669936,
+            "leaf": 0.07119321365382004,
+            "family": 0.0,
+            "emotion": 0.12684329342677103
+          },
+          "tau2_total": 0.4566776215972904,
+          "pseudo_r2": 0.023687209344731674,
+          "neg2_reml": 811.9608998147504,
+          "converged": true,
+          "ml": {
+            "loglik": -403.1323691789244,
+            "aic": 818.2647383578488,
+            "bic": 843.0651266158287,
+            "tau2": {
+              "study": 0.2580190129997119,
+              "leaf": 0.06845399788715097,
+              "family": 0.0,
+              "emotion": 0.12246374632320804
+            }
+          },
+          "label": "forcibly operationalised cell (Stage 18.10 mapping)",
+          "predictors": [
+            "x_forced"
+          ],
+          "sd_predictors": {
+            "x_forced": 0.1755949163079219
+          },
+          "permutation": {
+            "term": "x_forced",
+            "reduced_model": "M0",
+            "z_obs": 0.8344960411157143,
+            "p_two_sided": 0.45450909818036395,
+            "p_one_sided_positive": 0.235752849430114,
+            "n_perm": 5000,
+            "scheme": "study-level, within strata of equal study size; residualised predictor (Kennedy)"
+          }
+        }
+      },
+      "lr_tests": [
+        {
+          "model": "M1",
+          "against": "M0",
+          "chi2": 7.8393003962469265,
+          "df": 1,
+          "p": 0.005112238793665262
+        },
+        {
+          "model": "M2",
+          "against": "M0",
+          "chi2": 19.742072115791984,
+          "df": 1,
+          "p": 8.862857964493969e-06
+        },
+        {
+          "model": "M3",
+          "against": "M1",
+          "chi2": 11.562013891558763,
+          "df": 1,
+          "p": 0.0006731290611161688
+        },
+        {
+          "model": "M3",
+          "against": "M0",
+          "chi2": 19.40131428780569,
+          "df": 2,
+          "p": 6.124323620747914e-05
+        },
+        {
+          "model": "M3b",
+          "against": "M2",
+          "chi2": 0.00214569326885794,
+          "df": 1,
+          "p": 0.9630539007433209
+        },
+        {
+          "model": "F",
+          "against": "M0",
+          "chi2": 0.7755395067571271,
+          "df": 1,
+          "p": 0.3785087981909605
+        }
+      ],
+      "cv": {
+        "folds": "leave one study out",
+        "weights": "1 / (var_g + tau2 total of M0)",
+        "models": {
+          "M0": {
+            "marginal": {
+              "r_w": -0.46584119177355227,
+              "calibration_slope": -80.37080658553461,
+              "calibration_intercept": 30.09519607203595,
+              "mae_w": 0.4264969643116905,
+              "mse_w": 0.34154328151656066,
+              "skill_vs_M0": 0.0
+            },
+            "conditional": {
+              "r_w": 0.05310022724307726,
+              "calibration_slope": 0.18149560910536075,
+              "calibration_intercept": 0.3095130436572808,
+              "mae_w": 0.4426702340897406,
+              "mse_w": 0.3581944400013091,
+              "skill_vs_M0": 0.0
+            }
+          },
+          "M1": {
+            "marginal": {
+              "r_w": 0.08820241034367678,
+              "calibration_slope": 0.5827102339520815,
+              "calibration_intercept": 0.12246301501812507,
+              "mae_w": 0.43233405564083754,
+              "mse_w": 0.3421626149905747,
+              "skill_vs_M0": -0.0018133381844434027
+            },
+            "conditional": {
+              "r_w": 0.07445652164173398,
+              "calibration_slope": 0.23450046611022346,
+              "calibration_intercept": 0.28926987000810933,
+              "mae_w": 0.45028447900020746,
+              "mse_w": 0.3578258868614542,
+              "skill_vs_M0": 0.0010289192089457666
+            }
+          },
+          "M2": {
+            "marginal": {
+              "r_w": 0.20756619608043925,
+              "calibration_slope": 1.0140086466641716,
+              "calibration_intercept": -0.0718870317745261,
+              "mae_w": 0.4228759094778347,
+              "mse_w": 0.32926782133189675,
+              "skill_vs_M0": 0.035941155481545306
+            },
+            "conditional": {
+              "r_w": 0.141213045315983,
+              "calibration_slope": 0.41645003457361457,
+              "calibration_intercept": 0.21870411614364355,
+              "mae_w": 0.4450661912858991,
+              "mse_w": 0.34617049444830483,
+              "skill_vs_M0": 0.03356820824175921
+            }
+          },
+          "M3": {
+            "marginal": {
+              "r_w": 0.20411532920652356,
+              "calibration_slope": 1.0555043357201759,
+              "calibration_intercept": -0.07502857252398054,
+              "mae_w": 0.4217606618375077,
+              "mse_w": 0.3280877815709762,
+              "skill_vs_M0": 0.03939617809443585
+            },
+            "conditional": {
+              "r_w": 0.13870481504320825,
+              "calibration_slope": 0.41124212589111736,
+              "calibration_intercept": 0.22096844043145542,
+              "mae_w": 0.44442049242193554,
+              "mse_w": 0.3464948375727289,
+              "skill_vs_M0": 0.0326627136605957
+            }
+          },
+          "M3b": {
+            "marginal": {
+              "r_w": 0.1956987315134377,
+              "calibration_slope": 0.95015798097321,
+              "calibration_intercept": -0.04541323629667893,
+              "mae_w": 0.4246081447996349,
+              "mse_w": 0.3312063622385727,
+              "skill_vs_M0": 0.0302653275218554
+            },
+            "conditional": {
+              "r_w": 0.1360582745779357,
+              "calibration_slope": 0.39978819510316965,
+              "calibration_intercept": 0.22515694726205882,
+              "mae_w": 0.4460853413960125,
+              "mse_w": 0.34752932536496445,
+              "skill_vs_M0": 0.029774651544858366
+            }
+          },
+          "F": {
+            "marginal": {
+              "r_w": -0.08601563424409771,
+              "calibration_slope": -2.0760304303935997,
+              "calibration_intercept": 1.1595939365914345,
+              "mae_w": 0.42729458275220134,
+              "mse_w": 0.34261411729061464,
+              "skill_vs_M0": -0.0031352857222051167
+            },
+            "conditional": {
+              "r_w": 0.03974709884676952,
+              "calibration_slope": 0.1353048485771286,
+              "calibration_intercept": 0.32749175809930986,
+              "mae_w": 0.44493505041036746,
+              "mse_w": 0.36105624665409414,
+              "skill_vs_M0": -0.00798953398822877
+            }
+          }
+        }
+      }
+    }
+  },
+  "forecasts": {
+    "n": 311,
+    "n_studies": 293,
+    "models": {
+      "M0": {
+        "n": 311,
+        "terms": {
+          "intercept": {
+            "estimate": 0.3882613568957412,
+            "se": 0.06665441721485534,
+            "z": 5.824990647569701,
+            "p_z": 5.711579817167833e-09,
+            "df_satterthwaite": 61.27384119964866,
+            "p_satterthwaite": 2.2676662008725425e-07,
+            "ci95_satterthwaite": [
+              0.25498965801123374,
+              0.5215330557802487
+            ],
+            "se_kh": 0.07107162226805502,
+            "df_kh": 310,
+            "p_kh": 9.625803919154318e-08,
+            "ci95_kh": [
+              0.24841756868836734,
+              0.5281051451031151
+            ]
+          }
+        },
+        "kh_s2": 1.136932251178637,
+        "tau2": {
+          "study": 0.24968887324297684,
+          "leaf": 0.06226862290658539,
+          "family": 0.0,
+          "emotion": 0.10310630616997414
+        },
+        "tau2_total": 0.4150638023195364,
+        "pseudo_r2": 0.0,
+        "neg2_reml": 565.6382433927695,
+        "converged": true,
+        "ml": {
+          "loglik": -281.0249958968772,
+          "aic": 572.0499917937544,
+          "bic": 590.7489563546505,
+          "tau2": {
+            "study": 0.24940082822332194,
+            "leaf": 0.05997109544879093,
+            "family": 0.0,
+            "emotion": 0.09976536098996748
+          }
+        },
+        "label": "random effects only",
+        "predictors": [],
+        "sd_predictors": {},
+        "tau2_profile_ci95": {
+          "study": [
+            0.20383519667959424,
+            0.3068245208577189
+          ],
+          "leaf": [
+            0.016218555825975523,
+            0.174843414367324
+          ],
+          "family": [
+            0.0,
+            0.04681135803162573
+          ],
+          "emotion": [
+            0.035465899666712326,
+            0.26588215770403356
+          ]
+        }
+      },
+      "RP18": {
+        "n": 311,
+        "terms": {
+          "intercept": {
+            "estimate": 0.16680905408483235,
+            "se": 0.06410104032978431,
+            "z": 2.6022831022186255,
+            "p_z": 0.009260537208146723,
+            "df_satterthwaite": 78.42324079544987,
+            "p_satterthwaite": 0.011068299515916199,
+            "ci95_satterthwaite": [
+              0.0392045330698883,
+              0.2944135750997764
+            ],
+            "se_kh": 0.06935824782824496,
+            "df_kh": 309,
+            "p_kh": 0.016758657388531266,
+            "ci95_kh": [
+              0.030334849173887735,
+              0.30328325899577696
+            ]
+          },
+          "g_forecast_s18": {
+            "estimate": 0.5780294225456173,
+            "se": 0.07858250308343855,
+            "z": 7.355701331273048,
+            "p_z": 1.8992725315072892e-13,
+            "df_satterthwaite": 309.0,
+            "p_satterthwaite": 1.7207561430761445e-12,
+            "ci95_satterthwaite": [
+              0.42340491912993605,
+              0.7326539259612985
+            ],
+            "se_kh": 0.08502739886566976,
+            "df_kh": 309,
+            "p_kh": 5.4736438015999316e-11,
+            "ci95_kh": [
+              0.41072348534008585,
+              0.7453353597511487
+            ]
+          }
+        },
+        "kh_s2": 1.1707551326537937,
+        "tau2": {
+          "study": 0.20973577714559027,
+          "leaf": 0.04632949988036493,
+          "family": 0.0,
+          "emotion": 0.04910850477296476
+        },
+        "tau2_total": 0.30517378179891996,
+        "pseudo_r2": 0.2647545266691739,
+        "neg2_reml": 520.4808140101566,
+        "converged": true,
+        "ml": {
+          "loglik": -256.645638209439,
+          "aic": 525.291276418878,
+          "bic": 547.7300338919534,
+          "tau2": {
+            "study": 0.20872867920304294,
+            "leaf": 0.043990032066991265,
+            "family": 0.0,
+            "emotion": 0.04639394510932961
+          }
+        },
+        "label": "resolution-preserved forecast (Stage 18.9)",
+        "predictors": [
+          "g_forecast_s18"
+        ],
+        "sd_predictors": {
+          "g_forecast_s18": 0.364349215315866
+        },
+        "permutation": {
+          "term": "g_forecast_s18",
+          "reduced_model": "M0",
+          "z_obs": 6.599082056105438,
+          "p_two_sided": 0.0001999600079984003,
+          "p_one_sided_positive": 0.0001999600079984003,
+          "n_perm": 5000,
+          "scheme": "study-level, within strata of equal study size; residualised predictor (Kennedy)"
+        }
+      },
+      "RPpanel": {
+        "n": 311,
+        "terms": {
+          "intercept": {
+            "estimate": 0.1638147089113983,
+            "se": 0.06861048173120433,
+            "z": 2.387604703799867,
+            "p_z": 0.016958571334594566,
+            "df_satterthwaite": 87.98955554798866,
+            "p_satterthwaite": 0.01909861735077309,
+            "ci95_satterthwaite": [
+              0.027465568369670817,
+              0.3001638494531258
+            ],
+            "se_kh": 0.07542512831917414,
+            "df_kh": 309,
+            "p_kh": 0.030624614826200436,
+            "ci95_kh": [
+              0.015402879893517907,
+              0.3122265379292787
+            ]
+          },
+          "g_forecast_panel": {
+            "estimate": 0.674226782828301,
+            "se": 0.1014057750464359,
+            "z": 6.648800647887735,
+            "p_z": 2.954908907320121e-11,
+            "df_satterthwaite": 309.0,
+            "p_satterthwaite": 1.3389225808530606e-10,
+            "ci95_satterthwaite": [
+              0.4746935916624676,
+              0.8737599739941343
+            ],
+            "se_kh": 0.11147777135784408,
+            "df_kh": 309,
+            "p_kh": 4.228016439821596e-09,
+            "ci95_kh": [
+              0.45487521776309653,
+              0.8935783478935053
+            ]
+          }
+        },
+        "kh_s2": 1.2085125872439546,
+        "tau2": {
+          "study": 0.2017155786867102,
+          "leaf": 0.06607205816922333,
+          "family": 0.0,
+          "emotion": 0.05333453974129793
+        },
+        "tau2_total": 0.32112217659723147,
+        "pseudo_r2": 0.22633056700517584,
+        "neg2_reml": 530.2343892576246,
+        "converged": true,
+        "ml": {
+          "loglik": -261.83322823522394,
+          "aic": 535.6664564704479,
+          "bic": 558.1052139435233,
+          "tau2": {
+            "study": 0.20076692289523787,
+            "leaf": 0.06279426954648226,
+            "family": 0.0,
+            "emotion": 0.05067676557190867
+          }
+        },
+        "label": "resolution-preserved forecast (Stage 22 five-model ensemble)",
+        "predictors": [
+          "g_forecast_panel"
+        ],
+        "sd_predictors": {
+          "g_forecast_panel": 0.268623532735956
+        },
+        "permutation": {
+          "term": "g_forecast_panel",
+          "reduced_model": "M0",
+          "z_obs": 5.744361413510392,
+          "p_two_sided": 0.0003999200159968006,
+          "p_one_sided_positive": 0.0001999600079984003,
+          "n_perm": 5000,
+          "scheme": "study-level, within strata of equal study size; residualised predictor (Kennedy)"
+        }
+      }
+    },
+    "lr_tests": [
+      {
+        "model": "RP18",
+        "against": "M0",
+        "chi2": 48.758715374876374,
+        "df": 1,
+        "p": 2.8946937061291157e-12
+      },
+      {
+        "model": "RPpanel",
+        "against": "M0",
+        "chi2": 38.383535323306546,
+        "df": 1,
+        "p": 5.812068769976648e-10
+      }
+    ],
+    "cv": {
+      "folds": "leave one study out",
+      "weights": "1 / (var_g + tau2 total of M0)",
+      "models": {
+        "M0": {
+          "marginal": {
+            "r_w": -0.5254944274702525,
+            "calibration_slope": -81.44129852743463,
+            "calibration_intercept": 32.077480365797605,
+            "mae_w": 0.42294986737610124,
+            "mse_w": 0.3411818228346093,
+            "skill_vs_M0": 0.0
+          },
+          "conditional": {
+            "r_w": 0.01450335189085483,
+            "calibration_slope": 0.0526708337102658,
+            "calibration_intercept": 0.42218602104092723,
+            "mae_w": 0.4435782884779235,
+            "mse_w": 0.35843579454795405,
+            "skill_vs_M0": 0.0
+          }
+        },
+        "RP18": {
+          "marginal": {
+            "r_w": 0.3882615998263829,
+            "calibration_slope": 1.073055828967056,
+            "calibration_intercept": -0.019212745487181937,
+            "mae_w": 0.38444715014776143,
+            "mse_w": 0.2854354980312216,
+            "skill_vs_M0": 0.16339183705695592
+          },
+          "conditional": {
+            "r_w": 0.3381941466800729,
+            "calibration_slope": 0.805948471946604,
+            "calibration_intercept": 0.09075669437369693,
+            "mae_w": 0.40206859686791707,
+            "mse_w": 0.29950908308473434,
+            "skill_vs_M0": 0.16439962849563028
+          }
+        },
+        "RPpanel": {
+          "marginal": {
+            "r_w": 0.39483364672900007,
+            "calibration_slope": 1.2716337289175148,
+            "calibration_intercept": -0.0902513868779189,
+            "mae_w": 0.38760325612549174,
+            "mse_w": 0.28629094269400324,
+            "skill_vs_M0": 0.16088453858579344
+          },
+          "conditional": {
+            "r_w": 0.32073167517846757,
+            "calibration_slope": 0.8020688093557599,
+            "calibration_intercept": 0.09452027494031634,
+            "mae_w": 0.4106122835259068,
+            "mse_w": 0.3032824114602203,
+            "skill_vs_M0": 0.15387241990519163
+          }
+        }
+      }
+    }
+  },
+  "figures": [
+    "/Users/stijnvanseveren/PythonProjects/research_paper_on_cognitive_biases_across_emotional_states/src/review_stages/23_leaf_rescore/analysis/figures/fig_leaf_criterion_five_model_mean.pdf",
+    "/Users/stijnvanseveren/PythonProjects/research_paper_on_cognitive_biases_across_emotional_states/src/review_stages/23_leaf_rescore/analysis/figures/fig_leaf_criterion_five_model_mean.png"
+  ]
+}

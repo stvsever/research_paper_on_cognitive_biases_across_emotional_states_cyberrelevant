@@ -1,15 +1,14 @@
-\begin{tabular}{@{}lrrrr@{}}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
 \toprule
-Predictor & $\beta^{*}$ [95\% CI] & $p$ & $\beta$ (rubric) & $SE$ \\
+Predictor & $\beta^{*}$ [95\% CI] & $p$ & Permutation $p$ & $\beta$ (points per $SD$) & $SE$ \\
 \midrule
-Intercept\textsuperscript{a} & $+0.54$ $[+0.29, +0.80]$ & $<.001$ & $+86.0$ & 37.3 \\
-Valence (V) & $+0.12$ $[+0.00, +0.24]$ & $.046$ & $+53.9$ & 27.0 \\
-Arousal (A) & $+0.37$ $[+0.29, +0.44]$ & $<.001$ & $+258.0$ & 26.7 \\
-Control (C) & $-0.27$ $[-0.41, -0.13]$ & $<.001$ & $-162.7$ & 43.2 \\
-Uncertainty (U) & $-0.21$ $[-0.31, -0.11]$ & $<.001$ & $-181.4$ & 42.5 \\
-Social orientation (S) & $+0.04$ $[-0.02, +0.11]$ & $.209$ & $+39.6$ & 31.5 \\
+Intercept & $+0.77$ $[+0.57, +0.97]$ & $<.001$ &  & $+120.1$ & 15.9 \\
+Valence (V) & $+0.02$ $[-0.03, +0.08]$ & $.370$ & $.360$ & $+3.7$ & 4.1 \\
+Arousal (A) & $+0.29$ $[+0.25, +0.32]$ & $<.001$ & $<.001$ & $+44.9$ & 2.9 \\
+Control (C) & $-0.27$ $[-0.33, -0.20]$ & $<.001$ & $<.001$ & $-41.5$ & 4.9 \\
+Uncertainty (U) & $-0.18$ $[-0.23, -0.13]$ & $<.001$ & $<.001$ & $-28.5$ & 3.8 \\
+Social orientation (S) & $-0.01$ $[-0.05, +0.02]$ & $.477$ & $.495$ & $-1.9$ & 2.7 \\
 \midrule
-Random intercept (family) & \multicolumn{4}{l}{$\hat{\tau}^2 = 0.158$; likelihood-ratio $\chi^2(1) = 471.8$, $p < .001$} \\
-Random intercepts (crossed) & \multicolumn{4}{l}{emotion $0.221$; family $0.175$; residual $0.513$} \\
+Variance shares & \multicolumn{5}{l}{emotion 6.2\%; family 9.9\%; cluster 3.7\%; bias 9.3\%; residual 71.0\%} \\
 \bottomrule
-\end{tabular}
+\end{tabular*}

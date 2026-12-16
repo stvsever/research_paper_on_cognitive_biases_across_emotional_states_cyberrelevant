@@ -240,7 +240,8 @@ def load_contrasts(path: Path | None = None) -> pd.DataFrame:
     diagnostic only, never shown). g, variances and bibliographic fields are not loaded."""
     path = path or P("effects_file")
     keep = ["record_id", "study_key", "bias_family", *BLIND_FIELDS]
-    df = pd.read_csv(path, usecols=keep).reset_index(drop=True)
+    df = pd.read_csv(path, usecols=lambda c: c in keep).reset_index(drop=True)
+    df = df.drop(columns=["contrast_id"], errors="ignore")
     df.insert(0, "contrast_id", df.index.astype(int))
     return df
 
@@ -895,6 +896,7 @@ class MetaMM:
 
 def load_effects(path: Path) -> pd.DataFrame:
     df = pd.read_csv(path).reset_index(drop=True)
+    df = df.rename(columns={"contrast_id": "contrast_label"}) if "contrast_id" in df.columns else df
     df.insert(0, "contrast_id", df.index.astype(int))
     return df
 

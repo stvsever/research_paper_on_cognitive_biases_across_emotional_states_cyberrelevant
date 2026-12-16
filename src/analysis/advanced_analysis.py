@@ -1275,7 +1275,20 @@ def run_all_advanced(force: bool = False) -> dict:
         print("factor_analysis: loaded from cache")
     else:
         print("Running factor_analysis …")
-        combined["factor_analysis"] = run_factor_analysis(ecbss_df)
+        leaf_path = OUTPUTS / "ecbss_leaf.csv"
+        if leaf_path.exists():
+            # The finest identifiable level: the 41 bias clusters (each the mean over its biases), because
+            # the 258 biases outnumber the 239 emotions; the 11 families are analysed for comparison.
+            from analysis.data_loader import load_taxonomy
+            _, tax = load_taxonomy()
+            leaf = pd.read_csv(leaf_path, index_col="emotion").loc[common_idx]
+            cl_of = tax.set_index("leaf_bias")["cluster"]
+            clus = leaf.T.groupby(cl_of.loc[leaf.columns]).mean().T
+            combined["factor_analysis"] = run_factor_analysis(clus)
+            combined["factor_analysis"]["level"] = "cluster"
+            combined["factor_analysis"]["family_level"] = run_factor_analysis(ecbss_df)
+        else:
+            combined["factor_analysis"] = run_factor_analysis(ecbss_df)
 
     # ── 2. Canonical Correlation ───────────────────────────────────────────
     cache_cca = OUTPUTS / "canonical_correlation.json"

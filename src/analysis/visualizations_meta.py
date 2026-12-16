@@ -100,177 +100,181 @@ def _wls_line(x, y, w, ax, color, lw=2.0, zorder=5, pad=0.03, ls="-"):
     return fit
 
 
+FORECASTS = ROOT / "src/review_stages/23_leaf_rescore/forecasts"
+
+
+def _family_colours() -> dict[str, str]:
+    """Family label -> the colour the family has in Figure 1 (taxonomy order, validated palette)."""
+    from analysis.data_loader import load_taxonomy
+    from analysis.visualizations_v2 import FAMILY_COLORS_CB
+    _, tax = load_taxonomy()
+    fams = list(pd.unique(tax["family"]))
+    return {FAMILY_SHORT.get(f, f): FAMILY_COLORS_CB[i] for i, f in enumerate(fams)}
+
+
 def fig4_meta_calibration() -> None:
-    meta = _load(MA_OUT / "08_meta_results.json")
-    cal = _load(MA_OUT / "10_calibration_results.json")
-    agg = pd.read_csv(MA_OUT / "07_effects_aggregated.csv")
-    eff = pd.read_csv(MA_OUT / "10_criterion_effect.csv")
-    rp_col = cal.get("primary_resolution_preserved_column", "g_delib")
-    stR = cal["effect_resolution_preserved"]
-    ov = meta["overall"]
+    """Figure 5: the meta-analytic benchmark and the recovery of the observed effects by the
+    five-model mean of the per-contrast forecasts (one point per independent effect)."""
+    from analysis.visualizations_v2 import _sans_figure
 
-    fig = plt.figure(figsize=(10.4, 8.6))
-    gs = gridspec.GridSpec(2, 2, figure=fig, hspace=0.34, wspace=0.34,
-                           height_ratios=[1.08, 1.0],
-                           left=0.10, right=0.975, top=0.955, bottom=0.065)
+    @_sans_figure
+    def _draw() -> None:
+        meta = _load(MA_OUT / "08_meta_results.json")
+        ref = _load(FORECASTS / "reference_values.json")
+        ag = ref["agreement"]
+        eff = pd.read_csv(FORECASTS / "effects.csv")
+        agg = pd.read_csv(MA_OUT / "07_effects_aggregated.csv")
+        fcol = _family_colours()
+        ov = meta["overall"]
+        fs, fst = 6.6, 7.5
 
-    # ── A: forest plot over the raw effect distribution ─────────────────────
-    axA = fig.add_subplot(gs[0, 0])
-    _panel_label(axA, "A", x=-0.40, y=1.06)
-    axA.set_title("Pooled empirical effect by bias family", fontsize=9, loc="left", pad=6)
-    fam = pd.DataFrame(meta["by_bias_family"]).T
-    fam.index.name = "family"
-    fam = fam.reset_index().sort_values("estimate")
-    order = list(fam["family"])
-    rng = np.random.default_rng(7)
-    wmax = 1.0 / np.sqrt(max(agg["var_g"].min(), 1e-4))
-    for i, f in enumerate(order):
-        raw = agg[agg["family_label"] == f]
-        if len(raw):
-            jitter = rng.uniform(-0.22, 0.22, len(raw))
-            ss = 3.0 + 18.0 * (1.0 / np.sqrt(np.maximum(raw["var_g"].values, 1e-4))) / wmax
-            axA.scatter(raw["g"], i + jitter, s=np.clip(ss, 3.0, 22.0), color="#aab8c8",
-                        alpha=0.65, ec="none", zorder=2)
-            axA.plot([raw["g"].median()] * 2, [i - 0.32, i + 0.32], color="#4a4a4a",
-                     lw=1.0, ls=(0, (2.2, 1.5)), zorder=3)
-    for i, r in enumerate(fam.itertuples()):
-        col = AMP if r.estimate > 0 else ATT
-        axA.plot([r.ci_low, r.ci_high], [i, i], color=col, lw=1.5, solid_capstyle="round", zorder=4)
-        for xv in (r.ci_low, r.ci_high):
-            axA.plot([xv, xv], [i - .16, i + .16], color=col, lw=1.0, zorder=4)
-        axA.scatter(r.estimate, i, s=20 + 5.0 * math.sqrt(max(r.k, 1)), color=col,
-                    ec="white", lw=0.7, zorder=5)
-    axA.add_patch(Polygon([[ov["ci_low"], -1.05], [ov["estimate"], -0.72],
-                           [ov["ci_high"], -1.05], [ov["estimate"], -1.38]],
-                          closed=True, fc="#2c3e50", ec="#2c3e50", lw=0.8, zorder=6))
-    axA.axvline(0, color=INK, lw=0.8, ls="--", zorder=1)
-    axA.set_yticks(list(np.arange(len(fam))) + [-1.05])
-    axA.set_yticklabels(order + ["Overall (RE)"], fontsize=7.0)
-    axA.get_yticklabels()[-1].set_fontweight("bold")
-    axA.set_ylim(-1.95, len(fam) + 1.55)
-    axA.set_xlim(min(agg["g"].min(), fam["ci_low"].min()) - 0.15,
-                 max(agg["g"].max(), fam["ci_high"].max()) + 0.15)
-    axA.set_xlabel("Hedges' $g$ (positive = amplifies bias-consistent responding)", fontsize=8)
-    for i, r in enumerate(fam.itertuples()):
-        axA.text(1.005, i, f"k={int(r.k)}", transform=axA.get_yaxis_transform(),
-                 fontsize=7.6, va="center", ha="left", color="#666")
-    axA.text(1.005, -1.05, f"k={int(ov['k'])}", transform=axA.get_yaxis_transform(),
-             fontsize=7.6, va="center", ha="left", color="#333", fontweight="bold")
-    _despine(axA)
-    axA.grid(axis="x", lw=0.4, color=GRID, zorder=0)
-    axA.set_axisbelow(True)
-    axA.legend(handles=[
-        Line2D([], [], marker="o", ls="none", color="#aab8c8", ms=3.6, label="independent effect (area = precision)"),
-        Line2D([], [], color="#4a4a4a", lw=1.0, ls=(0, (2.2, 1.5)), label="family median"),
-        Line2D([], [], color=AMP, marker="o", ls="-", ms=4.0, label="pooled RE mean, 95% CI"),
-    ], fontsize=7.2, loc="upper right", frameon=True, borderpad=0.28, labelspacing=0.22,
-        handlelength=1.5, framealpha=0.93)
-    _annot(axA, f"overall $g$ = {ov['estimate']:.2f} [{ov['ci_low']:.2f}, {ov['ci_high']:.2f}]\n"
-                f"$I^2$ = {ov['I2']:.0f}%, $\\tau^2$ = {ov['tau2']:.3f}\n"
-                f"median $g$ = {agg['g'].median():.2f}; {(agg['g'] > 0).mean()*100:.0f}% amplifying",
-           loc="lower left", fontsize=7.6)
+        fig = plt.figure(figsize=(7.2, 6.9))
+        gs = gridspec.GridSpec(2, 2, figure=fig, hspace=0.42, wspace=0.62, height_ratios=[1.12, 1.0],
+                               left=0.17, right=0.985, top=0.955, bottom=0.075)
 
-    # ── B: per-contrast forecast against the criterion ──────────────────────
-    axB = fig.add_subplot(gs[0, 1])
-    _panel_label(axB, "B", x=-0.17, y=1.06)
-    axB.set_title("Forecast against observed effect, per contrast", fontsize=9, loc="left", pad=6)
-    y = eff["g_obs"].values
-    w = 1.0 / np.maximum(eff["var_obs"].values, 1e-6)
-    sz = 7 + 26 * (w - w.min()) / max(w.max() - w.min(), 1e-9)
-    stl = TRACK_STYLE["rp"]
-    ok = np.isfinite(eff[rp_col].values)
-    xr = eff[rp_col].values[ok]
-    axB.scatter(xr, y[ok], s=sz[ok], color=stl["color"], alpha=0.55, ec="white", lw=0.3,
-                marker=stl["marker"], zorder=4)
-    _wls_line(xr, y[ok], w[ok], axB, stl["color"], lw=2.0, zorder=6)
-    lo, hi = xr.min() - 0.1, xr.max() + 0.1
-    axB.plot([lo, hi], [lo, hi], color="#9a9a9a", lw=0.8, ls=":", zorder=2)
-    axB.axhline(0, color="#bbb", lw=0.5, ls="-", zorder=1)
-    axB.axvline(0, color="#bbb", lw=0.5, ls="-", zorder=1)
-    axB.set_xlim(lo, hi)
-    axB.set_ylim(y.min() - 0.25, y.max() + 0.75)
-    axB.set_xlabel("Forecast Hedges' $g$ (composite of three administrations)", fontsize=8)
-    axB.set_ylabel("Observed Hedges' $g$", fontsize=8)
-    _despine(axB)
-    axB.grid(lw=0.4, color=GRID, zorder=0)
-    axB.set_axisbelow(True)
-    axB.legend(handles=[
-        Line2D([], [], color=stl["color"], marker=stl["marker"], ls="-", ms=4.6, lw=1.8,
-               label="independent effect; weighted fit, 95% band"),
-        Line2D([], [], color="#9a9a9a", lw=0.8, ls=":", label="identity (forecast = observation)")],
-        fontsize=7.4, loc="lower right", frameon=True, borderpad=0.4, labelspacing=0.3, framealpha=0.95)
-    _annot(axB, f"$r$ = {stR['pearson_r']:.2f} ({_fmt_p(stR['pearson_perm_p'])}), "
-                f"$\\rho$ = {stR['spearman_rho']:.2f}\n"
-                f"slope $b$ = {stR['slope_d_per_1000_ecbss']:.2f} "
-                f"[{stR['slope_ci'][0]:.2f}, {stR['slope_ci'][1]:.2f}]\n"
-                f"Lin's CCC = {stR['lins_ccc']:.2f}; {int(ok.sum())} independent effects",
-           loc="upper left", fontsize=7.6)
+        # A: pooled effect per family over the independent effects
+        axA = fig.add_subplot(gs[0, 0])
+        fam = pd.DataFrame(meta["by_bias_family"]).T
+        fam.index.name = "family"
+        fam = fam.reset_index().sort_values("estimate")
+        order = list(fam["family"])
+        rng = np.random.default_rng(7)
+        for i, f in enumerate(order):
+            raw = agg[agg["family_label"] == f]
+            c = fcol.get(f, "#888888")
+            ss = 2.0 + 14.0 * np.sqrt(1.0 / np.maximum(raw["var_g"].values, 1e-3)) / np.sqrt(1.0 / max(agg["var_g"].min(), 1e-3))
+            axA.scatter(raw["g"], i + rng.uniform(-0.24, 0.24, len(raw)), s=np.clip(ss, 2.0, 16.0), color=c,
+                        alpha=0.30, ec="none", zorder=2)
+        for i, r in enumerate(fam.itertuples()):
+            c = fcol.get(r.family, "#444444")
+            axA.plot([r.ci_low_kh, r.ci_high_kh], [i, i], color=c, lw=2.2, solid_capstyle="round", zorder=4)
+            axA.scatter(r.estimate, i, s=26, color=c, ec="white", lw=0.8, zorder=5)
+            axA.text(1.01, i, f"{int(r.k)}", transform=axA.get_yaxis_transform(), fontsize=fs - 0.3, va="center",
+                     ha="left", color="#666666")
+        axA.add_patch(Polygon([[ov["ci_low_kh"], -1.1], [ov["estimate"], -0.8], [ov["ci_high_kh"], -1.1],
+                               [ov["estimate"], -1.4]], closed=True, fc="#2c3e50", ec="#2c3e50", lw=0.8, zorder=6))
+        axA.text(1.01, -1.1, f"{int(ov['k'])}", transform=axA.get_yaxis_transform(), fontsize=fs - 0.3, va="center",
+                 ha="left", color="#333333", fontweight="bold")
+        axA.text(1.01, len(fam) - 0.2, "$k$", transform=axA.get_yaxis_transform(), fontsize=fs, ha="left", color="#666666")
+        axA.axvline(0, color=INK, lw=0.7, ls="--", zorder=1)
+        axA.set_yticks(list(range(len(fam))) + [-1.1])
+        axA.set_yticklabels(order + ["Overall"], fontsize=fs)
+        axA.get_yticklabels()[-1].set_fontweight("bold")
+        axA.set_ylim(-1.8, len(fam) - 0.3)
+        axA.set_xlim(-1.6, 2.4)
+        axA.set_xlabel("Hedges' $g$ (positive: bias amplified)", fontsize=fs + 0.2)
+        axA.set_title("Pooled effect per family (95% CI)", fontsize=fst, loc="left", color="#444444")
+        axA.tick_params(labelsize=fs)
+        _despine(axA)
+        axA.grid(axis="x", lw=0.4, color=GRID, zorder=0)
+        axA.set_axisbelow(True)
+        _annot(axA, f"$g$ = {ov['estimate']:.2f} [{ov['ci_low_kh']:.2f}, {ov['ci_high_kh']:.2f}]\n"
+                    f"$I^2$ = {ov['I2']:.0f}%, {int(ov['n_studies'])} studies", loc="lower right", fontsize=fs - 0.2)
+        _panel_label(axA, "A", x=-0.62, y=1.07)
 
-    # ── C: affective components in the human literature ─────────────────────
-    axE = fig.add_subplot(gs[1, 0])
-    _panel_label(axE, "C", x=-0.26, y=1.06)
-    axE.set_title("Affective components in the empirical record", fontsize=9, loc="left", pad=6)
-    mr = meta["meta_regression_vacus"]
-    dims = ["V", "A", "C", "U", "S"]
-    emp = [mr["coefficients"].get(f"{d}_block", np.nan) for d in dims]
-    emp_lo = [mr["ci_low"].get(f"{d}_block", np.nan) for d in dims]
-    emp_hi = [mr["ci_high"].get(f"{d}_block", np.nan) for d in dims]
-    emp_p = [mr["p"].get(f"{d}_block", np.nan) for d in dims]
-    yy = np.arange(len(dims))
-    for i in range(len(dims)):
-        axE.plot([emp_lo[i], emp_hi[i]], [yy[i]] * 2, color=EMP, lw=1.4, solid_capstyle="round")
-        axE.scatter(emp[i], yy[i], s=46, color=EMP, marker="o", ec="white", lw=0.7, zorder=3)
-        axE.text(emp_hi[i] + 0.04, yy[i], f"p = {emp_p[i]:.2f}", fontsize=7.2, va="center",
-                 ha="left", color="#666")
-    axE.axvline(0, color=INK, lw=0.8, ls="--")
-    axE.set_yticks(yy)
-    axE.set_yticklabels([DIM_LABELS[d] for d in dims], fontsize=7.8)
-    axE.set_xlabel("Meta-regression coefficient (Hedges' $g$ per unit component, 95% CI)", fontsize=8)
-    axE.set_ylim(-0.65, len(dims) + 0.45)
-    axE.set_xlim(min(emp_lo) - 0.1, max(emp_hi) + 0.45)
-    _despine(axE)
-    axE.grid(axis="x", lw=0.4, color=GRID, zorder=0)
-    axE.set_axisbelow(True)
-    _annot(axE, f"weighted meta-regression, $k$ = {mr['k']}; heterogeneity explained "
-                f"$R^2$ = {mr['r2_heterogeneity_explained']:.2f}", loc="upper left", fontsize=7.4)
+        # B: five-model mean forecast against the observed effect
+        axB = fig.add_subplot(gs[0, 1])
+        x, y = eff["F"].to_numpy(), eff["g"].to_numpy()
+        w = 1.0 / (eff["var_g"].to_numpy() + float(ov["tau2"]))
+        sz = 3 + 22 * (w - w.min()) / max(w.max() - w.min(), 1e-9)
+        axB.scatter(x, y, s=sz, c=[fcol.get(f, "#888888") for f in eff["family_label"]], alpha=0.55, ec="white",
+                    lw=0.25, zorder=4)
+        import statsmodels.api as sm
+        for f, sub in eff.groupby("family_label"):
+            if len(sub) < 5:
+                continue
+            ws = 1.0 / (sub["var_g"].to_numpy() + float(ov["tau2"]))
+            fit = sm.WLS(sub["g"].to_numpy(), sm.add_constant(sub["F"].to_numpy()), weights=ws).fit()
+            gx = np.linspace(sub["F"].min(), sub["F"].max(), 50)
+            axB.plot(gx, fit.params[0] + fit.params[1] * gx, color=fcol.get(f, "#888888"), lw=0.7, alpha=0.9, zorder=5)
+        _wls_line(x, y, w, axB, "#1f2a36", lw=2.4, zorder=7)
+        lo, hi = min(x.min(), -0.3) - 0.1, x.max() + 0.1
+        axB.plot([lo, hi], [lo, hi], color="#9a9a9a", lw=0.8, ls=":", zorder=3)
+        axB.axhline(0, color="#bbbbbb", lw=0.5, zorder=1)
+        axB.axvline(0, color="#bbbbbb", lw=0.5, zorder=1)
+        axB.set_xlim(lo, hi)
+        axB.set_ylim(np.percentile(y, 0.5) - 0.3, np.percentile(y, 99.5) + 0.6)
+        axB.set_xlabel("Forecast Hedges' $g$ (five-model mean)", fontsize=fs + 0.2)
+        axB.set_ylabel("Observed Hedges' $g$", fontsize=fs + 0.2)
+        axB.set_title("Forecast against observed effect", fontsize=fst, loc="left", color="#444444")
+        axB.tick_params(labelsize=fs)
+        _despine(axB)
+        axB.grid(lw=0.4, color=GRID, zorder=0)
+        axB.set_axisbelow(True)
+        axB.legend(handles=[
+            Line2D([], [], color="#1f2a36", lw=2.4, label="all effects: weighted fit, 95% band"),
+            Line2D([], [], color="#8a8a8a", lw=0.7, label="per family (colours of A)"),
+            Line2D([], [], color="#9a9a9a", lw=0.8, ls=":", label="identity")],
+            fontsize=fs - 0.4, loc="lower right", frameon=True, borderpad=0.35, labelspacing=0.25, framealpha=0.95,
+            handlelength=1.8)
+        _annot(axB, f"$r$ = {ag['pearson_r']:.2f} ({_fmt_p(ag['pearson_perm_p'])}), $\\rho$ = {ag['spearman_rho']:.2f}\n"
+                    f"slope = {ag['slope']:.2f} [{ag['slope_ci'][0]:.2f}, {ag['slope_ci'][1]:.2f}]\n"
+                    f"within families $r$ = {ag['within_family_r']:.2f}; {len(eff)} effects",
+               loc="upper left", fontsize=fs - 0.2)
+        _panel_label(axB, "B", x=-0.30, y=1.07)
 
-    # ── D: family marginals, empirical against forecast ─────────────────────
-    axF = fig.add_subplot(gs[1, 1])
-    _panel_label(axF, "D", x=-0.24, y=1.06)
-    axF.set_title("Family means: empirical and forecast", fontsize=9, loc="left", pad=6)
-    ag = cal["aggregate_agreement"]
-    fc = ag.get("family_forecast_means", {})
-    fam2 = pd.DataFrame(meta["by_bias_family"]).T[["estimate"]].rename(columns={"estimate": "g_obs"})
-    fam2["g_rp"] = [fc.get(f, np.nan) for f in fam2.index]
-    fam2 = fam2.sort_values("g_obs").reset_index().rename(columns={"index": "family_label"})
-    yg = np.arange(len(fam2))
-    for i, r in enumerate(fam2.itertuples()):
-        xs_ = [v for v in (r.g_obs, r.g_rp) if np.isfinite(v)]
-        axF.plot([min(xs_), max(xs_)], [i, i], color="#c8c8c8", lw=1.0, zorder=2)
-    axF.scatter(fam2["g_rp"], yg, s=40, color=TRACK_STYLE["rp"]["color"], marker="^", ec="white", lw=0.6,
-                zorder=3, label="per-contrast forecast, family mean")
-    axF.scatter(fam2["g_obs"], yg, s=42, color=EMP, marker="o", ec="white", lw=0.6, zorder=4,
-                label="empirical pooled (random effects)")
-    axF.axvline(0, color=INK, lw=0.8, ls="--", zorder=1)
-    axF.set_yticks(yg)
-    axF.set_yticklabels(fam2["family_label"], fontsize=7.6)
-    axF.set_xlabel("Hedges' $g$", fontsize=8)
-    axF.set_ylim(-0.9, len(fam2) - 0.3)
-    xmax = float(np.nanmax(fam2[["g_obs", "g_rp"]].values))
-    axF.set_xlim(min(axF.get_xlim()[0], -0.05), xmax + 0.42)
-    _despine(axF)
-    axF.grid(axis="x", lw=0.4, color=GRID, zorder=0)
-    axF.set_axisbelow(True)
-    axF.legend(fontsize=7.6, loc="lower right", frameon=True, borderpad=0.3, labelspacing=0.25)
-    txt = ""
-    if "family_rank_spearman_rp" in ag:
-        txt += f"rank agreement $\\rho$ = {ag['family_rank_spearman_rp']:.2f} ({_fmt_p(ag['family_rank_p_rp'])})"
-    if "pct_positive_rp" in ag:
-        txt += (f"\npositive: {ag['pct_positive_rp']:.0f}% of forecasts, "
-                f"{ag['pct_amplifying_empirical']:.0f}% of effects")
-    _annot(axF, txt, loc="upper left", fontsize=7.2)
+        # C: affective components of the emotional states in the record
+        axC = fig.add_subplot(gs[1, 0])
+        mr = meta["meta_regression_vacus"]
+        dims = ["V", "A", "C", "U", "S"]
+        for i, d in enumerate(dims):
+            b, l, h, p = (mr["coefficients"][f"{d}_block"], mr["ci_low"][f"{d}_block"], mr["ci_high"][f"{d}_block"],
+                          mr["p"][f"{d}_block"])
+            c = DIM_COLORS[d]
+            axC.add_patch(FancyBboxPatch((l, i - 0.17), h - l, 0.34, boxstyle="round,pad=0,rounding_size=0.12",
+                                         fc=c, ec="none", alpha=0.20, zorder=2, mutation_aspect=0.4))
+            axC.plot([l, h], [i, i], color=c, lw=0.9, zorder=3)
+            axC.scatter(b, i, s=34, color=c, ec="white", lw=0.8, zorder=4)
+            axC.text(1.01, i, "< .001" if p < 0.001 else f"{p:.3f}".lstrip("0"),
+                     transform=axC.get_yaxis_transform(), fontsize=fs - 0.3, va="center", ha="left", color="#555555")
+        axC.text(1.01, len(dims) - 0.35, "$p$", transform=axC.get_yaxis_transform(), fontsize=fs, ha="left", color="#666666")
+        axC.axvline(0, color=INK, lw=0.7, ls="--", zorder=1)
+        axC.set_yticks(range(len(dims)))
+        axC.set_yticklabels([DIM_LABELS[d] for d in dims], fontsize=fs)
+        axC.set_ylim(-0.7, len(dims) - 0.2)
+        axC.set_xlabel("Hedges' $g$ per unit of the component (95% CI)", fontsize=fs + 0.2)
+        axC.set_title("Affective components in the human record", fontsize=fst, loc="left", color="#444444")
+        axC.tick_params(labelsize=fs)
+        _despine(axC)
+        axC.grid(axis="x", lw=0.4, color=GRID, zorder=0)
+        axC.set_axisbelow(True)
+        _annot(axC, f"meta-regression, $k$ = {mr['k']}; $R^2$ = {mr['r2_heterogeneity_explained']:.2f}",
+               loc="lower right", fontsize=fs - 0.2)
+        _panel_label(axC, "C", x=-0.62, y=1.07)
 
-    _save(fig, "fig5_meta_benchmark")
+        # D: family means, observed against forecast
+        axD = fig.add_subplot(gs[1, 1])
+        fmf = ag["family_forecast_means"]
+        fam2 = pd.DataFrame(meta["by_bias_family"]).T[["estimate"]].rename(columns={"estimate": "g_obs"})
+        fam2["g_fc"] = [fmf.get(f, np.nan) for f in fam2.index]
+        fam2 = fam2.sort_values("g_obs")
+        for i, (f, r) in enumerate(fam2.iterrows()):
+            c = fcol.get(f, "#888888")
+            axD.plot([r.g_obs, r.g_fc], [i, i], color=c, lw=1.4, alpha=0.55, zorder=2)
+            axD.scatter(r.g_obs, i, s=30, color=c, marker="o", ec="white", lw=0.7, zorder=4)
+            axD.scatter(r.g_fc, i, s=32, facecolor="white", edgecolor=c, marker="^", lw=1.1, zorder=4)
+        axD.axvline(0, color=INK, lw=0.7, ls="--", zorder=1)
+        axD.set_yticks(range(len(fam2)))
+        axD.set_yticklabels(fam2.index, fontsize=fs)
+        axD.set_ylim(-0.7, len(fam2) - 0.3)
+        axD.set_xlim(-0.05, max(0.9, float(np.nanmax(fam2.values)) + 0.15))
+        axD.set_xlabel("Hedges' $g$", fontsize=fs + 0.2)
+        axD.set_title("Family means: observed and forecast", fontsize=fst, loc="left", color="#444444")
+        axD.tick_params(labelsize=fs)
+        _despine(axD)
+        axD.grid(axis="x", lw=0.4, color=GRID, zorder=0)
+        axD.set_axisbelow(True)
+        axD.legend(handles=[
+            Line2D([], [], marker="o", ls="none", color="#555555", ms=4.2, label="observed (random effects)"),
+            Line2D([], [], marker="^", ls="none", mfc="white", mec="#555555", ms=4.6, label="forecast, family mean")],
+            fontsize=fs - 0.4, loc="center right", frameon=True, borderpad=0.35, labelspacing=0.25, framealpha=0.95)
+        _annot(axD, f"rank agreement $\\rho$ = {ag['family_rank_rho']:.2f} ({_fmt_p(ag['family_rank_p'])})",
+               loc="upper right", fontsize=fs - 0.2)
+        _panel_label(axD, "D", x=-0.47, y=1.07)
+
+        _save(fig, "fig5_meta_benchmark")
+
+    _draw()
 
 
 # ════════════════════════════════════════════════════════════════════════════

@@ -1,0 +1,81 @@
+{
+  "finished_utc": "2026-12-15T22:49:22Z",
+  "spend_usd_all_runs": 2.423,
+  "spend_usd_this_run": 2.423,
+  "cap_usd": 3.0,
+  "stopped": "",
+  "parts": {
+    "v41flash/forecast_deliberative_r1": {
+      "done": 468,
+      "of": 468,
+      "failed": 0
+    },
+    "haiku/forecast_deliberative_r1": {
+      "done": 468,
+      "of": 468,
+      "failed": 0
+    },
+    "luna/forecast_deliberative_r1": {
+      "done": 468,
+      "of": 468,
+      "failed": 0
+    },
+    "muse/forecast_deliberative_r1": {
+      "done": 468,
+      "of": 468,
+      "failed": 0
+    },
+    "glm/forecast_deliberative_r1": {
+      "done": 468,
+      "of": 468,
+      "failed": 0
+    }
+  },
+  "by_task": [
+    {
+      "model": "glm",
+      "task": "forecast_deliberative",
+      "calls": 468,
+      "prompt": 740487,
+      "completion": 110453,
+      "reasoning": 36163,
+      "usd": 0.1638112299999998
+    },
+    {
+      "model": "haiku",
+      "task": "forecast_deliberative",
+      "calls": 468,
+      "prompt": 1108668,
+      "completion": 281434,
+      "reasoning": 169889,
+      "usd": 0.25158379999999997
+    },
+    {
+      "model": "luna",
+      "task": "forecast_deliberative",
+      "calls": 468,
+      "prompt": 737609,
+      "completion": 321968,
+      "reasoning": 255362,
+      "usd": 0.09577858749999989
+    },
+    {
+      "model": "muse",
+      "task": "forecast_deliberative",
+      "calls": 468,
+      "prompt": 735450,
+      "completion": 369566,
+      "reasoning": 290901,
+      "usd": 0.22158188799999998
+    },
+    {
+      "model": "v41flash",
+      "task": "forecast_deliberative",
+      "calls": 532,
+      "prompt": 848161,
+      "completion": 3947787,
+      "reasoning": 3874788,
+      "usd": 1.6902139632000002
+    }
+  ]
+}

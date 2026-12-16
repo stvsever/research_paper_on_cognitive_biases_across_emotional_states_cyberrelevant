@@ -1,409 +1,409 @@
 {
   "0": {
     "attention_salience_and_signal_detection_biases": {
-      "mean": -6.7880952380952415,
-      "ci_lower": -71.12785714285714,
-      "ci_upper": 59.460952380952385,
-      "n": 42
+      "mean": 120.45204545454546,
+      "ci_lower": 106.24771022727273,
+      "ci_upper": 132.78720454545456,
+      "n": 44
     },
     "trust_source_credibility_and_truth_judgment_biases": {
-      "mean": -126.45952380952382,
-      "ci_lower": -177.478630952381,
-      "ci_upper": -69.49428571428571,
-      "n": 42
+      "mean": 79.25636363636364,
+      "ci_lower": 60.6414431818182,
+      "ci_upper": 97.40549431818181,
+      "n": 44
     },
     "evidence_search_hypothesis_testing_and_belief_updating_biases": {
-      "mean": 121.85952380952382,
-      "ci_lower": 67.88696428571428,
-      "ci_upper": 173.28642857142856,
-      "n": 42
+      "mean": 116.45727272727271,
+      "ci_lower": 102.05019318181817,
+      "ci_upper": 130.6825568181818,
+      "n": 44
     },
     "memory_familiarity_and_source_monitoring_biases": {
-      "mean": 164.11190476190478,
-      "ci_lower": 117.52434523809524,
-      "ci_upper": 206.91886904761904,
-      "n": 42
+      "mean": 100.37272727272726,
+      "ci_lower": 88.4150965909091,
+      "ci_upper": 112.86686931818183,
+      "n": 44
     },
     "risk_probability_uncertainty_and_outcome_valuation_biases": {
-      "mean": 237.6404761904762,
-      "ci_lower": 180.35249999999996,
-      "ci_upper": 284.8617857142857,
-      "n": 42
+      "mean": 99.37704545454545,
+      "ci_lower": 88.78348863636364,
+      "ci_upper": 110.65269318181817,
+      "n": 44
     },
     "temporal_choice_default_action_and_commitment_biases": {
-      "mean": 122.93809523809526,
-      "ci_lower": 47.986309523809524,
-      "ci_upper": 191.17119047619045,
-      "n": 42
+      "mean": 131.79,
+      "ci_lower": 117.81618750000001,
+      "ci_upper": 144.83093749999998,
+      "n": 44
     },
     "social_influence_authority_affiliation_and_identity_biases": {
-      "mean": -119.80000000000001,
-      "ci_lower": -187.88136904761905,
-      "ci_upper": -40.57553571428572,
-      "n": 42
+      "mean": 64.19568181818182,
+      "ci_lower": 46.413556818181824,
+      "ci_upper": 80.47681818181816,
+      "n": 44
     },
     "self_assessment_attribution_and_metacognitive_biases": {
-      "mean": -78.53571428571429,
-      "ci_lower": -149.0448214285714,
-      "ci_upper": 2.0142857142856885,
-      "n": 42
+      "mean": 27.368636363636366,
+      "ci_lower": 12.677738636363639,
+      "ci_upper": 43.12392045454545,
+      "n": 44
     },
     "interface_choice_architecture_automation_and_warning_response_biases": {
-      "mean": 109.70238095238095,
-      "ci_lower": 43.61273809523809,
-      "ci_upper": 172.10988095238096,
-      "n": 42
+      "mean": 88.81318181818182,
+      "ci_lower": 75.26466477272727,
+      "ci_upper": 102.11507386363637,
+      "n": 44
     },
     "privacy_disclosure_and_self_presentation_biases": {
-      "mean": -161.22619047619048,
-      "ci_lower": -215.83619047619047,
-      "ci_upper": -97.94928571428574,
-      "n": 42
+      "mean": 63.89136363636364,
+      "ci_lower": 49.31693749999999,
+      "ci_upper": 79.13943181818182,
+      "n": 44
     },
     "affective_evaluation_and_mood_congruent_judgment_biases": {
-      "mean": 354.0023809523809,
-      "ci_lower": 252.06363095238098,
-      "ci_upper": 449.1823214285714,
-      "n": 42
+      "mean": 270.23727272727274,
+      "ci_lower": 236.81558522727272,
+      "ci_upper": 299.1328977272728,
+      "n": 44
     }
   },
   "1": {
     "attention_salience_and_signal_detection_biases": {
-      "mean": 369.47727272727275,
-      "ci_lower": 321.41621212121214,
-      "ci_upper": 413.45162878787886,
-      "n": 66
+      "mean": 200.19093750000002,
+      "ci_lower": 182.573234375,
+      "ci_upper": 218.489640625,
+      "n": 64
     },
     "trust_source_credibility_and_truth_judgment_biases": {
-      "mean": -8.715151515151518,
-      "ci_lower": -71.59022727272726,
-      "ci_upper": 56.82109848484845,
-      "n": 66
+      "mean": 120.63062500000001,
+      "ci_lower": 102.14536328125001,
+      "ci_upper": 136.63578515624997,
+      "n": 64
     },
     "evidence_search_hypothesis_testing_and_belief_updating_biases": {
-      "mean": 234.61666666666667,
-      "ci_lower": 184.22996212121208,
-      "ci_upper": 277.7825378787879,
-      "n": 66
+      "mean": 183.51765625000002,
+      "ci_lower": 163.93851953125,
+      "ci_upper": 202.8055546875,
+      "n": 64
     },
     "memory_familiarity_and_source_monitoring_biases": {
-      "mean": 277.33787878787876,
-      "ci_lower": 235.89431818181816,
-      "ci_upper": 316.68821969696967,
-      "n": 66
+      "mean": 131.11703125,
+      "ci_lower": 119.59251171874999,
+      "ci_upper": 142.09041796875002,
+      "n": 64
     },
     "risk_probability_uncertainty_and_outcome_valuation_biases": {
-      "mean": 371.210606060606,
-      "ci_lower": 322.3354545454545,
-      "ci_upper": 426.36125000000004,
-      "n": 66
+      "mean": 133.45234375,
+      "ci_lower": 122.096296875,
+      "ci_upper": 144.913078125,
+      "n": 64
     },
     "temporal_choice_default_action_and_commitment_biases": {
-      "mean": 175.23787878787877,
-      "ci_lower": 116.14511363636362,
-      "ci_upper": 231.1023106060606,
-      "n": 66
+      "mean": 170.55656249999998,
+      "ci_lower": 149.05154296875003,
+      "ci_upper": 192.23934765624998,
+      "n": 64
     },
     "social_influence_authority_affiliation_and_identity_biases": {
-      "mean": 161.16515151515154,
-      "ci_lower": 80.62109848484849,
-      "ci_upper": 239.55094696969698,
-      "n": 66
+      "mean": 130.97375,
+      "ci_lower": 114.96244921875,
+      "ci_upper": 145.75963671875002,
+      "n": 64
     },
     "self_assessment_attribution_and_metacognitive_biases": {
-      "mean": 70.91363636363637,
-      "ci_lower": -0.9344696969696997,
-      "ci_upper": 136.56670454545454,
-      "n": 66
+      "mean": 75.4965625,
+      "ci_lower": 56.5042578125,
+      "ci_upper": 93.64648046875,
+      "n": 64
     },
     "interface_choice_architecture_automation_and_warning_response_biases": {
-      "mean": 142.16666666666669,
-      "ci_lower": 79.09159090909093,
-      "ci_upper": 202.09098484848485,
-      "n": 66
+      "mean": 105.39578125,
+      "ci_lower": 91.39501171875,
+      "ci_upper": 120.24037890625,
+      "n": 64
     },
     "privacy_disclosure_and_self_presentation_biases": {
-      "mean": -62.174242424242436,
-      "ci_lower": -132.99780303030303,
-      "ci_upper": 22.093371212121202,
-      "n": 66
+      "mean": 72.05000000000001,
+      "ci_lower": 56.88315625,
+      "ci_upper": 86.7155390625,
+      "n": 64
     },
     "affective_evaluation_and_mood_congruent_judgment_biases": {
-      "mean": 525.8181818181819,
-      "ci_lower": 464.11795454545455,
-      "ci_upper": 588.5180303030303,
-      "n": 66
+      "mean": 319.23203125000003,
+      "ci_lower": 290.17673828125,
+      "ci_upper": 346.48170703125,
+      "n": 64
     }
   },
   "2": {
     "attention_salience_and_signal_detection_biases": {
-      "mean": 217.50384615384613,
-      "ci_lower": 156.62778846153847,
-      "ci_upper": 269.12163461538455,
+      "mean": 150.085,
+      "ci_lower": 138.78170192307692,
+      "ci_upper": 161.74215384615383,
       "n": 52
     },
     "trust_source_credibility_and_truth_judgment_biases": {
-      "mean": -43.53076923076923,
-      "ci_lower": -115.79096153846154,
-      "ci_upper": 40.21346153846153,
+      "mean": 81.42,
+      "ci_lower": 60.891552884615386,
+      "ci_upper": 100.36648557692308,
       "n": 52
     },
     "evidence_search_hypothesis_testing_and_belief_updating_biases": {
-      "mean": 151.39423076923075,
-      "ci_lower": 81.37596153846152,
-      "ci_upper": 217.25730769230768,
+      "mean": 177.6853846153846,
+      "ci_lower": 162.40847115384616,
+      "ci_upper": 193.87616346153848,
       "n": 52
     },
     "memory_familiarity_and_source_monitoring_biases": {
-      "mean": 193.40192307692308,
-      "ci_lower": 144.2246153846154,
-      "ci_upper": 237.65019230769224,
+      "mean": 104.89192307692308,
+      "ci_lower": 93.45354326923078,
+      "ci_upper": 116.29319230769232,
       "n": 52
     },
     "risk_probability_uncertainty_and_outcome_valuation_biases": {
-      "mean": 245.80192307692312,
-      "ci_lower": 188.54139423076924,
-      "ci_upper": 300.6882692307692,
+      "mean": 85.41076923076925,
+      "ci_lower": 77.2906201923077,
+      "ci_upper": 94.0432644230769,
       "n": 52
     },
     "temporal_choice_default_action_and_commitment_biases": {
-      "mean": 29.011538461538464,
-      "ci_lower": -32.83826923076923,
-      "ci_upper": 95.82557692307692,
+      "mean": 138.51288461538462,
+      "ci_lower": 124.1243028846154,
+      "ci_upper": 151.54923557692308,
       "n": 52
     },
     "social_influence_authority_affiliation_and_identity_biases": {
-      "mean": 99.8673076923077,
-      "ci_lower": 11.770048076923079,
-      "ci_upper": 195.00509615384615,
+      "mean": 120.70500000000001,
+      "ci_lower": 100.4071201923077,
+      "ci_upper": 139.34539423076922,
       "n": 52
     },
     "self_assessment_attribution_and_metacognitive_biases": {
-      "mean": 139.47499999999997,
-      "ci_lower": 67.98509615384616,
-      "ci_upper": 211.7085576923077,
+      "mean": 144.6051923076923,
+      "ci_lower": 115.47416826923074,
+      "ci_upper": 172.77167307692307,
       "n": 52
     },
     "interface_choice_architecture_automation_and_warning_response_biases": {
-      "mean": 80.95576923076922,
-      "ci_lower": 22.024423076923078,
-      "ci_upper": 137.86721153846156,
+      "mean": 56.59769230769231,
+      "ci_lower": 40.362874999999995,
+      "ci_upper": 72.29014903846152,
       "n": 52
     },
     "privacy_disclosure_and_self_presentation_biases": {
-      "mean": 67.51538461538463,
-      "ci_lower": -19.261730769230773,
-      "ci_upper": 156.1328365384615,
+      "mean": 94.88596153846154,
+      "ci_lower": 74.44843750000001,
+      "ci_upper": 115.4357644230769,
       "n": 52
     },
     "affective_evaluation_and_mood_congruent_judgment_biases": {
-      "mean": 469.80384615384617,
-      "ci_lower": 401.4646153846154,
-      "ci_upper": 533.4763942307693,
+      "mean": 315.4101923076923,
+      "ci_lower": 295.49629326923076,
+      "ci_upper": 335.9456730769231,
       "n": 52
     }
   },
   "3": {
     "attention_salience_and_signal_detection_biases": {
-      "mean": -26.79655172413793,
-      "ci_lower": -100.12353448275861,
-      "ci_upper": 57.053103448275856,
-      "n": 29
+      "mean": 39.134166666666665,
+      "ci_lower": 16.974010416666665,
+      "ci_upper": 61.665364583333336,
+      "n": 24
     },
     "trust_source_credibility_and_truth_judgment_biases": {
-      "mean": 353.45517241379315,
-      "ci_lower": 310.08224137931023,
-      "ci_upper": 398.6822413793103,
-      "n": 29
+      "mean": 148.52166666666668,
+      "ci_lower": 127.502375,
+      "ci_upper": 168.6444375,
+      "n": 24
     },
     "evidence_search_hypothesis_testing_and_belief_updating_biases": {
-      "mean": 45.95172413793103,
-      "ci_lower": -26.45155172413794,
-      "ci_upper": 124.01077586206893,
-      "n": 29
+      "mean": 82.57166666666667,
+      "ci_lower": 60.755177083333336,
+      "ci_upper": 104.50151041666668,
+      "n": 24
     },
     "memory_familiarity_and_source_monitoring_biases": {
-      "mean": 201.5965517241379,
-      "ci_lower": 148.1272413793103,
-      "ci_upper": 253.32301724137932,
-      "n": 29
+      "mean": 107.70458333333333,
+      "ci_lower": 91.77164583333335,
+      "ci_upper": 125.38580208333332,
+      "n": 24
     },
     "risk_probability_uncertainty_and_outcome_valuation_biases": {
-      "mean": 35.56206896551724,
-      "ci_lower": -46.4096551724138,
-      "ci_upper": 130.1034482758621,
-      "n": 29
+      "mean": 47.04,
+      "ci_lower": 34.03946875,
+      "ci_upper": 60.12891666666667,
+      "n": 24
     },
     "temporal_choice_default_action_and_commitment_biases": {
-      "mean": -16.69310344827586,
-      "ci_lower": -86.39413793103448,
-      "ci_upper": 54.76931034482757,
-      "n": 29
+      "mean": 63.475833333333334,
+      "ci_lower": 33.04686458333334,
+      "ci_upper": 93.13369791666666,
+      "n": 24
     },
     "social_influence_authority_affiliation_and_identity_biases": {
-      "mean": 360.8103448275862,
-      "ci_lower": 317.87163793103446,
-      "ci_upper": 406.14534482758614,
-      "n": 29
+      "mean": 117.50583333333334,
+      "ci_lower": 93.42840624999998,
+      "ci_upper": 140.01962500000002,
+      "n": 24
     },
     "self_assessment_attribution_and_metacognitive_biases": {
-      "mean": 115.26206896551724,
-      "ci_lower": 52.07603448275862,
-      "ci_upper": 172.5681896551724,
-      "n": 29
+      "mean": 41.96333333333333,
+      "ci_lower": 10.773177083333334,
+      "ci_upper": 70.97476041666665,
+      "n": 24
     },
     "interface_choice_architecture_automation_and_warning_response_biases": {
-      "mean": 71.89310344827585,
-      "ci_lower": 0.5216379310344788,
-      "ci_upper": 146.85689655172413,
-      "n": 29
+      "mean": 61.47083333333334,
+      "ci_lower": 47.903093750000004,
+      "ci_upper": 75.05439583333333,
+      "n": 24
     },
     "privacy_disclosure_and_self_presentation_biases": {
-      "mean": 373.2517241379311,
-      "ci_lower": 326.2328448275862,
-      "ci_upper": 424.35146551724125,
-      "n": 29
+      "mean": 124.13083333333333,
+      "ci_lower": 99.14890625,
+      "ci_upper": 151.20394791666666,
+      "n": 24
     },
     "affective_evaluation_and_mood_congruent_judgment_biases": {
-      "mean": 534.4241379310345,
-      "ci_lower": 487.90413793103454,
-      "ci_upper": 580.1165517241379,
-      "n": 29
+      "mean": 252.32541666666665,
+      "ci_lower": 214.7627083333333,
+      "ci_upper": 292.412625,
+      "n": 24
     }
   },
   "4": {
     "attention_salience_and_signal_detection_biases": {
-      "mean": 47.54333333333334,
-      "ci_lower": -21.31541666666667,
-      "ci_upper": 109.32308333333332,
-      "n": 30
+      "mean": 85.77314285714284,
+      "ci_lower": 62.82727142857142,
+      "ci_upper": 108.64942857142856,
+      "n": 35
     },
     "trust_source_credibility_and_truth_judgment_biases": {
-      "mean": 264.2933333333333,
-      "ci_lower": 211.34708333333333,
-      "ci_upper": 305.9435,
-      "n": 30
+      "mean": 141.65714285714284,
+      "ci_lower": 119.82045714285717,
+      "ci_upper": 159.29306428571428,
+      "n": 35
     },
     "evidence_search_hypothesis_testing_and_belief_updating_biases": {
-      "mean": 110.44666666666666,
-      "ci_lower": 45.75866666666666,
-      "ci_upper": 172.15083333333334,
-      "n": 30
+      "mean": 139.62542857142859,
+      "ci_lower": 117.48102857142858,
+      "ci_upper": 157.3514785714286,
+      "n": 35
     },
     "memory_familiarity_and_source_monitoring_biases": {
-      "mean": 195.78000000000003,
-      "ci_lower": 180.92175000000003,
-      "ci_upper": 210.17741666666663,
-      "n": 30
+      "mean": 127.31400000000002,
+      "ci_lower": 113.25828571428572,
+      "ci_upper": 139.59727857142857,
+      "n": 35
     },
     "risk_probability_uncertainty_and_outcome_valuation_biases": {
-      "mean": 253.75999999999996,
-      "ci_lower": 176.96416666666664,
-      "ci_upper": 318.42675,
-      "n": 30
+      "mean": 61.92600000000001,
+      "ci_lower": 50.43197142857143,
+      "ci_upper": 71.50543571428571,
+      "n": 35
     },
     "temporal_choice_default_action_and_commitment_biases": {
-      "mean": -37.356666666666676,
-      "ci_lower": -114.74275,
-      "ci_upper": 34.839499999999944,
-      "n": 30
+      "mean": 104.2342857142857,
+      "ci_lower": 82.43054285714285,
+      "ci_upper": 124.80881428571428,
+      "n": 35
     },
     "social_influence_authority_affiliation_and_identity_biases": {
-      "mean": 216.48999999999995,
-      "ci_lower": 159.29541666666668,
-      "ci_upper": 263.64216666666664,
-      "n": 30
+      "mean": 103.71885714285715,
+      "ci_lower": 83.00830714285716,
+      "ci_upper": 120.10422142857142,
+      "n": 35
     },
     "self_assessment_attribution_and_metacognitive_biases": {
-      "mean": 289.1166666666666,
-      "ci_lower": 239.92991666666666,
-      "ci_upper": 334.38599999999997,
-      "n": 30
+      "mean": 168.9482857142857,
+      "ci_lower": 143.88796428571422,
+      "ci_upper": 190.56682857142854,
+      "n": 35
     },
     "interface_choice_architecture_automation_and_warning_response_biases": {
-      "mean": 152.20333333333335,
-      "ci_lower": 94.47283333333336,
-      "ci_upper": 203.2769166666666,
-      "n": 30
+      "mean": 100.64342857142857,
+      "ci_lower": 82.83996428571429,
+      "ci_upper": 115.57116428571429,
+      "n": 35
     },
     "privacy_disclosure_and_self_presentation_biases": {
-      "mean": 370.20000000000005,
-      "ci_lower": 334.70016666666663,
-      "ci_upper": 407.3501666666667,
-      "n": 30
+      "mean": 158.00628571428572,
+      "ci_lower": 141.76344999999998,
+      "ci_upper": 173.8215642857143,
+      "n": 35
     },
     "affective_evaluation_and_mood_congruent_judgment_biases": {
-      "mean": 526.8866666666667,
-      "ci_lower": 471.6985,
-      "ci_upper": 582.6973333333333,
-      "n": 30
+      "mean": 287.76857142857136,
+      "ci_lower": 255.17708571428574,
+      "ci_upper": 316.9769928571429,
+      "n": 35
     }
   },
   "5": {
     "attention_salience_and_signal_detection_biases": {
-      "mean": -150.41500000000002,
-      "ci_lower": -193.34087499999998,
-      "ci_upper": -94.06925000000003,
+      "mean": -5.3785,
+      "ci_lower": -24.3993,
+      "ci_upper": 12.677174999999997,
       "n": 20
     },
     "trust_source_credibility_and_truth_judgment_biases": {
-      "mean": 135.69,
-      "ci_lower": 49.9805,
-      "ci_upper": 218.34749999999994,
+      "mean": 85.78299999999999,
+      "ci_lower": 48.961825,
+      "ci_upper": 116.95497499999998,
       "n": 20
     },
     "evidence_search_hypothesis_testing_and_belief_updating_biases": {
-      "mean": -40.955,
-      "ci_lower": -127.77924999999998,
-      "ci_upper": 44.02437499999995,
+      "mean": 43.097,
+      "ci_lower": 2.4894625000000024,
+      "ci_upper": 73.821425,
       "n": 20
     },
     "memory_familiarity_and_source_monitoring_biases": {
-      "mean": 47.42500000000001,
-      "ci_lower": -34.37174999999999,
-      "ci_upper": 122.37512499999995,
+      "mean": 55.435,
+      "ci_lower": 24.454524999999993,
+      "ci_upper": 83.40256250000002,
       "n": 20
     },
     "risk_probability_uncertainty_and_outcome_valuation_biases": {
-      "mean": -55.36,
-      "ci_lower": -142.65599999999998,
-      "ci_upper": 42.857125,
+      "mean": 24.23,
+      "ci_lower": -5.752912499999997,
+      "ci_upper": 45.879974999999995,
       "n": 20
     },
     "temporal_choice_default_action_and_commitment_biases": {
-      "mean": -42.849999999999994,
-      "ci_lower": -124.473625,
-      "ci_upper": 46.34150000000002,
+      "mean": 10.699000000000002,
+      "ci_lower": -23.2257625,
+      "ci_upper": 40.349925,
       "n": 20
     },
     "social_influence_authority_affiliation_and_identity_biases": {
-      "mean": -45.980000000000004,
-      "ci_lower": -145.32787499999998,
-      "ci_upper": 54.27287499999999,
+      "mean": 37.87149999999999,
+      "ci_lower": 6.4117124999999975,
+      "ci_upper": 60.14830000000001,
       "n": 20
     },
     "self_assessment_attribution_and_metacognitive_biases": {
-      "mean": 60.69000000000001,
-      "ci_lower": -33.10125000000001,
-      "ci_upper": 153.59049999999996,
+      "mean": 63.702999999999996,
+      "ci_lower": 22.192025,
+      "ci_upper": 99.9387875,
       "n": 20
     },
     "interface_choice_architecture_automation_and_warning_response_biases": {
-      "mean": 87.05999999999999,
-      "ci_lower": -12.8675,
-      "ci_upper": 176.47674999999995,
+      "mean": 65.98399999999998,
+      "ci_lower": 35.4143625,
+      "ci_upper": 89.78936250000001,
       "n": 20
     },
     "privacy_disclosure_and_self_presentation_biases": {
-      "mean": 57.96,
-      "ci_lower": -52.32249999999999,
-      "ci_upper": 163.99575000000002,
+      "mean": 67.5225,
+      "ci_lower": 33.82665,
+      "ci_upper": 98.02912499999998,
       "n": 20
     },
     "affective_evaluation_and_mood_congruent_judgment_biases": {
-      "mean": 267.68999999999994,
-      "ci_lower": 171.041625,
-      "ci_upper": 351.46025,
+      "mean": 99.00450000000002,
+      "ci_lower": 47.3347625,
+      "ci_upper": 148.95915,
       "n": 20
     }
   }

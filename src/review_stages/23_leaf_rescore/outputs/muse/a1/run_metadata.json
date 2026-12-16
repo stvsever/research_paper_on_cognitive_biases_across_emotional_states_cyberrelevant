@@ -1,0 +1,41 @@
+{
+  "model": "muse",
+  "label": "Muse Ember",
+  "model_id": "meta/muse-ember",
+  "readout": "sample_mean",
+  "endpoint": {
+    "provider": "meta",
+    "prompt_usd_m": 0.1,
+    "completion_usd_m": 0.5
+  },
+  "temperature": 0.0,
+  "reasoning": {
+    "effort": "minimal"
+  },
+  "seed": 20261213,
+  "instrument_hash": "5c7abdb20e",
+  "taxonomy_file": "src/ontologies/taxonomy/taxonomy_cognitive_biases_cyberrelevant.json",
+  "taxonomy_sha1": "6744ca5c8d12",
+  "definitions_file": "src/ontologies/taxonomy/leaf_definitions.json",
+  "definitions_sha1": "3acc30136fa6",
+  "leaves": 258,
+  "emotions": 239,
+  "part": "matrix",
+  "pass": "a1",
+  "samples_k": 1,
+  "max_batch_size": 20,
+  "batches_per_emotion": 13,
+  "retest_leaves_per_emotion": null,
+  "randomisation_tags": [
+    "a1"
+  ],
+  "calls_done": 3107,
+  "calls_planned": 3107,
+  "cells_long_rows": 61662,
+  "cells_complete": true,
+  "providers": [
+    "Meta"
+  ],
+  "assembled_utc": "2026-12-16T00:04:37Z",
+  "matrix_complete": true
+}

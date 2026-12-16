@@ -1,0 +1,62 @@
+{
+  "finished_utc": "2026-12-15T22:47:27Z",
+  "codebook_hash": "b8fb295779",
+  "spend_usd_all_runs": 2.6024,
+  "spend_usd_this_run": 0.3822,
+  "cap_usd": 2.6,
+  "stopped": "",
+  "plan": {
+    "checked_utc": "2026-12-15T22:44:33Z",
+    "codebook_hash": "b8fb295779",
+    "system_prompt_chars": 55102,
+    "contrasts": 468,
+    "by_coder": [
+      {
+        "coder": "v41flash",
+        "label": "DeepSeek V4.1 Flash",
+        "calls": 468,
+        "chars_per_token": 4.913,
+        "token_calibration": "Stage 23 smoke test",
+        "prompt_tokens_per_call": 11319,
+        "completion_tokens_per_call": 220,
+        "prompt_tokens_total": 5297218,
+        "prompt_usd_m": 0.112,
+        "completion_usd_m": 0.33599999999999997,
+        "source": "live deepinfra/fp8/flex",
+        "usd": 0.6278830298592926,
+        "usd_with_margin": 0.753459635831151
+      },
+      {
+        "coder": "haiku",
+        "label": "Claude Haiku 5.5",
+        "calls": 468,
+        "chars_per_token": 3.091,
+        "token_calibration": "Stage 23 smoke test",
+        "prompt_tokens_per_call": 17984,
+        "completion_tokens_per_call": 220,
+        "prompt_tokens_total": 8416485,
+        "prompt_usd_m": 0.09999999999999999,
+        "completion_usd_m": 0.5,
+        "source": "live anthropic",
+        "usd": 0.8931285122809812,
+        "usd_with_margin": 1.0717542147371775
+      }
+    ],
+    "usd": 1.5210115421402737,
+    "usd_with_margin": 1.8252138505683284,
+    "cap_usd": 5.0,
+    "within_cap": true
+  },
+  "parts": {
+    "v41flash": {
+      "done": 461,
+      "of": 468,
+      "failed": 7
+    },
+    "haiku": {
+      "done": 454,
+      "of": 468,
+      "failed": 14
+    }
+  }
+}

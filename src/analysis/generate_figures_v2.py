@@ -62,8 +62,7 @@ def main():
         regression_results = json.load(f)
 
     # Load bias profiles
-    with open(OUTPUTS / "bias_sensitivity_profiles.json") as f:
-        bias_profiles = json.load(f)
+    bias_profiles = None   # sensitivity weights are not part of the design
 
     # Load advanced analysis results
     bootstrap_cis = None

@@ -1,0 +1,409 @@
+{
+  "finished_utc": "2026-12-16T00:04:44Z",
+  "spend_usd_all_runs": 14.7128,
+  "spend_usd_this_run": 14.7128,
+  "cap_usd": 17.3521,
+  "stopped": "",
+  "instrument_hash": "5c7abdb20e",
+  "sensitivity_hash": "a125741445",
+  "parts_requested": [
+    "matrix",
+    "retest",
+    "components"
+  ],
+  "parts": {
+    "v41flash/leaf_a1": {
+      "done": 3107,
+      "of": 3107,
+      "failed": 0
+    },
+    "v41flash/retest_a2": {
+      "done": 239,
+      "of": 239,
+      "failed": 0
+    },
+    "haiku/leaf_a1s1": {
+      "done": 3107,
+      "of": 3107,
+      "failed": 0
+    },
+    "haiku/leaf_a1s2": {
+      "done": 3107,
+      "of": 3107,
+      "failed": 0
+    },
+    "haiku/leaf_a1s3": {
+      "done": 3107,
+      "of": 3107,
+      "failed": 0
+    },
+    "haiku/leaf_a1s4": {
+      "done": 3107,
+      "of": 3107,
+      "failed": 0
+    },
+    "haiku/leaf_a1s5": {
+      "done": 3107,
+      "of": 3107,
+      "failed": 0
+    },
+    "haiku/retest_a2s1": {
+      "done": 239,
+      "of": 239,
+      "failed": 0
+    },
+    "haiku/retest_a2s2": {
+      "done": 239,
+      "of": 239,
+      "failed": 0
+    },
+    "haiku/retest_a2s3": {
+      "done": 239,
+      "of": 239,
+      "failed": 0
+    },
+    "haiku/retest_a2s4": {
+      "done": 239,
+      "of": 239,
+      "failed": 0
+    },
+    "haiku/retest_a2s5": {
+      "done": 239,
+      "of": 239,
+      "failed": 0
+    },
+    "haiku/vacus_a2": {
+      "done": 239,
+      "of": 239,
+      "failed": 0
+    },
+    "luna/leaf_a1s1": {
+      "done": 3107,
+      "of": 3107,
+      "failed": 0
+    },
+    "luna/leaf_a1s2": {
+      "done": 3107,
+      "of": 3107,
+      "failed": 0
+    },
+    "luna/leaf_a1s3": {
+      "done": 3107,
+      "of": 3107,
+      "failed": 0
+    },
+    "luna/leaf_a1s4": {
+      "done": 3107,
+      "of": 3107,
+      "failed": 0
+    },
+    "luna/leaf_a1s5": {
+      "done": 3107,
+      "of": 3107,
+      "failed": 0
+    },
+    "luna/retest_a2s1": {
+      "done": 239,
+      "of": 239,
+      "failed": 0
+    },
+    "luna/retest_a2s2": {
+      "done": 239,
+      "of": 239,
+      "failed": 0
+    },
+    "luna/retest_a2s3": {
+      "done": 239,
+      "of": 239,
+      "failed": 0
+    },
+    "luna/retest_a2s4": {
+      "done": 239,
+      "of": 239,
+      "failed": 0
+    },
+    "luna/retest_a2s5": {
+      "done": 239,
+      "of": 239,
+      "failed": 0
+    },
+    "luna/vacus_a2": {
+      "done": 239,
+      "of": 239,
+      "failed": 0
+    },
+    "muse/leaf_a1": {
+      "done": 3107,
+      "of": 3107,
+      "failed": 0
+    },
+    "muse/retest_a2": {
+      "done": 239,
+      "of": 239,
+      "failed": 0
+    },
+    "muse/vacus_a2": {
+      "done": 239,
+      "of": 239,
+      "failed": 0
+    },
+    "glm/leaf_a1": {
+      "done": 3107,
+      "of": 3107,
+      "failed": 0
+    },
+    "glm/retest_a2": {
+      "done": 239,
+      "of": 239,
+      "failed": 0
+    },
+    "glm/vacus_a2": {
+      "done": 239,
+      "of": 239,
+      "failed": 0
+    }
+  },
+  "failed_attempts": {
+    "glm/ConnectionError": 10,
+    "glm/HTTPSCon": 120,
+    "glm/JSONDecodeError": 1,
+    "glm/count": 1,
+    "haiku/ConnectionError": 22,
+    "haiku/HTTPSCon": 122,
+    "haiku/JSONDecodeError": 3,
+    "haiku/parse": 5,
+    "luna/ConnectionError": 14,
+    "luna/HTTP 429": 198,
+    "luna/HTTPSCon": 145,
+    "luna/JSONDecodeError": 2,
+    "luna/RuntimeError": 4,
+    "muse/ConnectionError": 4,
+    "muse/HTTPSCon": 79,
+    "v41flash/ConnectionError": 6,
+    "v41flash/HTTPSCon": 60
+  },
+  "by_task": [
+    {
+      "model": "glm",
+      "task": "leaf_ecbss",
+      "calls": 3109,
+      "prompt": 4091941,
+      "completion": 2002500,
+      "reasoning": 984319,
+      "usd": 1.589575019999999
+    },
+    {
+      "model": "glm",
+      "task": "leaf_retest",
+      "calls": 239,
+      "prompt": 307490,
+      "completion": 151654,
+      "reasoning": 76577,
+      "usd": 0.11963881999999998
+    },
+    {
+      "model": "glm",
+      "task": "vacus",
+      "calls": 1195,
+      "prompt": 737200,
+      "completion": 298723,
+      "reasoning": 5269,
+      "usd": 0.2590199000000003
+    },
+    {
+      "model": "haiku",
+      "task": "leaf_ecbss",
+      "calls": 15541,
+      "prompt": 32046274,
+      "completion": 5855355,
+      "reasoning": 0,
+      "usd": 6.132304900000055
+    },
+    {
+      "model": "haiku",
+      "task": "leaf_retest",
+      "calls": 1197,
+      "prompt": 2415066,
+      "completion": 431869,
+      "reasoning": 0,
+      "usd": 0.4574411000000013
+    },
+    {
+      "model": "haiku",
+      "task": "vacus",
+      "calls": 1195,
+      "prompt": 1029755,
+      "completion": 520806,
+      "reasoning": 0,
+      "usd": 0.3633785
+    },
+    {
+      "model": "luna",
+      "task": "leaf_ecbss",
+      "calls": 15537,
+      "prompt": 20202610,
+      "completion": 5137210,
+      "reasoning": 0,
+      "usd": 2.525272945000002
+    },
+    {
+      "model": "luna",
+      "task": "leaf_retest",
+      "calls": 1195,
+      "prompt": 1518580,
+      "completion": 377595,
+      "reasoning": 0,
+      "usd": 0.18919199000000028
+    },
+    {
+      "model": "luna",
+      "task": "vacus",
+      "calls": 1195,
+      "prompt": 727560,
+      "completion": 295500,
+      "reasoning": 0,
+      "usd": 0.11025300000000016
+    },
+    {
+      "model": "muse",
+      "task": "leaf_ecbss",
+      "calls": 3107,
+      "prompt": 4070569,
+      "completion": 2131355,
+      "reasoning": 1146365,
+      "usd": 1.363893055999999
+    },
+    {
+      "model": "muse",
+      "task": "leaf_retest",
+      "calls": 239,
+      "prompt": 306133,
+      "completion": 160290,
+      "reasoning": 87412,
+      "usd": 0.10236597999999998
+    },
+    {
+      "model": "muse",
+      "task": "vacus",
+      "calls": 1202,
+      "prompt": 747664,
+      "completion": 445935,
+      "reasoning": 95384,
+      "usd": 0.2569150839999999
+    },
+    {
+      "model": "v41flash",
+      "task": "leaf_ecbss",
+      "calls": 3107,
+      "prompt": 4024581,
+      "completion": 1020769,
+      "reasoning": 0,
+      "usd": 1.1593863389999997
+    },
+    {
+      "model": "v41flash",
+      "task": "leaf_retest",
+      "calls": 239,
+      "prompt": 302559,
+      "completion": 75285,
+      "reasoning": 0,
+      "usd": 0.08413568100000003
+    }
+  ],
+  "assembled": [
+    {
+      "model": "v41flash",
+      "part": "a1",
+      "calls": "3107/3107",
+      "cells": 61662,
+      "complete": true
+    },
+    {
+      "model": "v41flash",
+      "part": "a2",
+      "calls": "239/239",
+      "cells": 4541,
+      "complete": true
+    },
+    {
+      "model": "haiku",
+      "part": "a1",
+      "calls": "15535/15535",
+      "cells": 61662,
+      "complete": true
+    },
+    {
+      "model": "haiku",
+      "part": "a2",
+      "calls": "1195/1195",
+      "cells": 4541,
+      "complete": true
+    },
+    {
+      "model": "haiku",
+      "part": "components_a2",
+      "emotions": "239/239",
+      "complete": true
+    },
+    {
+      "model": "luna",
+      "part": "a1",
+      "calls": "15535/15535",
+      "cells": 61662,
+      "complete": true
+    },
+    {
+      "model": "luna",
+      "part": "a2",
+      "calls": "1195/1195",
+      "cells": 4541,
+      "complete": true
+    },
+    {
+      "model": "luna",
+      "part": "components_a2",
+      "emotions": "239/239",
+      "complete": true
+    },
+    {
+      "model": "muse",
+      "part": "a1",
+      "calls": "3107/3107",
+      "cells": 61662,
+      "complete": true
+    },
+    {
+      "model": "muse",
+      "part": "a2",
+      "calls": "239/239",
+      "cells": 4541,
+      "complete": true
+    },
+    {
+      "model": "muse",
+      "part": "components_a2",
+      "emotions": "239/239",
+      "complete": true
+    },
+    {
+      "model": "glm",
+      "part": "a1",
+      "calls": "3107/3107",
+      "cells": 61662,
+      "complete": true
+    },
+    {
+      "model": "glm",
+      "part": "a2",
+      "calls": "239/239",
+      "cells": 4541,
+      "complete": true
+    },
+    {
+      "model": "glm",
+      "part": "components_a2",
+      "emotions": "239/239",
+      "complete": true
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "coders": [
+    "v41flash",
+    "haiku"
+  ],
+  "codebook_hash": "b8fb295779",
+  "n_contrasts": 468,
+  "n_both_coders": 452,
+  "n_single_coder": 11,
+  "n_missing": 5,
+  "n_adjudicated": 0,
+  "n_for_adjudication": 248,
+  "disagreement_threshold": 0.5,
+  "leaves": {
+    "mean_weighted_overlap": 0.6059734513274336,
+    "chance_overlap": 0.06258265800678924,
+    "overlap_kappa": 0.5796679546862703,
+    "share_identical": 0.19247787610619468,
+    "modal_agreement": 0.6349557522123894,
+    "modal_cohen_kappa": 0.6125231197655812
+  },
+  "family": {
+    "mean_weighted_overlap": 0.7745575221238938,
+    "chance_overlap": 0.17383812766124618,
+    "overlap_kappa": 0.7271206945947425,
+    "share_identical": 0.6017699115044248,
+    "modal_agreement": 0.7721238938053098,
+    "modal_cohen_kappa": 0.7248056745973105
+  },
+  "emotion": {
+    "mean_weighted_overlap": 0.5726991150442476,
+    "chance_overlap": 0.08232654082373046,
+    "overlap_kappa": 0.5343649958675822,
+    "share_identical": 0.11283185840707964,
+    "modal_agreement": 0.6637168141592921,
+    "modal_cohen_kappa": 0.6320637504819845
+  },
+  "comparison": {
+    "mean_weighted_overlap": 0.8247787610619469,
+    "chance_overlap": 0.3694503855738479,
+    "overlap_kappa": 0.7221134785761186,
+    "share_identical": 0.7831858407079646,
+    "modal_agreement": 0.8230088495575221,
+    "modal_cohen_kappa": 0.7189338763961974
+  },
+  "comparison_kind_kappa": 0.8149563318777292,
+  "modal_family_equals_stage18_family": {
+    "v41flash": 0.6507592190889371,
+    "haiku": 0.7180616740088106,
+    "frozen": 0.714902807775378
+  }
+}

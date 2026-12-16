@@ -1,0 +1,9440 @@
+{
+ "coders": [
+  {
+   "key": "v41flash",
+   "label": "DeepSeek V4.1 Flash",
+   "model": "deepseek/deepseek-v4.1-flash",
+   "endpoint": {
+    "provider": "deepinfra",
+    "quantizations": [
+     "fp8"
+    ],
+    "prompt_usd_m": 0.14,
+    "completion_usd_m": 0.42
+   },
+   "temperature": 0.0
+  },
+  {
+   "key": "haiku",
+   "label": "Claude Haiku 5.5",
+   "model": "anthropic/claude-haiku-5.5",
+   "endpoint": {
+    "provider": "anthropic",
+    "prompt_usd_m": 0.1,
+    "completion_usd_m": 0.5
+   },
+   "temperature": null
+  }
+ ],
+ "codebook_hash": "b8fb295779",
+ "effects_file": "src/review_stages/18_meta_analytic_calibration/outputs/07_effects_harmonised.csv",
+ "adjudications_file": null,
+ "agreement": {
+  "coders": [
+   "v41flash",
+   "haiku"
+  ],
+  "codebook_hash": "b8fb295779",
+  "n_contrasts": 468,
+  "n_both_coders": 452,
+  "n_single_coder": 11,
+  "n_missing": 5,
+  "n_adjudicated": 0,
+  "n_for_adjudication": 248,
+  "disagreement_threshold": 0.5,
+  "leaves": {
+   "mean_weighted_overlap": 0.6059734513274336,
+   "chance_overlap": 0.06258265800678924,
+   "overlap_kappa": 0.5796679546862703,
+   "share_identical": 0.19247787610619468,
+   "modal_agreement": 0.6349557522123894,
+   "modal_cohen_kappa": 0.6125231197655812
+  },
+  "family": {
+   "mean_weighted_overlap": 0.7745575221238938,
+   "chance_overlap": 0.17383812766124618,
+   "overlap_kappa": 0.7271206945947425,
+   "share_identical": 0.6017699115044248,
+   "modal_agreement": 0.7721238938053098,
+   "modal_cohen_kappa": 0.7248056745973105
+  },
+  "emotion": {
+   "mean_weighted_overlap": 0.5726991150442476,
+   "chance_overlap": 0.08232654082373046,
+   "overlap_kappa": 0.5343649958675822,
+   "share_identical": 0.11283185840707964,
+   "modal_agreement": 0.6637168141592921,
+   "modal_cohen_kappa": 0.6320637504819845
+  },
+  "comparison": {
+   "mean_weighted_overlap": 0.8247787610619469,
+   "chance_overlap": 0.3694503855738479,
+   "overlap_kappa": 0.7221134785761186,
+   "share_identical": 0.7831858407079646,
+   "modal_agreement": 0.8230088495575221,
+   "modal_cohen_kappa": 0.7189338763961974
+  },
+  "comparison_kind_kappa": 0.8149563318777292,
+  "modal_family_equals_stage18_family": {
+   "v41flash": 0.6507592190889371,
+   "haiku": 0.7180616740088106,
+   "frozen": 0.714902807775378
+  }
+ },
+ "frozen_utc": "2026-12-16T03:22:21Z",
+ "n_contrasts": 468,
+ "sha256": "474a2ef3683a88084e32fe8b8b067af84ca31f7bf511c94432eca075c464a4a8",
+ "contrasts": [
+  {
+   "contrast_id": 0,
+   "record_id": "RBB2F65542",
+   "study_key": "10.1080/20932685.2010.10593061",
+   "desc_sha1": "4ff757769b0b",
+   "source": "union",
+   "emotion": {
+    "happy": 0.2,
+    "joyful": 0.8
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.45,
+    "halo_effect": 0.55
+   }
+  },
+  {
+   "contrast_id": 1,
+   "record_id": "R9CF30D5A0",
+   "study_key": "10.1177/0272989x18806493",
+   "desc_sha1": "a8c98ebf8a62",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.25,
+    "fearful": 0.75
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.25,
+    "dread_risk_effect": 0.15,
+    "omission_bias": 0.15,
+    "probability_neglect": 0.1,
+    "risk_aversion": 0.35
+   }
+  },
+  {
+   "contrast_id": 2,
+   "record_id": "R12D46DAD4",
+   "study_key": "10.1038/s41598-025-16277-x",
+   "desc_sha1": "3e927de1e832",
+   "source": "union",
+   "emotion": {
+    "angry": 1.0
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.2,
+    "misattribution_of_affect": 0.6,
+    "mood_congruent_judgment": 0.2
+   }
+  },
+  {
+   "contrast_id": 3,
+   "record_id": "R35D58DCB6",
+   "study_key": "10.3389/fnins.2021.638989",
+   "desc_sha1": "a8292759a35e",
+   "source": "agreed",
+   "emotion": {
+    "angry": 1.0
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "present_bias": 1.0
+   }
+  },
+  {
+   "contrast_id": 4,
+   "record_id": "R1A72ADE5B",
+   "study_key": "10.11621/pir.2022.0110",
+   "desc_sha1": "fa53c159a8d3",
+   "source": "union",
+   "emotion": {
+    "distressed": 0.45,
+    "unhappy": 0.15,
+    "upset": 0.4
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.25,
+    "false_attribution": 0.25,
+    "misattribution": 0.1,
+    "mood_congruent_memory": 0.25,
+    "source_monitoring_error": 0.15
+   }
+  },
+  {
+   "contrast_id": 5,
+   "record_id": "R20722CB5C",
+   "study_key": "10.1038/s41598-024-83935-x",
+   "desc_sha1": "6577a68ab326",
+   "source": "union",
+   "emotion": {
+    "content": 0.25,
+    "happy": 0.75
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "misattribution_of_affect": 1.0
+   }
+  },
+  {
+   "contrast_id": 6,
+   "record_id": "R20722CB5C",
+   "study_key": "10.1038/s41598-024-83935-x",
+   "desc_sha1": "6577a68ab326",
+   "source": "union",
+   "emotion": {
+    "happy": 0.8,
+    "pleased": 0.2
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "misattribution_of_affect": 1.0
+   }
+  },
+  {
+   "contrast_id": 7,
+   "record_id": "R402604756",
+   "study_key": "10.1371/journal.pone.0148716",
+   "desc_sha1": "2346af580690",
+   "source": "union",
+   "emotion": {
+    "happy": 0.75,
+    "joyful": 0.25
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "false_attribution": 0.2,
+    "imagination_inflation": 0.1,
+    "misinformation_effect": 0.15,
+    "mood_congruent_memory": 0.55
+   }
+  },
+  {
+   "contrast_id": 8,
+   "record_id": "R402604756",
+   "study_key": "10.1371/journal.pone.0148716",
+   "desc_sha1": "4ba7dd774ba2",
+   "source": "union",
+   "emotion": {
+    "blue": 0.125,
+    "dejected": 0.125,
+    "distressed": 0.15,
+    "gloomy": 0.1,
+    "melancholic": 0.125,
+    "sorrowful": 0.125,
+    "unhappy": 0.25
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "false_attribution": 0.2,
+    "imagination_inflation": 0.15,
+    "misattribution": 0.25,
+    "misinformation_effect": 0.4
+   }
+  },
+  {
+   "contrast_id": 9,
+   "record_id": "RF4DD6F143",
+   "study_key": "10.31234/osf.io/sbgj4",
+   "desc_sha1": "f7d8987ef2a6",
+   "source": "single_coder:v41flash",
+   "emotion": {
+    "impatient": 0.2,
+    "restless": 0.5,
+    "unfulfilled": 0.3
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "delay_discounting": 0.4,
+    "present_bias": 0.6
+   }
+  },
+  {
+   "contrast_id": 10,
+   "record_id": "R49FEEE644",
+   "study_key": "10.1371/journal.pone.0180531",
+   "desc_sha1": "e699d53c4360",
+   "source": "union",
+   "emotion": {
+    "content": 0.25,
+    "happy": 0.55,
+    "pleased": 0.2
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.5,
+    "mood_congruent_judgment": 0.5
+   }
+  },
+  {
+   "contrast_id": 11,
+   "record_id": "R0DB8D61CD",
+   "study_key": "10.3389/fpsyg.2024.1411747",
+   "desc_sha1": "699346d0f432",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.2,
+    "anxious": 0.8
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.4,
+    "negativity_bias": 0.15,
+    "threat_superiority_effect": 0.45
+   }
+  },
+  {
+   "contrast_id": 12,
+   "record_id": "R9F97EEC51",
+   "study_key": "10.3389/fpsyg.2022.958918",
+   "desc_sha1": "45dd56ebae02",
+   "source": "union",
+   "emotion": {
+    "happy": 1.0
+   },
+   "comparison": {
+    "angry": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.3,
+    "mood_congruent_judgment": 0.5,
+    "risk_aversion": 0.2
+   }
+  },
+  {
+   "contrast_id": 13,
+   "record_id": "R6134FAF23",
+   "study_key": "10.3758/s13415-025-01394-x",
+   "desc_sha1": "7a49a4190de6",
+   "source": "union",
+   "emotion": {
+    "blue": 0.1,
+    "gloomy": 0.15,
+    "sorrowful": 0.25,
+    "unhappy": 0.5
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "mood_congruent_judgment": 0.35,
+    "mood_congruent_memory": 0.65
+   }
+  },
+  {
+   "contrast_id": 14,
+   "record_id": "RA7CE4AD53",
+   "study_key": "10.1371/journal.pone.0299591",
+   "desc_sha1": "c22724101dc8",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.25,
+    "fearful": 0.75
+   },
+   "comparison": {
+    "happy": 0.2,
+    "joyful": 0.8
+   },
+   "leaves": {
+    "delay_discounting": 0.7,
+    "hyperbolic_discounting": 0.3
+   }
+  },
+  {
+   "contrast_id": 15,
+   "record_id": "R82CDA13E5",
+   "study_key": "10.3390/bs14121186",
+   "desc_sha1": "152b45c9c977",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.25,
+    "nervous": 0.075,
+    "stressed": 0.55,
+    "tense": 0.125
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "loss_aversion": 0.1,
+    "probability_neglect": 0.425,
+    "probability_weighting": 0.125,
+    "risk_aversion": 0.2,
+    "risk_compensation": 0.15
+   }
+  },
+  {
+   "contrast_id": 16,
+   "record_id": "RE1300EB03",
+   "study_key": "10.1007/s10865-018-9919-6",
+   "desc_sha1": "a701c50d2514",
+   "source": "union",
+   "emotion": {
+    "gloomy": 0.25,
+    "melancholic": 0.3,
+    "sorrowful": 0.2,
+    "unhappy": 0.25
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.65,
+    "threat_superiority_effect": 0.35
+   }
+  },
+  {
+   "contrast_id": 17,
+   "record_id": "RF9051A69E",
+   "study_key": "10.1038/s41598-019-55157-z",
+   "desc_sha1": "38e40d574af2",
+   "source": "union",
+   "emotion": {
+    "delighted": 0.1,
+    "happy": 0.5,
+    "joyful": 0.25,
+    "pleased": 0.15
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "delay_discounting": 0.7,
+    "hyperbolic_discounting": 0.15,
+    "present_bias": 0.15
+   }
+  },
+  {
+   "contrast_id": 18,
+   "record_id": "R3A2E63DD6",
+   "study_key": "10.1002/brb3.3491",
+   "desc_sha1": "0b23f0b36cda",
+   "source": "union",
+   "emotion": {
+    "happy": 0.75,
+    "joyful": 0.25
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.3,
+    "probability_weighting": 0.25,
+    "risk_aversion": 0.45
+   }
+  },
+  {
+   "contrast_id": 19,
+   "record_id": "RDEE009EA5",
+   "study_key": "10.3389/fpsyg.2021.583209",
+   "desc_sha1": "33414215126e",
+   "source": "union",
+   "emotion": {
+    "angry": 1.0
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.3,
+    "cognitive_miserliness": 0.2,
+    "expertise_heuristic": 0.175,
+    "fluency_heuristic": 0.125,
+    "prestige_bias": 0.2
+   }
+  },
+  {
+   "contrast_id": 20,
+   "record_id": "RDEE009EA5",
+   "study_key": "10.3389/fpsyg.2021.583209",
+   "desc_sha1": "737c16325593",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.55,
+    "fearful": 0.45
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.3,
+    "mood_congruent_judgment": 0.7
+   }
+  },
+  {
+   "contrast_id": 21,
+   "record_id": "R72BBE1417",
+   "study_key": "10.1038/s41398-019-0634-z",
+   "desc_sha1": "b596c5df2b5c",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.125,
+    "agitated": 0.125,
+    "anxious": 0.75
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.25,
+    "availability_heuristic": 0.25,
+    "cognitive_miserliness": 0.15,
+    "satisficing": 0.25,
+    "take_the_best_heuristic": 0.1
+   }
+  },
+  {
+   "contrast_id": 22,
+   "record_id": "RD4004BDEB",
+   "study_key": "10.1007/s42761-022-00109-6",
+   "desc_sha1": "d84ebee18118",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.25,
+    "anxious": 0.55,
+    "fearful": 0.2
+   },
+   "comparison": {
+    "calm": 0.2,
+    "safe": 0.6,
+    "secure": 0.2
+   },
+   "leaves": {
+    "loss_aversion": 0.15,
+    "risk_aversion": 0.85
+   }
+  },
+  {
+   "contrast_id": 23,
+   "record_id": "RC2D2197B0",
+   "study_key": "10.3389/fpsyg.2021.578293",
+   "desc_sha1": "60894d16b3ea",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.55,
+    "nervous": 0.125,
+    "stressed": 0.25,
+    "worried": 0.075
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "ambiguity_aversion": 0.15,
+    "omission_bias": 0.2,
+    "regret_aversion": 0.15,
+    "risk_aversion": 0.5
+   }
+  },
+  {
+   "contrast_id": 24,
+   "record_id": "RB09077E80",
+   "study_key": "10.1101/lm.039354.115",
+   "desc_sha1": "bd52a9e75a43",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.125,
+    "nervous": 0.075,
+    "stressed": 0.8
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "false_attribution": 0.4,
+    "misattribution": 0.25,
+    "source_confusion": 0.15,
+    "source_monitoring_error": 0.2
+   }
+  },
+  {
+   "contrast_id": 25,
+   "record_id": "R8CF7E02F3",
+   "study_key": "10.3389/fpsyg.2025.1518752",
+   "desc_sha1": "5d2e1d173930",
+   "source": "union",
+   "emotion": {
+    "guilty": 1.0
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "omission_bias": 0.2,
+    "risk_aversion": 0.5,
+    "zero_risk_bias": 0.3
+   }
+  },
+  {
+   "contrast_id": 26,
+   "record_id": "R41A13F908",
+   "study_key": "10.1371/journal.pone.0078597",
+   "desc_sha1": "ad95e1ca9092",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.125,
+    "stressed": 0.75,
+    "tense": 0.125
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "delay_discounting": 0.4,
+    "hyperbolic_discounting": 0.25,
+    "present_bias": 0.35
+   }
+  },
+  {
+   "contrast_id": 27,
+   "record_id": "R892ECC8DC",
+   "study_key": "10.1371/journal.pone.0267735",
+   "desc_sha1": "b6d0b81b3f14",
+   "source": "union",
+   "emotion": {
+    "disgusted": 1.0
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.3,
+    "bandwagon_effect": 0.5,
+    "mood_congruent_judgment": 0.2
+   }
+  },
+  {
+   "contrast_id": 28,
+   "record_id": "R0334292E2",
+   "study_key": "10.1186/s40359-026-04543-0",
+   "desc_sha1": "7d1dddd1bb1a",
+   "source": "union",
+   "emotion": {
+    "eager": 0.25,
+    "excited": 0.15,
+    "hopeful": 0.35,
+    "optimistic": 0.25
+   },
+   "comparison": {
+    "apprehensive": 0.15,
+    "discouraged": 0.25,
+    "dreadful": 0.25,
+    "hopeless": 0.25,
+    "uneasy": 0.1
+   },
+   "leaves": {
+    "affective_forecasting_error": 1.0
+   }
+  },
+  {
+   "contrast_id": 29,
+   "record_id": "R3C6017E7C",
+   "study_key": "10.1093/scan/nsaf123",
+   "desc_sha1": "f78babd85d3a",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.2,
+    "anxious": 0.8
+   },
+   "comparison": {
+    "LOWER_LEVEL": 0.5,
+    "NEUTRAL": 0.5
+   },
+   "leaves": {
+    "attentional_bias": 0.65,
+    "threat_superiority_effect": 0.35
+   }
+  },
+  {
+   "contrast_id": 30,
+   "record_id": "RDC82880A4",
+   "study_key": "10.3389/fpsyg.2012.00251",
+   "desc_sha1": "67731f84451c",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.45,
+    "stressed": 0.55
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "delay_discounting": 0.7,
+    "hyperbolic_discounting": 0.15,
+    "present_bias": 0.15
+   }
+  },
+  {
+   "contrast_id": 31,
+   "record_id": "R52B71E830",
+   "study_key": "10.3389/frai.2026.1716094",
+   "desc_sha1": "f8ddb482c251",
+   "source": "union",
+   "emotion": {
+    "angry": 0.5,
+    "anxious": 0.25,
+    "indignant": 0.25
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "algorithm_aversion": 1.0
+   }
+  },
+  {
+   "contrast_id": 32,
+   "record_id": "R52B71E830",
+   "study_key": "10.3389/frai.2026.1716094",
+   "desc_sha1": "f8ddb482c251",
+   "source": "union",
+   "emotion": {
+    "angry": 0.5,
+    "anxious": 0.25,
+    "outraged": 0.25
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "algorithm_aversion": 1.0
+   }
+  },
+  {
+   "contrast_id": 33,
+   "record_id": "RDBB75FFFF",
+   "study_key": "10.1038/s41598-025-20351-9",
+   "desc_sha1": "519861c7a7da",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.8,
+    "on edge": 0.1,
+    "uneasy": 0.1
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.85,
+    "threat_superiority_effect": 0.15
+   }
+  },
+  {
+   "contrast_id": 34,
+   "record_id": "R4CD57C7A3",
+   "study_key": "10.1057/s41599-025-05652-8",
+   "desc_sha1": "275907111f57",
+   "source": "union",
+   "emotion": {
+    "distressed": 0.5,
+    "uneasy": 0.1,
+    "upset": 0.25,
+    "worried": 0.15
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.15,
+    "mood_congruent_judgment": 0.7,
+    "negativity_bias": 0.15
+   }
+  },
+  {
+   "contrast_id": 35,
+   "record_id": "R7FC0E8B27",
+   "study_key": "10.1038/s44271-025-00241-6",
+   "desc_sha1": "8b4964e1c7f7",
+   "source": "union",
+   "emotion": {
+    "happy": 0.8,
+    "joyful": 0.2
+   },
+   "comparison": {
+    "sorrowful": 0.75,
+    "unhappy": 0.25
+   },
+   "leaves": {
+    "affect_heuristic": 0.2,
+    "mood_congruent_judgment": 0.2,
+    "risk_aversion": 0.6
+   }
+  },
+  {
+   "contrast_id": 36,
+   "record_id": "R7FC0E8B27",
+   "study_key": "10.1038/s44271-025-00241-6",
+   "desc_sha1": "92113517de3a",
+   "source": "union",
+   "emotion": {
+    "happy": 1.0
+   },
+   "comparison": {
+    "sorrowful": 1.0
+   },
+   "leaves": {
+    "delay_discounting": 0.5,
+    "present_bias": 0.5
+   }
+  },
+  {
+   "contrast_id": 37,
+   "record_id": "R509DE3BF0",
+   "study_key": "10.1192/bjo.2025.10821",
+   "desc_sha1": "d1136b2e13e6",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.225,
+    "overwhelmed": 0.075,
+    "stressed": 0.6,
+    "tense": 0.1
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "delay_discounting": 0.7,
+    "hyperbolic_discounting": 0.15,
+    "present_bias": 0.15
+   }
+  },
+  {
+   "contrast_id": 38,
+   "record_id": "R195FC1E79",
+   "study_key": "10.1371/journal.pone.0037011",
+   "desc_sha1": "1720c2fd722d",
+   "source": "union",
+   "emotion": {
+    "happy": 0.75,
+    "joyful": 0.25
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.1,
+    "misattribution_of_affect": 0.9
+   }
+  },
+  {
+   "contrast_id": 39,
+   "record_id": "R195FC1E79",
+   "study_key": "10.1371/journal.pone.0037011",
+   "desc_sha1": "7df77e40e9d7",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.55,
+    "self-conscious": 0.225,
+    "uneasy": 0.1,
+    "worried": 0.125
+   },
+   "comparison": {
+    "LOWER_LEVEL": 0.5,
+    "NEUTRAL": 0.5
+   },
+   "leaves": {
+    "affect_heuristic": 0.25,
+    "attentional_bias": 0.2,
+    "misattribution_of_affect": 0.1,
+    "mood_congruent_judgment": 0.45
+   }
+  },
+  {
+   "contrast_id": 40,
+   "record_id": "R57CBB5AD3",
+   "study_key": "10.1007/s13278-023-01073-0",
+   "desc_sha1": "cf67140e6393",
+   "source": "union",
+   "emotion": {
+    "lonely": 1.0
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "online_disinhibition_effect": 0.65,
+    "privacy_paradox": 0.35
+   }
+  },
+  {
+   "contrast_id": 41,
+   "record_id": "R728E9C97E",
+   "study_key": "10.1038/s41598-026-48156-4",
+   "desc_sha1": "86221854bc3b",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.55,
+    "nervous": 0.125,
+    "uneasy": 0.325
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "algorithm_appreciation": 0.3,
+    "algorithm_aversion": 0.3,
+    "automation_bias": 0.4
+   }
+  },
+  {
+   "contrast_id": 42,
+   "record_id": "R9A23158B5",
+   "study_key": "10.2196/71124",
+   "desc_sha1": "66dce10e21b6",
+   "source": "union",
+   "emotion": {
+    "ashamed": 0.45,
+    "exposed": 0.15,
+    "self-conscious": 0.25,
+    "vulnerable": 0.15
+   },
+   "comparison": {
+    "LOWER_LEVEL": 0.5,
+    "comfortable": 0.25,
+    "safe": 0.25
+   },
+   "leaves": {
+    "control_paradox": 0.45,
+    "privacy_paradox": 0.55
+   }
+  },
+  {
+   "contrast_id": 43,
+   "record_id": "R5DE2E835E",
+   "study_key": "10.3389/fpsyg.2026.1768759",
+   "desc_sha1": "25a52e9c1a28",
+   "source": "union",
+   "emotion": {
+    "dejected": 0.15,
+    "despondent": 0.125,
+    "gloomy": 0.2,
+    "hopeless": 0.1,
+    "sorrowful": 0.175,
+    "unhappy": 0.25
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.6,
+    "mood_congruent_judgment": 0.4
+   }
+  },
+  {
+   "contrast_id": 44,
+   "record_id": "R9B5651F8A",
+   "study_key": "10.1016/j.paid.2022.111604",
+   "desc_sha1": "edc87e33b1ff",
+   "source": "union",
+   "emotion": {
+    "anxious": 1.0
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "authority_bias": 0.5,
+    "obedience_to_authority": 0.5
+   }
+  },
+  {
+   "contrast_id": 45,
+   "record_id": "R70362F1D1",
+   "study_key": "10.1038/s41598-023-33136-9",
+   "desc_sha1": "2bfbb686a147",
+   "source": "union",
+   "emotion": {
+    "content": 0.25,
+    "satisfied": 0.75
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.25,
+    "mood_congruent_judgment": 0.25,
+    "normalcy_bias": 0.2,
+    "optimism_bias": 0.3
+   }
+  },
+  {
+   "contrast_id": 46,
+   "record_id": "RA4298EDB5",
+   "study_key": "10.3758/s13415-025-01266-4",
+   "desc_sha1": "be3ee9e134e7",
+   "source": "union",
+   "emotion": {
+    "distressed": 0.5,
+    "unhappy": 0.25,
+    "upset": 0.25
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "illusory_truth_effect": 1.0
+   }
+  },
+  {
+   "contrast_id": 47,
+   "record_id": "R7DD458D73",
+   "study_key": "10.1371/journal.pone.0143263",
+   "desc_sha1": "38ca96468eeb",
+   "source": "union",
+   "emotion": {
+    "happy": 0.2,
+    "joyful": 0.8
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "overconfidence_effect": 0.9,
+    "overestimation": 0.1
+   }
+  },
+  {
+   "contrast_id": 48,
+   "record_id": "R8CF7E02F3",
+   "study_key": "10.3389/fpsyg.2025.1518752",
+   "desc_sha1": "3717691adf72",
+   "source": "union",
+   "emotion": {
+    "guilty": 1.0
+   },
+   "comparison": {
+    "angry": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.3,
+    "fairness_heuristic": 0.3,
+    "mood_congruent_judgment": 0.2,
+    "selective_perception": 0.2
+   }
+  },
+  {
+   "contrast_id": 49,
+   "record_id": "R32A18727A",
+   "study_key": "10.3389/fpsyg.2015.00253",
+   "desc_sha1": "591f47bc8345",
+   "source": "agreed",
+   "emotion": {
+    "angry": 1.0
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "framing_effect": 1.0
+   }
+  },
+  {
+   "contrast_id": 50,
+   "record_id": "R46FCC351B",
+   "study_key": "10.3389/fnbeh.2013.00142",
+   "desc_sha1": "df3969bccd21",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.2,
+    "stressed": 0.6,
+    "tense": 0.2
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "framing_effect": 0.9,
+    "loss_aversion": 0.1
+   }
+  },
+  {
+   "contrast_id": 51,
+   "record_id": "R05F714246",
+   "study_key": "10.1038/s41598-021-96264-0",
+   "desc_sha1": "6f69c4cee0ba",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.15,
+    "distressed": 0.225,
+    "stressed": 0.5,
+    "upset": 0.125
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "conservatism_bias": 0.2,
+    "motivated_reasoning": 0.3,
+    "optimism_bias": 0.35,
+    "self_serving_bias": 0.15
+   }
+  },
+  {
+   "contrast_id": 52,
+   "record_id": "R05F714246",
+   "study_key": "10.1038/s41598-021-96264-0",
+   "desc_sha1": "cae14d4b7c8f",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.3,
+    "nervous": 0.1,
+    "stressed": 0.5,
+    "threatened": 0.1
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "belief_perseverance": 0.15,
+    "conservatism_bias": 0.15,
+    "negativity_bias": 0.7
+   }
+  },
+  {
+   "contrast_id": 53,
+   "record_id": "RE1C561CB7",
+   "study_key": "10.1371/journal.pcbi.1010176",
+   "desc_sha1": "cbe40920657a",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.75,
+    "uneasy": 0.1,
+    "worried": 0.15
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "belief_perseverance": 0.15,
+    "conservatism_bias": 0.45,
+    "negativity_bias": 0.4
+   }
+  },
+  {
+   "contrast_id": 54,
+   "record_id": "R2AE17012E",
+   "study_key": "10.1177/09567976211026983",
+   "desc_sha1": "b09a80080bd2",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.25,
+    "stressed": 0.55,
+    "tense": 0.2
+   },
+   "comparison": {
+    "LOWER_LEVEL": 0.5,
+    "NEUTRAL": 0.5
+   },
+   "leaves": {
+    "framing_effect": 1.0
+   }
+  },
+  {
+   "contrast_id": 55,
+   "record_id": "R16DD19CBA",
+   "study_key": "10.1093/scan/nsz065",
+   "desc_sha1": "ab31de4beb01",
+   "source": "union",
+   "emotion": {
+    "blue": 0.1,
+    "dejected": 0.25,
+    "gloomy": 0.15,
+    "unhappy": 0.5
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.4,
+    "mood_congruent_judgment": 0.3,
+    "mood_congruent_memory": 0.3
+   }
+  },
+  {
+   "contrast_id": 56,
+   "record_id": "RFE682CDA3",
+   "study_key": "10.3389/fnbeh.2022.944363",
+   "desc_sha1": "120734d47464",
+   "source": "union",
+   "emotion": {
+    "happy": 0.8,
+    "joyful": 0.2
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "mood_congruent_judgment": 0.15,
+    "mood_congruent_memory": 0.85
+   }
+  },
+  {
+   "contrast_id": 57,
+   "record_id": "R6751B39FA",
+   "study_key": "10.3389/fpsyt.2024.1338194",
+   "desc_sha1": "0bd65095916b",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.625,
+    "disgusted": 0.125,
+    "happy": 0.125,
+    "surprised": 0.125
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 1.0
+   }
+  },
+  {
+   "contrast_id": 58,
+   "record_id": "R70E6988C3",
+   "study_key": "10.1186/s40359-025-02440-6",
+   "desc_sha1": "b3a4c554ca55",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.125,
+    "anxious": 0.125,
+    "distressed": 0.225,
+    "fearful": 0.15,
+    "haunted": 0.125,
+    "tense": 0.125,
+    "tormented": 0.125
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.15,
+    "familiarity_heuristic": 0.125,
+    "fluency_heuristic": 0.15,
+    "illusory_truth_effect": 0.4,
+    "truth_bias": 0.175
+   }
+  },
+  {
+   "contrast_id": 59,
+   "record_id": "RF13D10A83",
+   "study_key": "10.3389/fpsyg.2025.1537658",
+   "desc_sha1": "fd09a96ceaef",
+   "source": "union",
+   "emotion": {
+    "discontented": 0.125,
+    "distressed": 0.325,
+    "nervous": 0.15,
+    "sorrowful": 0.125,
+    "upset": 0.275
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "overconfidence_effect": 1.0
+   }
+  },
+  {
+   "contrast_id": 60,
+   "record_id": "RA1E89B695",
+   "study_key": "10.1007/s10802-024-01194-w",
+   "desc_sha1": "dc077fdfa9c7",
+   "source": "union",
+   "emotion": {
+    "cheerful": 0.15,
+    "happy": 0.5,
+    "joyful": 0.15,
+    "pleased": 0.2
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "delay_discounting": 0.3,
+    "hyperbolic_discounting": 0.25,
+    "present_bias": 0.45
+   }
+  },
+  {
+   "contrast_id": 61,
+   "record_id": "RBC09637A3",
+   "study_key": "10.3389/fpsyg.2021.674059",
+   "desc_sha1": "59e4c3a6cf6a",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.75,
+    "fearful": 0.25
+   },
+   "comparison": {
+    "LOWER_LEVEL": 0.5,
+    "distressed": 0.25,
+    "uneasy": 0.25
+   },
+   "leaves": {
+    "optimism_bias": 1.0
+   }
+  },
+  {
+   "contrast_id": 62,
+   "record_id": "RBC09637A3",
+   "study_key": "10.3389/fpsyg.2021.674059",
+   "desc_sha1": "6b218d332f54",
+   "source": "union",
+   "emotion": {
+    "angry": 1.0
+   },
+   "comparison": {
+    "LOWER_LEVEL": 0.5,
+    "angry": 0.5
+   },
+   "leaves": {
+    "optimism_bias": 1.0
+   }
+  },
+  {
+   "contrast_id": 63,
+   "record_id": "R4831B23BB",
+   "study_key": "10.3389/fpsyg.2017.01371",
+   "desc_sha1": "f36c3bb8644d",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.25,
+    "fearful": 0.75
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "risk_aversion": 1.0
+   }
+  },
+  {
+   "contrast_id": 64,
+   "record_id": "R4831B23BB",
+   "study_key": "10.3389/fpsyg.2017.01371",
+   "desc_sha1": "07bb5e4f4152",
+   "source": "union",
+   "emotion": {
+    "angry": 1.0
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.35,
+    "framing_effect": 0.1,
+    "risk_aversion": 0.55
+   }
+  },
+  {
+   "contrast_id": 65,
+   "record_id": "R5012EFF53",
+   "study_key": "10.3389/fpsyg.2017.00239",
+   "desc_sha1": "981241737c49",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.175,
+    "anxious": 0.075,
+    "fearful": 0.15,
+    "relieved": 0.425,
+    "shaken": 0.075,
+    "startled": 0.1
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.15,
+    "attentional_narrowing": 0.25,
+    "authority_bias": 0.1,
+    "cognitive_miserliness": 0.35,
+    "cognitive_tunneling": 0.15
+   }
+  },
+  {
+   "contrast_id": 66,
+   "record_id": "REDF750283",
+   "study_key": "10.1016/j.chb.2022.107439",
+   "desc_sha1": "40eb86f03f57",
+   "source": "union",
+   "emotion": {
+    "content": 0.25,
+    "eager": 0.25,
+    "enthusiastic": 0.25,
+    "happy": 0.25
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.3,
+    "illusory_truth_effect": 0.15,
+    "mood_congruent_judgment": 0.2,
+    "processing_fluency_effect": 0.15,
+    "truth_bias": 0.2
+   }
+  },
+  {
+   "contrast_id": 67,
+   "record_id": "R0E3FF29E0",
+   "study_key": "10.1186/s12889-024-18019-6",
+   "desc_sha1": "78b673722392",
+   "source": "union",
+   "emotion": {
+    "lonely": 1.0
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "present_bias": 0.3,
+    "procrastination": 0.7
+   }
+  },
+  {
+   "contrast_id": 68,
+   "record_id": "R151FA8678",
+   "study_key": "10.3390/healthcare11040601",
+   "desc_sha1": "40b7d52d2682",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.125,
+    "angry": 0.125,
+    "anxious": 0.2,
+    "distressed": 0.275,
+    "fearful": 0.15,
+    "upset": 0.125
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "authority_bias": 0.45,
+    "obedience_to_authority": 0.55
+   }
+  },
+  {
+   "contrast_id": 69,
+   "record_id": "R151FA8678",
+   "study_key": "10.3390/healthcare11040601",
+   "desc_sha1": "a7295b6cd4aa",
+   "source": "union",
+   "emotion": {
+    "content": 0.15,
+    "happy": 0.5,
+    "joyful": 0.25,
+    "pleased": 0.1
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "authority_bias": 0.45,
+    "obedience_to_authority": 0.55
+   }
+  },
+  {
+   "contrast_id": 70,
+   "record_id": "RA9D53C396",
+   "study_key": "10.3389/fpsyg.2022.592584",
+   "desc_sha1": "a2c22e840c11",
+   "source": "union",
+   "emotion": {
+    "angry": 0.8,
+    "hostile": 0.2
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "framing_effect": 0.7,
+    "loss_aversion": 0.15,
+    "risk_aversion": 0.15
+   }
+  },
+  {
+   "contrast_id": 71,
+   "record_id": "R31B4283C3",
+   "study_key": "10.1177/1474704919897601",
+   "desc_sha1": "90b62db17678",
+   "source": "union",
+   "emotion": {
+    "loving": 0.5,
+    "romantic": 0.35,
+    "smitten": 0.15
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.8,
+    "salience_bias": 0.2
+   }
+  },
+  {
+   "contrast_id": 72,
+   "record_id": "RE19E66822",
+   "study_key": "10.3389/fpsyg.2025.1597502",
+   "desc_sha1": "cd73df81a9d0",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.2,
+    "alarmed": 0.15,
+    "anxious": 0.325,
+    "fearful": 0.2,
+    "threatened": 0.125
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "bandwagon_effect": 0.15,
+    "conformity_bias": 0.65,
+    "social_proof": 0.2
+   }
+  },
+  {
+   "contrast_id": 73,
+   "record_id": "RC8A9DCAB1",
+   "study_key": "10.1080/17470218.2012.727837",
+   "desc_sha1": "b098a6b34b35",
+   "source": "single_coder:v41flash",
+   "emotion": {
+    "aroused": 0.6,
+    "excited": 0.4
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "availability_heuristic": 0.4,
+    "false_attribution": 0.6
+   }
+  },
+  {
+   "contrast_id": 74,
+   "record_id": "R1BFEEB122",
+   "study_key": "10.1037/emo0000798",
+   "desc_sha1": "56f7278447fc",
+   "source": "union",
+   "emotion": {
+    "cheerful": 0.15,
+    "happy": 0.55,
+    "pleased": 0.3
+   },
+   "comparison": {
+    "NEUTRAL": 0.5,
+    "disgusted": 0.25,
+    "unhappy": 0.25
+   },
+   "leaves": {
+    "mood_congruent_judgment": 1.0
+   }
+  },
+  {
+   "contrast_id": 75,
+   "record_id": "RA4E345263",
+   "study_key": "10.3389/fpsyg.2021.782472",
+   "desc_sha1": "11343e359752",
+   "source": "union",
+   "emotion": {
+    "amused": 0.2,
+    "happy": 0.55,
+    "joyful": 0.25
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "delay_discounting": 0.8,
+    "present_bias": 0.2
+   }
+  },
+  {
+   "contrast_id": 76,
+   "record_id": "R2CA410837",
+   "study_key": "10.1038/srep24746",
+   "desc_sha1": "df1b11929fd6",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.15,
+    "anxious": 0.55,
+    "fearful": 0.2,
+    "uneasy": 0.1
+   },
+   "comparison": {
+    "NEUTRAL": 0.5,
+    "calm": 0.3,
+    "comfortable": 0.2
+   },
+   "leaves": {
+    "attentional_bias": 0.15,
+    "mood_congruent_memory": 0.7,
+    "selective_perception": 0.15
+   }
+  },
+  {
+   "contrast_id": 77,
+   "record_id": "R3DF2E07DD",
+   "study_key": "10.1007/s12144-025-08397-4",
+   "desc_sha1": "f248edfcb680",
+   "source": "union",
+   "emotion": {
+    "gloomy": 0.35,
+    "melancholic": 0.25,
+    "sorrowful": 0.15,
+    "unhappy": 0.25
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.7,
+    "mood_congruent_judgment": 0.15,
+    "selective_perception": 0.15
+   }
+  },
+  {
+   "contrast_id": 78,
+   "record_id": "RDA9E58891",
+   "study_key": "10.1037/a0021301",
+   "desc_sha1": "0ffd95af00f8",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.55,
+    "nervous": 0.125,
+    "self-conscious": 0.075,
+    "uneasy": 0.125,
+    "worried": 0.125
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.65,
+    "negativity_bias": 0.35
+   }
+  },
+  {
+   "contrast_id": 79,
+   "record_id": "RDB434422C",
+   "study_key": "10.1016/j.yhbeh.2017.04.003",
+   "desc_sha1": "445e1ba7355c",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.125,
+    "distressed": 0.1,
+    "stressed": 0.6,
+    "tense": 0.175
+   },
+   "comparison": {
+    "LOWER_LEVEL": 0.5,
+    "NEUTRAL": 0.5
+   },
+   "leaves": {
+    "memory_conformity": 0.1,
+    "misinformation_effect": 0.9
+   }
+  },
+  {
+   "contrast_id": 80,
+   "record_id": "R6055F7DE5",
+   "study_key": "10.3389/fnins.2023.1214271",
+   "desc_sha1": "698ccfaddca9",
+   "source": "union",
+   "emotion": {
+    "distressed": 0.25,
+    "happy": 0.25,
+    "unhappy": 0.5
+   },
+   "comparison": {
+    "distressed": 0.25,
+    "happy": 0.5,
+    "joyful": 0.25
+   },
+   "leaves": {
+    "affect_heuristic": 0.2,
+    "mood_congruent_judgment": 0.3,
+    "myopic_loss_aversion": 0.15,
+    "negativity_bias": 0.15,
+    "risk_aversion": 0.2
+   }
+  },
+  {
+   "contrast_id": 81,
+   "record_id": "R0F478117D",
+   "study_key": "10.3389/fpsyg.2014.00328",
+   "desc_sha1": "579c6eb3e1b8",
+   "source": "union",
+   "emotion": {
+    "happy": 1.0
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.25,
+    "false_attribution": 0.25,
+    "mere_exposure_effect": 0.1,
+    "misattribution": 0.15,
+    "mood_congruent_judgment": 0.25
+   }
+  },
+  {
+   "contrast_id": 82,
+   "record_id": "R873429AA0",
+   "study_key": "10.1371/journal.pone.0188781",
+   "desc_sha1": "0afe1387b21e",
+   "source": "union",
+   "emotion": {
+    "fulfilled": 0.2,
+    "proud": 0.8
+   },
+   "comparison": {
+    "guilty": 0.8,
+    "remorseful": 0.2
+   },
+   "leaves": {
+    "mood_congruent_judgment": 0.85,
+    "mood_congruent_memory": 0.15
+   }
+  },
+  {
+   "contrast_id": 83,
+   "record_id": "RB0981FEA7",
+   "study_key": "10.3389/fpsyg.2013.00112",
+   "desc_sha1": "b5a5c2bf1d2c",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.2,
+    "anxious": 0.65,
+    "fearful": 0.15
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "conservatism_bias": 0.55,
+    "negativity_bias": 0.2,
+    "omission_bias": 0.25
+   }
+  },
+  {
+   "contrast_id": 84,
+   "record_id": "R42E8E1BB4",
+   "study_key": "10.1509/jmkr.46.3.384",
+   "desc_sha1": "d030fdaeefe0",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.55,
+    "fearful": 0.45
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "bandwagon_effect": 0.45,
+    "social_proof": 0.55
+   }
+  },
+  {
+   "contrast_id": 85,
+   "record_id": "R42E8E1BB4",
+   "study_key": "10.1509/jmkr.46.3.384",
+   "desc_sha1": "c9a94bfb0caa",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.25,
+    "fearful": 0.5,
+    "frightened": 0.25
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "scarcity_effect": 1.0
+   }
+  },
+  {
+   "contrast_id": 86,
+   "record_id": "R6EAD1C32F",
+   "study_key": "10.1101/2025.04.24.25326135",
+   "desc_sha1": "15d6147808aa",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.1,
+    "anxious": 0.8,
+    "worried": 0.1
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.6,
+    "negativity_bias": 0.2,
+    "threat_superiority_effect": 0.2
+   }
+  },
+  {
+   "contrast_id": 87,
+   "record_id": "RE16E0F355",
+   "study_key": "10.26828/cannabis/2024/000275",
+   "desc_sha1": "e32034e9f0d4",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.25,
+    "stressed": 0.55,
+    "tense": 0.2
+   },
+   "comparison": {
+    "LOWER_LEVEL": 0.5,
+    "NEUTRAL": 0.5
+   },
+   "leaves": {
+    "delay_discounting": 0.7,
+    "hyperbolic_discounting": 0.15,
+    "present_bias": 0.15
+   }
+  },
+  {
+   "contrast_id": 88,
+   "record_id": "R3A202D894",
+   "study_key": "10.4236/ojd.2013.24012",
+   "desc_sha1": "2a6215af3378",
+   "source": "union",
+   "emotion": {
+    "dejected": 0.1,
+    "gloomy": 0.15,
+    "hopeless": 0.15,
+    "melancholic": 0.15,
+    "sorrowful": 0.2,
+    "unhappy": 0.25
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "interpretation_bias": 0.15,
+    "mood_congruent_judgment": 0.2,
+    "negativity_bias": 0.65
+   }
+  },
+  {
+   "contrast_id": 89,
+   "record_id": "R28F5B5B30",
+   "study_key": "10.1016/j.dcn.2014.07.007",
+   "desc_sha1": "8e92b8b8a0b6",
+   "source": "union",
+   "emotion": {
+    "aroused": 0.4,
+    "enthusiastic": 0.15,
+    "excited": 0.45
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "salience_bias": 0.5,
+    "vividness_effect": 0.5
+   }
+  },
+  {
+   "contrast_id": 90,
+   "record_id": "RB44DC44E6",
+   "study_key": "10.1177/17470218221129793",
+   "desc_sha1": "20bc00a0c101",
+   "source": "union",
+   "emotion": {
+    "content": 0.25,
+    "happy": 0.55,
+    "pleased": 0.2
+   },
+   "comparison": {
+    "disappointed": 0.25,
+    "discontented": 0.2,
+    "unhappy": 0.55
+   },
+   "leaves": {
+    "mood_congruent_memory": 1.0
+   }
+  },
+  {
+   "contrast_id": 91,
+   "record_id": "RAC57B1026",
+   "study_key": "10.3389/fpsyg.2021.796016",
+   "desc_sha1": "b29cac45e273",
+   "source": "union",
+   "emotion": {
+    "joyful": 1.0
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "framing_effect": 0.85,
+    "risk_aversion": 0.15
+   }
+  },
+  {
+   "contrast_id": 92,
+   "record_id": "RFDA0CD241",
+   "study_key": "10.3389/fnint.2012.00076",
+   "desc_sha1": "ec5ab94df44b",
+   "source": "union",
+   "emotion": {
+    "despondent": 0.125,
+    "gloomy": 0.275,
+    "hopeless": 0.125,
+    "melancholic": 0.15,
+    "sorrowful": 0.125,
+    "unhappy": 0.2
+   },
+   "comparison": {
+    "LOWER_LEVEL": 0.5,
+    "NEUTRAL": 0.5
+   },
+   "leaves": {
+    "affect_heuristic": 0.15,
+    "mood_congruent_judgment": 0.65,
+    "mood_congruent_memory": 0.2
+   }
+  },
+  {
+   "contrast_id": 93,
+   "record_id": "RDEBA848EE",
+   "study_key": "10.1186/s12889-022-13969-1",
+   "desc_sha1": "710fa53a9777",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.275,
+    "overwhelmed": 0.175,
+    "stressed": 0.55
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "delay_discounting": 0.65,
+    "hyperbolic_discounting": 0.1,
+    "present_bias": 0.25
+   }
+  },
+  {
+   "contrast_id": 94,
+   "record_id": "R55FD4D99F",
+   "study_key": "10.1016/j.appet.2026.108472",
+   "desc_sha1": "90f02fcabd25",
+   "source": "union",
+   "emotion": {
+    "overwhelmed": 0.125,
+    "stressed": 0.75,
+    "tense": 0.125
+   },
+   "comparison": {
+    "LOWER_LEVEL": 0.5,
+    "NEUTRAL": 0.5
+   },
+   "leaves": {
+    "attentional_bias": 0.85,
+    "attentional_narrowing": 0.15
+   }
+  },
+  {
+   "contrast_id": 95,
+   "record_id": "RE4E356657",
+   "study_key": "10.1016/j.brat.2020.103609",
+   "desc_sha1": "968f71fb43e0",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.3,
+    "stressed": 0.4,
+    "worried": 0.3
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "loss_aversion": 0.7,
+    "reference_dependence": 0.15,
+    "risk_aversion": 0.15
+   }
+  },
+  {
+   "contrast_id": 96,
+   "record_id": "R0246AE811",
+   "study_key": "10.3389/fpsyg.2018.02577",
+   "desc_sha1": "979e4fe7ee2c",
+   "source": "union",
+   "emotion": {
+    "sorrowful": 0.5,
+    "unhappy": 0.5
+   },
+   "comparison": {
+    "happy": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.85,
+    "selective_perception": 0.15
+   }
+  },
+  {
+   "contrast_id": 97,
+   "record_id": "RB7CE85175",
+   "study_key": "10.1007/s10608-014-9659-z",
+   "desc_sha1": "2eced92bd54a",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.1,
+    "anxious": 0.35,
+    "stressed": 0.55
+   },
+   "comparison": {
+    "LOWER_LEVEL": 0.5,
+    "NEUTRAL": 0.5
+   },
+   "leaves": {
+    "attentional_bias": 0.65,
+    "threat_superiority_effect": 0.35
+   }
+  },
+  {
+   "contrast_id": 98,
+   "record_id": "RE693A50DB",
+   "study_key": "10.1037/emo0001322",
+   "desc_sha1": "4bc9be2e5569",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.1,
+    "anxious": 0.8,
+    "uneasy": 0.1
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.6,
+    "negativity_bias": 0.2,
+    "threat_superiority_effect": 0.2
+   }
+  },
+  {
+   "contrast_id": 99,
+   "record_id": "REF6ECAE9D",
+   "study_key": "10.3389/fpsyg.2021.588944",
+   "desc_sha1": "4451a373aae4",
+   "source": "union",
+   "emotion": {
+    "blue": 0.125,
+    "gloomy": 0.125,
+    "sorrowful": 0.75
+   },
+   "comparison": {
+    "happy": 0.8,
+    "joyful": 0.2
+   },
+   "leaves": {
+    "in_group_bias": 0.7,
+    "in_group_favoritism": 0.3
+   }
+  },
+  {
+   "contrast_id": 100,
+   "record_id": "R863B7EBC5",
+   "study_key": "10.1080/09658210500343166",
+   "desc_sha1": "004cd2ee1145",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.125,
+    "anxious": 0.75,
+    "nervous": 0.125
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.15,
+    "mood_congruent_memory": 0.85
+   }
+  },
+  {
+   "contrast_id": 101,
+   "record_id": "RE4D8B1ED1",
+   "study_key": "10.1371/journal.pone.0092024",
+   "desc_sha1": "d61c92331530",
+   "source": "union",
+   "emotion": {
+    "aroused": 0.4,
+    "nervous": 0.1,
+    "stressed": 0.5
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.15,
+    "overestimation": 0.35,
+    "salience_bias": 0.3,
+    "threat_superiority_effect": 0.2
+   }
+  },
+  {
+   "contrast_id": 102,
+   "record_id": "R2B9538CEF",
+   "study_key": "10.1111/desc.12772",
+   "desc_sha1": "042bdbd189e1",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.1,
+    "anxious": 0.8,
+    "uneasy": 0.1
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.5,
+    "threat_superiority_effect": 0.5
+   }
+  },
+  {
+   "contrast_id": 103,
+   "record_id": "RB074DCC40",
+   "study_key": "10.1016/j.bpsc.2016.12.007",
+   "desc_sha1": "5d579ece300d",
+   "source": "union",
+   "emotion": {
+    "melancholic": 0.25,
+    "sorrowful": 0.45,
+    "unhappy": 0.3
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.85,
+    "mood_congruent_judgment": 0.15
+   }
+  },
+  {
+   "contrast_id": 104,
+   "record_id": "RED9E3B704",
+   "study_key": "10.3389/fpsyg.2021.657269",
+   "desc_sha1": "0e6741b92002",
+   "source": "union",
+   "emotion": {
+    "dejected": 0.1,
+    "despairing": 0.125,
+    "gloomy": 0.125,
+    "melancholic": 0.15,
+    "sorrowful": 0.25,
+    "unhappy": 0.25
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.7,
+    "negativity_bias": 0.15,
+    "salience_bias": 0.15
+   }
+  },
+  {
+   "contrast_id": 105,
+   "record_id": "RE6EBB6054",
+   "study_key": "10.3389/fpsyg.2015.01315",
+   "desc_sha1": "889c733d0cba",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.15,
+    "anxious": 0.6,
+    "fearful": 0.15,
+    "stressed": 0.1
+   },
+   "comparison": {
+    "LOWER_LEVEL": 0.5,
+    "safe": 0.5
+   },
+   "leaves": {
+    "framing_effect": 1.0
+   }
+  },
+  {
+   "contrast_id": 106,
+   "record_id": "RC2B445990",
+   "study_key": "10.3389/fpsyg.2019.01676",
+   "desc_sha1": "d6421ebaa014",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.75,
+    "fearful": 0.25
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "dread_risk_effect": 0.1,
+    "negativity_bias": 0.2,
+    "pessimism_bias": 0.45,
+    "probability_neglect": 0.25
+   }
+  },
+  {
+   "contrast_id": 107,
+   "record_id": "RCE72953A1",
+   "study_key": "10.21203/rs.3.rs-3873970/v1",
+   "desc_sha1": "d6d24c8ebae9",
+   "source": "union",
+   "emotion": {
+    "anxious": 1.0
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.2,
+    "ambiguity_aversion": 0.8
+   }
+  },
+  {
+   "contrast_id": 108,
+   "record_id": "R9A3B1FF02",
+   "study_key": "10.1371/journal.pone.0181213",
+   "desc_sha1": "a9d3945842a7",
+   "source": "union",
+   "emotion": {
+    "gloomy": 0.3,
+    "melancholic": 0.25,
+    "sorrowful": 0.45
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "attentional_narrowing": 0.55,
+    "cognitive_tunneling": 0.15,
+    "divided_attention_effect": 0.3
+   }
+  },
+  {
+   "contrast_id": 109,
+   "record_id": "RDF5CC5522",
+   "study_key": "10.1177/0956797619836093",
+   "desc_sha1": "d946fb3d92e1",
+   "source": "union",
+   "emotion": {
+    "distressed": 0.5,
+    "unhappy": 0.15,
+    "upset": 0.35
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "negativity_bias": 0.15,
+    "salience_bias": 0.65,
+    "vividness_effect": 0.2
+   }
+  },
+  {
+   "contrast_id": 110,
+   "record_id": "RAAA0A9FF3",
+   "study_key": "10.3390/jcm13144206",
+   "desc_sha1": "e2e24f7f7079",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.8,
+    "apprehensive": 0.2
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.65,
+    "threat_superiority_effect": 0.35
+   }
+  },
+  {
+   "contrast_id": 111,
+   "record_id": "RC55CA9215",
+   "study_key": "10.1016/j.jecp.2010.04.013",
+   "desc_sha1": "f04e60a2af02",
+   "source": "union",
+   "emotion": {
+    "distressed": 0.45,
+    "unhappy": 0.15,
+    "upset": 0.4
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "false_attribution": 0.2,
+    "imagination_inflation": 0.175,
+    "misattribution": 0.2,
+    "misinformation_effect": 0.425
+   }
+  },
+  {
+   "contrast_id": 112,
+   "record_id": "R0A1E91789",
+   "study_key": "10.3389/fpsyg.2014.00083",
+   "desc_sha1": "af6f9210476a",
+   "source": "union",
+   "emotion": {
+    "sorrowful": 0.65,
+    "unhappy": 0.35
+   },
+   "comparison": {
+    "happy": 0.8,
+    "joyful": 0.2
+   },
+   "leaves": {
+    "mood_congruent_memory": 1.0
+   }
+  },
+  {
+   "contrast_id": 113,
+   "record_id": "R834B921B8",
+   "study_key": "10.1016/j.biopsycho.2014.07.020",
+   "desc_sha1": "9d8da21012bb",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.1,
+    "stressed": 0.8,
+    "tense": 0.1
+   },
+   "comparison": {
+    "LOWER_LEVEL": 0.5,
+    "NEUTRAL": 0.5
+   },
+   "leaves": {
+    "fundamental_attribution_error": 1.0
+   }
+  },
+  {
+   "contrast_id": 114,
+   "record_id": "R54A3C56CC",
+   "study_key": "10.1177/1948550617722198",
+   "desc_sha1": "70272b6a8e84",
+   "source": "union",
+   "emotion": {
+    "disgusted": 1.0
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.6,
+    "emotional_reasoning": 0.2,
+    "misattribution_of_affect": 0.2
+   }
+  },
+  {
+   "contrast_id": 115,
+   "record_id": "R131FD6F85",
+   "study_key": "10.1111/jcpp.12607",
+   "desc_sha1": "0851d752b673",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.25,
+    "anxious": 0.15,
+    "fearful": 0.1,
+    "frightened": 0.125,
+    "stressed": 0.375
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.65,
+    "negativity_bias": 0.15,
+    "threat_superiority_effect": 0.2
+   }
+  },
+  {
+   "contrast_id": 116,
+   "record_id": "RB2B047C1E",
+   "study_key": "10.1371/journal.pone.0261882",
+   "desc_sha1": "dea61dac82b1",
+   "source": "union",
+   "emotion": {
+    "aggrieved": 0.1,
+    "angry": 0.65,
+    "hostile": 0.15,
+    "irate": 0.1
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.7,
+    "threat_superiority_effect": 0.3
+   }
+  },
+  {
+   "contrast_id": 117,
+   "record_id": "RE14906DE2",
+   "study_key": "10.3389/fpsyg.2023.1177263",
+   "desc_sha1": "5c4e80cb9c6e",
+   "source": "union",
+   "emotion": {
+    "disgusted": 1.0
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.25,
+    "in_group_bias": 0.1,
+    "misattribution_of_affect": 0.3,
+    "mood_congruent_judgment": 0.2,
+    "stereotype_bias": 0.15
+   }
+  },
+  {
+   "contrast_id": 118,
+   "record_id": "RC186FE034",
+   "study_key": "10.1097/ccm.0b013e31828a233d",
+   "desc_sha1": "345991dbec64",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.4,
+    "distressed": 0.45,
+    "moved": 0.15
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.25,
+    "overconfidence_effect": 0.6,
+    "overprecision": 0.15
+   }
+  },
+  {
+   "contrast_id": 119,
+   "record_id": "R08B0EFC3C",
+   "study_key": "10.3389/fnhum.2020.593010",
+   "desc_sha1": "76df096051aa",
+   "source": "union",
+   "emotion": {
+    "gloomy": 0.25,
+    "melancholic": 0.15,
+    "sorrowful": 0.5,
+    "unhappy": 0.1
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.7,
+    "negativity_bias": 0.15,
+    "salience_bias": 0.15
+   }
+  },
+  {
+   "contrast_id": 120,
+   "record_id": "R224FEBF1E",
+   "study_key": "10.1002/da.20806",
+   "desc_sha1": "be446af6e8ea",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.25,
+    "worried": 0.75
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.65,
+    "attentional_narrowing": 0.15,
+    "salience_bias": 0.2
+   }
+  },
+  {
+   "contrast_id": 121,
+   "record_id": "REE064DDEA",
+   "study_key": "10.1037/a0035705",
+   "desc_sha1": "edbc83a3e802",
+   "source": "union",
+   "emotion": {
+    "eager": 0.15,
+    "hopeful": 0.45,
+    "optimistic": 0.4
+   },
+   "comparison": {
+    "despondent": 0.15,
+    "gloomy": 0.15,
+    "hopeless": 0.25,
+    "pessimistic": 0.45
+   },
+   "leaves": {
+    "delay_discounting": 0.7,
+    "hyperbolic_discounting": 0.15,
+    "present_bias": 0.15
+   }
+  },
+  {
+   "contrast_id": 122,
+   "record_id": "RA45367083",
+   "study_key": "10.1093/scan/nsaa085",
+   "desc_sha1": "cab503824fc2",
+   "source": "union",
+   "emotion": {
+    "distressed": 0.5,
+    "unhappy": 0.1,
+    "upset": 0.4
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "delay_discounting": 0.85,
+    "hyperbolic_discounting": 0.15
+   }
+  },
+  {
+   "contrast_id": 123,
+   "record_id": "R4328B9D51",
+   "study_key": "10.3390/bs14040299",
+   "desc_sha1": "84530debb246",
+   "source": "union",
+   "emotion": {
+    "happy": 0.25,
+    "joyful": 0.75
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "anchoring_effect": 0.85,
+    "insufficient_adjustment": 0.15
+   }
+  },
+  {
+   "contrast_id": 124,
+   "record_id": "R067753737",
+   "study_key": "10.7717/peerj.1677",
+   "desc_sha1": "8a0ddb9da64c",
+   "source": "union",
+   "emotion": {
+    "comfortable": 0.75,
+    "content": 0.25
+   },
+   "comparison": {
+    "discomforted": 0.75,
+    "uneasy": 0.25
+   },
+   "leaves": {
+    "affect_heuristic": 0.2,
+    "attentional_bias": 0.2,
+    "mood_congruent_judgment": 0.6
+   }
+  },
+  {
+   "contrast_id": 125,
+   "record_id": "RCFCE5E840",
+   "study_key": "10.3389/fpsyg.2016.01841",
+   "desc_sha1": "7eda3ebf6a19",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.2,
+    "anxious": 0.8
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.7,
+    "threat_superiority_effect": 0.3
+   }
+  },
+  {
+   "contrast_id": 126,
+   "record_id": "R08BDFB1D2",
+   "study_key": "10.3390/ijerph20043772",
+   "desc_sha1": "c405155d779d",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.55,
+    "fearful": 0.45
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.55,
+    "availability_heuristic": 0.25,
+    "dread_risk_effect": 0.2
+   }
+  },
+  {
+   "contrast_id": 127,
+   "record_id": "RBAF1683CB",
+   "study_key": "10.3389/fpsyg.2015.00701",
+   "desc_sha1": "614604b1f57d",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.8,
+    "nervous": 0.2
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "mere_exposure_effect": 1.0
+   }
+  },
+  {
+   "contrast_id": 128,
+   "record_id": "R14E9C1C53",
+   "study_key": "10.1016/j.cognition.2026.106487",
+   "desc_sha1": "323b7e69a1bb",
+   "source": "union",
+   "emotion": {
+    "amazed": 0.1,
+    "astonished": 0.1,
+    "startled": 0.25,
+    "surprised": 0.55
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "salience_bias": 0.3,
+    "vividness_effect": 0.3,
+    "von_restorff_effect": 0.4
+   }
+  },
+  {
+   "contrast_id": 129,
+   "record_id": "R3B7F5F44F",
+   "study_key": "10.1002/jts.21899",
+   "desc_sha1": "6969b562d934",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.8,
+    "uneasy": 0.1,
+    "worried": 0.1
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.85,
+    "threat_superiority_effect": 0.15
+   }
+  },
+  {
+   "contrast_id": 130,
+   "record_id": "R508060156",
+   "study_key": "10.1080/20445911.2020.1805453",
+   "desc_sha1": "af0163da93c8",
+   "source": "union",
+   "emotion": {
+    "angry": 0.65,
+    "hostile": 0.25,
+    "irritated": 0.1
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.7,
+    "threat_superiority_effect": 0.3
+   }
+  },
+  {
+   "contrast_id": 131,
+   "record_id": "RBF5BE97C2",
+   "study_key": "10.1371/journal.pone.0207695",
+   "desc_sha1": "e2e24f7f7079",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.8,
+    "apprehensive": 0.2
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.7,
+    "threat_superiority_effect": 0.3
+   }
+  },
+  {
+   "contrast_id": 132,
+   "record_id": "R73C145450",
+   "study_key": "10.3389/fpsyg.2024.1348079",
+   "desc_sha1": "29b77a6de511",
+   "source": "union",
+   "emotion": {
+    "aroused": 0.8,
+    "energized": 0.1,
+    "jittery": 0.1
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "attentional_narrowing": 0.6,
+    "cognitive_tunneling": 0.2,
+    "divided_attention_effect": 0.2
+   }
+  },
+  {
+   "contrast_id": 133,
+   "record_id": "RE77BE9626",
+   "study_key": "10.1016/j.biopsycho.2007.07.005",
+   "desc_sha1": "e4dc6bd69531",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.1,
+    "anxious": 0.8,
+    "uneasy": 0.1
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.6,
+    "negativity_bias": 0.075,
+    "threat_superiority_effect": 0.325
+   }
+  },
+  {
+   "contrast_id": 134,
+   "record_id": "R30A6C5377",
+   "study_key": "10.1371/journal.pone.0136750",
+   "desc_sha1": "709d59e7580c",
+   "source": "union",
+   "emotion": {
+    "blue": 0.1,
+    "melancholic": 0.15,
+    "sorrowful": 0.75
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "in_group_bias": 0.45,
+    "in_group_favoritism": 0.25,
+    "similarity_attraction_effect": 0.2,
+    "system_justification": 0.1
+   }
+  },
+  {
+   "contrast_id": 135,
+   "record_id": "R6F71A3C72",
+   "study_key": "10.3389/fpsyg.2025.1652428",
+   "desc_sha1": "6eac6e82a862",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.8,
+    "nervous": 0.2
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "attentional_narrowing": 0.2,
+    "novelty_effect": 0.2,
+    "von_restorff_effect": 0.6
+   }
+  },
+  {
+   "contrast_id": 136,
+   "record_id": "RD4BB5631B",
+   "study_key": "10.1038/s41598-024-76701-6",
+   "desc_sha1": "57e7fc1638e5",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.45,
+    "fearful": 0.3,
+    "threatened": 0.1,
+    "worried": 0.15
+   },
+   "comparison": {
+    "LOWER_LEVEL": 0.5,
+    "NEUTRAL": 0.5
+   },
+   "leaves": {
+    "delay_discounting": 0.4,
+    "hyperbolic_discounting": 0.15,
+    "present_bias": 0.45
+   }
+  },
+  {
+   "contrast_id": 137,
+   "record_id": "R21C56946A",
+   "study_key": "10.21203/rs.3.rs-132305/v1",
+   "desc_sha1": "41524dc5ae40",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.375,
+    "distressed": 0.15,
+    "stressed": 0.175,
+    "worried": 0.3
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.25,
+    "emotional_reasoning": 0.1,
+    "negativity_bias": 0.15,
+    "normalcy_bias": 0.1,
+    "omission_bias": 0.15,
+    "optimism_bias": 0.25
+   }
+  },
+  {
+   "contrast_id": 138,
+   "record_id": "R5B4DE3B77",
+   "study_key": "10.1177/17455057241259176",
+   "desc_sha1": "5fa2ae176d62",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.15,
+    "dejected": 0.15,
+    "irritated": 0.325,
+    "tense": 0.125,
+    "unhappy": 0.25
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "negativity_bias": 0.6,
+    "threat_superiority_effect": 0.4
+   }
+  },
+  {
+   "contrast_id": 139,
+   "record_id": "R20EB5D6AA",
+   "study_key": "10.1016/j.jbusres.2022.04.073",
+   "desc_sha1": "7823573c7bde",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.25,
+    "anxious": 0.4,
+    "fearful": 0.25,
+    "threatened": 0.1
+   },
+   "comparison": {
+    "LOWER_LEVEL": 0.5,
+    "calm": 0.5
+   },
+   "leaves": {
+    "affect_heuristic": 0.3,
+    "mood_congruent_judgment": 0.2,
+    "salience_bias": 0.3,
+    "vividness_effect": 0.2
+   }
+  },
+  {
+   "contrast_id": 140,
+   "record_id": "R8AC871B6C",
+   "study_key": "10.3389/fpsyg.2013.00773",
+   "desc_sha1": "7a99d48fc047",
+   "source": "union",
+   "emotion": {
+    "distressed": 0.3,
+    "gloomy": 0.1,
+    "unhappy": 0.4,
+    "upset": 0.2
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "negativity_bias": 0.3,
+    "outcome_bias": 0.2,
+    "risk_aversion": 0.5
+   }
+  },
+  {
+   "contrast_id": 141,
+   "record_id": "R8E8A805AB",
+   "study_key": "10.1371/journal.pone.0271752",
+   "desc_sha1": "85f9cf6ef962",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.75,
+    "self-conscious": 0.15,
+    "uneasy": 0.1
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.65,
+    "threat_superiority_effect": 0.35
+   }
+  },
+  {
+   "contrast_id": 142,
+   "record_id": "R0407FD30E",
+   "study_key": "10.1111/bjhp.12296",
+   "desc_sha1": "8531c8764c9e",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.25,
+    "concerned": 0.1,
+    "uneasy": 0.15,
+    "worried": 0.5
+   },
+   "comparison": {
+    "NEUTRAL": 0.5,
+    "pensive": 0.2,
+    "reflective": 0.3
+   },
+   "leaves": {
+    "affect_heuristic": 0.8,
+    "emotional_reasoning": 0.2
+   }
+  },
+  {
+   "contrast_id": 143,
+   "record_id": "R10FA1D451",
+   "study_key": "10.1007/s12144-024-05641-1",
+   "desc_sha1": "f10a9e479172",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.125,
+    "anxious": 0.75,
+    "nervous": 0.125
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.4,
+    "negativity_bias": 0.15,
+    "threat_superiority_effect": 0.45
+   }
+  },
+  {
+   "contrast_id": 144,
+   "record_id": "RFE025A3CA",
+   "study_key": "10.3389/fpsyt.2025.1527168",
+   "desc_sha1": "b6e0b9dd1b88",
+   "source": "missing",
+   "emotion": {},
+   "comparison": {},
+   "leaves": {}
+  },
+  {
+   "contrast_id": 145,
+   "record_id": "R7C22AFCAB",
+   "study_key": "10.1016/j.pain.2011.01.029",
+   "desc_sha1": "e6a6f7e44363",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.2,
+    "anxious": 0.8
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.8,
+    "negativity_bias": 0.2
+   }
+  },
+  {
+   "contrast_id": 146,
+   "record_id": "RC558A0212",
+   "study_key": "10.1037/hea0000324",
+   "desc_sha1": "fb6f07010e54",
+   "source": "union",
+   "emotion": {
+    "eager": 0.1,
+    "hopeful": 0.5,
+    "optimistic": 0.4
+   },
+   "comparison": {
+    "dreadful": 0.15,
+    "hopeless": 0.25,
+    "pessimistic": 0.5,
+    "uneasy": 0.1
+   },
+   "leaves": {
+    "affect_heuristic": 0.5,
+    "affective_forecasting_error": 0.5
+   }
+  },
+  {
+   "contrast_id": 147,
+   "record_id": "RC5ECEC7D8",
+   "study_key": "10.1016/j.janxdis.2008.12.002",
+   "desc_sha1": "4b06ae74aa33",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.5,
+    "anxious": 0.1,
+    "fearful": 0.15,
+    "frightened": 0.25
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.2,
+    "salience_bias": 0.3,
+    "threat_superiority_effect": 0.2,
+    "visceral_bias": 0.3
+   }
+  },
+  {
+   "contrast_id": 148,
+   "record_id": "R10C0B5609",
+   "study_key": "10.3389/fpsyg.2021.736353",
+   "desc_sha1": "6eeb72b9d825",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.15,
+    "distressed": 0.375,
+    "gloomy": 0.1,
+    "unhappy": 0.1,
+    "upset": 0.125,
+    "worried": 0.15
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "mood_congruent_judgment": 0.35,
+    "risk_aversion": 0.65
+   }
+  },
+  {
+   "contrast_id": 149,
+   "record_id": "R998C3BD71",
+   "study_key": "10.4081/mi.2011.e5",
+   "desc_sha1": "f83f3cf858db",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.8,
+    "nervous": 0.2
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.5,
+    "negativity_bias": 0.25,
+    "threat_superiority_effect": 0.25
+   }
+  },
+  {
+   "contrast_id": 150,
+   "record_id": "RD6E586CA8",
+   "study_key": "10.3389/fpsyg.2018.00076",
+   "desc_sha1": "835d0027c33c",
+   "source": "agreed",
+   "emotion": {
+    "disgusted": 1.0
+   },
+   "comparison": {
+    "sorrowful": 1.0
+   },
+   "leaves": {
+    "mood_congruent_judgment": 1.0
+   }
+  },
+  {
+   "contrast_id": 151,
+   "record_id": "R502A62782",
+   "study_key": "10.3389/fpubh.2023.980880",
+   "desc_sha1": "5354fb525c09",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.3,
+    "distressed": 0.325,
+    "fearful": 0.125,
+    "worried": 0.25
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.55,
+    "dread_risk_effect": 0.3,
+    "probability_neglect": 0.15
+   }
+  },
+  {
+   "contrast_id": 152,
+   "record_id": "R1B7B3D656",
+   "study_key": "10.1186/s40359-023-01101-w",
+   "desc_sha1": "e04809d5e0b5",
+   "source": "union",
+   "emotion": {
+    "distressed": 0.55,
+    "unhappy": 0.2,
+    "upset": 0.25
+   },
+   "comparison": {
+    "content": 0.2,
+    "happy": 0.6,
+    "pleased": 0.2
+   },
+   "leaves": {
+    "anchoring_effect": 1.0
+   }
+  },
+  {
+   "contrast_id": 153,
+   "record_id": "R9529621F1",
+   "study_key": "10.1093/emph/eoad036",
+   "desc_sha1": "f3cf176b2fd7",
+   "source": "union",
+   "emotion": {
+    "disgusted": 1.0
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "in_group_bias": 0.5,
+    "in_group_favoritism": 0.5
+   }
+  },
+  {
+   "contrast_id": 154,
+   "record_id": "R34189ECCF",
+   "study_key": "10.1038/s44271-025-00319-1",
+   "desc_sha1": "d64d30c4c241",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.8,
+    "nervous": 0.2
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "action_bias": 0.15,
+    "escalation_of_commitment": 0.1,
+    "habituation": 0.25,
+    "probability_neglect": 0.1,
+    "risk_compensation": 0.4
+   }
+  },
+  {
+   "contrast_id": 155,
+   "record_id": "R87FF34FEF",
+   "study_key": "10.1016/j.bandc.2019.02.005",
+   "desc_sha1": "fc7e6718f8a9",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.125,
+    "overwhelmed": 0.2,
+    "stressed": 0.55,
+    "tense": 0.125
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "delay_discounting": 0.25,
+    "hyperbolic_discounting": 0.2,
+    "myopic_loss_aversion": 0.1,
+    "present_bias": 0.45
+   }
+  },
+  {
+   "contrast_id": 156,
+   "record_id": "R2CE6F7B5A",
+   "study_key": "10.1016/j.jocrd.2023.100842",
+   "desc_sha1": "c7844e64a955",
+   "source": "single_coder:haiku",
+   "emotion": {
+    "anxious": 0.4,
+    "distressed": 0.3,
+    "uneasy": 0.3
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "ambiguity_aversion": 0.6,
+    "probability_weighting": 0.4
+   }
+  },
+  {
+   "contrast_id": 157,
+   "record_id": "R83443F35A",
+   "study_key": "10.1371/journal.pone.0173136",
+   "desc_sha1": "aa862fe76fa8",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.5,
+    "fearful": 0.1,
+    "worried": 0.4
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "optimism_bias": 1.0
+   }
+  },
+  {
+   "contrast_id": 158,
+   "record_id": "RCEC12977F",
+   "study_key": "10.1371/journal.pone.0211018",
+   "desc_sha1": "5d39c915fd8e",
+   "source": "union",
+   "emotion": {
+    "comforted": 0.1,
+    "relieved": 0.8,
+    "soothed": 0.1
+   },
+   "comparison": {
+    "afraid": 0.8,
+    "frightened": 0.2
+   },
+   "leaves": {
+    "affect_heuristic": 0.2,
+    "loss_aversion": 0.2,
+    "risk_aversion": 0.6
+   }
+  },
+  {
+   "contrast_id": 159,
+   "record_id": "R3335335BB",
+   "study_key": "10.3758/s13415-014-0267-x",
+   "desc_sha1": "d91d7363f710",
+   "source": "union",
+   "emotion": {
+    "melancholic": 0.45,
+    "sorrowful": 0.55
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.325,
+    "mood_congruent_judgment": 0.5,
+    "selective_perception": 0.175
+   }
+  },
+  {
+   "contrast_id": 160,
+   "record_id": "R0C005803C",
+   "study_key": "10.1080/02699931.2011.602050",
+   "desc_sha1": "ba1557797b2b",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.55,
+    "self-conscious": 0.325,
+    "worried": 0.125
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.55,
+    "threat_superiority_effect": 0.45
+   }
+  },
+  {
+   "contrast_id": 161,
+   "record_id": "REA31B56E6",
+   "study_key": "10.21203/rs.3.rs-2747427/v1",
+   "desc_sha1": "420d30d7cdef",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.8,
+    "worried": 0.2
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.5,
+    "negativity_bias": 0.5
+   }
+  },
+  {
+   "contrast_id": 162,
+   "record_id": "R626B87DC6",
+   "study_key": "10.1016/j.socscimed.2023.115723",
+   "desc_sha1": "257de5489595",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.15,
+    "anxious": 0.45,
+    "distressed": 0.1,
+    "fearful": 0.15,
+    "worried": 0.15
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.4,
+    "affective_forecasting_error": 0.6
+   }
+  },
+  {
+   "contrast_id": 163,
+   "record_id": "R036D1D373",
+   "study_key": "10.1016/j.beth.2011.01.004",
+   "desc_sha1": "5e6565a089f7",
+   "source": "single_coder:v41flash",
+   "emotion": {
+    "anxious": 0.6,
+    "insecure": 0.15,
+    "self-conscious": 0.25
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "negativity_bias": 0.6,
+    "self_serving_bias": 0.4
+   }
+  },
+  {
+   "contrast_id": 164,
+   "record_id": "RC597FA033",
+   "study_key": "10.1038/s41598-017-14846-3",
+   "desc_sha1": "91bc7867423a",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.125,
+    "distressed": 0.125,
+    "stressed": 0.55,
+    "tense": 0.2
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "interpretation_bias": 0.65,
+    "negativity_bias": 0.35
+   }
+  },
+  {
+   "contrast_id": 165,
+   "record_id": "RD72087A79",
+   "study_key": "10.3390/vaccines14020150",
+   "desc_sha1": "a6fd7f656551",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.2,
+    "anxious": 0.1,
+    "fearful": 0.25,
+    "hopeful": 0.45
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.6,
+    "mood_congruent_judgment": 0.4
+   }
+  },
+  {
+   "contrast_id": 166,
+   "record_id": "RB516DCED0",
+   "study_key": "10.3390/jemr18060072",
+   "desc_sha1": "f3215d84f7c0",
+   "source": "union",
+   "emotion": {
+    "despondent": 0.3,
+    "gloomy": 0.15,
+    "hopeless": 0.15,
+    "sorrowful": 0.2,
+    "unhappy": 0.2
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.7,
+    "negativity_bias": 0.15,
+    "threat_superiority_effect": 0.15
+   }
+  },
+  {
+   "contrast_id": 167,
+   "record_id": "RB574204B6",
+   "study_key": "10.1037/a0025719",
+   "desc_sha1": "fb64d802eb8f",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.275,
+    "aroused": 0.2,
+    "nervous": 0.1,
+    "stressed": 0.425
+   },
+   "comparison": {
+    "anxious": 0.15,
+    "calm": 0.5,
+    "nervous": 0.1,
+    "stressed": 0.25
+   },
+   "leaves": {
+    "attentional_bias": 0.8,
+    "negativity_bias": 0.2
+   }
+  },
+  {
+   "contrast_id": 168,
+   "record_id": "R2E3672CF7",
+   "study_key": "10.1080/13825585.2011.622740",
+   "desc_sha1": "3682508a16ed",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.15,
+    "distressed": 0.45,
+    "upset": 0.4
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "misinformation_effect": 1.0
+   }
+  },
+  {
+   "contrast_id": 169,
+   "record_id": "R50D5F0223",
+   "study_key": "10.1371/journal.pone.0342572",
+   "desc_sha1": "a612422d5e5b",
+   "source": "union",
+   "emotion": {
+    "distressed": 0.5,
+    "uneasy": 0.1,
+    "upset": 0.4
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.8,
+    "salience_bias": 0.2
+   }
+  },
+  {
+   "contrast_id": 170,
+   "record_id": "RC9F944003",
+   "study_key": "10.1093/ntr/ntv210",
+   "desc_sha1": "d2262b462618",
+   "source": "union",
+   "emotion": {
+    "overwhelmed": 0.125,
+    "stressed": 0.75,
+    "tense": 0.125
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "delay_discounting": 0.8,
+    "hyperbolic_discounting": 0.2
+   }
+  },
+  {
+   "contrast_id": 171,
+   "record_id": "R654677F73",
+   "study_key": "10.1007/s44202-026-00681-z",
+   "desc_sha1": "8edf38111197",
+   "source": "union",
+   "emotion": {
+    "ashamed": 0.275,
+    "guilty": 0.55,
+    "remorseful": 0.175
+   },
+   "comparison": {
+    "content": 0.25,
+    "proud": 0.45,
+    "satisfied": 0.1,
+    "self-assured": 0.2
+   },
+   "leaves": {
+    "affect_heuristic": 0.25,
+    "mood_congruent_judgment": 0.25,
+    "moral_licensing": 0.3,
+    "self_licensing_effect": 0.2
+   }
+  },
+  {
+   "contrast_id": 172,
+   "record_id": "R618A54186",
+   "study_key": "10.3389/fpsyt.2025.1592132",
+   "desc_sha1": "165fbd3fa69f",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.1,
+    "anxious": 0.8,
+    "uneasy": 0.1
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.65,
+    "negativity_bias": 0.15,
+    "threat_superiority_effect": 0.2
+   }
+  },
+  {
+   "contrast_id": 173,
+   "record_id": "R89B7D8C47",
+   "study_key": "10.21203/rs.3.rs-10610265/v1",
+   "desc_sha1": "09331f6a5faf",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.55,
+    "fearful": 0.45
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.55,
+    "dread_risk_effect": 0.1,
+    "mood_congruent_judgment": 0.2,
+    "probability_neglect": 0.15
+   }
+  },
+  {
+   "contrast_id": 174,
+   "record_id": "R2D7142F9F",
+   "study_key": "10.3390/ijerph19063479",
+   "desc_sha1": "4f359e7c186e",
+   "source": "missing",
+   "emotion": {},
+   "comparison": {},
+   "leaves": {}
+  },
+  {
+   "contrast_id": 175,
+   "record_id": "RF214C4B9C",
+   "study_key": "10.3389/fpsyg.2022.883995",
+   "desc_sha1": "3be017e4075c",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.25,
+    "fearful": 0.75
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.2,
+    "dread_risk_effect": 0.3,
+    "risk_aversion": 0.5
+   }
+  },
+  {
+   "contrast_id": 176,
+   "record_id": "R573C2C1DD",
+   "study_key": "10.1186/s40359-025-03783-w",
+   "desc_sha1": "7ee3b0b3c313",
+   "source": "union",
+   "emotion": {
+    "content": 0.25,
+    "enthusiastic": 0.1,
+    "happy": 0.5,
+    "pleased": 0.15
+   },
+   "comparison": {
+    "LOWER_LEVEL": 0.5,
+    "bitter": 0.25,
+    "dejected": 0.25
+   },
+   "leaves": {
+    "attentional_bias": 0.65,
+    "in_group_bias": 0.15,
+    "salience_bias": 0.2
+   }
+  },
+  {
+   "contrast_id": 177,
+   "record_id": "R6F670C3D1",
+   "study_key": "10.1007/s42761-021-00059-5",
+   "desc_sha1": "0ca2327631ae",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.125,
+    "stressed": 0.75,
+    "tense": 0.125
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "negativity_bias": 0.9,
+    "threat_superiority_effect": 0.1
+   }
+  },
+  {
+   "contrast_id": 178,
+   "record_id": "RA70620301",
+   "study_key": "10.3389/fpsyg.2021.591312",
+   "desc_sha1": "da25617fbaea",
+   "source": "union",
+   "emotion": {
+    "angry": 1.0
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.3,
+    "betrayal_aversion": 0.25,
+    "fairness_heuristic": 0.125,
+    "mood_congruent_judgment": 0.2,
+    "truth_bias": 0.125
+   }
+  },
+  {
+   "contrast_id": 179,
+   "record_id": "R5501FC8F9",
+   "study_key": "10.5334/cpsy.100",
+   "desc_sha1": "f1a4b8de1fd4",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.75,
+    "nervous": 0.125,
+    "worried": 0.125
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "jumping_to_conclusions_bias": 0.8,
+    "satisficing": 0.2
+   }
+  },
+  {
+   "contrast_id": 180,
+   "record_id": "R734D65B8A",
+   "study_key": "10.1101/2025.10.07.680973",
+   "desc_sha1": "8458b8b39707",
+   "source": "union",
+   "emotion": {
+    "agitated": 0.2,
+    "aroused": 0.6,
+    "energized": 0.2
+   },
+   "comparison": {
+    "LOWER_LEVEL": 0.5,
+    "NEUTRAL": 0.5
+   },
+   "leaves": {
+    "negativity_bias": 0.65,
+    "threat_superiority_effect": 0.35
+   }
+  },
+  {
+   "contrast_id": 181,
+   "record_id": "R9E18EAE29",
+   "study_key": "10.3390/ijerph17217898",
+   "desc_sha1": "93bb54e8e9f0",
+   "source": "union",
+   "emotion": {
+    "happy": 0.25,
+    "pleased": 0.4,
+    "trusting": 0.15,
+    "warm": 0.2
+   },
+   "comparison": {
+    "disgusted": 0.15,
+    "distrustful": 0.15,
+    "hostile": 0.2,
+    "unhappy": 0.25,
+    "upset": 0.25
+   },
+   "leaves": {
+    "affect_heuristic": 0.4,
+    "mood_congruent_judgment": 0.2,
+    "processing_fluency_effect": 0.15,
+    "truth_bias": 0.25
+   }
+  },
+  {
+   "contrast_id": 182,
+   "record_id": "R44BDA07D8",
+   "study_key": "10.1007/s10803-016-3012-1",
+   "desc_sha1": "d6c8cb4c7965",
+   "source": "union",
+   "emotion": {
+    "anxious": 1.0
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.55,
+    "threat_superiority_effect": 0.45
+   }
+  },
+  {
+   "contrast_id": 183,
+   "record_id": "RCFB8E7FEB",
+   "study_key": "10.1038/s41598-020-80471-2",
+   "desc_sha1": "86d8e4a3ffe3",
+   "source": "union",
+   "emotion": {
+    "distressed": 0.3,
+    "gloomy": 0.1,
+    "sorrowful": 0.125,
+    "uneasy": 0.15,
+    "unhappy": 0.175,
+    "upset": 0.15
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "interpretation_bias": 0.35,
+    "negativity_bias": 0.5,
+    "threat_superiority_effect": 0.15
+   }
+  },
+  {
+   "contrast_id": 184,
+   "record_id": "R070ED2A36",
+   "study_key": "10.1155/2020/8859231",
+   "desc_sha1": "4e0a76b6d507",
+   "source": "union",
+   "emotion": {
+    "alarmed": 0.25,
+    "aroused": 0.25,
+    "distressed": 0.125,
+    "excited": 0.375
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.15,
+    "salience_bias": 0.5,
+    "vividness_effect": 0.1,
+    "von_restorff_effect": 0.25
+   }
+  },
+  {
+   "contrast_id": 185,
+   "record_id": "R060DD4C9A",
+   "study_key": "10.31234/osf.io/utd7p",
+   "desc_sha1": "4286f8543c83",
+   "source": "union",
+   "emotion": {
+    "happy": 0.8,
+    "joyful": 0.2
+   },
+   "comparison": {
+    "sorrowful": 0.2,
+    "unhappy": 0.8
+   },
+   "leaves": {
+    "mood_congruent_memory": 0.925,
+    "state_dependent_memory": 0.075
+   }
+  },
+  {
+   "contrast_id": 186,
+   "record_id": "RFAA857FDA",
+   "study_key": "10.1111/add.70099",
+   "desc_sha1": "ec1a56206165",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.125,
+    "stressed": 0.75,
+    "tense": 0.125
+   },
+   "comparison": {
+    "LOWER_LEVEL": 0.5,
+    "NEUTRAL": 0.5
+   },
+   "leaves": {
+    "attentional_bias": 0.85,
+    "salience_bias": 0.15
+   }
+  },
+  {
+   "contrast_id": 187,
+   "record_id": "R77425D7DE",
+   "study_key": "10.3390/brainsci11040480",
+   "desc_sha1": "b60989bace94",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.125,
+    "anxious": 0.125,
+    "disgusted": 0.275,
+    "distressed": 0.2,
+    "fearful": 0.15,
+    "upset": 0.125
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "negativity_bias": 0.4,
+    "threat_superiority_effect": 0.6
+   }
+  },
+  {
+   "contrast_id": 188,
+   "record_id": "RDEB61BBF6",
+   "study_key": "10.3389/fpsyt.2026.1826113",
+   "desc_sha1": "359c495212d4",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.25,
+    "fearful": 0.75
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.5,
+    "dread_risk_effect": 0.5
+   }
+  },
+  {
+   "contrast_id": 189,
+   "record_id": "R497766726",
+   "study_key": "10.3389/fpsyg.2025.1613073",
+   "desc_sha1": "a448b3f1b485",
+   "source": "union",
+   "emotion": {
+    "joyful": 1.0
+   },
+   "comparison": {
+    "fearful": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.3,
+    "authority_bias": 0.2,
+    "liking_bias": 0.5
+   }
+  },
+  {
+   "contrast_id": 190,
+   "record_id": "R9095C0549",
+   "study_key": "10.1016/j.heliyon.2024.e30401",
+   "desc_sha1": "75b8974df6c3",
+   "source": "union",
+   "emotion": {
+    "isolated": 0.15,
+    "lonely": 0.85
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "halo_effect": 1.0
+   }
+  },
+  {
+   "contrast_id": 191,
+   "record_id": "RB8E3899E0",
+   "study_key": "10.2139/ssrn.1512493",
+   "desc_sha1": "4677377e6df6",
+   "source": "union",
+   "emotion": {
+    "regretful": 0.8,
+    "remorseful": 0.2
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "loss_aversion": 0.15,
+    "reference_dependence": 0.25,
+    "regret_aversion": 0.5,
+    "sunk_cost_fallacy": 0.1
+   }
+  },
+  {
+   "contrast_id": 192,
+   "record_id": "RE03C7F4E8",
+   "study_key": "10.1037/emo0001241",
+   "desc_sha1": "182c60653f2e",
+   "source": "union",
+   "emotion": {
+    "content": 0.25,
+    "happy": 0.55,
+    "pleased": 0.2
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.45,
+    "mood_congruent_judgment": 0.55
+   }
+  },
+  {
+   "contrast_id": 193,
+   "record_id": "RFB74938CD",
+   "study_key": "10.1101/2021.01.04.424701",
+   "desc_sha1": "dd1a2ab6c094",
+   "source": "union",
+   "emotion": {
+    "amused": 0.1,
+    "happy": 0.6,
+    "joyful": 0.2,
+    "pleased": 0.1
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "imagination_inflation": 0.2,
+    "misinformation_effect": 0.65,
+    "mood_congruent_memory": 0.15
+   }
+  },
+  {
+   "contrast_id": 194,
+   "record_id": "R8A8291A99",
+   "study_key": "10.1038/s44271-023-00041-w",
+   "desc_sha1": "d13c9049e001",
+   "source": "union",
+   "emotion": {
+    "hostile": 1.0
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.25,
+    "emotional_reasoning": 0.1,
+    "myside_bias": 0.5,
+    "negativity_bias": 0.15
+   }
+  },
+  {
+   "contrast_id": 195,
+   "record_id": "R097EDCEEA",
+   "study_key": "10.3389/fpsyg.2018.00786",
+   "desc_sha1": "d250911b5f64",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.25,
+    "fearful": 0.75
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.8,
+    "threat_superiority_effect": 0.2
+   }
+  },
+  {
+   "contrast_id": 196,
+   "record_id": "R5F8C30732",
+   "study_key": "10.1371/journal.pone.0186312",
+   "desc_sha1": "278bdc204fd6",
+   "source": "union",
+   "emotion": {
+    "dejected": 0.25,
+    "gloomy": 0.15,
+    "melancholic": 0.35,
+    "unhappy": 0.25
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.2,
+    "emotional_reasoning": 0.5,
+    "mood_congruent_judgment": 0.3
+   }
+  },
+  {
+   "contrast_id": 197,
+   "record_id": "R0945A9042",
+   "study_key": "10.1093/ijnp/pyu012",
+   "desc_sha1": "e14fe99c2b4a",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.8,
+    "nervous": 0.2
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.85,
+    "threat_superiority_effect": 0.15
+   }
+  },
+  {
+   "contrast_id": 198,
+   "record_id": "R8D30A1B69",
+   "study_key": "10.1037/emo0001291",
+   "desc_sha1": "400e2508a291",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.8,
+    "nervous": 0.2
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.425,
+    "negativity_bias": 0.2,
+    "threat_superiority_effect": 0.375
+   }
+  },
+  {
+   "contrast_id": 199,
+   "record_id": "R015FABAC9",
+   "study_key": "10.1016/j.bbi.2023.05.011",
+   "desc_sha1": "18005b04247f",
+   "source": "union",
+   "emotion": {
+    "content": 0.25,
+    "happy": 0.55,
+    "pleased": 0.2
+   },
+   "comparison": {
+    "afraid": 0.25,
+    "disgusted": 0.2,
+    "uneasy": 0.25,
+    "unhappy": 0.3
+   },
+   "leaves": {
+    "affect_heuristic": 0.45,
+    "mood_congruent_judgment": 0.55
+   }
+  },
+  {
+   "contrast_id": 200,
+   "record_id": "R0F2B6DA48",
+   "study_key": "10.56879/ijbm.v5i2.68",
+   "desc_sha1": "915cd8993222",
+   "source": "union",
+   "emotion": {
+    "nostalgic": 1.0
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.3,
+    "expertise_heuristic": 0.15,
+    "fluency_heuristic": 0.2,
+    "halo_effect": 0.2,
+    "reputation_heuristic": 0.15
+   }
+  },
+  {
+   "contrast_id": 201,
+   "record_id": "RE358D8B4B",
+   "study_key": "10.3389/fpsyg.2020.01331",
+   "desc_sha1": "742146352a92",
+   "source": "union",
+   "emotion": {
+    "distrustful": 0.8,
+    "suspicious": 0.2
+   },
+   "comparison": {
+    "trusting": 1.0
+   },
+   "leaves": {
+    "lie_bias": 0.9,
+    "truth_bias": 0.1
+   }
+  },
+  {
+   "contrast_id": 202,
+   "record_id": "R1029B3605",
+   "study_key": "10.1177/03010066211065230",
+   "desc_sha1": "6325de18006f",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.8,
+    "uneasy": 0.1,
+    "worried": 0.1
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "interpretation_bias": 0.3,
+    "mood_congruent_judgment": 0.1,
+    "negativity_bias": 0.35,
+    "threat_superiority_effect": 0.25
+   }
+  },
+  {
+   "contrast_id": 203,
+   "record_id": "R61303157E",
+   "study_key": "10.1371/journal.pone.0092685",
+   "desc_sha1": "191fe416eca1",
+   "source": "union",
+   "emotion": {
+    "happy": 0.55,
+    "pleased": 0.45
+   },
+   "comparison": {
+    "discontented": 0.2,
+    "unhappy": 0.55,
+    "upset": 0.25
+   },
+   "leaves": {
+    "affect_heuristic": 0.6,
+    "mood_congruent_judgment": 0.4
+   }
+  },
+  {
+   "contrast_id": 204,
+   "record_id": "RBD203CE0F",
+   "study_key": "10.1371/journal.pone.0338423",
+   "desc_sha1": "c991ab8deec8",
+   "source": "union",
+   "emotion": {
+    "attached": 0.45,
+    "fond": 0.15,
+    "loving": 0.25,
+    "warm": 0.15
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.1,
+    "halo_effect": 0.55,
+    "liking_bias": 0.15,
+    "reputation_heuristic": 0.2
+   }
+  },
+  {
+   "contrast_id": 205,
+   "record_id": "RBCB1EDB7B",
+   "study_key": "10.1007/s11764-020-00959-8",
+   "desc_sha1": "c929047ad27b",
+   "source": "union",
+   "emotion": {
+    "isolated": 0.2,
+    "lonely": 0.8
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "hindsight_bias": 0.45,
+    "regret_aversion": 0.45,
+    "rosy_retrospection": 0.1
+   }
+  },
+  {
+   "contrast_id": 206,
+   "record_id": "R869DB0007",
+   "study_key": "10.3389/fpsyt.2022.896762",
+   "desc_sha1": "c00aa18f1413",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.5,
+    "envious": 0.15,
+    "excluded": 0.1,
+    "insecure": 0.1,
+    "uneasy": 0.15
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "online_disinhibition_effect": 0.5,
+    "privacy_paradox": 0.5
+   }
+  },
+  {
+   "contrast_id": 207,
+   "record_id": "R6AE25A3A4",
+   "study_key": "10.1111/bjop.12740",
+   "desc_sha1": "18659ba68c28",
+   "source": "union",
+   "emotion": {
+    "disappointed": 0.2,
+    "regretful": 0.6,
+    "remorseful": 0.2
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "automation_bias": 0.25,
+    "automation_complacency": 0.25,
+    "escalation_of_commitment": 0.15,
+    "inertia_bias": 0.1,
+    "sunk_cost_fallacy": 0.25
+   }
+  },
+  {
+   "contrast_id": 208,
+   "record_id": "RB9799B973",
+   "study_key": "10.1002/advs.202105336",
+   "desc_sha1": "d8c0476770b6",
+   "source": "union",
+   "emotion": {
+    "lonely": 1.0
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.3,
+    "mood_congruent_memory": 0.7
+   }
+  },
+  {
+   "contrast_id": 209,
+   "record_id": "R919276692",
+   "study_key": "10.1177/13591053251323502",
+   "desc_sha1": "531c52cd2f9e",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.8,
+    "worried": 0.2
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "ambiguity_aversion": 0.175,
+    "illusion_of_validity": 0.15,
+    "negativity_bias": 0.2,
+    "omission_bias": 0.125,
+    "pessimism_bias": 0.15,
+    "risk_aversion": 0.2
+   }
+  },
+  {
+   "contrast_id": 210,
+   "record_id": "RF2D94F04A",
+   "study_key": "10.21203/rs.3.rs-1466639/v1",
+   "desc_sha1": "f3b7933dd596",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.35,
+    "regretful": 0.55,
+    "remorseful": 0.1
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "algorithm_aversion": 0.65,
+    "regret_aversion": 0.35
+   }
+  },
+  {
+   "contrast_id": 211,
+   "record_id": "R345EA7BB6",
+   "study_key": "10.7554/elife.101157",
+   "desc_sha1": "471fbbc0437f",
+   "source": "union",
+   "emotion": {
+    "glad": 0.25,
+    "hopeful": 0.5,
+    "optimistic": 0.1,
+    "pleased": 0.15
+   },
+   "comparison": {
+    "disappointed": 0.5,
+    "discouraged": 0.25,
+    "pessimistic": 0.15,
+    "sorrowful": 0.1
+   },
+   "leaves": {
+    "belief_perseverance": 0.25,
+    "conservatism_bias": 0.1,
+    "optimism_bias": 0.65
+   }
+  },
+  {
+   "contrast_id": 212,
+   "record_id": "R8980088D5",
+   "study_key": "10.5709/acp-0296-6",
+   "desc_sha1": "84d8f6bc5a22",
+   "source": "agreed",
+   "emotion": {
+    "hopeful": 1.0
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "anchoring_effect": 1.0
+   }
+  },
+  {
+   "contrast_id": 213,
+   "record_id": "R8980088D5",
+   "study_key": "10.5709/acp-0296-6",
+   "desc_sha1": "826a7662c061",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.75,
+    "fearful": 0.25
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "anchoring_effect": 0.75,
+    "insufficient_adjustment": 0.25
+   }
+  },
+  {
+   "contrast_id": 214,
+   "record_id": "R28B36A7B6",
+   "study_key": "10.3389/fpsyg.2017.00081",
+   "desc_sha1": "cc9c630c54ce",
+   "source": "union",
+   "emotion": {
+    "happy": 0.55,
+    "hopeful": 0.45
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "framing_effect": 0.85,
+    "loss_aversion": 0.15
+   }
+  },
+  {
+   "contrast_id": 215,
+   "record_id": "R356296109",
+   "study_key": "10.1002/ijop.12805",
+   "desc_sha1": "a87ad5d4595f",
+   "source": "union",
+   "emotion": {
+    "distressed": 0.5,
+    "uneasy": 0.1,
+    "upset": 0.4
+   },
+   "comparison": {
+    "comfortable": 0.1,
+    "content": 0.4,
+    "happy": 0.25,
+    "pleased": 0.25
+   },
+   "leaves": {
+    "continued_influence_effect": 1.0
+   }
+  },
+  {
+   "contrast_id": 216,
+   "record_id": "R6A14FFA71",
+   "study_key": "10.1186/s40359-020-0389-6",
+   "desc_sha1": "02801eef292f",
+   "source": "union",
+   "emotion": {
+    "optimistic": 1.0
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "conservatism_bias": 0.2,
+    "optimism_bias": 0.8
+   }
+  },
+  {
+   "contrast_id": 217,
+   "record_id": "R066BB3D58",
+   "study_key": "10.1080/02699931.2011.631985",
+   "desc_sha1": "8023223f8a6a",
+   "source": "union",
+   "emotion": {
+    "dejected": 0.15,
+    "despondent": 0.15,
+    "gloomy": 0.1,
+    "hopeless": 0.15,
+    "sorrowful": 0.2,
+    "unhappy": 0.25
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "affective_forecasting_error": 0.85,
+    "mood_congruent_judgment": 0.15
+   }
+  },
+  {
+   "contrast_id": 218,
+   "record_id": "R0FA3233B8",
+   "study_key": "10.1002/brb3.71063",
+   "desc_sha1": "49472d58e806",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.45,
+    "stressed": 0.45,
+    "tense": 0.1
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "illusion_of_control": 0.45,
+    "negativity_bias": 0.2,
+    "overconfidence_effect": 0.2,
+    "pessimism_bias": 0.15
+   }
+  },
+  {
+   "contrast_id": 219,
+   "record_id": "R9C2154DED",
+   "study_key": "10.31234/osf.io/sr9vj_v2",
+   "desc_sha1": "f8533e736317",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.4,
+    "distressed": 0.15,
+    "sorrowful": 0.15,
+    "uneasy": 0.15,
+    "worried": 0.15
+   },
+   "comparison": {
+    "LOWER_LEVEL": 0.5,
+    "NEUTRAL": 0.5
+   },
+   "leaves": {
+    "affective_forecasting_error": 0.75,
+    "projection_bias": 0.25
+   }
+  },
+  {
+   "contrast_id": 220,
+   "record_id": "R3B0CEABF4",
+   "study_key": "10.1038/s41598-024-64900-0",
+   "desc_sha1": "7d0a50477dab",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.5,
+    "despondent": 0.15,
+    "gloomy": 0.1,
+    "hopeless": 0.125,
+    "melancholic": 0.125
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "overconfidence_effect": 0.6,
+    "overprecision": 0.4
+   }
+  },
+  {
+   "contrast_id": 221,
+   "record_id": "R49AB0DA84",
+   "study_key": "10.21203/rs.3.rs-2625042/v1",
+   "desc_sha1": "50ccdd5e72a5",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.125,
+    "nervous": 0.2,
+    "stressed": 0.55,
+    "tense": 0.125
+   },
+   "comparison": {
+    "LOWER_LEVEL": 0.5,
+    "NEUTRAL": 0.5
+   },
+   "leaves": {
+    "overconfidence_effect": 0.65,
+    "overestimation": 0.2,
+    "overprecision": 0.15
+   }
+  },
+  {
+   "contrast_id": 222,
+   "record_id": "R76C31BC6F",
+   "study_key": "10.1038/s44271-026-00423-w",
+   "desc_sha1": "587bec3925c1",
+   "source": "union",
+   "emotion": {
+    "hopeful": 0.8,
+    "optimistic": 0.2
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "consistency_bias": 0.25,
+    "hindsight_bias": 0.2,
+    "motivated_reasoning": 0.25,
+    "self_serving_bias": 0.3
+   }
+  },
+  {
+   "contrast_id": 223,
+   "record_id": "RC1F743DA3",
+   "study_key": "10.1093/nc/niag024",
+   "desc_sha1": "0b12d25e6927",
+   "source": "union",
+   "emotion": {
+    "aroused": 0.8,
+    "excited": 0.2
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "overconfidence_effect": 1.0
+   }
+  },
+  {
+   "contrast_id": 224,
+   "record_id": "RFD2AC75D3",
+   "study_key": "10.1371/journal.pone.0059832",
+   "desc_sha1": "1e8c0f646a0b",
+   "source": "union",
+   "emotion": {
+    "melancholic": 0.25,
+    "sorrowful": 0.75
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "mood_congruent_judgment": 0.15,
+    "mood_congruent_memory": 0.85
+   }
+  },
+  {
+   "contrast_id": 225,
+   "record_id": "R0B8AA0065",
+   "study_key": "10.3389/fpsyg.2016.00611",
+   "desc_sha1": "019c7344de1c",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.6,
+    "self-conscious": 0.4
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.55,
+    "overestimation": 0.2,
+    "salience_bias": 0.25
+   }
+  },
+  {
+   "contrast_id": 226,
+   "record_id": "R2DA95F3AF",
+   "study_key": "10.3389/fphys.2020.537778",
+   "desc_sha1": "e9f38f481600",
+   "source": "union",
+   "emotion": {
+    "calm": 0.55,
+    "relaxed": 0.2,
+    "relieved": 0.25
+   },
+   "comparison": {
+    "LOWER_LEVEL": 0.5,
+    "agitated": 0.25,
+    "aroused": 0.25
+   },
+   "leaves": {
+    "attentional_narrowing": 0.15,
+    "negativity_bias": 0.65,
+    "threat_superiority_effect": 0.2
+   }
+  },
+  {
+   "contrast_id": 227,
+   "record_id": "R41160ED59",
+   "study_key": "10.3389/fpsyg.2017.01007",
+   "desc_sha1": "1a851cff1bfd",
+   "source": "union",
+   "emotion": {
+    "frustrated": 1.0
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "delay_discounting": 0.85,
+    "present_bias": 0.15
+   }
+  },
+  {
+   "contrast_id": 228,
+   "record_id": "R41160ED59",
+   "study_key": "10.3389/fpsyg.2017.01007",
+   "desc_sha1": "3bd2c4672616",
+   "source": "agreed",
+   "emotion": {
+    "optimistic": 1.0
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "delay_discounting": 0.7,
+    "present_bias": 0.3
+   }
+  },
+  {
+   "contrast_id": 229,
+   "record_id": "R42A628341",
+   "study_key": "10.1002/da.22586",
+   "desc_sha1": "e3b16d15f960",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.8,
+    "worried": 0.2
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "delay_discounting": 0.85,
+    "hyperbolic_discounting": 0.15
+   }
+  },
+  {
+   "contrast_id": 230,
+   "record_id": "RAAEC9F5A6",
+   "study_key": "10.3389/fpsyg.2022.837766",
+   "desc_sha1": "4c17e8213362",
+   "source": "union",
+   "emotion": {
+    "anxious": 1.0
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.5,
+    "novelty_effect": 0.25,
+    "psychological_reactance": 0.1,
+    "urgency_bias": 0.15
+   }
+  },
+  {
+   "contrast_id": 231,
+   "record_id": "R68B9D888A",
+   "study_key": "10.1371/journal.pone.0179912",
+   "desc_sha1": "9ca86ff1d7df",
+   "source": "union",
+   "emotion": {
+    "calm": 0.4,
+    "comforted": 0.45,
+    "soothed": 0.15
+   },
+   "comparison": {
+    "LOWER_LEVEL": 0.5,
+    "NEUTRAL": 0.5
+   },
+   "leaves": {
+    "attentional_bias": 0.6,
+    "negativity_bias": 0.4
+   }
+  },
+  {
+   "contrast_id": 232,
+   "record_id": "RE2A4D2167",
+   "study_key": "10.1371/journal.pone.0310022",
+   "desc_sha1": "5a2826b2b7ad",
+   "source": "union",
+   "emotion": {
+    "amused": 0.25,
+    "angry": 0.25,
+    "disgusted": 0.25,
+    "happy": 0.25
+   },
+   "comparison": {
+    "amused": 0.25,
+    "calm": 0.5,
+    "disgusted": 0.25
+   },
+   "leaves": {
+    "attentional_bias": 0.8,
+    "salience_bias": 0.2
+   }
+  },
+  {
+   "contrast_id": 233,
+   "record_id": "RAF287A578",
+   "study_key": "10.3389/ijph.2026.1609017",
+   "desc_sha1": "3e142a454db2",
+   "source": "union",
+   "emotion": {
+    "distrustful": 0.325,
+    "frustrated": 0.275,
+    "stressed": 0.125,
+    "upset": 0.275
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.2,
+    "mood_congruent_judgment": 0.25,
+    "negativity_bias": 0.55
+   }
+  },
+  {
+   "contrast_id": 234,
+   "record_id": "R91BE5C7B5",
+   "study_key": "10.1186/s12884-025-07792-w",
+   "desc_sha1": "e4d5fe56cb9a",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.2,
+    "anxious": 0.8
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.1,
+    "availability_heuristic": 0.1,
+    "dread_risk_effect": 0.15,
+    "negativity_bias": 0.25,
+    "probability_neglect": 0.25,
+    "threat_superiority_effect": 0.15
+   }
+  },
+  {
+   "contrast_id": 235,
+   "record_id": "RC0098BA3A",
+   "study_key": "10.3390/ijerph191912340",
+   "desc_sha1": "ce67c3355ff7",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.75,
+    "frightened": 0.25
+   },
+   "comparison": {
+    "amused": 0.8,
+    "playful": 0.2
+   },
+   "leaves": {
+    "affect_heuristic": 0.65,
+    "mere_exposure_effect": 0.1,
+    "processing_fluency_effect": 0.25
+   }
+  },
+  {
+   "contrast_id": 236,
+   "record_id": "R832104FC3",
+   "study_key": "10.3389/fpsyg.2022.810031",
+   "desc_sha1": "15b3299e7dfb",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.125,
+    "stressed": 0.75,
+    "tense": 0.125
+   },
+   "comparison": {
+    "LOWER_LEVEL": 0.5,
+    "NEUTRAL": 0.5
+   },
+   "leaves": {
+    "myopic_loss_aversion": 0.2,
+    "probability_neglect": 0.2,
+    "probability_weighting": 0.15,
+    "risk_aversion": 0.45
+   }
+  },
+  {
+   "contrast_id": 237,
+   "record_id": "RCD02A1AF3",
+   "study_key": "10.3389/fpsyg.2020.561785",
+   "desc_sha1": "4b5bec076053",
+   "source": "union",
+   "emotion": {
+    "anxious": 1.0
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.25,
+    "availability_heuristic": 0.2,
+    "dread_risk_effect": 0.275,
+    "pessimism_bias": 0.125,
+    "probability_neglect": 0.15
+   }
+  },
+  {
+   "contrast_id": 238,
+   "record_id": "RF1C850AE0",
+   "study_key": "10.3389/fpubh.2026.1718168",
+   "desc_sha1": "79b1fc7e6350",
+   "source": "union",
+   "emotion": {
+    "agitated": 0.15,
+    "aroused": 0.75,
+    "excited": 0.1
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.3,
+    "fluency_heuristic": 0.25,
+    "halo_effect": 0.15,
+    "misattribution_of_affect": 0.2,
+    "reputation_heuristic": 0.1
+   }
+  },
+  {
+   "contrast_id": 239,
+   "record_id": "RDE7CF4814",
+   "study_key": "10.3389/fpsyg.2026.1832938",
+   "desc_sha1": "2cad72961a4e",
+   "source": "union",
+   "emotion": {
+    "compassionate": 0.25,
+    "empathetic": 0.55,
+    "warm": 0.2
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.25,
+    "halo_effect": 0.3,
+    "liking_bias": 0.15,
+    "reputation_heuristic": 0.2,
+    "similarity_attraction_effect": 0.1
+   }
+  },
+  {
+   "contrast_id": 240,
+   "record_id": "R71AFCAB9B",
+   "study_key": "10.1556/2006.2025.00002",
+   "desc_sha1": "463b6ebb7ccb",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.225,
+    "stressed": 0.55,
+    "tense": 0.225
+   },
+   "comparison": {
+    "LOWER_LEVEL": 0.5,
+    "NEUTRAL": 0.5
+   },
+   "leaves": {
+    "attentional_bias": 0.7,
+    "salience_bias": 0.3
+   }
+  },
+  {
+   "contrast_id": 241,
+   "record_id": "RB718289B7",
+   "study_key": "10.1186/s40359-023-01310-3",
+   "desc_sha1": "67ffc275a971",
+   "source": "union",
+   "emotion": {
+    "concerned": 0.25,
+    "distressed": 0.5,
+    "empathetic": 0.15,
+    "sympathetic": 0.1
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.65,
+    "goal_shielding": 0.2,
+    "negativity_bias": 0.15
+   }
+  },
+  {
+   "contrast_id": 242,
+   "record_id": "R450CDCAA2",
+   "study_key": "10.3390/ijerph23050577",
+   "desc_sha1": "02a9bf9cf22d",
+   "source": "union",
+   "emotion": {
+    "angry": 0.2,
+    "defiant": 0.35,
+    "resentful": 0.15,
+    "threatened": 0.3
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "psychological_reactance": 0.85,
+    "recognition_heuristic": 0.15
+   }
+  },
+  {
+   "contrast_id": 243,
+   "record_id": "RFBC1ACBD0",
+   "study_key": "10.21203/rs.3.rs-7156789/v1",
+   "desc_sha1": "2c3bac9a1f50",
+   "source": "missing",
+   "emotion": {},
+   "comparison": {},
+   "leaves": {}
+  },
+  {
+   "contrast_id": 244,
+   "record_id": "R09B2E374F",
+   "study_key": "10.1186/s12889-026-26782-x",
+   "desc_sha1": "3cc50f26716b",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.5,
+    "fearful": 0.125,
+    "worried": 0.375
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.35,
+    "availability_heuristic": 0.25,
+    "dread_risk_effect": 0.1,
+    "negativity_bias": 0.15,
+    "probability_neglect": 0.15
+   }
+  },
+  {
+   "contrast_id": 245,
+   "record_id": "R09B2E374F",
+   "study_key": "10.1186/s12889-026-26782-x",
+   "desc_sha1": "76f7163b06b8",
+   "source": "union",
+   "emotion": {
+    "hopeful": 0.5,
+    "trusting": 0.5
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.2,
+    "authority_bias": 0.15,
+    "optimism_bias": 0.3,
+    "prestige_bias": 0.1,
+    "truth_bias": 0.25
+   }
+  },
+  {
+   "contrast_id": 246,
+   "record_id": "R6FAEBC29D",
+   "study_key": "10.1093/scan/nsx010",
+   "desc_sha1": "1d6f7b8ca817",
+   "source": "union",
+   "emotion": {
+    "happy": 0.75,
+    "joyful": 0.25
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "mood_congruent_judgment": 0.85,
+    "mood_congruent_memory": 0.15
+   }
+  },
+  {
+   "contrast_id": 247,
+   "record_id": "RFE0891C5A",
+   "study_key": "10.1007/s11031-010-9197-2",
+   "desc_sha1": "b10b7e8967a1",
+   "source": "union",
+   "emotion": {
+    "content": 0.25,
+    "happy": 0.55,
+    "pleased": 0.2
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "goal_shielding": 1.0
+   }
+  },
+  {
+   "contrast_id": 248,
+   "record_id": "RE9CCC1113",
+   "study_key": "10.1080/17470218.2015.1122069",
+   "desc_sha1": "f902eb686bbf",
+   "source": "union",
+   "emotion": {
+    "gloomy": 0.15,
+    "sorrowful": 0.35,
+    "unhappy": 0.5
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.8,
+    "salience_bias": 0.2
+   }
+  },
+  {
+   "contrast_id": 249,
+   "record_id": "R0103EBE99",
+   "study_key": "10.3389/fpsyg.2018.00715",
+   "desc_sha1": "2b10d5d3b2f7",
+   "source": "union",
+   "emotion": {
+    "happy": 0.55,
+    "joyful": 0.25,
+    "optimistic": 0.2
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "optimism_bias": 0.85,
+    "self_serving_bias": 0.15
+   }
+  },
+  {
+   "contrast_id": 250,
+   "record_id": "RE7A103890",
+   "study_key": "10.1186/s12992-020-00587-y",
+   "desc_sha1": "d0c612ea91f3",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.8,
+    "worried": 0.2
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.25,
+    "dread_risk_effect": 0.25,
+    "negativity_bias": 0.25,
+    "probability_neglect": 0.15,
+    "threat_superiority_effect": 0.1
+   }
+  },
+  {
+   "contrast_id": 251,
+   "record_id": "RB799947D0",
+   "study_key": "10.3390/ijerph17155393",
+   "desc_sha1": "60b7edb9f15f",
+   "source": "union",
+   "emotion": {
+    "disgusted": 0.15,
+    "distressed": 0.4,
+    "fearful": 0.3,
+    "worried": 0.15
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.45,
+    "dread_risk_effect": 0.2,
+    "negativity_bias": 0.25,
+    "threat_superiority_effect": 0.1
+   }
+  },
+  {
+   "contrast_id": 252,
+   "record_id": "RB46B3F5B1",
+   "study_key": "10.1111/desc.13055",
+   "desc_sha1": "446e82e7f4c6",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.1,
+    "anxious": 0.8,
+    "uneasy": 0.1
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.3,
+    "attentional_narrowing": 0.25,
+    "negativity_bias": 0.1,
+    "threat_superiority_effect": 0.35
+   }
+  },
+  {
+   "contrast_id": 253,
+   "record_id": "R62B590F11",
+   "study_key": "10.1007/s00426-021-01532-3",
+   "desc_sha1": "8b2e1663f1c0",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.25,
+    "anxious": 0.5,
+    "fearful": 0.15,
+    "wary": 0.1
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.6,
+    "threat_superiority_effect": 0.4
+   }
+  },
+  {
+   "contrast_id": 254,
+   "record_id": "R01DD33C60",
+   "study_key": "10.1017/s1930297500000176",
+   "desc_sha1": "7a454e0e3e80",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.2,
+    "anguished": 0.15,
+    "distressed": 0.3,
+    "fearful": 0.2,
+    "sorrowful": 0.15
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.25,
+    "availability_heuristic": 0.1,
+    "dread_risk_effect": 0.25,
+    "mood_congruent_judgment": 0.15,
+    "optimism_bias": 0.1,
+    "pessimism_bias": 0.15
+   }
+  },
+  {
+   "contrast_id": 255,
+   "record_id": "R83C3DBBA6",
+   "study_key": "10.3758/s13415-023-01122-3",
+   "desc_sha1": "2a0d0f3c38eb",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.325,
+    "distressed": 0.2,
+    "gloomy": 0.1,
+    "irritated": 0.275,
+    "upset": 0.1
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.65,
+    "negativity_bias": 0.15,
+    "salience_bias": 0.125,
+    "threat_superiority_effect": 0.075
+   }
+  },
+  {
+   "contrast_id": 256,
+   "record_id": "R24799F816",
+   "study_key": "10.3390/bs16050819",
+   "desc_sha1": "9c2d0abddc51",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.55,
+    "uneasy": 0.35,
+    "wary": 0.1
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "in_group_bias": 0.3,
+    "similarity_attraction_effect": 0.2,
+    "truth_bias": 0.5
+   }
+  },
+  {
+   "contrast_id": 257,
+   "record_id": "RA99AD1B1C",
+   "study_key": "10.1007/s10802-015-0098-4",
+   "desc_sha1": "9a0d0f4b77db",
+   "source": "union",
+   "emotion": {
+    "anxious": 1.0
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "evaluation_apprehension": 0.2,
+    "omission_bias": 0.2,
+    "risk_aversion": 0.6
+   }
+  },
+  {
+   "contrast_id": 258,
+   "record_id": "RC938E85AC",
+   "study_key": "10.1073/pnas.2308593120",
+   "desc_sha1": "117b6dd40d6a",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.55,
+    "insecure": 0.1,
+    "self-conscious": 0.35
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "mood_congruent_memory": 0.15,
+    "negativity_bias": 0.85
+   }
+  },
+  {
+   "contrast_id": 259,
+   "record_id": "R6B11BBF68",
+   "study_key": "10.1177/0272989x221121134",
+   "desc_sha1": "2827210fbaca",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.15,
+    "anxious": 0.4,
+    "distressed": 0.35,
+    "fearful": 0.1
+   },
+   "comparison": {
+    "happy": 0.3,
+    "hopeful": 0.45,
+    "optimistic": 0.1,
+    "reassured": 0.15
+   },
+   "leaves": {
+    "affect_heuristic": 0.4,
+    "risk_aversion": 0.6
+   }
+  },
+  {
+   "contrast_id": 260,
+   "record_id": "R9116365E1",
+   "study_key": "10.1080/02699931.2010.532613",
+   "desc_sha1": "afcc3ccbd5d2",
+   "source": "union",
+   "emotion": {
+    "disgusted": 1.0
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.85,
+    "salience_bias": 0.15
+   }
+  },
+  {
+   "contrast_id": 261,
+   "record_id": "RCA8DF6456",
+   "study_key": "10.1016/j.chb.2021.106950",
+   "desc_sha1": "f09f1d817fb0",
+   "source": "union",
+   "emotion": {
+    "angry": 0.45,
+    "distressed": 0.15,
+    "fearful": 0.25,
+    "worried": 0.15
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "third_person_effect": 1.0
+   }
+  },
+  {
+   "contrast_id": 262,
+   "record_id": "RD029B1298",
+   "study_key": "10.1371/journal.pone.0312522",
+   "desc_sha1": "42549f76dc0f",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.6,
+    "self-conscious": 0.4
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "evaluation_apprehension": 0.1,
+    "online_disinhibition_effect": 0.3,
+    "social_desirability_bias": 0.35,
+    "spotlight_effect": 0.25
+   }
+  },
+  {
+   "contrast_id": 263,
+   "record_id": "RFE4C4C1E5",
+   "study_key": "10.1080/13669877.2022.2142952",
+   "desc_sha1": "34ff2c687525",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.15,
+    "alarmed": 0.2,
+    "anxious": 0.15,
+    "fearful": 0.25,
+    "threatened": 0.15,
+    "worried": 0.1
+   },
+   "comparison": {
+    "LOWER_LEVEL": 0.5,
+    "calm": 0.3,
+    "comfortable": 0.2
+   },
+   "leaves": {
+    "alarm_fatigue": 0.35,
+    "cry_wolf_effect": 0.15,
+    "warning_habituation": 0.5
+   }
+  },
+  {
+   "contrast_id": 264,
+   "record_id": "R846C74F76",
+   "study_key": "10.1016/j.cpnec.2026.100351",
+   "desc_sha1": "5797d65eac87",
+   "source": "union",
+   "emotion": {
+    "distressed": 0.2,
+    "overwhelmed": 0.1,
+    "stressed": 0.55,
+    "worried": 0.15
+   },
+   "comparison": {
+    "LOWER_LEVEL": 0.5,
+    "NEUTRAL": 0.5
+   },
+   "leaves": {
+    "belief_perseverance": 0.2,
+    "negativity_bias": 0.3,
+    "overconfidence_effect": 0.2,
+    "pessimism_bias": 0.3
+   }
+  },
+  {
+   "contrast_id": 265,
+   "record_id": "R66743C9DA",
+   "study_key": "10.1186/1472-6947-14-68",
+   "desc_sha1": "87ad3a0db19c",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.375,
+    "distressed": 0.1,
+    "tense": 0.15,
+    "uneasy": 0.1,
+    "worried": 0.275
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "ambiguity_aversion": 0.25,
+    "need_for_closure": 0.25,
+    "negativity_bias": 0.25,
+    "salience_bias": 0.15,
+    "threat_superiority_effect": 0.1
+   }
+  },
+  {
+   "contrast_id": 266,
+   "record_id": "R9309C97A8",
+   "study_key": "10.3390/brainsci12101352",
+   "desc_sha1": "30f9672c0dce",
+   "source": "union",
+   "emotion": {
+    "gloomy": 0.3,
+    "melancholic": 0.4,
+    "sorrowful": 0.2,
+    "unhappy": 0.1
+   },
+   "comparison": {
+    "LOWER_LEVEL": 0.5,
+    "NEUTRAL": 0.5
+   },
+   "leaves": {
+    "affect_heuristic": 0.2,
+    "interpretation_bias": 0.15,
+    "mood_congruent_judgment": 0.65
+   }
+  },
+  {
+   "contrast_id": 267,
+   "record_id": "RB2A2655B6",
+   "study_key": "10.1080/08995605.2024.2370708",
+   "desc_sha1": "de19b70f2d69",
+   "source": "union",
+   "emotion": {
+    "enthusiastic": 0.2,
+    "happy": 0.55,
+    "joyful": 0.25
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "overconfidence_effect": 0.85,
+    "overestimation": 0.15
+   }
+  },
+  {
+   "contrast_id": 268,
+   "record_id": "R76E2DED93",
+   "study_key": "10.1371/journal.pone.0318766",
+   "desc_sha1": "8ca489fc2724",
+   "source": "union",
+   "emotion": {
+    "longing": 0.1,
+    "nostalgic": 0.8,
+    "wistful": 0.1
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.6,
+    "misattribution_of_affect": 0.2,
+    "mood_congruent_judgment": 0.075,
+    "visceral_bias": 0.125
+   }
+  },
+  {
+   "contrast_id": 269,
+   "record_id": "RF67441050",
+   "study_key": "10.3390/ijerph20020980",
+   "desc_sha1": "c9cd73cea2f6",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.15,
+    "anxious": 0.25,
+    "fearful": 0.25,
+    "threatened": 0.35
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "cry_wolf_effect": 0.15,
+    "negativity_bias": 0.3,
+    "threat_superiority_effect": 0.2,
+    "truth_bias": 0.2,
+    "warning_habituation": 0.15
+   }
+  },
+  {
+   "contrast_id": 270,
+   "record_id": "R5F03B096C",
+   "study_key": "10.5127/jep.052915",
+   "desc_sha1": "f3eb87271dc5",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.2,
+    "anxious": 0.8
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.3,
+    "interpretation_bias": 0.2,
+    "negativity_bias": 0.25,
+    "threat_superiority_effect": 0.25
+   }
+  },
+  {
+   "contrast_id": 271,
+   "record_id": "R0EC52F03E",
+   "study_key": "10.1093/scan/nsv139",
+   "desc_sha1": "579600669a7a",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.2,
+    "anxious": 0.3,
+    "fearful": 0.25,
+    "tense": 0.05,
+    "threatened": 0.2
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "loss_aversion": 0.9,
+    "risk_aversion": 0.1
+   }
+  },
+  {
+   "contrast_id": 272,
+   "record_id": "R6F477E00E",
+   "study_key": "10.3389/fpsyg.2026.1773144",
+   "desc_sha1": "d71d2ddd77fb",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.75,
+    "nervous": 0.15,
+    "tense": 0.1
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.7,
+    "negativity_bias": 0.3
+   }
+  },
+  {
+   "contrast_id": 273,
+   "record_id": "R267CEFF01",
+   "study_key": "10.3390/brainsci11091148",
+   "desc_sha1": "0a718c51f52c",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.1,
+    "stressed": 0.8,
+    "tense": 0.1
+   },
+   "comparison": {
+    "LOWER_LEVEL": 0.5,
+    "NEUTRAL": 0.5
+   },
+   "leaves": {
+    "delay_discounting": 0.3,
+    "immediacy_effect": 0.1,
+    "present_bias": 0.6
+   }
+  },
+  {
+   "contrast_id": 274,
+   "record_id": "R8ED28D17F",
+   "study_key": "10.1007/s00406-023-01608-8",
+   "desc_sha1": "e289b2f0858e",
+   "source": "union",
+   "emotion": {
+    "blue": 0.2,
+    "dejected": 0.15,
+    "despondent": 0.15,
+    "gloomy": 0.1,
+    "melancholic": 0.15,
+    "unhappy": 0.25
+   },
+   "comparison": {
+    "LOWER_LEVEL": 0.5,
+    "NEUTRAL": 0.5
+   },
+   "leaves": {
+    "attentional_bias": 0.45,
+    "mood_congruent_judgment": 0.55
+   }
+  },
+  {
+   "contrast_id": 275,
+   "record_id": "RD3747E6E8",
+   "study_key": "10.1037/a0034558",
+   "desc_sha1": "d906dad238cc",
+   "source": "union",
+   "emotion": {
+    "disgusted": 0.5,
+    "disturbed": 0.25,
+    "uneasy": 0.25
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.8,
+    "threat_superiority_effect": 0.2
+   }
+  },
+  {
+   "contrast_id": 276,
+   "record_id": "R3C13F73E1",
+   "study_key": "10.1177/20438087251345874",
+   "desc_sha1": "16e3a9d262be",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.15,
+    "distressed": 0.65,
+    "stressed": 0.2
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "affective_forecasting_error": 0.2,
+    "confirmation_bias": 0.25,
+    "illusion_of_validity": 0.15,
+    "interpretation_bias": 0.3,
+    "negativity_bias": 0.1
+   }
+  },
+  {
+   "contrast_id": 277,
+   "record_id": "R592D825B7",
+   "study_key": "10.64898/2026.06.27.734940",
+   "desc_sha1": "7d1464b63567",
+   "source": "union",
+   "emotion": {
+    "compassionate": 0.25,
+    "empathetic": 0.5,
+    "sympathetic": 0.25
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "bandwagon_effect": 0.2,
+    "conformity_bias": 0.8
+   }
+  },
+  {
+   "contrast_id": 278,
+   "record_id": "R2B16001CA",
+   "study_key": "10.1093/scan/nsu124",
+   "desc_sha1": "bfafe33d2c91",
+   "source": "union",
+   "emotion": {
+    "calm": 0.5,
+    "content": 0.25,
+    "soothed": 0.25
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "reference_dependence": 0.2,
+    "risk_aversion": 0.8
+   }
+  },
+  {
+   "contrast_id": 279,
+   "record_id": "R822F484F7",
+   "study_key": "10.1162/jocn.2011.21618",
+   "desc_sha1": "fc74595224f0",
+   "source": "union",
+   "emotion": {
+    "calm": 0.2,
+    "relaxed": 0.8
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "framing_effect": 1.0
+   }
+  },
+  {
+   "contrast_id": 280,
+   "record_id": "R3BD51164D",
+   "study_key": "10.1016/j.psychres.2017.01.098",
+   "desc_sha1": "9126e35a3ba6",
+   "source": "union",
+   "emotion": {
+    "happy": 0.75,
+    "joyful": 0.25
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.4,
+    "mood_congruent_judgment": 0.3,
+    "salience_bias": 0.3
+   }
+  },
+  {
+   "contrast_id": 281,
+   "record_id": "R449F1D104",
+   "study_key": "10.3390/brainsci12081093",
+   "desc_sha1": "4251c44afe88",
+   "source": "union",
+   "emotion": {
+    "calm": 0.25,
+    "happy": 0.25,
+    "moved": 0.5
+   },
+   "comparison": {
+    "LOWER_LEVEL": 0.5,
+    "reflective": 0.5
+   },
+   "leaves": {
+    "misattribution_of_affect": 1.0
+   }
+  },
+  {
+   "contrast_id": 282,
+   "record_id": "R3913A2213",
+   "study_key": "10.3389/fpubh.2026.1844615",
+   "desc_sha1": "d0a60e9d45db",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.55,
+    "anxious": 0.45
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.3,
+    "availability_heuristic": 0.15,
+    "mood_congruent_judgment": 0.3,
+    "negativity_bias": 0.25
+   }
+  },
+  {
+   "contrast_id": 283,
+   "record_id": "R1172C2A45",
+   "study_key": "10.1093/geronb/gbn025",
+   "desc_sha1": "dba65b917604",
+   "source": "union",
+   "emotion": {
+    "melancholic": 0.2,
+    "sorrowful": 0.55,
+    "unhappy": 0.25
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 1.0
+   }
+  },
+  {
+   "contrast_id": 284,
+   "record_id": "RC77B715E8",
+   "study_key": "10.1016/j.jbtep.2025.102030",
+   "desc_sha1": "16ad836b429e",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.1,
+    "anxious": 0.8,
+    "uneasy": 0.1
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.85,
+    "attentional_narrowing": 0.15
+   }
+  },
+  {
+   "contrast_id": 285,
+   "record_id": "R7ACFAAC83",
+   "study_key": "10.3389/fpsyg.2026.1815433",
+   "desc_sha1": "bc25ee26244b",
+   "source": "union",
+   "emotion": {
+    "joyful": 0.15,
+    "moved": 0.2,
+    "sentimental": 0.25,
+    "sorrowful": 0.4
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.25,
+    "mood_congruent_judgment": 0.25,
+    "narrative_fallacy": 0.3,
+    "vividness_effect": 0.2
+   }
+  },
+  {
+   "contrast_id": 286,
+   "record_id": "R34227EB54",
+   "study_key": "10.7717/peerj.20781",
+   "desc_sha1": "a84e948a72d5",
+   "source": "union",
+   "emotion": {
+    "energized": 0.1,
+    "excited": 0.4,
+    "happy": 0.25,
+    "joyful": 0.25
+   },
+   "comparison": {
+    "gloomy": 0.15,
+    "melancholic": 0.35,
+    "unhappy": 0.5
+   },
+   "leaves": {
+    "mood_congruent_judgment": 0.2,
+    "mood_congruent_memory": 0.3,
+    "picture_superiority_effect": 0.25,
+    "vividness_effect": 0.25
+   }
+  },
+  {
+   "contrast_id": 287,
+   "record_id": "R29A576C64",
+   "study_key": "10.1371/journal.pone.0049353",
+   "desc_sha1": "9879b763bd99",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.25,
+    "aroused": 0.25,
+    "distressed": 0.25,
+    "upset": 0.25
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "false_attribution": 0.45,
+    "misattribution": 0.25,
+    "misinformation_effect": 0.3
+   }
+  },
+  {
+   "contrast_id": 288,
+   "record_id": "RB343C38C6",
+   "study_key": "10.3390/bs14100879",
+   "desc_sha1": "dba449451cb6",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.175,
+    "anxious": 0.35,
+    "fearful": 0.125,
+    "worried": 0.35
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "curiosity_gap_effect": 0.4,
+    "information_avoidance": 0.6
+   }
+  },
+  {
+   "contrast_id": 289,
+   "record_id": "RCBCE670B7",
+   "study_key": "10.7717/peerj.15286",
+   "desc_sha1": "a2136d758b11",
+   "source": "union",
+   "emotion": {
+    "angry": 1.0
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.8,
+    "threat_superiority_effect": 0.2
+   }
+  },
+  {
+   "contrast_id": 290,
+   "record_id": "R804ADED2A",
+   "study_key": "10.1016/j.janxdis.2023.102715",
+   "desc_sha1": "48f05ba8b404",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.175,
+    "anxious": 0.175,
+    "distressed": 0.2,
+    "fearful": 0.15,
+    "tense": 0.3
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.6,
+    "negativity_bias": 0.4
+   }
+  },
+  {
+   "contrast_id": 291,
+   "record_id": "R4EE7B81CA",
+   "study_key": "10.3390/bs10010028",
+   "desc_sha1": "a17cfc712055",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.125,
+    "anxious": 0.75,
+    "nervous": 0.125
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "negativity_bias": 0.15,
+    "threat_superiority_effect": 0.85
+   }
+  },
+  {
+   "contrast_id": 292,
+   "record_id": "R6EAA9FB2D",
+   "study_key": "10.3758/s13423-018-1538-2",
+   "desc_sha1": "6ab5a66c5214",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.125,
+    "stressed": 0.75,
+    "tense": 0.125
+   },
+   "comparison": {
+    "LOWER_LEVEL": 0.5,
+    "NEUTRAL": 0.5
+   },
+   "leaves": {
+    "attentional_bias": 0.35,
+    "negativity_bias": 0.2,
+    "threat_superiority_effect": 0.45
+   }
+  },
+  {
+   "contrast_id": 293,
+   "record_id": "R6E904D27A",
+   "study_key": "10.1371/journal.pone.0143147",
+   "desc_sha1": "6978a288b37f",
+   "source": "union",
+   "emotion": {
+    "regretful": 0.8,
+    "remorseful": 0.2
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "regret_aversion": 0.45,
+    "risk_aversion": 0.4,
+    "status_quo_bias": 0.15
+   }
+  },
+  {
+   "contrast_id": 294,
+   "record_id": "RB4E2B423A",
+   "study_key": "10.1016/j.brat.2008.02.011",
+   "desc_sha1": "311fa9d50f73",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.1,
+    "anxious": 0.8,
+    "uneasy": 0.1
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.7,
+    "threat_superiority_effect": 0.3
+   }
+  },
+  {
+   "contrast_id": 295,
+   "record_id": "R06DECF91A",
+   "study_key": "10.3758/s13415-015-0398-8",
+   "desc_sha1": "4891275529eb",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.55,
+    "self-conscious": 0.45
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.55,
+    "cognitive_tunneling": 0.15,
+    "salience_bias": 0.3
+   }
+  },
+  {
+   "contrast_id": 296,
+   "record_id": "R588760A57",
+   "study_key": "10.1016/j.jpsychires.2023.05.037",
+   "desc_sha1": "feb24f9546ee",
+   "source": "union",
+   "emotion": {
+    "dejected": 0.15,
+    "despondent": 0.125,
+    "gloomy": 0.275,
+    "hopeless": 0.125,
+    "sorrowful": 0.125,
+    "unhappy": 0.2
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.3,
+    "interpretation_bias": 0.2,
+    "mood_congruent_judgment": 0.3,
+    "negativity_bias": 0.2
+   }
+  },
+  {
+   "contrast_id": 297,
+   "record_id": "R087A2FC41",
+   "study_key": "10.1007/s00213-019-05322-z",
+   "desc_sha1": "a5fa1fc333ab",
+   "source": "union",
+   "emotion": {
+    "dejected": 0.15,
+    "gloomy": 0.3,
+    "hopeless": 0.15,
+    "sorrowful": 0.2,
+    "unhappy": 0.2
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "mood_congruent_memory": 0.5,
+    "negativity_bias": 0.5
+   }
+  },
+  {
+   "contrast_id": 298,
+   "record_id": "R982F7F673",
+   "study_key": "10.1101/lm.033043.113",
+   "desc_sha1": "bbb7d12c635b",
+   "source": "union",
+   "emotion": {
+    "distressed": 0.45,
+    "unhappy": 0.15,
+    "upset": 0.4
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "misinformation_effect": 1.0
+   }
+  },
+  {
+   "contrast_id": 299,
+   "record_id": "REF4705E8D",
+   "study_key": "10.1017/s0033291708004820",
+   "desc_sha1": "29234a2a9e52",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.1,
+    "anxious": 0.8,
+    "self-conscious": 0.1
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.85,
+    "threat_superiority_effect": 0.15
+   }
+  },
+  {
+   "contrast_id": 300,
+   "record_id": "R5B94FBB9D",
+   "study_key": "10.1017/s1930297500009347",
+   "desc_sha1": "add344271030",
+   "source": "single_coder:v41flash",
+   "emotion": {
+    "discontented": 0.2,
+    "restless": 0.5,
+    "unfulfilled": 0.3
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "present_bias": 0.4,
+    "risk_aversion": 0.6
+   }
+  },
+  {
+   "contrast_id": 301,
+   "record_id": "RFBF588177",
+   "study_key": "10.1037/ccp0000197",
+   "desc_sha1": "21afb9b6dc9b",
+   "source": "union",
+   "emotion": {
+    "frustrated": 0.1,
+    "restless": 0.15,
+    "stressed": 0.5,
+    "upset": 0.25
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "delay_discounting": 0.7,
+    "present_bias": 0.3
+   }
+  },
+  {
+   "contrast_id": 302,
+   "record_id": "R8356B50AD",
+   "study_key": "10.3389/fpsyt.2025.1665182",
+   "desc_sha1": "9a5aaa1477b1",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.8,
+    "stressed": 0.2
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.5,
+    "emotional_reasoning": 0.1,
+    "mood_congruent_judgment": 0.275,
+    "visceral_bias": 0.125
+   }
+  },
+  {
+   "contrast_id": 303,
+   "record_id": "RBE785D082",
+   "study_key": "10.1002/pchj.57",
+   "desc_sha1": "8554bd8de5fe",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.15,
+    "anxious": 0.3,
+    "fearful": 0.55
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.65,
+    "threat_superiority_effect": 0.35
+   }
+  },
+  {
+   "contrast_id": 304,
+   "record_id": "RBB6327D1F",
+   "study_key": "10.1017/s1930297500000693",
+   "desc_sha1": "9ca9d10a7b50",
+   "source": "union",
+   "emotion": {
+    "happy": 1.0
+   },
+   "comparison": {
+    "melancholic": 0.25,
+    "sorrowful": 0.75
+   },
+   "leaves": {
+    "anchoring_effect": 1.0
+   }
+  },
+  {
+   "contrast_id": 305,
+   "record_id": "RD6A5DBA67",
+   "study_key": "10.3389/fpsyg.2023.1015676",
+   "desc_sha1": "cdec75457d8d",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.5,
+    "calm": 0.25,
+    "relaxed": 0.25
+   },
+   "comparison": {
+    "anxious": 1.0
+   },
+   "leaves": {
+    "illusion_of_control": 0.3,
+    "overconfidence_effect": 0.7
+   }
+  },
+  {
+   "contrast_id": 306,
+   "record_id": "R7FC5E3191",
+   "study_key": "10.1371/journal.pone.0215399",
+   "desc_sha1": "da699f378cd2",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.8,
+    "nervous": 0.2
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "belief_bias": 0.15,
+    "emotional_reasoning": 0.15,
+    "illusion_of_validity": 0.15,
+    "interpretation_bias": 0.25,
+    "negativity_bias": 0.3
+   }
+  },
+  {
+   "contrast_id": 307,
+   "record_id": "RF02E6E135",
+   "study_key": "10.3390/bs15091186",
+   "desc_sha1": "e1749dac199a",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.25,
+    "fearful": 0.75
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "in_group_bias": 0.55,
+    "in_group_favoritism": 0.3,
+    "mood_congruent_judgment": 0.15
+   }
+  },
+  {
+   "contrast_id": 308,
+   "record_id": "RB22BC40C6",
+   "study_key": "10.1007/s10508-022-02292-w",
+   "desc_sha1": "6093be4b55ee",
+   "source": "union",
+   "emotion": {
+    "isolated": 0.35,
+    "lonely": 0.55,
+    "longing": 0.1
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "control_paradox": 0.2,
+    "online_disinhibition_effect": 0.6,
+    "privacy_paradox": 0.2
+   }
+  },
+  {
+   "contrast_id": 309,
+   "record_id": "RB22BC40C6",
+   "study_key": "10.1007/s10508-022-02292-w",
+   "desc_sha1": "6093be4b55ee",
+   "source": "union",
+   "emotion": {
+    "isolated": 0.4,
+    "lonely": 0.5,
+    "needy": 0.1
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "control_paradox": 0.2,
+    "online_disinhibition_effect": 0.6,
+    "privacy_paradox": 0.2
+   }
+  },
+  {
+   "contrast_id": 310,
+   "record_id": "RE3D2FA384",
+   "study_key": "10.1186/s40359-023-01420-y",
+   "desc_sha1": "dac251f7f023",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.75,
+    "stressed": 0.125,
+    "worried": 0.125
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "negativity_bias": 0.25,
+    "online_disinhibition_effect": 0.3,
+    "salience_bias": 0.25,
+    "social_desirability_bias": 0.2
+   }
+  },
+  {
+   "contrast_id": 311,
+   "record_id": "RE3D2FA384",
+   "study_key": "10.1186/s40359-023-01420-y",
+   "desc_sha1": "c71519a83afc",
+   "source": "union",
+   "emotion": {
+    "dejected": 0.1,
+    "despondent": 0.15,
+    "gloomy": 0.15,
+    "sorrowful": 0.35,
+    "unhappy": 0.25
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "online_disinhibition_effect": 0.3,
+    "self_serving_bias": 0.25,
+    "social_desirability_bias": 0.45
+   }
+  },
+  {
+   "contrast_id": 312,
+   "record_id": "R10F2B15C6",
+   "study_key": "10.2196/28700",
+   "desc_sha1": "319874a9e341",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.55,
+    "anxious": 0.2,
+    "fearful": 0.25
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "online_disinhibition_effect": 0.85,
+    "social_desirability_bias": 0.15
+   }
+  },
+  {
+   "contrast_id": 313,
+   "record_id": "R3E984DC54",
+   "study_key": "10.3390/bs15020168",
+   "desc_sha1": "ed5b7ab916da",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.5,
+    "envious": 0.25,
+    "excluded": 0.15,
+    "needy": 0.1
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "online_disinhibition_effect": 0.8,
+    "privacy_paradox": 0.2
+   }
+  },
+  {
+   "contrast_id": 314,
+   "record_id": "R0300F5975",
+   "study_key": "10.3389/fpsyg.2024.1448168",
+   "desc_sha1": "83d3f2bbcc45",
+   "source": "union",
+   "emotion": {
+    "distressed": 0.325,
+    "nervous": 0.15,
+    "stressed": 0.125,
+    "unhappy": 0.125,
+    "upset": 0.275
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "evaluation_apprehension": 0.2,
+    "illusion_of_transparency": 0.2,
+    "social_desirability_bias": 0.6
+   }
+  },
+  {
+   "contrast_id": 315,
+   "record_id": "R0300F5975",
+   "study_key": "10.3389/fpsyg.2024.1448168",
+   "desc_sha1": "b25af8e01aae",
+   "source": "union",
+   "emotion": {
+    "cheerful": 0.25,
+    "enthusiastic": 0.15,
+    "excited": 0.1,
+    "happy": 0.5
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "evaluation_apprehension": 0.2,
+    "illusion_of_transparency": 0.1,
+    "online_disinhibition_effect": 0.15,
+    "social_desirability_bias": 0.3,
+    "spotlight_effect": 0.25
+   }
+  },
+  {
+   "contrast_id": 316,
+   "record_id": "RB6FFF66B5",
+   "study_key": "10.1002/ab.21964",
+   "desc_sha1": "eb3a2721fdb4",
+   "source": "union",
+   "emotion": {
+    "angry": 0.8,
+    "irate": 0.1,
+    "resentful": 0.1
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "hostile_attribution_bias": 0.075,
+    "intentionality_bias": 0.925
+   }
+  },
+  {
+   "contrast_id": 317,
+   "record_id": "RB6FFF66B5",
+   "study_key": "10.1002/ab.21964",
+   "desc_sha1": "165507624dd6",
+   "source": "union",
+   "emotion": {
+    "dejected": 0.25,
+    "melancholic": 0.2,
+    "sorrowful": 0.55
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "intentionality_bias": 1.0
+   }
+  },
+  {
+   "contrast_id": 318,
+   "record_id": "RB6FFF66B5",
+   "study_key": "10.1002/ab.21964",
+   "desc_sha1": "37c9f90255b0",
+   "source": "union",
+   "emotion": {
+    "angry": 0.8,
+    "irate": 0.1,
+    "resentful": 0.1
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "hostile_attribution_bias": 0.075,
+    "intentionality_bias": 0.925
+   }
+  },
+  {
+   "contrast_id": 319,
+   "record_id": "R1962B306E",
+   "study_key": "10.5334/joc.519",
+   "desc_sha1": "810807e7cba5",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.8,
+    "uneasy": 0.2
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.8,
+    "threat_superiority_effect": 0.2
+   }
+  },
+  {
+   "contrast_id": 320,
+   "record_id": "R1962B306E",
+   "study_key": "10.5334/joc.519",
+   "desc_sha1": "fe0dd423b824",
+   "source": "union",
+   "emotion": {
+    "dejected": 0.15,
+    "gloomy": 0.3,
+    "hopeless": 0.15,
+    "sorrowful": 0.2,
+    "unhappy": 0.2
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.65,
+    "negativity_bias": 0.15,
+    "salience_bias": 0.2
+   }
+  },
+  {
+   "contrast_id": 321,
+   "record_id": "RB04EECAB1",
+   "study_key": "10.1186/s40359-025-02869-9",
+   "desc_sha1": "5c120621f829",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.55,
+    "nervous": 0.225,
+    "self-conscious": 0.225
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.1,
+    "mood_congruent_judgment": 0.15,
+    "omission_bias": 0.15,
+    "reference_dependence": 0.15,
+    "risk_aversion": 0.2,
+    "risk_compensation": 0.25
+   }
+  },
+  {
+   "contrast_id": 322,
+   "record_id": "RB04EECAB1",
+   "study_key": "10.1186/s40359-025-02869-9",
+   "desc_sha1": "bbef2c34440b",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.55,
+    "self-conscious": 0.45
+   },
+   "comparison": {
+    "LOWER_LEVEL": 0.5,
+    "calm": 0.25,
+    "self-assured": 0.25
+   },
+   "leaves": {
+    "mood_congruent_judgment": 0.2,
+    "risk_aversion": 0.25,
+    "risk_compensation": 0.3,
+    "status_quo_bias": 0.25
+   }
+  },
+  {
+   "contrast_id": 323,
+   "record_id": "RB04EECAB1",
+   "study_key": "10.1186/s40359-025-02869-9",
+   "desc_sha1": "98dec9442b7c",
+   "source": "union",
+   "emotion": {
+    "envious": 0.8,
+    "jealous": 0.2
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.15,
+    "mood_congruent_judgment": 0.1,
+    "reactive_devaluation": 0.15,
+    "risk_compensation": 0.45,
+    "social_proof": 0.15
+   }
+  },
+  {
+   "contrast_id": 324,
+   "record_id": "RF151A4785",
+   "study_key": "10.3389/fpsyg.2024.1453808",
+   "desc_sha1": "9275dc2d7bef",
+   "source": "union",
+   "emotion": {
+    "melancholic": 0.45,
+    "sorrowful": 0.55
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.15,
+    "mood_congruent_judgment": 0.7,
+    "mood_congruent_memory": 0.15
+   }
+  },
+  {
+   "contrast_id": 325,
+   "record_id": "RF151A4785",
+   "study_key": "10.3389/fpsyg.2024.1453808",
+   "desc_sha1": "3ff74ec1083c",
+   "source": "union",
+   "emotion": {
+    "happy": 1.0
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.15,
+    "mood_congruent_judgment": 0.85
+   }
+  },
+  {
+   "contrast_id": 326,
+   "record_id": "RF151A4785",
+   "study_key": "10.3389/fpsyg.2024.1453808",
+   "desc_sha1": "e2b5eb33248d",
+   "source": "union",
+   "emotion": {
+    "melancholic": 0.45,
+    "sorrowful": 0.25,
+    "unhappy": 0.3
+   },
+   "comparison": {
+    "cheerful": 0.45,
+    "happy": 0.55
+   },
+   "leaves": {
+    "mood_congruent_judgment": 1.0
+   }
+  },
+  {
+   "contrast_id": 327,
+   "record_id": "RF151A4785",
+   "study_key": "10.3389/fpsyg.2024.1453808",
+   "desc_sha1": "11f7326ac985",
+   "source": "union",
+   "emotion": {
+    "agitated": 0.125,
+    "aroused": 0.35,
+    "energized": 0.375,
+    "excited": 0.15
+   },
+   "comparison": {
+    "LOWER_LEVEL": 0.5,
+    "calm": 0.25,
+    "relaxed": 0.25
+   },
+   "leaves": {
+    "affect_heuristic": 0.35,
+    "mood_congruent_judgment": 0.65
+   }
+  },
+  {
+   "contrast_id": 328,
+   "record_id": "R8D6EE5D96",
+   "study_key": "10.1037/a0020630",
+   "desc_sha1": "ea77a976b95f",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.25,
+    "anxious": 0.4,
+    "fearful": 0.25,
+    "threatened": 0.1
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "interpretation_bias": 0.35,
+    "negativity_bias": 0.45,
+    "threat_superiority_effect": 0.2
+   }
+  },
+  {
+   "contrast_id": 329,
+   "record_id": "R8D6EE5D96",
+   "study_key": "10.1037/a0020630",
+   "desc_sha1": "a459520e3b9e",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.25,
+    "anxious": 0.4,
+    "fearful": 0.25,
+    "threatened": 0.1
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "interpretation_bias": 0.5,
+    "negativity_bias": 0.4,
+    "threat_superiority_effect": 0.1
+   }
+  },
+  {
+   "contrast_id": 330,
+   "record_id": "R9B5C079BC",
+   "study_key": "10.1080/02699931.2026.2723966",
+   "desc_sha1": "b72b9043c96e",
+   "source": "single_coder:v41flash",
+   "emotion": {
+    "happy": 1.0
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "curse_of_knowledge": 1.0
+   }
+  },
+  {
+   "contrast_id": 331,
+   "record_id": "R9B5C079BC",
+   "study_key": "10.1080/02699931.2026.2723966",
+   "desc_sha1": "725c46ddade8",
+   "source": "single_coder:v41flash",
+   "emotion": {
+    "happy": 1.0
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "curse_of_knowledge": 1.0
+   }
+  },
+  {
+   "contrast_id": 332,
+   "record_id": "R3785C2928",
+   "study_key": "10.1016/j.brat.2016.12.013",
+   "desc_sha1": "2dcb66944011",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.8,
+    "stressed": 0.2
+   },
+   "comparison": {
+    "LOWER_LEVEL": 0.5,
+    "NEUTRAL": 0.5
+   },
+   "leaves": {
+    "attentional_bias": 0.65,
+    "negativity_bias": 0.2,
+    "threat_superiority_effect": 0.15
+   }
+  },
+  {
+   "contrast_id": 333,
+   "record_id": "R6452A6AC9",
+   "study_key": "10.1371/journal.pone.0252278",
+   "desc_sha1": "0d5a2f5e8dac",
+   "source": "union",
+   "emotion": {
+    "sorrowful": 0.75,
+    "unhappy": 0.25
+   },
+   "comparison": {
+    "delighted": 0.25,
+    "happy": 0.75
+   },
+   "leaves": {
+    "affect_heuristic": 0.3,
+    "mood_congruent_judgment": 0.2,
+    "salience_bias": 0.15,
+    "vividness_effect": 0.35
+   }
+  },
+  {
+   "contrast_id": 334,
+   "record_id": "R6452A6AC9",
+   "study_key": "10.1371/journal.pone.0252278",
+   "desc_sha1": "a8f939c02e91",
+   "source": "union",
+   "emotion": {
+    "happy": 0.55,
+    "joyful": 0.25,
+    "moved": 0.2
+   },
+   "comparison": {
+    "calm": 0.1,
+    "sorrowful": 0.25,
+    "unhappy": 0.65
+   },
+   "leaves": {
+    "affect_heuristic": 0.3,
+    "mood_congruent_judgment": 0.2,
+    "salience_bias": 0.25,
+    "vividness_effect": 0.25
+   }
+  },
+  {
+   "contrast_id": 335,
+   "record_id": "RB3C29676B",
+   "study_key": "10.1007/s41347-026-00693-5",
+   "desc_sha1": "cde33bdc698d",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.75,
+    "nervous": 0.125,
+    "uneasy": 0.125
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "mood_congruent_judgment": 0.2,
+    "online_disinhibition_effect": 0.65,
+    "privacy_paradox": 0.15
+   }
+  },
+  {
+   "contrast_id": 336,
+   "record_id": "RB3C29676B",
+   "study_key": "10.1007/s41347-026-00693-5",
+   "desc_sha1": "741fedc2cd4d",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.8,
+    "uneasy": 0.1,
+    "worried": 0.1
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "online_disinhibition_effect": 0.65,
+    "privacy_paradox": 0.2,
+    "social_desirability_bias": 0.15
+   }
+  },
+  {
+   "contrast_id": 337,
+   "record_id": "RB3C29676B",
+   "study_key": "10.1007/s41347-026-00693-5",
+   "desc_sha1": "74dc262f22ef",
+   "source": "union",
+   "emotion": {
+    "dejected": 0.15,
+    "despairing": 0.15,
+    "despondent": 0.15,
+    "hopeless": 0.15,
+    "sorrowful": 0.2,
+    "unhappy": 0.2
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "mood_congruent_judgment": 0.2,
+    "online_disinhibition_effect": 0.8
+   }
+  },
+  {
+   "contrast_id": 338,
+   "record_id": "RB3C29676B",
+   "study_key": "10.1007/s41347-026-00693-5",
+   "desc_sha1": "e9f8cadc41e3",
+   "source": "union",
+   "emotion": {
+    "dejected": 0.15,
+    "despondent": 0.125,
+    "gloomy": 0.275,
+    "hopeless": 0.125,
+    "sorrowful": 0.125,
+    "unhappy": 0.2
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "illusion_of_transparency": 0.15,
+    "online_disinhibition_effect": 0.65,
+    "privacy_paradox": 0.2
+   }
+  },
+  {
+   "contrast_id": 339,
+   "record_id": "RB3C29676B",
+   "study_key": "10.1007/s41347-026-00693-5",
+   "desc_sha1": "26e12e8adf0c",
+   "source": "union",
+   "emotion": {
+    "stressed": 0.75,
+    "tense": 0.125,
+    "worried": 0.125
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "illusion_of_transparency": 0.15,
+    "online_disinhibition_effect": 0.65,
+    "privacy_paradox": 0.2
+   }
+  },
+  {
+   "contrast_id": 340,
+   "record_id": "RB3C29676B",
+   "study_key": "10.1007/s41347-026-00693-5",
+   "desc_sha1": "6091d85359e4",
+   "source": "union",
+   "emotion": {
+    "stressed": 0.8,
+    "tense": 0.2
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "illusion_of_transparency": 0.15,
+    "online_disinhibition_effect": 0.65,
+    "privacy_paradox": 0.2
+   }
+  },
+  {
+   "contrast_id": 341,
+   "record_id": "RB268C15E5",
+   "study_key": "10.3758/s13415-011-0030-5",
+   "desc_sha1": "cd4ba8681cc8",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.2,
+    "anxious": 0.8
+   },
+   "comparison": {
+    "LOWER_LEVEL": 0.5,
+    "safe": 0.5
+   },
+   "leaves": {
+    "attentional_bias": 0.8,
+    "threat_superiority_effect": 0.2
+   }
+  },
+  {
+   "contrast_id": 342,
+   "record_id": "R6588CE8EC",
+   "study_key": "10.1007/s12529-022-10137-y",
+   "desc_sha1": "7a9b0886761e",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.2,
+    "anxious": 0.35,
+    "fearful": 0.3,
+    "frightened": 0.05,
+    "worried": 0.1
+   },
+   "comparison": {
+    "calm": 0.35,
+    "comfortable": 0.25,
+    "reassured": 0.4
+   },
+   "leaves": {
+    "interpretation_bias": 0.8,
+    "negativity_bias": 0.1,
+    "threat_superiority_effect": 0.1
+   }
+  },
+  {
+   "contrast_id": 343,
+   "record_id": "R6588CE8EC",
+   "study_key": "10.1007/s12529-022-10137-y",
+   "desc_sha1": "765a6b992f44",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.2,
+    "anxious": 0.35,
+    "fearful": 0.3,
+    "worried": 0.15
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "interpretation_bias": 0.5,
+    "negativity_bias": 0.1,
+    "salience_bias": 0.15,
+    "selective_perception": 0.25
+   }
+  },
+  {
+   "contrast_id": 344,
+   "record_id": "R6588CE8EC",
+   "study_key": "10.1007/s12529-022-10137-y",
+   "desc_sha1": "7a9b0886761e",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.2,
+    "anxious": 0.375,
+    "fearful": 0.3,
+    "worried": 0.125
+   },
+   "comparison": {
+    "calm": 0.3,
+    "reassured": 0.5,
+    "safe": 0.2
+   },
+   "leaves": {
+    "interpretation_bias": 0.85,
+    "negativity_bias": 0.15
+   }
+  },
+  {
+   "contrast_id": 345,
+   "record_id": "RA8F3586F6",
+   "study_key": "10.31219/osf.io/qcp34",
+   "desc_sha1": "f53370f66897",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.8,
+    "nervous": 0.2
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.45,
+    "negativity_bias": 0.1,
+    "threat_superiority_effect": 0.45
+   }
+  },
+  {
+   "contrast_id": 346,
+   "record_id": "RD6A870698",
+   "study_key": "10.1521/ijct.2009.2.1.16",
+   "desc_sha1": "241f4c5e9078",
+   "source": "union",
+   "emotion": {
+    "disgusted": 0.8,
+    "fearful": 0.2
+   },
+   "comparison": {
+    "LOWER_LEVEL": 0.5,
+    "NEUTRAL": 0.5
+   },
+   "leaves": {
+    "attentional_bias": 0.15,
+    "mood_congruent_memory": 0.85
+   }
+  },
+  {
+   "contrast_id": 347,
+   "record_id": "R52D54B649",
+   "study_key": "10.31234/osf.io/6fjnx",
+   "desc_sha1": "aa3c840178bc",
+   "source": "union",
+   "emotion": {
+    "angry": 0.8,
+    "irate": 0.2
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "action_bias": 0.15,
+    "negativity_bias": 0.25,
+    "optimism_bias": 0.1,
+    "reference_dependence": 0.25,
+    "risk_compensation": 0.25
+   }
+  },
+  {
+   "contrast_id": 348,
+   "record_id": "RBD57F2ADE",
+   "study_key": "10.31234/osf.io/qajkb",
+   "desc_sha1": "9b28d576e592",
+   "source": "union",
+   "emotion": {
+    "content": 0.125,
+    "happy": 0.55,
+    "joyful": 0.125,
+    "pleased": 0.2
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.5,
+    "mood_congruent_judgment": 0.5
+   }
+  },
+  {
+   "contrast_id": 349,
+   "record_id": "R857784952",
+   "study_key": "10.1111/ejn.14624",
+   "desc_sha1": "ab98d0f74b35",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.125,
+    "anxious": 0.65,
+    "fearful": 0.15,
+    "stressed": 0.075
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.7,
+    "negativity_bias": 0.3
+   }
+  },
+  {
+   "contrast_id": 350,
+   "record_id": "R29D1FBE75",
+   "study_key": "10.21465/rp0022.0001",
+   "desc_sha1": "202396bdf1fd",
+   "source": "union",
+   "emotion": {
+    "gloomy": 0.15,
+    "sorrowful": 0.4,
+    "unhappy": 0.45
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "mood_congruent_judgment": 0.1,
+    "mood_congruent_memory": 0.9
+   }
+  },
+  {
+   "contrast_id": 351,
+   "record_id": "R098F0271E",
+   "study_key": "10.3389/fpsyg.2020.578586",
+   "desc_sha1": "4a8b7910e157",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.125,
+    "anxious": 0.275,
+    "fearful": 0.25,
+    "threatened": 0.125,
+    "worried": 0.225
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "in_group_bias": 0.7,
+    "in_group_favoritism": 0.3
+   }
+  },
+  {
+   "contrast_id": 352,
+   "record_id": "R2A0DAC0B3",
+   "study_key": "10.1523/jneurosci.0716-18.2018",
+   "desc_sha1": "9c88c9ffe26d",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.45,
+    "nervous": 0.1,
+    "stressed": 0.3,
+    "threatened": 0.1,
+    "uneasy": 0.05
+   },
+   "comparison": {
+    "LOWER_LEVEL": 0.5,
+    "NEUTRAL": 0.5
+   },
+   "leaves": {
+    "belief_bias": 0.15,
+    "conservatism_bias": 0.2,
+    "optimism_bias": 0.65
+   }
+  },
+  {
+   "contrast_id": 353,
+   "record_id": "R2A0DAC0B3",
+   "study_key": "10.1523/jneurosci.0716-18.2018",
+   "desc_sha1": "e5260beb1f6a",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.8,
+    "nervous": 0.075,
+    "worried": 0.125
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "belief_perseverance": 0.1,
+    "biased_assimilation": 0.15,
+    "conservatism_bias": 0.4,
+    "optimism_bias": 0.35
+   }
+  },
+  {
+   "contrast_id": 354,
+   "record_id": "RBB26E6653",
+   "study_key": "10.1017/s1930297500005064",
+   "desc_sha1": "168ab40bc95f",
+   "source": "union",
+   "emotion": {
+    "regretful": 0.8,
+    "remorseful": 0.2
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "compromise_effect": 0.25,
+    "decoy_effect": 0.75
+   }
+  },
+  {
+   "contrast_id": 355,
+   "record_id": "RBB26E6653",
+   "study_key": "10.1017/s1930297500005064",
+   "desc_sha1": "168ab40bc95f",
+   "source": "union",
+   "emotion": {
+    "regretful": 0.8,
+    "remorseful": 0.2
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "compromise_effect": 0.15,
+    "decoy_effect": 0.75,
+    "regret_aversion": 0.1
+   }
+  },
+  {
+   "contrast_id": 356,
+   "record_id": "R3B4B66893",
+   "study_key": "10.1002/bdm.2340",
+   "desc_sha1": "9cab153dfc2c",
+   "source": "union",
+   "emotion": {
+    "eager": 0.15,
+    "enthusiastic": 0.2,
+    "excited": 0.15,
+    "hopeful": 0.25,
+    "optimistic": 0.25
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.3,
+    "optimism_bias": 0.5,
+    "risk_compensation": 0.2
+   }
+  },
+  {
+   "contrast_id": 357,
+   "record_id": "R3B4B66893",
+   "study_key": "10.1002/bdm.2340",
+   "desc_sha1": "643d123d50d9",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.25,
+    "anxious": 0.5,
+    "fearful": 0.15,
+    "worried": 0.1
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.3,
+    "risk_aversion": 0.2,
+    "risk_compensation": 0.5
+   }
+  },
+  {
+   "contrast_id": 358,
+   "record_id": "R2CE1D91F3",
+   "study_key": "10.1037/xge0001006",
+   "desc_sha1": "6851a6a987ea",
+   "source": "union",
+   "emotion": {
+    "disgusted": 1.0
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.8,
+    "selective_perception": 0.2
+   }
+  },
+  {
+   "contrast_id": 359,
+   "record_id": "RAC9979ABE",
+   "study_key": "10.1016/j.jbtep.2012.04.003",
+   "desc_sha1": "c466a1d74048",
+   "source": "union",
+   "emotion": {
+    "disgusted": 1.0
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "mood_congruent_memory": 0.2,
+    "negativity_bias": 0.6,
+    "threat_superiority_effect": 0.2
+   }
+  },
+  {
+   "contrast_id": 360,
+   "record_id": "R9F500DCCA",
+   "study_key": "10.3389/fpsyg.2023.1086784",
+   "desc_sha1": "420616f58e71",
+   "source": "union",
+   "emotion": {
+    "angry": 0.8,
+    "irate": 0.1,
+    "resentful": 0.1
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "hostile_attribution_bias": 0.2,
+    "interpretation_bias": 0.8
+   }
+  },
+  {
+   "contrast_id": 361,
+   "record_id": "R13A9C59B4",
+   "study_key": "10.1371/journal.pone.0186313",
+   "desc_sha1": "9138cbd9475b",
+   "source": "union",
+   "emotion": {
+    "excluded": 0.45,
+    "lonely": 0.25,
+    "rejected": 0.3
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.65,
+    "negativity_bias": 0.15,
+    "salience_bias": 0.2
+   }
+  },
+  {
+   "contrast_id": 362,
+   "record_id": "RE81E92860",
+   "study_key": "10.1002/bdm.2160",
+   "desc_sha1": "65e7aad9c743",
+   "source": "single_coder:v41flash",
+   "emotion": {
+    "restless": 0.5,
+    "unfulfilled": 0.5
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "present_bias": 0.4,
+    "risk_aversion": 0.6
+   }
+  },
+  {
+   "contrast_id": 363,
+   "record_id": "R052C4F3BB",
+   "study_key": "10.3389/fpubh.2022.1019298",
+   "desc_sha1": "f5eeccdf86aa",
+   "source": "agreed",
+   "emotion": {
+    "threatened": 0.5,
+    "worried": 0.5
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "optimism_bias": 1.0
+   }
+  },
+  {
+   "contrast_id": 364,
+   "record_id": "R490CF1CCD",
+   "study_key": "10.1016/j.janxdis.2010.02.004",
+   "desc_sha1": "5ff3120a4d1a",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.8,
+    "nervous": 0.2
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 1.0
+   }
+  },
+  {
+   "contrast_id": 365,
+   "record_id": "R212539040",
+   "study_key": "10.1007/s10902-022-00583-6",
+   "desc_sha1": "1b2c46f84760",
+   "source": "union",
+   "emotion": {
+    "distressed": 0.35,
+    "gloomy": 0.1,
+    "nervous": 0.275,
+    "upset": 0.275
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "invulnerability_bias": 0.075,
+    "optimism_bias": 0.925
+   }
+  },
+  {
+   "contrast_id": 366,
+   "record_id": "R5562B2E1C",
+   "study_key": "10.3389/fpsyg.2019.01729",
+   "desc_sha1": "2f87f7b929af",
+   "source": "union",
+   "emotion": {
+    "distressed": 0.35,
+    "insecure": 0.3,
+    "threatened": 0.35
+   },
+   "comparison": {
+    "LOWER_LEVEL": 0.5,
+    "secure": 0.25,
+    "self-assured": 0.25
+   },
+   "leaves": {
+    "delay_discounting": 0.7,
+    "present_bias": 0.3
+   }
+  },
+  {
+   "contrast_id": 367,
+   "record_id": "R9145CC514",
+   "study_key": "10.1186/s40359-024-02118-5",
+   "desc_sha1": "095719dc3109",
+   "source": "agreed",
+   "emotion": {
+    "angry": 1.0
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "hostile_attribution_bias": 1.0
+   }
+  },
+  {
+   "contrast_id": 368,
+   "record_id": "R9145CC514",
+   "study_key": "10.1186/s40359-024-02118-5",
+   "desc_sha1": "43acb513dd18",
+   "source": "union",
+   "emotion": {
+    "angry": 1.0
+   },
+   "comparison": {
+    "LOWER_LEVEL": 0.5,
+    "NEUTRAL": 0.5
+   },
+   "leaves": {
+    "hostile_attribution_bias": 1.0
+   }
+  },
+  {
+   "contrast_id": 369,
+   "record_id": "RD7EE0A6A5",
+   "study_key": "10.2147/prbm.s493345",
+   "desc_sha1": "fc4b261382c8",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.25,
+    "fearful": 0.75
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.2,
+    "dread_risk_effect": 0.15,
+    "negativity_bias": 0.25,
+    "probability_neglect": 0.25,
+    "salience_bias": 0.15
+   }
+  },
+  {
+   "contrast_id": 370,
+   "record_id": "R500099B40",
+   "study_key": "10.21203/rs.3.rs-5868868/v1",
+   "desc_sha1": "ea5f29590302",
+   "source": "union",
+   "emotion": {
+    "helpless": 0.25,
+    "powerless": 0.5,
+    "self-assured": 0.25
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "conservatism_bias": 1.0
+   }
+  },
+  {
+   "contrast_id": 371,
+   "record_id": "R500099B40",
+   "study_key": "10.21203/rs.3.rs-5868868/v1",
+   "desc_sha1": "6dc9831afc48",
+   "source": "union",
+   "emotion": {
+    "angry": 0.55,
+    "defiant": 0.25,
+    "proud": 0.1,
+    "self-assured": 0.1
+   },
+   "comparison": {
+    "anxious": 0.55,
+    "helpless": 0.35,
+    "powerless": 0.1
+   },
+   "leaves": {
+    "conservatism_bias": 1.0
+   }
+  },
+  {
+   "contrast_id": 372,
+   "record_id": "R500099B40",
+   "study_key": "10.21203/rs.3.rs-5868868/v1",
+   "desc_sha1": "c30c647e381e",
+   "source": "union",
+   "emotion": {
+    "angry": 0.6,
+    "defiant": 0.2,
+    "proud": 0.1,
+    "self-assured": 0.1
+   },
+   "comparison": {
+    "anxious": 0.6,
+    "helpless": 0.1,
+    "powerless": 0.3
+   },
+   "leaves": {
+    "conjunction_fallacy": 0.3,
+    "representativeness_heuristic": 0.7
+   }
+  },
+  {
+   "contrast_id": 373,
+   "record_id": "RE80AA7646",
+   "study_key": "10.1177/0146167218799717",
+   "desc_sha1": "1ec3513d2c95",
+   "source": "union",
+   "emotion": {
+    "longing": 0.125,
+    "nostalgic": 0.75,
+    "wistful": 0.125
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.25,
+    "loss_aversion": 0.2,
+    "mood_congruent_judgment": 0.15,
+    "risk_aversion": 0.4
+   }
+  },
+  {
+   "contrast_id": 374,
+   "record_id": "RE80AA7646",
+   "study_key": "10.1177/0146167218799717",
+   "desc_sha1": "68ad63113efe",
+   "source": "union",
+   "emotion": {
+    "nostalgic": 1.0
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.25,
+    "mood_congruent_judgment": 0.15,
+    "risk_aversion": 0.6
+   }
+  },
+  {
+   "contrast_id": 375,
+   "record_id": "R6098013A1",
+   "study_key": "10.3389/fpsyg.2016.01703",
+   "desc_sha1": "63acd9ffa35a",
+   "source": "union",
+   "emotion": {
+    "annoyed": 0.5,
+    "frustrated": 0.1,
+    "irritated": 0.4
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "loss_aversion": 0.6,
+    "negativity_bias": 0.4
+   }
+  },
+  {
+   "contrast_id": 376,
+   "record_id": "R04955D447",
+   "study_key": "10.3758/s13415-025-01304-1",
+   "desc_sha1": "f0da6ccb6203",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.275,
+    "nervous": 0.075,
+    "stressed": 0.5,
+    "tense": 0.15
+   },
+   "comparison": {
+    "LOWER_LEVEL": 0.5,
+    "NEUTRAL": 0.5
+   },
+   "leaves": {
+    "loss_aversion": 0.15,
+    "probability_weighting": 0.2,
+    "risk_aversion": 0.65
+   }
+  },
+  {
+   "contrast_id": 377,
+   "record_id": "R8EA609986",
+   "study_key": "10.3758/bf03208251",
+   "desc_sha1": "0fe546c406bc",
+   "source": "union",
+   "emotion": {
+    "melancholic": 0.125,
+    "sorrowful": 0.75,
+    "unhappy": 0.125
+   },
+   "comparison": {
+    "cheerful": 0.125,
+    "happy": 0.75,
+    "joyful": 0.125
+   },
+   "leaves": {
+    "mood_congruent_memory": 1.0
+   }
+  },
+  {
+   "contrast_id": 378,
+   "record_id": "R73B6CD06D",
+   "study_key": "10.1080/02699931.2013.860016",
+   "desc_sha1": "073d6d9cbb85",
+   "source": "union",
+   "emotion": {
+    "gloomy": 0.1,
+    "sorrowful": 0.15,
+    "unhappy": 0.75
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "mood_congruent_memory": 0.8,
+    "source_confusion": 0.2
+   }
+  },
+  {
+   "contrast_id": 379,
+   "record_id": "R636DFF6E4",
+   "study_key": "10.31234/osf.io/yhm3b",
+   "desc_sha1": "e29eb7d69fe5",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.17,
+    "angry": 0.33,
+    "fearful": 0.17,
+    "sorrowful": 0.33
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "delay_discounting": 0.6,
+    "hyperbolic_discounting": 0.2,
+    "present_bias": 0.2
+   }
+  },
+  {
+   "contrast_id": 380,
+   "record_id": "R9AC98C84E",
+   "study_key": "10.1093/abm/kaaa014",
+   "desc_sha1": "8c6fbb7c3d62",
+   "source": "missing",
+   "emotion": {},
+   "comparison": {},
+   "leaves": {}
+  },
+  {
+   "contrast_id": 381,
+   "record_id": "R9AC98C84E",
+   "study_key": "10.1093/abm/kaaa014",
+   "desc_sha1": "33baaba912f8",
+   "source": "single_coder:haiku",
+   "emotion": {
+    "hurt": 0.3,
+    "lonely": 0.15,
+    "rejected": 0.4,
+    "unhappy": 0.15
+   },
+   "comparison": {
+    "content": 0.5,
+    "satisfied": 0.5
+   },
+   "leaves": {
+    "optimism_bias": 0.2,
+    "pessimism_bias": 0.3,
+    "risk_aversion": 0.5
+   }
+  },
+  {
+   "contrast_id": 382,
+   "record_id": "R650611955",
+   "study_key": "10.1007/s00221-021-06098-5",
+   "desc_sha1": "827e7512b5ea",
+   "source": "missing",
+   "emotion": {},
+   "comparison": {},
+   "leaves": {}
+  },
+  {
+   "contrast_id": 383,
+   "record_id": "R650611955",
+   "study_key": "10.1007/s00221-021-06098-5",
+   "desc_sha1": "7e6e911af86d",
+   "source": "single_coder:v41flash",
+   "emotion": {
+    "restless": 0.5,
+    "unfulfilled": 0.5
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "probability_weighting": 0.4,
+    "risk_aversion": 0.6
+   }
+  },
+  {
+   "contrast_id": 384,
+   "record_id": "R650611955",
+   "study_key": "10.1007/s00221-021-06098-5",
+   "desc_sha1": "7e6e911af86d",
+   "source": "single_coder:v41flash",
+   "emotion": {
+    "restless": 0.5,
+    "unfulfilled": 0.5
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "probability_weighting": 0.4,
+    "risk_aversion": 0.6
+   }
+  },
+  {
+   "contrast_id": 385,
+   "record_id": "RCE7B02077",
+   "study_key": "10.2174/0118743501415520250826104543",
+   "desc_sha1": "063cbedeeda3",
+   "source": "union",
+   "emotion": {
+    "happy": 0.55,
+    "joyful": 0.15,
+    "pleased": 0.3
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "mood_congruent_memory": 0.3,
+    "source_confusion": 0.35,
+    "source_monitoring_error": 0.35
+   }
+  },
+  {
+   "contrast_id": 386,
+   "record_id": "RCE7B02077",
+   "study_key": "10.2174/0118743501415520250826104543",
+   "desc_sha1": "afb64b3406f8",
+   "source": "union",
+   "emotion": {
+    "blue": 0.25,
+    "gloomy": 0.1,
+    "sorrowful": 0.4,
+    "unhappy": 0.25
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "source_confusion": 0.35,
+    "source_monitoring_error": 0.65
+   }
+  },
+  {
+   "contrast_id": 387,
+   "record_id": "R25AB2DDE6",
+   "study_key": "10.3389/fpsyg.2023.1060877",
+   "desc_sha1": "1a946fc78acb",
+   "source": "union",
+   "emotion": {
+    "agitated": 0.1,
+    "angry": 0.8,
+    "irritated": 0.1
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.25,
+    "loss_aversion": 0.25,
+    "risk_aversion": 0.25,
+    "risk_compensation": 0.25
+   }
+  },
+  {
+   "contrast_id": 388,
+   "record_id": "R89768A54A",
+   "study_key": "10.3389/fpsyg.2026.1778192",
+   "desc_sha1": "40adfccb0219",
+   "source": "union",
+   "emotion": {
+    "compassionate": 0.5,
+    "concerned": 0.1,
+    "empathetic": 0.15,
+    "moved": 0.1,
+    "sympathetic": 0.15
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.7,
+    "salience_bias": 0.3
+   }
+  },
+  {
+   "contrast_id": 389,
+   "record_id": "R841520591",
+   "study_key": "10.2478/ppb-2014-0053",
+   "desc_sha1": "a2cc3bec7ec1",
+   "source": "union",
+   "emotion": {
+    "cheerful": 0.2,
+    "happy": 0.8
+   },
+   "comparison": {
+    "sorrowful": 0.3,
+    "unhappy": 0.7
+   },
+   "leaves": {
+    "interpretation_bias": 0.15,
+    "mood_congruent_judgment": 0.85
+   }
+  },
+  {
+   "contrast_id": 390,
+   "record_id": "R841520591",
+   "study_key": "10.2478/ppb-2014-0053",
+   "desc_sha1": "8f2b2d5dcb19",
+   "source": "union",
+   "emotion": {
+    "cheerful": 0.125,
+    "delighted": 0.125,
+    "happy": 0.75
+   },
+   "comparison": {
+    "distressed": 0.25,
+    "sorrowful": 0.125,
+    "unhappy": 0.625
+   },
+   "leaves": {
+    "mood_congruent_judgment": 1.0
+   }
+  },
+  {
+   "contrast_id": 391,
+   "record_id": "R841520591",
+   "study_key": "10.2478/ppb-2014-0053",
+   "desc_sha1": "c62e9359c20e",
+   "source": "union",
+   "emotion": {
+    "happy": 0.75,
+    "joyful": 0.25
+   },
+   "comparison": {
+    "sorrowful": 0.25,
+    "unhappy": 0.75
+   },
+   "leaves": {
+    "mood_congruent_judgment": 1.0
+   }
+  },
+  {
+   "contrast_id": 392,
+   "record_id": "R7127FD51D",
+   "study_key": "10.1016/j.msard.2020.102618",
+   "desc_sha1": "965343b7508f",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.2,
+    "anxious": 0.8
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.15,
+    "dread_risk_effect": 0.25,
+    "mood_congruent_judgment": 0.1,
+    "pessimism_bias": 0.25,
+    "probability_neglect": 0.25
+   }
+  },
+  {
+   "contrast_id": 393,
+   "record_id": "RC14A44035",
+   "study_key": "10.1177/14747049211021524",
+   "desc_sha1": "8599bead0b01",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.2,
+    "worried": 0.8
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.25,
+    "emotional_reasoning": 0.15,
+    "mood_congruent_judgment": 0.6
+   }
+  },
+  {
+   "contrast_id": 394,
+   "record_id": "RC14A44035",
+   "study_key": "10.1177/14747049211021524",
+   "desc_sha1": "8599bead0b01",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.2,
+    "worried": 0.8
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.25,
+    "emotional_reasoning": 0.15,
+    "misattribution_of_affect": 0.15,
+    "mood_congruent_judgment": 0.45
+   }
+  },
+  {
+   "contrast_id": 395,
+   "record_id": "RC14A44035",
+   "study_key": "10.1177/14747049211021524",
+   "desc_sha1": "8599bead0b01",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.2,
+    "worried": 0.8
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.2,
+    "misattribution_of_affect": 0.2,
+    "mood_congruent_judgment": 0.3,
+    "negativity_bias": 0.3
+   }
+  },
+  {
+   "contrast_id": 396,
+   "record_id": "R611742756",
+   "study_key": "10.1080/13506285.2019.1676351",
+   "desc_sha1": "fd5b48d9249a",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.25,
+    "anxious": 0.4,
+    "fearful": 0.15,
+    "stressed": 0.1,
+    "uneasy": 0.1
+   },
+   "comparison": {
+    "calm": 0.2,
+    "comfortable": 0.2,
+    "safe": 0.3,
+    "secure": 0.3
+   },
+   "leaves": {
+    "attentional_bias": 0.35,
+    "threat_superiority_effect": 0.65
+   }
+  },
+  {
+   "contrast_id": 397,
+   "record_id": "R3CEFCA755",
+   "study_key": "10.1037/emo0000599",
+   "desc_sha1": "33cc7a79c672",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.15,
+    "anxious": 0.55,
+    "fearful": 0.125,
+    "nervous": 0.075,
+    "stressed": 0.1
+   },
+   "comparison": {
+    "LOWER_LEVEL": 0.5,
+    "NEUTRAL": 0.5
+   },
+   "leaves": {
+    "attentional_bias": 0.65,
+    "salience_bias": 0.35
+   }
+  },
+  {
+   "contrast_id": 398,
+   "record_id": "R3CEFCA755",
+   "study_key": "10.1037/emo0000599",
+   "desc_sha1": "68dfb56c26f9",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.25,
+    "anxious": 0.45,
+    "fearful": 0.2,
+    "stressed": 0.1
+   },
+   "comparison": {
+    "LOWER_LEVEL": 0.5,
+    "NEUTRAL": 0.5
+   },
+   "leaves": {
+    "attentional_bias": 0.65,
+    "salience_bias": 0.35
+   }
+  },
+  {
+   "contrast_id": 399,
+   "record_id": "R3CEFCA755",
+   "study_key": "10.1037/emo0000599",
+   "desc_sha1": "1a051d4d9a1c",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.2,
+    "anxious": 0.35,
+    "fearful": 0.3,
+    "stressed": 0.1,
+    "tense": 0.05
+   },
+   "comparison": {
+    "LOWER_LEVEL": 0.5,
+    "NEUTRAL": 0.5
+   },
+   "leaves": {
+    "attentional_bias": 0.55,
+    "negativity_bias": 0.1,
+    "salience_bias": 0.35
+   }
+  },
+  {
+   "contrast_id": 400,
+   "record_id": "R2C633C697",
+   "study_key": "10.31234/osf.io/7szaw",
+   "desc_sha1": "06ef53f9ba77",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.25,
+    "worried": 0.75
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.15,
+    "mood_congruent_judgment": 0.85
+   }
+  },
+  {
+   "contrast_id": 401,
+   "record_id": "R2C633C697",
+   "study_key": "10.31234/osf.io/7szaw",
+   "desc_sha1": "06ef53f9ba77",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.25,
+    "worried": 0.75
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.15,
+    "mood_congruent_judgment": 0.7,
+    "negativity_bias": 0.15
+   }
+  },
+  {
+   "contrast_id": 402,
+   "record_id": "R2C633C697",
+   "study_key": "10.31234/osf.io/7szaw",
+   "desc_sha1": "06ef53f9ba77",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.25,
+    "worried": 0.75
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.15,
+    "mood_congruent_judgment": 0.7,
+    "negativity_bias": 0.15
+   }
+  },
+  {
+   "contrast_id": 403,
+   "record_id": "R244837897",
+   "study_key": "10.31234/osf.io/25s83",
+   "desc_sha1": "a231ee6c4c6c",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.75,
+    "nervous": 0.125,
+    "tense": 0.125
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.7,
+    "threat_superiority_effect": 0.3
+   }
+  },
+  {
+   "contrast_id": 404,
+   "record_id": "R802DCEADD",
+   "study_key": "10.3390/jemr19050118",
+   "desc_sha1": "549f6b0ec8f5",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.125,
+    "confused": 0.325,
+    "curious": 0.15,
+    "doubtful": 0.15,
+    "frustrated": 0.125,
+    "unsettled": 0.125
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "confirmation_bias": 0.2,
+    "myside_bias": 0.65,
+    "selective_scrutiny": 0.15
+   }
+  },
+  {
+   "contrast_id": 405,
+   "record_id": "R802DCEADD",
+   "study_key": "10.3390/jemr19050118",
+   "desc_sha1": "9a805f604e77",
+   "source": "union",
+   "emotion": {
+    "annoyed": 0.125,
+    "confused": 0.325,
+    "curious": 0.15,
+    "doubtful": 0.15,
+    "frustrated": 0.125,
+    "worried": 0.125
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "biased_assimilation": 0.15,
+    "myside_bias": 0.85
+   }
+  },
+  {
+   "contrast_id": 406,
+   "record_id": "RC105A9868",
+   "study_key": "10.1016/j.obhdp.2006.02.002",
+   "desc_sha1": "741810dcecfd",
+   "source": "union",
+   "emotion": {
+    "dejected": 0.325,
+    "disappointed": 0.425,
+    "discouraged": 0.15,
+    "frustrated": 0.1
+   },
+   "comparison": {
+    "encouraged": 0.2,
+    "happy": 0.275,
+    "hopeful": 0.175,
+    "pleased": 0.25,
+    "satisfied": 0.1
+   },
+   "leaves": {
+    "affect_heuristic": 0.15,
+    "mood_congruent_judgment": 0.7,
+    "optimism_bias": 0.15
+   }
+  },
+  {
+   "contrast_id": 407,
+   "record_id": "RC105A9868",
+   "study_key": "10.1016/j.obhdp.2006.02.002",
+   "desc_sha1": "78026c4e4c71",
+   "source": "union",
+   "emotion": {
+    "disappointed": 0.5,
+    "discouraged": 0.25,
+    "frustrated": 0.15,
+    "upset": 0.1
+   },
+   "comparison": {
+    "encouraged": 0.25,
+    "happy": 0.1,
+    "hopeful": 0.25,
+    "pleased": 0.25,
+    "satisfied": 0.15
+   },
+   "leaves": {
+    "loss_aversion": 0.5,
+    "risk_aversion": 0.5
+   }
+  },
+  {
+   "contrast_id": 408,
+   "record_id": "RBF55A26F9",
+   "study_key": "10.3390/ijerph191811752",
+   "desc_sha1": "fb337c72e9ac",
+   "source": "union",
+   "emotion": {
+    "cheerful": 0.15,
+    "enthusiastic": 0.2,
+    "happy": 0.5,
+    "joyful": 0.15
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.25,
+    "illusory_truth_effect": 0.125,
+    "mood_congruent_judgment": 0.15,
+    "processing_fluency_effect": 0.225,
+    "truth_bias": 0.25
+   }
+  },
+  {
+   "contrast_id": 409,
+   "record_id": "RBF55A26F9",
+   "study_key": "10.3390/ijerph191811752",
+   "desc_sha1": "3a7e3eabff5a",
+   "source": "union",
+   "emotion": {
+    "distressed": 0.325,
+    "gloomy": 0.125,
+    "unhappy": 0.275,
+    "upset": 0.275
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.15,
+    "belief_perseverance": 0.1,
+    "mood_congruent_judgment": 0.1,
+    "negativity_bias": 0.5,
+    "processing_fluency_effect": 0.15
+   }
+  },
+  {
+   "contrast_id": 410,
+   "record_id": "RF786C9B3D",
+   "study_key": "10.31234/osf.io/w7a4f",
+   "desc_sha1": "fa8dfe3a3809",
+   "source": "union",
+   "emotion": {
+    "agitated": 0.3,
+    "distressed": 0.4,
+    "upset": 0.3
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "false_attribution": 0.45,
+    "imagination_inflation": 0.1,
+    "misattribution": 0.15,
+    "misinformation_effect": 0.3
+   }
+  },
+  {
+   "contrast_id": 411,
+   "record_id": "R5DA3D3F21",
+   "study_key": "10.3758/s13414-018-01650-y",
+   "desc_sha1": "671ec5f78af3",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.2,
+    "anxious": 0.8
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.85,
+    "negativity_bias": 0.15
+   }
+  },
+  {
+   "contrast_id": 412,
+   "record_id": "R5DA3D3F21",
+   "study_key": "10.3758/s13414-018-01650-y",
+   "desc_sha1": "26bdf4c93526",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.8,
+    "uneasy": 0.1,
+    "worried": 0.1
+   },
+   "comparison": {
+    "calm": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.8,
+    "negativity_bias": 0.075,
+    "threat_superiority_effect": 0.125
+   }
+  },
+  {
+   "contrast_id": 413,
+   "record_id": "R0DD0FFA91",
+   "study_key": "10.1088/1748-9326/aeb81e",
+   "desc_sha1": "b28bd41d6f94",
+   "source": "union",
+   "emotion": {
+    "happy": 0.55,
+    "hopeful": 0.25,
+    "optimistic": 0.2
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "confirmation_bias": 0.65,
+    "selective_exposure": 0.35
+   }
+  },
+  {
+   "contrast_id": 414,
+   "record_id": "R2B49ABDFC",
+   "study_key": "10.31234/osf.io/5ajuk",
+   "desc_sha1": "c64f692319c8",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.8,
+    "uneasy": 0.2
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "delay_discounting": 0.7,
+    "present_bias": 0.3
+   }
+  },
+  {
+   "contrast_id": 415,
+   "record_id": "RB540E5D04",
+   "study_key": "10.1007/s12144-022-02860-2",
+   "desc_sha1": "b447bf852b95",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.15,
+    "distressed": 0.4,
+    "upset": 0.15,
+    "worried": 0.3
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.45,
+    "dread_risk_effect": 0.4,
+    "probability_neglect": 0.15
+   }
+  },
+  {
+   "contrast_id": 416,
+   "record_id": "RB540E5D04",
+   "study_key": "10.1007/s12144-022-02860-2",
+   "desc_sha1": "14c0ef553fe3",
+   "source": "union",
+   "emotion": {
+    "cheerful": 0.1,
+    "content": 0.125,
+    "enthusiastic": 0.15,
+    "excited": 0.1,
+    "happy": 0.4,
+    "joyful": 0.125
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.6,
+    "mood_congruent_judgment": 0.4
+   }
+  },
+  {
+   "contrast_id": 417,
+   "record_id": "R023913B80",
+   "study_key": "10.1177/0956797612450302",
+   "desc_sha1": "ef816fe7dbe6",
+   "source": "union",
+   "emotion": {
+    "melancholic": 0.2,
+    "sorrowful": 0.3,
+    "unhappy": 0.5
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "present_bias": 1.0
+   }
+  },
+  {
+   "contrast_id": 418,
+   "record_id": "R8C9ADE0ED",
+   "study_key": "10.3389/fpsyg.2017.01759",
+   "desc_sha1": "c59a9f89a730",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.3,
+    "self-conscious": 0.1,
+    "stressed": 0.2,
+    "threatened": 0.4
+   },
+   "comparison": {
+    "LOWER_LEVEL": 0.5,
+    "comfortable": 0.25,
+    "content": 0.25
+   },
+   "leaves": {
+    "overplacement": 0.55,
+    "self_serving_bias": 0.45
+   }
+  },
+  {
+   "contrast_id": 419,
+   "record_id": "R5455DAE24",
+   "study_key": "10.1016/j.jbtep.2014.02.006",
+   "desc_sha1": "619ad5395804",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.55,
+    "fearful": 0.1,
+    "threatened": 0.35
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "mood_congruent_memory": 0.15,
+    "negativity_bias": 0.65,
+    "threat_superiority_effect": 0.2
+   }
+  },
+  {
+   "contrast_id": 420,
+   "record_id": "RD4D3283B4",
+   "study_key": "10.3389/fpsyg.2025.1667136",
+   "desc_sha1": "e3ed184098a9",
+   "source": "union",
+   "emotion": {
+    "regretful": 0.55,
+    "remorseful": 0.25,
+    "uneasy": 0.2
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "loss_aversion": 0.25,
+    "regret_aversion": 0.3,
+    "risk_aversion": 0.45
+   }
+  },
+  {
+   "contrast_id": 421,
+   "record_id": "RD4D3283B4",
+   "study_key": "10.3389/fpsyg.2025.1667136",
+   "desc_sha1": "e3ed184098a9",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.2,
+    "regretful": 0.55,
+    "remorseful": 0.25
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "loss_aversion": 0.1,
+    "omission_bias": 0.15,
+    "regret_aversion": 0.3,
+    "risk_aversion": 0.45
+   }
+  },
+  {
+   "contrast_id": 422,
+   "record_id": "RD4D3283B4",
+   "study_key": "10.3389/fpsyg.2025.1667136",
+   "desc_sha1": "e3ed184098a9",
+   "source": "union",
+   "emotion": {
+    "regretful": 0.55,
+    "remorseful": 0.25,
+    "uneasy": 0.2
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "loss_aversion": 0.15,
+    "omission_bias": 0.1,
+    "regret_aversion": 0.3,
+    "risk_aversion": 0.45
+   }
+  },
+  {
+   "contrast_id": 423,
+   "record_id": "R8EBF65A1B",
+   "study_key": "10.1016/j.actpsy.2026.108068",
+   "desc_sha1": "b029547b4ad6",
+   "source": "union",
+   "emotion": {
+    "compassionate": 0.375,
+    "empathetic": 0.3,
+    "sympathetic": 0.325
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "conformity_bias": 0.85,
+    "social_proof": 0.15
+   }
+  },
+  {
+   "contrast_id": 424,
+   "record_id": "R41BE2A04D",
+   "study_key": "10.1016/j.jecp.2018.10.011",
+   "desc_sha1": "228760717865",
+   "source": "union",
+   "emotion": {
+    "dejected": 0.3,
+    "gloomy": 0.1,
+    "hopeless": 0.15,
+    "sorrowful": 0.2,
+    "unhappy": 0.25
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.7,
+    "negativity_bias": 0.3
+   }
+  },
+  {
+   "contrast_id": 425,
+   "record_id": "R1BD06CA7B",
+   "study_key": "10.1016/j.janxdis.2019.01.002",
+   "desc_sha1": "76d4a807dc77",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.125,
+    "anxious": 0.15,
+    "distressed": 0.375,
+    "sorrowful": 0.125,
+    "upset": 0.225
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.3,
+    "mood_congruent_judgment": 0.2,
+    "negativity_bias": 0.25,
+    "risk_aversion": 0.25
+   }
+  },
+  {
+   "contrast_id": 426,
+   "record_id": "R3FE896F5E",
+   "study_key": "10.1186/s12888-026-08408-z",
+   "desc_sha1": "9be599f01d5a",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.15,
+    "nervous": 0.225,
+    "stressed": 0.5,
+    "tense": 0.125
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "interpretation_bias": 0.8,
+    "negativity_bias": 0.2
+   }
+  },
+  {
+   "contrast_id": 427,
+   "record_id": "R3FE896F5E",
+   "study_key": "10.1186/s12888-026-08408-z",
+   "desc_sha1": "c1112389c5b7",
+   "source": "union",
+   "emotion": {
+    "distressed": 0.2,
+    "stressed": 0.55,
+    "unhappy": 0.125,
+    "upset": 0.125
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "interpretation_bias": 0.8,
+    "negativity_bias": 0.2
+   }
+  },
+  {
+   "contrast_id": 428,
+   "record_id": "R913B11FE5",
+   "study_key": "10.1007/s10608-011-9413-8",
+   "desc_sha1": "2848c3d6c39c",
+   "source": "union",
+   "emotion": {
+    "stressed": 0.8,
+    "tense": 0.2
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "illusion_of_control": 1.0
+   }
+  },
+  {
+   "contrast_id": 429,
+   "record_id": "R6411F258D",
+   "study_key": "10.21203/rs.3.rs-32610/v1",
+   "desc_sha1": "2a0b80ea490c",
+   "source": "union",
+   "emotion": {
+    "worried": 1.0
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.3,
+    "availability_heuristic": 0.3,
+    "negativity_bias": 0.2,
+    "probability_neglect": 0.2
+   }
+  },
+  {
+   "contrast_id": 430,
+   "record_id": "R6411F258D",
+   "study_key": "10.21203/rs.3.rs-32610/v1",
+   "desc_sha1": "35fdf9dbdd75",
+   "source": "union",
+   "emotion": {
+    "stressed": 0.2,
+    "tense": 0.675,
+    "uneasy": 0.125
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.6,
+    "mood_congruent_judgment": 0.2,
+    "probability_neglect": 0.2
+   }
+  },
+  {
+   "contrast_id": 431,
+   "record_id": "R9BF110A12",
+   "study_key": "10.1016/j.jbtep.2018.03.001",
+   "desc_sha1": "169448e03d21",
+   "source": "union",
+   "emotion": {
+    "dejected": 0.1,
+    "gloomy": 0.15,
+    "miserable": 0.25,
+    "sorrowful": 0.25,
+    "unhappy": 0.25
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "delay_discounting": 0.7,
+    "hyperbolic_discounting": 0.15,
+    "present_bias": 0.15
+   }
+  },
+  {
+   "contrast_id": 432,
+   "record_id": "R9F5E8FF17",
+   "study_key": "10.3758/s13415-024-01229-1",
+   "desc_sha1": "f654eccda75d",
+   "source": "union",
+   "emotion": {
+    "agitated": 0.125,
+    "distressed": 0.1,
+    "nervous": 0.15,
+    "stressed": 0.5,
+    "uneasy": 0.125
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "attentional_narrowing": 0.125,
+    "cognitive_tunneling": 0.125,
+    "divided_attention_effect": 0.25,
+    "misinformation_effect": 0.25,
+    "source_confusion": 0.25
+   }
+  },
+  {
+   "contrast_id": 433,
+   "record_id": "R933815DDC",
+   "study_key": "10.3389/ijph.2021.613057",
+   "desc_sha1": "dd31e2860d11",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.25,
+    "worried": 0.75
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.45,
+    "dread_risk_effect": 0.4,
+    "probability_neglect": 0.15
+   }
+  },
+  {
+   "contrast_id": 434,
+   "record_id": "R933815DDC",
+   "study_key": "10.3389/ijph.2021.613057",
+   "desc_sha1": "594fc8989efb",
+   "source": "union",
+   "emotion": {
+    "distressed": 0.25,
+    "tense": 0.75
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.6,
+    "mood_congruent_judgment": 0.4
+   }
+  },
+  {
+   "contrast_id": 435,
+   "record_id": "RB646C1EF9",
+   "study_key": "10.1073/pnas.2012941118",
+   "desc_sha1": "37ceadb74090",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.25,
+    "eager": 0.25,
+    "tense": 0.25,
+    "yearning": 0.25
+   },
+   "comparison": {
+    "calm": 0.25,
+    "eager": 0.25,
+    "relaxed": 0.25,
+    "yearning": 0.25
+   },
+   "leaves": {
+    "attentional_bias": 0.85,
+    "salience_bias": 0.15
+   }
+  },
+  {
+   "contrast_id": 436,
+   "record_id": "R9B276E73B",
+   "study_key": "10.3389/fpsyg.2019.01544",
+   "desc_sha1": "7c8750332ec1",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.75,
+    "nervous": 0.125,
+    "uneasy": 0.125
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "ambiguity_aversion": 0.1,
+    "loss_aversion": 0.2,
+    "probability_weighting": 0.15,
+    "risk_aversion": 0.55
+   }
+  },
+  {
+   "contrast_id": 437,
+   "record_id": "R40DCC021C",
+   "study_key": "10.1037/abn0000405",
+   "desc_sha1": "b4cc73aa3be7",
+   "source": "union",
+   "emotion": {
+    "dejected": 0.1,
+    "despondent": 0.15,
+    "gloomy": 0.15,
+    "melancholic": 0.15,
+    "sorrowful": 0.2,
+    "unhappy": 0.25
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.7,
+    "negativity_bias": 0.3
+   }
+  },
+  {
+   "contrast_id": 438,
+   "record_id": "R8B91E62D8",
+   "study_key": "10.3389/fpsyg.2026.1899506",
+   "desc_sha1": "be67e66c2b81",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.125,
+    "stressed": 0.55,
+    "tense": 0.2,
+    "uneasy": 0.125
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "loss_aversion": 0.2,
+    "present_bias": 0.3,
+    "risk_aversion": 0.5
+   }
+  },
+  {
+   "contrast_id": 439,
+   "record_id": "R8B91E62D8",
+   "study_key": "10.3389/fpsyg.2026.1899506",
+   "desc_sha1": "06b2d3da1dc1",
+   "source": "union",
+   "emotion": {
+    "agitated": 0.125,
+    "annoyed": 0.125,
+    "stressed": 0.5,
+    "tense": 0.125,
+    "uneasy": 0.125
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "delay_discounting": 0.6,
+    "hyperbolic_discounting": 0.1,
+    "present_bias": 0.3
+   }
+  },
+  {
+   "contrast_id": 440,
+   "record_id": "R92C097222",
+   "study_key": "10.1111/risa.14101",
+   "desc_sha1": "91ee3ff9ec89",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.175,
+    "concerned": 0.1,
+    "distressed": 0.4,
+    "worried": 0.325
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.8,
+    "emotional_reasoning": 0.075,
+    "mood_congruent_judgment": 0.125
+   }
+  },
+  {
+   "contrast_id": 441,
+   "record_id": "R1D3BC45E6",
+   "study_key": "10.1038/s41598-021-82229-w",
+   "desc_sha1": "fa443c6922fb",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.7,
+    "uneasy": 0.15,
+    "worried": 0.15
+   },
+   "comparison": {
+    "LOWER_LEVEL": 0.5,
+    "NEUTRAL": 0.5
+   },
+   "leaves": {
+    "probability_neglect": 0.2,
+    "probability_weighting": 0.25,
+    "risk_aversion": 0.55
+   }
+  },
+  {
+   "contrast_id": 442,
+   "record_id": "R030204F46",
+   "study_key": "10.1016/j.cortex.2016.09.001",
+   "desc_sha1": "2136b86af580",
+   "source": "union",
+   "emotion": {
+    "dejected": 0.4,
+    "disappointed": 0.35,
+    "unhappy": 0.25
+   },
+   "comparison": {
+    "happy": 0.3,
+    "pleased": 0.2,
+    "satisfied": 0.5
+   },
+   "leaves": {
+    "mood_congruent_judgment": 0.3,
+    "mood_congruent_memory": 0.7
+   }
+  },
+  {
+   "contrast_id": 443,
+   "record_id": "RDB8E984FC",
+   "study_key": "10.1017/s1461145712000478",
+   "desc_sha1": "0c1093cff204",
+   "source": "union",
+   "emotion": {
+    "blue": 0.15,
+    "melancholic": 0.3,
+    "sorrowful": 0.55
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.65,
+    "mood_congruent_judgment": 0.15,
+    "salience_bias": 0.2
+   }
+  },
+  {
+   "contrast_id": 444,
+   "record_id": "R65B19F846",
+   "study_key": "10.1017/s1930297500005817",
+   "desc_sha1": "a121e181d676",
+   "source": "union",
+   "emotion": {
+    "melancholic": 0.25,
+    "sorrowful": 0.75
+   },
+   "comparison": {
+    "cheerful": 0.25,
+    "happy": 0.5,
+    "joyful": 0.25
+   },
+   "leaves": {
+    "default_effect": 0.15,
+    "status_quo_bias": 0.85
+   }
+  },
+  {
+   "contrast_id": 445,
+   "record_id": "RB56F5075D",
+   "study_key": "10.1007/s10508-008-9346-9",
+   "desc_sha1": "275eaa70d371",
+   "source": "union",
+   "emotion": {
+    "aroused": 1.0
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "motivated_reasoning": 0.3,
+    "optimism_bias": 0.2,
+    "present_bias": 0.2,
+    "visceral_bias": 0.3
+   }
+  },
+  {
+   "contrast_id": 446,
+   "record_id": "RB56F5075D",
+   "study_key": "10.1007/s10508-008-9346-9",
+   "desc_sha1": "509c4ba863c3",
+   "source": "union",
+   "emotion": {
+    "aroused": 0.8,
+    "excited": 0.2
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.25,
+    "hot_cold_empathy_gap": 0.2,
+    "visceral_bias": 0.55
+   }
+  },
+  {
+   "contrast_id": 447,
+   "record_id": "RB56F5075D",
+   "study_key": "10.1007/s10508-008-9346-9",
+   "desc_sha1": "509c4ba863c3",
+   "source": "union",
+   "emotion": {
+    "aroused": 1.0
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "hot_cold_empathy_gap": 0.2,
+    "optimism_bias": 0.25,
+    "risk_aversion": 0.25,
+    "visceral_bias": 0.3
+   }
+  },
+  {
+   "contrast_id": 448,
+   "record_id": "RBAC210AD1",
+   "study_key": "10.1016/j.ijpsycho.2019.10.010",
+   "desc_sha1": "e5ee67305b7c",
+   "source": "union",
+   "emotion": {
+    "cheerful": 0.325,
+    "enthusiastic": 0.1,
+    "happy": 0.425,
+    "joyful": 0.15
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "delay_discounting": 0.7,
+    "hyperbolic_discounting": 0.15,
+    "present_bias": 0.15
+   }
+  },
+  {
+   "contrast_id": 449,
+   "record_id": "R9FAB619BD",
+   "study_key": "10.3390/ijerph182111654",
+   "desc_sha1": "ba58e09dd890",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.8,
+    "worried": 0.2
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.3,
+    "dread_risk_effect": 0.1,
+    "negativity_bias": 0.25,
+    "probability_neglect": 0.2,
+    "threat_superiority_effect": 0.15
+   }
+  },
+  {
+   "contrast_id": 450,
+   "record_id": "R9FAB619BD",
+   "study_key": "10.3390/ijerph182111654",
+   "desc_sha1": "55626e1613d0",
+   "source": "union",
+   "emotion": {
+    "angry": 1.0
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.4,
+    "dread_risk_effect": 0.25,
+    "mood_congruent_judgment": 0.2,
+    "pessimism_bias": 0.15
+   }
+  },
+  {
+   "contrast_id": 451,
+   "record_id": "R9FAB619BD",
+   "study_key": "10.3390/ijerph182111654",
+   "desc_sha1": "6c3912a81ba7",
+   "source": "union",
+   "emotion": {
+    "blue": 0.25,
+    "sorrowful": 0.55,
+    "worried": 0.2
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.3,
+    "mood_congruent_judgment": 0.2,
+    "negativity_bias": 0.25,
+    "threat_superiority_effect": 0.25
+   }
+  },
+  {
+   "contrast_id": 452,
+   "record_id": "RDE595410A",
+   "study_key": "10.31234/osf.io/d3xfh",
+   "desc_sha1": "9000de9a975b",
+   "source": "union",
+   "emotion": {
+    "gloomy": 0.15,
+    "hopeless": 0.15,
+    "melancholic": 0.15,
+    "sorrowful": 0.45,
+    "unhappy": 0.1
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.85,
+    "negativity_bias": 0.15
+   }
+  },
+  {
+   "contrast_id": 453,
+   "record_id": "R7CBC05B77",
+   "study_key": "10.1007/s00406-023-01582-1",
+   "desc_sha1": "0ef88c3468dd",
+   "source": "union",
+   "emotion": {
+    "dejected": 0.25,
+    "melancholic": 0.15,
+    "sorrowful": 0.35,
+    "unhappy": 0.25
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "attentional_bias": 0.75,
+    "mood_congruent_judgment": 0.1,
+    "salience_bias": 0.15
+   }
+  },
+  {
+   "contrast_id": 454,
+   "record_id": "R164B39C36",
+   "study_key": "10.3389/fpsyg.2018.02679",
+   "desc_sha1": "f531eacd5d6e",
+   "source": "union",
+   "emotion": {
+    "amused": 0.8,
+    "happy": 0.2
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "affect_heuristic": 0.55,
+    "mood_congruent_judgment": 0.45
+   }
+  },
+  {
+   "contrast_id": 455,
+   "record_id": "R69D09916F",
+   "study_key": "10.1371/journal.pone.0251480",
+   "desc_sha1": "55077f5d3a18",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.75,
+    "worried": 0.25
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "delay_discounting": 0.7,
+    "hyperbolic_discounting": 0.15,
+    "present_bias": 0.15
+   }
+  },
+  {
+   "contrast_id": 456,
+   "record_id": "RA9A5C0F7D",
+   "study_key": "10.3389/fpsyg.2015.00468",
+   "desc_sha1": "babdbc50bfd9",
+   "source": "union",
+   "emotion": {
+    "agitated": 0.125,
+    "distressed": 0.375,
+    "unhappy": 0.275,
+    "upset": 0.225
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "delay_discounting": 0.375,
+    "hyperbolic_discounting": 0.125,
+    "present_bias": 0.5
+   }
+  },
+  {
+   "contrast_id": 457,
+   "record_id": "RA9A5C0F7D",
+   "study_key": "10.3389/fpsyg.2015.00468",
+   "desc_sha1": "8e0a4a7d069c",
+   "source": "union",
+   "emotion": {
+    "cheerful": 0.125,
+    "happy": 0.55,
+    "joyful": 0.125,
+    "pleased": 0.2
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "delay_discounting": 0.3,
+    "hyperbolic_discounting": 0.15,
+    "present_bias": 0.55
+   }
+  },
+  {
+   "contrast_id": 458,
+   "record_id": "RCB41E4C1E",
+   "study_key": "10.1093/scan/nsaf093",
+   "desc_sha1": "7024cf7f7bdf",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.2,
+    "anxious": 0.65,
+    "fearful": 0.15
+   },
+   "comparison": {
+    "NEUTRAL": 0.5,
+    "safe": 0.5
+   },
+   "leaves": {
+    "affect_heuristic": 0.3,
+    "attentional_bias": 0.15,
+    "illusion_of_validity": 0.1,
+    "mood_congruent_judgment": 0.2,
+    "negativity_bias": 0.25
+   }
+  },
+  {
+   "contrast_id": 459,
+   "record_id": "R4B5F42505",
+   "study_key": "10.3389/fnins.2014.00082",
+   "desc_sha1": "87d28ef4e066",
+   "source": "union",
+   "emotion": {
+    "anxious": 0.275,
+    "nervous": 0.075,
+    "stressed": 0.55,
+    "tense": 0.1
+   },
+   "comparison": {
+    "NEUTRAL": 1.0
+   },
+   "leaves": {
+    "certainty_effect": 0.2,
+    "loss_aversion": 0.2,
+    "risk_aversion": 0.6
+   }
+  },
+  {
+   "contrast_id": 460,
+   "record_id": "R321F64D44",
+   "study_key": "10.1126/sciadv.aau3413",
+   "desc_sha1": "1debf047541b",
+   "source": "union",
+   "emotion": {
+    "afraid": 0.2,
+    "anxious": 0.3,
+    "fearful": 0.25,
+    "stressed": 0.1,
+    "uneasy": 0.15
+   },
+   "comparison": {
+    "LOWER_LEVEL": 0.5,
+    "NEUTRAL": 0.5
+   },
+   "leaves": {
+    "affect_heuristic": 0.45,
+    "mood_congruent_judgment": 0.4,
+    "visceral_bias": 0.15
+   }
+  },
+  {
+   "contrast_id": 461,
+   "record_id": "R9068B5A99",
+   "study_key": "10.21203/rs.3.rs-1110303/v1",
+   "desc_sha1": "69e6af812427",
+   "source": "union",
+   "emotion": {
+    "happy": 0.425,
+    "joyful": 0.075,
+    "melancholic": 0.075,
+    "sorrowful": 0.25,
+    "unhappy": 0.175
+   },
+   "comparison": {
+    "afraid": 0.25,
+    "angry": 0.25,
+    "happy": 0.25,
+    "sorrowful": 0.25
+   },
+   "leaves": {
+    "mood_congruent_memory": 1.0
+   }
+  },
+  {
+   "contrast_id": 462,
+   "record_id": "R70D8E366C",
+   "study_key": "10.1002/brb3.38",
+   "desc_sha1": "33b26ce03aa0",
+   "source": "union",
+   "emotion": {
+    "sorrowful": 0.625,
+    "unhappy": 0.375
+   },
+   "comparison": {
+    "content": 0.125,
+    "happy": 0.75,
+    "joyful": 0.125
+   },
+   "leaves": {
+    "attentional_bias": 0.85,
+    "negativity_bias": 0.15
+   }
+  },
+  {
+   "contrast_id": 463,
+   "record_id": "R70D8E366C",
+   "study_key": "10.1002/brb3.38",
+   "desc_sha1": "09531cad8f56",
+   "source": "union",
+   "emotion": {
+    "blue": 0.25,
+    "sorrowful": 0.75
+   },
+   "comparison": {
+    "cheerful": 0.2,
+    "happy": 0.8
+   },
+   "leaves": {
+    "attentional_bias": 0.65,
+    "negativity_bias": 0.2,
+    "threat_superiority_effect": 0.15
+   }
+  },
+  {
+   "contrast_id": 464,
+   "record_id": "R5A5136950",
+   "study_key": "10.1371/journal.pone.0209900",
+   "desc_sha1": "a0b38f42daea",
+   "source": "union",
+   "emotion": {
+    "discomforted": 0.25,
+    "pleased": 0.25,
+    "unhappy": 0.25,
+    "upset": 0.25
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "sunk_cost_fallacy": 1.0
+   }
+  },
+  {
+   "contrast_id": 465,
+   "record_id": "R5A5136950",
+   "study_key": "10.1371/journal.pone.0209900",
+   "desc_sha1": "8723ae891f16",
+   "source": "union",
+   "emotion": {
+    "discomforted": 0.2,
+    "happy": 0.25,
+    "pleased": 0.55
+   },
+   "comparison": {
+    "LOWER_LEVEL": 0.5,
+    "disgusted": 0.25,
+    "distressed": 0.25
+   },
+   "leaves": {
+    "sunk_cost_fallacy": 1.0
+   }
+  },
+  {
+   "contrast_id": 466,
+   "record_id": "R5A5136950",
+   "study_key": "10.1371/journal.pone.0209900",
+   "desc_sha1": "a0b38f42daea",
+   "source": "union",
+   "emotion": {
+    "annoyed": 0.1,
+    "distressed": 0.25,
+    "uneasy": 0.15,
+    "unhappy": 0.25,
+    "upset": 0.25
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "sunk_cost_fallacy": 1.0
+   }
+  },
+  {
+   "contrast_id": 467,
+   "record_id": "R5A5136950",
+   "study_key": "10.1371/journal.pone.0209900",
+   "desc_sha1": "82d61f50f0b9",
+   "source": "union",
+   "emotion": {
+    "disappointed": 0.25,
+    "discomforted": 0.25,
+    "pleased": 0.25,
+    "unhappy": 0.25
+   },
+   "comparison": {
+    "LOWER_LEVEL": 1.0
+   },
+   "leaves": {
+    "sunk_cost_fallacy": 1.0
+   }
+  }
+ ]
+}

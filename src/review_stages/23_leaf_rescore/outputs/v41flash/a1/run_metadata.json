@@ -1,0 +1,50 @@
+{
+  "model": "v41flash",
+  "label": "DeepSeek V4.1 Flash",
+  "model_id": "deepseek/deepseek-v4.1-flash",
+  "readout": "logprob",
+  "endpoint": {
+    "provider": "cohere",
+    "quantizations": [
+      "fp8"
+    ],
+    "prompt_usd_m": 0.195,
+    "completion_usd_m": 0.66
+  },
+  "temperature": 0.0,
+  "reasoning": {
+    "enabled": false
+  },
+  "seed": 20261213,
+  "instrument_hash": "5c7abdb20e",
+  "taxonomy_file": "src/ontologies/taxonomy/taxonomy_cognitive_biases_cyberrelevant.json",
+  "taxonomy_sha1": "6744ca5c8d12",
+  "definitions_file": "src/ontologies/taxonomy/leaf_definitions.json",
+  "definitions_sha1": "3acc30136fa6",
+  "leaves": 258,
+  "emotions": 239,
+  "part": "matrix",
+  "pass": "a1",
+  "samples_k": null,
+  "max_batch_size": 20,
+  "batches_per_emotion": 13,
+  "retest_leaves_per_emotion": null,
+  "randomisation_tags": [
+    "a1"
+  ],
+  "calls_done": 3107,
+  "calls_planned": 3107,
+  "cells_long_rows": 61662,
+  "cells_complete": true,
+  "providers": [
+    "Cohere"
+  ],
+  "assembled_utc": "2026-12-16T00:04:12Z",
+  "matrix_complete": true,
+  "readout_summary": {
+    "distinct_values_readout": 9746,
+    "distinct_values_stated": 133,
+    "r_readout_stated": 0.9830400607814033,
+    "share_p_sign_below_0_80": 0.23752067724043982
+  }
+}

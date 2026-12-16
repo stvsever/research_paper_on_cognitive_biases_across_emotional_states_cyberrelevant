@@ -9,9 +9,8 @@ deterministic and re-runnable offline.
 Stage order
     1  data assets                taxonomy, emotion lexicon, V-A-C-U-S matrix
     2  bias sensitivity profiles  family-level component weights (frozen)
-    3  analytical ECBSS           component-weighted linear benchmark
     4  direct ECBSS               primary 239 x 11 elicited matrix
-    5  core statistics            clustering, PCA, UMAP, mixed model, validation
+    5  core statistics            clustering, PCA, UMAP, mixed model
     6  advanced statistics        factor analysis, bootstrap, permutation, ANOVA
     7  network analysis           bipartite cluster-family graph
     8  figures                    main + supplementary (incl. meta-analysis)
@@ -145,22 +144,6 @@ def run_pipeline(force: bool = False, skip_figures: bool = False) -> None:
     if provenance:
         print(f"  Primary elicitation: {provenance.get('run_id')} / {provenance.get('model')}")
 
-    # ── 2. Bias-family sensitivity profiles ─────────────────────────────────
-    _banner(2, N, "Bias-family dimensional sensitivity profiles...")
-    profiles_path = OUTPUTS / "bias_sensitivity_profiles.json"
-    if not profiles_path.exists():
-        raise SystemExit("Missing bias_sensitivity_profiles.json - run the elicitation stage first")
-    bias_profiles = json.loads(profiles_path.read_text())
-    print(f"  Loaded {len(bias_profiles)} family profiles")
-
-    # ── 3. Analytical ECBSS benchmark ───────────────────────────────────────
-    _banner(3, N, "Analytical ECBSS benchmark...")
-    from analysis.ecbss_scorer import compute_analytical_ecbss, save_analytical_ecbss
-
-    analytical_ecbss = compute_analytical_ecbss(emotion_df, bias_profiles)
-    save_analytical_ecbss(analytical_ecbss)
-    print(f"  Analytical matrix: {analytical_ecbss.shape}")
-
     # ── 4. Direct ECBSS matrix ──────────────────────────────────────────────
     _banner(4, N, "Primary elicited ECBSS matrix...")
     direct_path = OUTPUTS / "ecbss_direct.csv"
@@ -174,14 +157,12 @@ def run_pipeline(force: bool = False, skip_figures: bool = False) -> None:
     from analysis.statistical_analysis import (
         cluster_emotions, get_emotion_cluster_profiles, hierarchical_clustering_emotions,
         hierarchical_clustering_biases, run_pca, run_umap, compute_cluster_ecbss,
-        run_mixed_effects_regression, validate_analytical_vs_direct,
-        test_composite_non_additivity, compute_summary_stats,
+        run_mixed_effects_regression, compute_summary_stats,
     )
 
     common = emotion_df.index.intersection(direct_ecbss.index)
     primary = direct_ecbss.loc[common]
     emotion_aligned = emotion_df.loc[common]
-    analytical_aligned = analytical_ecbss.loc[analytical_ecbss.index.intersection(common)]
     print(f"  Aligned emotions: {len(common)}")
 
     cluster_labels, _ = cluster_emotions(emotion_aligned)
@@ -209,10 +190,8 @@ def run_pipeline(force: bool = False, skip_figures: bool = False) -> None:
         print("  UMAP: recomputed")
 
     regression_results = run_mixed_effects_regression(primary, emotion_aligned)
-    validation = validate_analytical_vs_direct(analytical_aligned, primary)
-    composite_df = test_composite_non_additivity(primary, emotion_aligned)
     summary = compute_summary_stats(primary, cluster_labels)
-    print(f"  Mixed model + validation (r={validation['pearson_r']:.3f}) + composite tests complete")
+    print("  Mixed model complete")
     print(f"  Summary: {summary['pct_amplifying']:.1f}% amplifying / "
           f"{summary['pct_attenuating']:.1f}% attenuating")
 
@@ -246,20 +225,17 @@ def run_pipeline(force: bool = False, skip_figures: bool = False) -> None:
         import subprocess
 
         subprocess.run([sys.executable, str(ROOT / "src/analysis/generate_figures_v2.py")], check=True)
-        if (META_OUT / "10_calibration_results.json").exists():
-            from analysis.visualizations_meta import run_meta_figures
-
-            run_meta_figures(include_reliability=(REL_OUT / "test_retest_metrics.json").exists())
-        else:
-            print("  Meta-analysis figures skipped - Stage 18 outputs not present yet")
+        from analysis.visualizations_meta import (fig4_meta_calibration, figS_meta_evidence, figS_meta_forest,
+                                                  figS_meta_prisma)
+        for f in (figS_meta_prisma, figS_meta_forest, figS_meta_evidence, fig4_meta_calibration):
+            f()
 
     # ── 9. Tables ───────────────────────────────────────────────────────────
     _banner(9, N, "Table generation...")
     import subprocess
 
     subprocess.run([sys.executable, str(ROOT / "src/analysis/generate_tables.py")], check=True)
-    if (META_OUT / "10_calibration_results.json").exists():
-        subprocess.run([sys.executable, str(ROOT / "src/meta_analysis/11_generate_tables.py")], check=True)
+    subprocess.run([sys.executable, str(ROOT / "src/meta_analysis/11_generate_tables.py")], check=True)
 
     # ── 10. Results summary ─────────────────────────────────────────────────
     _banner(10, N, "Assembling results summary...")
@@ -285,8 +261,6 @@ def run_pipeline(force: bool = False, skip_figures: bool = False) -> None:
         "family_means": {short.get(k, k): float(v) for k, v in family_means.items()},
         "cluster_means": {int(k): float(v) for k, v in cluster_means.items()},
         "cluster_sizes": {int(k): int(v) for k, v in cluster_labels.value_counts().items()},
-        "validation_pearson_r": float(validation["pearson_r"]),
-        "validation_spearman_r": float(validation["spearman_r"]),
         "top_amplifying": summary["top_amplifying"][:8],
         "top_attenuating": summary["top_attenuating"][:8],
         "network_density": float(net_metrics["density"]),
@@ -321,14 +295,6 @@ def run_pipeline(force: bool = False, skip_figures: bool = False) -> None:
     if (META_OUT / "08_meta_results.json").exists():
         results["meta_analysis"] = json.loads((META_OUT / "08_meta_results.json").read_text())
         results["meta_subgroup_contrasts"] = _meta_subgroup_contrasts(results["meta_analysis"])
-    if (META_OUT / "10_calibration_results.json").exists():
-        # The matrix-cell comparison is archived, not reported (see archived_track.py).
-        from analysis.archived_track import split_calibration, write_archive
-
-        cal = json.loads((META_OUT / "10_calibration_results.json").read_text())
-        results["calibration"] = split_calibration(cal)[0]
-        write_archive(cal)
-        results["criterion_summary"] = _criterion_summary(results["calibration"])
     rel = REL_OUT / "test_retest_metrics.json"
     if rel.exists():
         results["reliability"] = json.loads(rel.read_text())

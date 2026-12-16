@@ -1,58 +1,58 @@
 {
   "emotion_level": {
     "shares_of_total_ss": {
-      "bias_family": 0.16077027697707405,
-      "emotion_cluster": 0.05596788845096527,
-      "emotion_identity": 0.3749328761126684,
-      "emotion_within_cluster": 0.3189649876617031,
-      "emotion_by_family_interaction": 0.46429684691025763
+      "bias_family": 0.3101056391931164,
+      "emotion_cluster": 0.08900918248572508,
+      "emotion_identity": 0.4029283913315611,
+      "emotion_within_cluster": 0.3139192088458361,
+      "emotion_by_family_interaction": 0.2869659694753225
     },
     "SS": {
-      "emotion": 76353594.84421453,
-      "emotion_within_cluster": 64955956.089839086,
-      "interaction": 94552213.46281478
+      "emotion": 9426444.26678106,
+      "emotion_within_cluster": 7344088.900457409,
+      "interaction": 6713522.243449902
     },
     "cluster_test_on_emotion_means": {
-      "F": 8.176770814046705,
+      "F": 13.213042677715729,
       "df1": 5,
       "df2": 233,
-      "p": 3.939567520208113e-07
+      "p": 2.4476592835035984e-11
     },
     "family_test_against_interaction": {
-      "F": 82.41134131143349,
+      "F": 257.1912699715028,
       "df1": 10,
       "df2": 2380,
-      "p": 8.038261657717235e-146
+      "p": 0.0
     },
     "note": "emotion + family + interaction = total; emotion = cluster + emotion within cluster. The cell-level cluster and family F tests below are kept for reference only."
   },
   "emotion_cluster": {
-    "SS": 11397638.754375443,
+    "SS": 2082355.3663236508,
     "df": 5,
-    "MS": 2279527.7508750884,
-    "F": 37.34232566107148,
-    "p": 4.2983594742671264e-37,
-    "eta_squared": 0.06668959274865477
+    "MS": 416471.07326473016,
+    "F": 77.41279107100583,
+    "p": 6.952031910616493e-76,
+    "eta_squared": 0.12901856797556963
   },
   "bias_family": {
-    "SS": 32740229.980821617,
+    "SS": 7254871.0578773655,
     "df": 10,
-    "MS": 3274022.998082162,
-    "F": 53.6337550482934,
-    "p": 1.2250638650027674e-98,
-    "eta_squared": 0.1703017037347075
+    "MS": 725487.1057877366,
+    "F": 134.85205900328003,
+    "p": 1.2710165142926754e-227,
+    "eta_squared": 0.34040479138886287
   },
   "residual": {
-    "SS": 159508169.55265385,
+    "SS": 14057611.143907312,
     "df": 2613,
-    "MS": 61044.07560377109
+    "MS": 5379.874146156644
   },
   "total": {
-    "SS": 203646038.28785092,
+    "SS": 23394837.568108328,
     "df": 2628,
     "N": 2629
   },
-  "grand_mean": 151.4923925446938,
+  "grand_mean": 122.29794598706732,
   "n_emotions": 239,
   "n_families": 11
 }

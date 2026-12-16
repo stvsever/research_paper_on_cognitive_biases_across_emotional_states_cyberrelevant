@@ -192,120 +192,113 @@ def main() -> None:
     emotion_df = load_emotion_scores()
     ecbss_df = pd.read_csv(OUTPUTS / "ecbss_direct.csv", index_col="emotion")
     regression_results = json.loads((OUTPUTS / "regression_results.json").read_text())
-    bias_profiles = json.loads((OUTPUTS / "bias_sensitivity_profiles.json").read_text())
     cluster_ecbss = pd.read_csv(OUTPUTS / "cluster_ecbss.csv", index_col="emotion_cluster")
     cluster_labels = pd.read_csv(OUTPUTS / "emotion_cluster_labels.csv").set_index("emotion")["emotion_cluster"]
 
-    # Table 1 / Supplementary Table S1: taxonomy summary
-    family_stats = (
-        taxonomy_df.groupby("family")
-        .agg(N_clusters=("cluster", "nunique"), N_biases=("leaf_bias", "count"))
-        .reset_index()
-    )
-    family_mean_ecbss = ecbss_df.mean().rename("Mean_ECBSS")
-    family_stats = family_stats.merge(
-        family_mean_ecbss.reset_index().rename(columns={"index": "family"}),
-        on="family", how="left"
-    )
-    family_stats["Family"] = family_stats["family"].map(lambda x: esc(SHORT.get(x, x)))
-    family_stats = family_stats.sort_values("Mean_ECBSS", ascending=False)
+    s23 = ROOT / "src/review_stages/23_leaf_rescore/analysis/tables"
+    leaf = pd.read_csv(OUTPUTS / "ecbss_leaf.csv", index_col="emotion")
+    sd_leaf = float(np.nanstd(leaf.to_numpy(dtype=float), ddof=1))
+    tax = taxonomy_df.set_index("leaf_bias")
 
+    # Main Table 1: the nested mixed model of the five-model mean (Stage 23)
+    coef = pd.read_csv(s23 / "main_model_coefficients.csv")
+    coef = coef[coef["target"] == "five_model_mean"].set_index("term")
+    vc = pd.read_csv(s23 / "main_model_variance_components.csv")
+    vc = vc[vc["target"] == "five_model_mean"].set_index("level")
+    names = {"intercept": "Intercept", "V": "Valence (V)", "A": "Arousal (A)", "C": "Control (C)",
+             "U": "Uncertainty (U)", "S": "Social orientation (S)"}
     lines = [
-        r"\begin{tabularx}{\linewidth}{Xccr}",
+        r"\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrr@{}}",
         r"\toprule",
-        r"Bias family & $n_{\mathrm{clusters}}$ & $n_{\mathrm{biases}}$ & Mean ECBSS \\",
+        r"Predictor & $\beta^{*}$ [95\% CI] & $p$ & Permutation $p$ & $\beta$ (points per $SD$) & $SE$ \\",
         r"\midrule",
     ]
-    for _, row in family_stats.iterrows():
-        mean_ecbss = f"{row['Mean_ECBSS']:+.0f}" if pd.notna(row.get('Mean_ECBSS')) else "n/a"
-        lines.append(f"{row['Family']} & {int(row['N_clusters'])} & {int(row['N_biases'])} & {mean_ecbss} \\\\")
-    lines += [
-        r"\midrule",
-        rf"\textit{{Total/Mean}} & {int(family_stats['N_clusters'].sum())} & {int(family_stats['N_biases'].sum())} & {family_stats['Mean_ECBSS'].mean():+.0f} \\",
-        r"\bottomrule",
-        r"\end{tabularx}",
-    ]
-    write_table("table1_taxonomy.tex", "\n".join(lines))
+    for t in ["intercept"] + DIMS:
+        r = coef.loc[t]
+        lo, hi = r["ci_low"] / sd_leaf, r["ci_high"] / sd_leaf
+        perm = "" if t == "intercept" or pd.isna(r["freedman_lane_p"]) else _fmt_p(float(r["freedman_lane_p"]))
+        lines.append(rf"{names[t]} & ${r['standardised']:+.2f}$ $[{lo:+.2f}, {hi:+.2f}]$ & {_fmt_p(float(r['p']))} & "
+                     rf"{perm} & ${r['estimate']:+.1f}$ & {r['se']:.1f} \\")
+    shares = "; ".join(f"{lab} {100 * vc.loc[k, 'share']:.1f}\\%" for k, lab in
+                       (("emotion", "emotion"), ("family", "family"), ("cluster", "cluster"), ("leaf", "bias"),
+                        ("residual", "residual")))
+    lines += [r"\midrule", rf"Variance shares & \multicolumn{{5}}{{l}}{{{shares}}} \\", r"\bottomrule",
+              r"\end{tabular*}"]
+    write_table("table_mixed_effects.tex", "\n".join(lines))
 
-    # Table 2 / Supplementary Table S2: top amplifying + attenuating pairs
-    pairs_df = (
-        ecbss_df.reset_index()
-        .melt(id_vars="emotion", var_name="family", value_name="ecbss")
-        .sort_values("ecbss", ascending=False)
-    )
-    top_amp = pairs_df.head(8)
-    top_att = pairs_df.tail(8).sort_values("ecbss")
-
-    # Add cluster assignment for each emotion
+    # Supplementary Table S2: the 12 strongest amplifying and attenuating emotion-bias pairs
+    z = leaf / sd_leaf
+    long = z.stack().rename("v").reset_index().rename(columns={"level_1": "leaf_bias"})
+    long["family"] = long["leaf_bias"].map(tax["family"])
+    long["label"] = long["leaf_bias"].map(tax["leaf_label"])
     emotion_to_cluster = cluster_labels.to_dict()
-
     lines = [
-        r"\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\centering\arraybackslash}p{1.3cm}>{\centering\arraybackslash}p{1.9cm}@{}}",
+        r"\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}X"
+        r">{\raggedright\arraybackslash}p{3.6cm}>{\raggedleft\arraybackslash}p{1.2cm}>{\raggedright\arraybackslash}p{2.5cm}@{}}",
         r"\toprule",
-        r"Emotion & Bias family & ECBSS & Cluster \\",
+        r"Emotion & Bias & Family & Shift & Emotion cluster \\",
         r"\midrule",
-        r"\multicolumn{4}{@{}l}{\textbf{Highest amplifying pairs}} \\[2pt]",
     ]
-    for _, row in top_amp.iterrows():
-        em = str(row['emotion'])
-        cl = emotion_to_cluster.get(em, "?")
-        cl_label = CLUSTER_SHORT.get(int(cl), str(cl)) if cl != "?" else "?"
-        lines.append(
-            f"{esc(em.title())} & {esc(SHORT[row['family']])} & $+${row['ecbss']:.0f} & {cl_label} \\\\"
-        )
-    lines += [r"\midrule", r"\multicolumn{4}{@{}l}{\textbf{Strongest attenuating pairs}} \\[2pt]"]
-    for _, row in top_att.iterrows():
-        em = str(row['emotion'])
-        cl = emotion_to_cluster.get(em, "?")
-        cl_label = CLUSTER_SHORT.get(int(cl), str(cl)) if cl != "?" else "?"
-        lines.append(
-            f"{esc(em.title())} & {esc(SHORT[row['family']])} & ${row['ecbss']:.0f}$ & {cl_label} \\\\"
-        )
-    lines += [r"\bottomrule", r"\end{tabularx}"]
+    for title, sel in (("Strongest amplifying pairs", long.nlargest(12, "v")),
+                       ("Strongest attenuating pairs", long.nsmallest(12, "v"))):
+        lines.append(rf"\multicolumn{{5}}{{@{{}}l}}{{\textbf{{{title}}}}} \\[2pt]")
+        for _, r in sel.iterrows():
+            cl = emotion_to_cluster.get(r["emotion"])
+            lines.append(f"{esc(str(r['emotion']))} & {esc(str(r['label']))} & {esc(SHORT[r['family']])} & "
+                         f"${r['v']:+.2f}$ & {esc(CLUSTER_LABELS.get(int(cl), '')) if cl is not None else ''} \\\\")
+        lines.append(r"\midrule")
+    lines[-1] = r"\bottomrule"
+    lines.append(r"\end{tabularx}")
     write_table("table2_top_pairs.tex", "\n".join(lines))
 
-    # Table 3 / Supplementary Table S3: per-family regression coefficients
-    per_family = regression_results["per_family"]
-    ordered_families = [f for f in SHORT if f in per_family]
+    # Supplementary Table S3: family-specific slopes (standardised) and within-family R2
+    sl = pd.read_csv(s23 / "component_slopes_by_family.csv")
+    sl = sl[sl["target"] == "five_model_mean"]
+    r2 = pd.read_csv(s23 / "component_r2_by_family.csv")
+    r2 = r2[(r2["target"] == "five_model_mean")]
+    r2f = r2[r2["spec"] == "five_components"].set_index("family")
+    r2v = r2[r2["spec"].str.contains("valence")].set_index("family") if r2["spec"].str.contains("valence").any() else None
     lines = [
-        r"\begin{tabularx}{\linewidth}{X" + "r" * (len(DIMS) + 1) + "}",
+        r"\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}",
         r"\toprule",
-        "Bias family & " + " & ".join(f"$\\beta_{{{d}}}$" for d in DIMS) + r" & $R^2$ \\",
+        "Bias family & " + " & ".join(f"$\\beta^{{*}}_{{{d}}}$" for d in DIMS) + r" & $R^2$ & $R^2_{V}$ \\",
         r"\midrule",
     ]
-    for fam in ordered_families:
-        res = per_family[fam]
-        coeffs = []
-        for dim in DIMS:
-            beta = float(res["params"].get(dim, 0))
-            p = float(res["pvalues"].get(dim, 1))
-            sig = "***" if p < 0.001 else ("**" if p < 0.01 else ("*" if p < 0.05 else ""))
-            coeffs.append(f"${beta:.1f}{'^{' + sig + '}' if sig else ''}$")
-        lines.append(
-            f"{esc(SHORT[fam])} & " + " & ".join(coeffs) + f" & {float(res['rsquared']):.3f} \\\\"
-        )
-    lines += [r"\bottomrule", r"\end{tabularx}"]
+    for fam in [f for f in SHORT if f in set(sl["family"])]:
+        sub = sl[sl["family"] == fam].set_index("component")
+        cells = []
+        for d in DIMS:
+            b, se = float(sub.loc[d, "beta_reml"]), float(sub.loc[d, "se_reml"])
+            zv = abs(b / se) if se > 0 else 0
+            sig = "***" if zv > 3.29 else ("**" if zv > 2.58 else ("*" if zv > 1.96 else ""))
+            cells.append(f"${b:+.2f}{'^{' + sig + '}' if sig else ''}$")
+        rv = f"{float(r2v.loc[fam, 'r2_within_family']):.3f}" if r2v is not None and fam in r2v.index else ""
+        lines.append(f"{esc(SHORT[fam])} ({int(r2f.loc[fam, 'n_leaves'])}) & " + " & ".join(cells) +
+                     f" & {float(r2f.loc[fam, 'r2_within_family']):.3f} & {rv} \\\\")
+    lines += [r"\bottomrule", r"\end{tabular*}"]
     write_table("table3_regression.tex", "\n".join(lines))
 
-    # Main Table 1: component model with crossed random intercepts for emotion and family
-    perm_path = OUTPUTS / "permutation_test_regression.json"
-    if "crossed_standardised" in regression_results and perm_path.exists():
-        perm = json.loads(perm_path.read_text())
-        write_table("table_mixed_effects.tex", make_mixed_effects_table(regression_results, perm))
-        write_table("tableS_permutation.tex", make_permutation_table(regression_results, perm))
-
-    # Table 4 / Supplementary Table S8: dimensional sensitivity profiles
+    # Supplementary Table: test-retest agreement of the bias-level instrument (Stage 23)
+    labels = {"five_model_mean": "Five-model mean", "v41flash": "DeepSeek V4.1 Flash", "haiku": "Claude Haiku 5.5",
+              "luna": "GPT-6 Luna", "muse": "Muse Ember", "glm": "GLM-5.3 Flash"}
+    ri = pd.read_csv(s23 / "retest_instrument.csv").set_index("target")
+    cr = pd.read_csv(s23 / "components_retest.csv")
+    cr = cr[cr["component"] == "all"].set_index("target")
     lines = [
-        r"\begin{tabularx}{\linewidth}{X" + "r" * len(DIMS) + "}",
+        r"\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}",
         r"\toprule",
-        r"Bias family & Valence (V) & Arousal (A) & Control (C) & Uncertainty (U) & Social Orientation (S) \\",
+        r"Model & ICC$(2,1)$ & $SEM$ & $SDC_{95}$ & Sign changes & Bias-deviation $r$ & Components ICC$(2,1)$ \\",
         r"\midrule",
     ]
-    for fam in [f for f in SHORT if f in bias_profiles]:
-        vals = [f"{float(bias_profiles[fam].get(dim, 0)):+.0f}" for dim in DIMS]
-        lines.append(f"{esc(SHORT[fam])} & " + " & ".join(vals) + r" \\")
-    lines += [r"\bottomrule", r"\end{tabularx}"]
-    write_table("tableS9_bias_sensitivity.tex", "\n".join(lines))
+    for k, lab in labels.items():
+        if k not in ri.index:
+            continue
+        r = ri.loc[k]
+        c = f"{cr.loc[k, 'icc21']:.3f}" if k in cr.index else ""
+        lines.append(f"{lab} & {r['icc21']:.3f} & {r['sem']:.1f} & {r['sdc95']:.1f} & "
+                     f"{100 * r['sign_flip_share']:.1f}\\% & {r['leaf_deviation_r']:.3f} & {c} \\\\")
+    lines += [r"\bottomrule", r"\end{tabular*}"]
+    write_table("tableS_test_retest.tex", "\n".join(lines))
 
     # Supplementary Table S4a-c: cluster x family matrix, at most four families
     # per panel so that every column keeps its full family label.
@@ -338,33 +331,6 @@ def main() -> None:
     lines += [r"\bottomrule", r"\end{tabularx}"]
     write_table("tableS5_cluster_profiles.tex", "\n".join(lines))
 
-    # Supplementary Table S6: grouped taxonomy inventory by family
-    inventory_df = (
-        taxonomy_df.groupby(["family", "cluster"])
-        .agg(N_biases=("leaf_bias", "count"))
-        .reset_index()
-        .sort_values(["family", "cluster"])
-    )
-    body_lines = []
-    for fam in [f for f in SHORT if f in inventory_df["family"].unique()]:
-        fam_df = inventory_df[inventory_df["family"] == fam].copy()
-        fam_total = int(fam_df["N_biases"].sum())
-        body_lines.append(
-            rf"\addlinespace[2pt]\multicolumn{{2}}{{@{{}}l}}{{\textbf{{{esc(SHORT[fam])}}} "
-            rf"($n_{{\mathrm{{clusters}}}}={len(fam_df)}$, $n_{{\mathrm{{biases}}}}={fam_total}$)}} \\"
-        )
-        for row in fam_df.itertuples(index=False):
-            cluster_name = esc(str(row.cluster).replace("_", " ").title())
-            body_lines.append(f"{cluster_name} & {int(row.N_biases)} \\\\")
-    make_longtable(
-        name="tableS6_taxonomy_inventory.tex",
-        caption="Taxonomy clusters grouped by bias family",
-        label="tab:s6-taxonomy",
-        colspec=r"@{}p{0.845\textwidth}>{\raggedleft\arraybackslash}p{0.125\textwidth}@{}",
-        header=r"Taxonomy cluster & Biases \\",
-        body_lines=body_lines,
-        n_cols=2,
-    )
 
     # Supplementary Table S7: grouped emotion lexicon with full V-A-C-U-S scores
     lexicon_df = (
@@ -423,9 +389,9 @@ def main() -> None:
         name="tableS10_taxonomy_leaf_inventory.tex",
         caption="Full hierarchical cognitive-bias inventory at leaf level",
         label="tab:s10-taxonomy",
-        colspec=(r"@{}p{0.35\textwidth}p{0.35\textwidth}"
-                r">{\raggedleft\arraybackslash}p{0.115\textwidth}"
-                r">{\raggedleft\arraybackslash}p{0.10\textwidth}@{}"),
+        colspec=(r"@{}p{0.43\textwidth}p{0.33\textwidth}"
+                r">{\raggedleft\arraybackslash}p{0.09\textwidth}"
+                r">{\raggedleft\arraybackslash}p{0.09\textwidth}@{}"),
         header=r"Cluster & Leaf bias label & Cluster $n$ & Family $n$ \\",
         body_lines=body_s10,
         n_cols=4,

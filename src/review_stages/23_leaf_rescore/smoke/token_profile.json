@@ -2,41 +2,108 @@
   "_batching": {
     "max_batch_size": 20,
     "n_batches": 13,
-    "instrument_hash": "e59b5fdc6d"
+    "instrument_hash": "5c7abdb20e",
+    "sensitivity_hash": "a125741445",
+    "sensitivity_max_batch_size": 20
   },
   "glm": {
-    "calls": 4,
-    "prompt": 4838,
-    "completion": 2110,
-    "reasoning": 886,
-    "usd": 0.0017807
+    "matrix": {
+      "calls": 4,
+      "prompt": 5234,
+      "completion": 2365,
+      "reasoning": 1077,
+      "usd": 0.0019676,
+      "items": 78.0,
+      "prompt_chars": 25426.0
+    },
+    "retest": {
+      "calls": 1,
+      "prompt": 1267,
+      "completion": 661,
+      "reasoning": 347,
+      "usd": 0.00052055,
+      "items": 19.0,
+      "prompt_chars": 6131.0
+    }
   },
   "haiku": {
-    "calls": 4,
-    "prompt": 7571,
-    "completion": 1399,
-    "reasoning": 0,
-    "usd": 0.0014566000000000002
+    "matrix": {
+      "calls": 4,
+      "prompt": 8124,
+      "completion": 1504,
+      "reasoning": 0,
+      "usd": 0.0015644,
+      "items": 78.0,
+      "prompt_chars": 25112.0
+    },
+    "retest": {
+      "calls": 1,
+      "prompt": 2005,
+      "completion": 351,
+      "reasoning": 0,
+      "usd": 0.000376,
+      "items": 19.0,
+      "prompt_chars": 6131.0
+    }
   },
   "luna": {
-    "calls": 4,
-    "prompt": 4772,
-    "completion": 1248,
-    "reasoning": 0,
-    "usd": 0.0006100999999999999
+    "matrix": {
+      "calls": 4,
+      "prompt": 5128,
+      "completion": 1312,
+      "reasoning": 0,
+      "usd": 0.00064835,
+      "items": 78.0,
+      "prompt_chars": 25129.0
+    },
+    "retest": {
+      "calls": 1,
+      "prompt": 1251,
+      "completion": 320,
+      "reasoning": 0,
+      "usd": 0.00015815,
+      "items": 19.0,
+      "prompt_chars": 6131.0
+    }
   },
   "muse": {
-    "calls": 4,
-    "prompt": 4808,
-    "completion": 2858,
-    "reasoning": 1610,
-    "usd": 0.0019098000000000001
+    "matrix": {
+      "calls": 4,
+      "prompt": 5178,
+      "completion": 2725,
+      "reasoning": 1484,
+      "usd": 0.0018445880000000003,
+      "items": 78.0,
+      "prompt_chars": 25212.0
+    },
+    "retest": {
+      "calls": 1,
+      "prompt": 1264,
+      "completion": 645,
+      "reasoning": 348,
+      "usd": 0.0004489,
+      "items": 19.0,
+      "prompt_chars": 6131.0
+    }
   },
   "v41flash": {
-    "calls": 26,
-    "prompt": 30994,
-    "completion": 7998,
-    "reasoning": 0,
-    "usd": 0.009405582
+    "matrix": {
+      "calls": 26,
+      "prompt": 33668,
+      "completion": 8542,
+      "reasoning": 0,
+      "usd": 0.009769955999999998,
+      "items": 516.0,
+      "prompt_chars": 165407.0
+    },
+    "retest": {
+      "calls": 2,
+      "prompt": 2502,
+      "completion": 630,
+      "reasoning": 0,
+      "usd": 0.0007070819999999999,
+      "items": 38.0,
+      "prompt_chars": 12327.0
+    }
   }
 }

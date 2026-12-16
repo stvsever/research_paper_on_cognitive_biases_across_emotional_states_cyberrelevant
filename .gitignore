@@ -110,3 +110,14 @@ src/review_stages/24_taxonomy_review_round3/outputs/**/*.npz
 src/review_stages/18_meta_analytic_calibration/outputs/extraction_agent_out_reread/
 src/review_stages/18_meta_analytic_calibration/outputs/extraction_batches_reread/
 paper/report/PRINT_*.pdf
+# Stage 23: per-call cell files are committed compressed (*.csv.gz); logs and caches stay local
+src/review_stages/23_leaf_rescore/outputs/*/*/cells_long.csv
+src/review_stages/23_leaf_rescore/outputs/*/*/cells.csv
+src/review_stages/23_leaf_rescore/outputs/run_*.log
+src/review_stages/23_leaf_rescore/forecasts/outputs/*/cache/
+src/review_stages/23_leaf_rescore/forecasts/outputs/spend_ledger.jsonl
+src/review_stages/23_leaf_rescore/forecasts/outputs/progress.txt
+src/review_stages/23_leaf_rescore/forecasts/run.log
+src/review_stages/23_leaf_rescore/analysis_run.log
+src/review_stages/23_leaf_rescore/criterion_validity/*.log
+src/review_stages/analysis_outputs/*.log
