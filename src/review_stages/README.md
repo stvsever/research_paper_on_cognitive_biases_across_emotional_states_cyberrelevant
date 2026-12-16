@@ -1,6 +1,6 @@
 # Numbered stages
 
-Each folder holds the inputs and outputs of one stage of the study. The code that runs a stage lives in the `src/` package named in the table; its own README has the runbook.
+Each folder holds the inputs and outputs of one stage of the study. The code that runs a stage lives in the `src/` package named in the table; its own README has the runbook. Folders with many files have a README of their own: [18](18_meta_analytic_calibration/README.md), [19](19_reliability_test_retest/README.md), [22](22_full_rescore/README.md), [23](23_leaf_rescore/README.md), [24](24_taxonomy_review_round3/README.md), [25](25_structured_decision_models/README.md) and [`analysis_outputs`](analysis_outputs/README.md).
 
 | Stage | Folder | What it is |
 | --- | --- | --- |

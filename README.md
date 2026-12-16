@@ -45,15 +45,15 @@ The manuscript is [`paper/report/main.pdf`](paper/report/main.pdf) (source: [`ma
 | Folder | Contents |
 | --- | --- |
 | [`paper/`](paper/README.md) | Manuscript ([`main.pdf`](paper/report/main.pdf), [`main.tex`](paper/report/main.tex)), figures and tables; which code produces each part of the paper |
-| [`src/ontologies/`](src/ontologies/taxonomy/resource/README.md) | The bias taxonomy with a definition for every bias, cluster and family, and the emotion lexicon |
+| [`src/ontologies/`](src/ontologies/README.md) | The bias taxonomy with a definition for every bias, cluster and family, and the emotion lexicon |
 | [`src/taxonomy_review/`](src/taxonomy_review/README.md) | Systematic review behind the taxonomy |
 | [`src/reliability/`](src/reliability/README.md) | Elicitation runners for the language models and the reliability analyses |
 | [`src/meta_analysis/`](src/meta_analysis/README.md) | Meta-analytic benchmark of human experiments and the per-contrast forecasts |
-| [`src/decision_models/`](src/decision_models/) | Supplementary comparison with structured decision models |
+| [`src/decision_models/`](src/decision_models/README.md) | Supplementary comparison with structured decision models |
 | [`src/analysis/`](src/analysis/README.md) | Statistical analysis, figures and tables |
-| [`src/cbias/`](src/cbias/) | Python package: command-line interface, OpenRouter client, scoring |
+| [`src/cbias/`](src/cbias/README.md) | Python package: command-line interface, OpenRouter client, scoring |
 | [`src/review_stages/`](src/review_stages/README.md) | Inputs and outputs of every numbered stage, including the bias-level map |
-| [`src/protocol/`](src/protocol/) | Registered protocol and the log of departures from it |
+| [`src/protocol/`](src/protocol/README.md) | Registered protocol and the log of departures from it |
 | [`docs/prompts/`](docs/prompts/README.md) | Every prompt given to a language model, with the model settings |
 | [`docs/public_guide/`](docs/public_guide/README.md) | Illustrated guide for a wider audience in English, Dutch, French and German |
 | [`skill/`](skill/README.md) | Agent skill for cognitive vulnerability patching ([below](#agent-skill)) |
