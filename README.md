@@ -10,6 +10,7 @@
 [![Paper](https://img.shields.io/badge/Paper-PDF-8A2BE2)](paper/report/main.pdf)
 [![Registration](https://img.shields.io/badge/Registration-OSF%2036q5c-0F766E)](https://osf.io/36q5c)
 [![Prompts](https://img.shields.io/badge/Prompts-docs%2Fprompts-2563EB)](docs/prompts/README.md)
+[![Playbook](https://img.shields.io/badge/Playbook-cognitive%20vulnerability%20patching-B45309)](COGNITIVE_VULNERABILITY_PATCH.md)
 [![MIT License](https://img.shields.io/badge/License-MIT-16A34A)](LICENSE)
 
 </div>
@@ -17,6 +18,7 @@
 ## Contents
 
 - [Summary](#summary)
+- [Using the map: cognitive vulnerability patching](#using-the-map-cognitive-vulnerability-patching)
 - [Repository map](#repository-map)
 - [Reproduce](#reproduce)
 - [Main figures](#main-figures)
@@ -37,6 +39,10 @@ Human-centred failures in cybersecurity are increasingly traced to transient emo
 **Main results.** Across the 61,662 emotion-by-bias cells, 79.8% amplify susceptibility. Arousal amplifies ($\beta^{*}$ = 0.29 SD per SD), and perceived control (-0.27) and uncertainty (-0.18) attenuate as partial effects; valence carries no effect at given levels of the other components, and the structure replicates in each of the five models. Three-quarters of the variance within a bias family lies between its biases. The five-model map is reliable on re-administration (ICC(2,1) = .95). The human benchmark pools to g = 0.39 [0.34, 0.44], and the models' mean forecast of each contrast tracks the observed effects (r = .47 over 430 independent effects; calibration slope 0.96; within families r = .45).
 
 The manuscript is [`paper/report/main.pdf`](paper/report/main.pdf) (source: [`main.tex`](paper/report/main.tex)). The study protocol was registered on the Open Science Framework before the bias-level elicitation: [osf.io/36q5c](https://osf.io/36q5c) (project [osf.io/46tnm](https://osf.io/46tnm); protocol and deviations log in [`src/protocol/`](src/protocol/)).
+
+## Using the map: cognitive vulnerability patching
+
+[`COGNITIVE_VULNERABILITY_PATCH.md`](COGNITIVE_VULNERABILITY_PATCH.md) is a playbook for coding and design agents, and for the people who brief them, that applies the bias-level map to interfaces, flows, warnings, prompts and AI outputs at which people make security, privacy or trust decisions. It explains where the map and its companion files are, gives a query helper that reads them from this repository, and sets out a workflow from decision points and likely emotional states to rated cognitive vulnerabilities, design patches and user tests. It carries agent-skill frontmatter, so it can also be placed in an agent's skills folder as `SKILL.md`. Defensive use only.
 
 ## Repository map
 
