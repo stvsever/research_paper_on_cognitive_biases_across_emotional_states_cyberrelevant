@@ -1,10 +1,10 @@
 # Emotion-conditioned bias shift scores, bias-family level
 
-Family-level instrument of the administrations reported in the current results and in the supplement.
+Family-level instrument of the development rounds; used for the readout and batching checks.
 
 | | |
 | --- | --- |
-| Paper | Results; Supplementary Results S5 |
+| Paper | Supplementary Figures S2 and S3 |
 | Source | `src/analysis/ecbss_scorer.py` (`SYSTEM_PROMPT`, `USER_PROMPT_TEMPLATE`) |
 | Settings | [model settings](README.md#emotion-conditioned-bias-shift-scores-bias-family-level): model id, provider, readout, temperature, reasoning |
 

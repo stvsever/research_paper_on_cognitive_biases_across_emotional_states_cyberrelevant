@@ -52,24 +52,15 @@ INSTRUMENTS = [
      "Methods 2.2", "src/cbias/scoring/semantic_dimensions.py; src/cbias/scoring/emotion_semantic_scoring.py",
      None, None),
     ("02_bias_shift_bias_level", "Emotion-conditioned bias shift scores, bias level",
-     "Scores how one emotional state shifts susceptibility to each bias of a randomised batch (at most 19 per call).",
+     "Scores how one emotional state shifts susceptibility to each bias of a randomised batch (at most 20 per call).",
      "Methods 2.3.1", "src/reliability/09_leaf_rescore.py", "LEAF_SYSTEM_PROMPT", "USER_TEMPLATE"),
-    ("03_sensitivity_weights_bias_level", "Dimensional sensitivity weights, bias level",
-     "Rates how each affective component modulates susceptibility to each bias (analytical benchmark).",
-     "Methods 2.3.3", "src/reliability/09_leaf_rescore.py", "SENS_SYSTEM_PROMPT", "SENS_USER_TEMPLATE"),
-    ("04_bias_shift_family_level", "Emotion-conditioned bias shift scores, bias-family level",
-     "Family-level instrument of the administrations reported in the current results and in the supplement.",
-     "Results; Supplementary Results S5", "src/analysis/ecbss_scorer.py", "SYSTEM_PROMPT", "USER_PROMPT_TEMPLATE"),
-    ("05_sensitivity_weights_family_level", "Dimensional sensitivity weights, bias-family level",
-     "Family-level sensitivity weights of the analytical benchmark in the current results.",
-     "Supplementary Results S4", "src/analysis/bias_profiler.py", "SYSTEM_PROMPT", "USER_PROMPT_TEMPLATE"),
-    ("06_composite_emotions", "Composite (blended) emotional states",
-     "Scores blended emotional states for the non-additivity analysis.",
-     "Supplementary Methods S2", "src/analysis/statistical_analysis.py", "COMPOSITE_SYSTEM_PROMPT", "COMPOSITE_USER_PROMPT_TEMPLATE"),
-    ("07_per_contrast_forecast", "Per-contrast forecast of Hedges' g",
+    ("03_bias_shift_family_level", "Emotion-conditioned bias shift scores, bias-family level",
+     "Family-level instrument of the development rounds; used for the readout and batching checks.",
+     "Supplementary Figures S2 and S3", "src/analysis/ecbss_scorer.py", "SYSTEM_PROMPT", "USER_PROMPT_TEMPLATE"),
+    ("04_per_contrast_forecast", "Per-contrast forecast of Hedges' g",
      "Blinded forecast of the harmonised effect size of one extracted contrast, with an 80% prediction interval and a sign probability.",
      "Methods 2.5.2", "src/meta_analysis/09_elicit_resolution_preserved.py", "FORECAST_SYSTEM_PROMPT", "FORECAST_USER_TEMPLATE"),
-    ("08_leaf_mapping_of_contrasts", "Blinded mapping of extracted contrasts onto emotions and biases",
+    ("05_bias_mapping_of_contrasts", "Blinded mapping of extracted contrasts onto emotions and biases",
      "Codes the emotion and the bias of each extracted contrast onto the lexicon and the taxonomy, blind to the result.",
      "Supplementary Methods S1", "src/reliability/11_leaf_criterion_validity.py", "SYSTEM_TEMPLATE", "USER_TEMPLATE"),
 ]
@@ -86,12 +77,9 @@ PROTOCOLS = [
 SETTINGS = {
     "01_affective_components": (FULL_YAML, "scoring"),
     "02_bias_shift_bias_level": (LEAF_YAML, "scoring"),
-    "03_sensitivity_weights_bias_level": (LEAF_YAML, "scoring"),
-    "04_bias_shift_family_level": (FULL_YAML, "scoring"),
-    "05_sensitivity_weights_family_level": (FULL_YAML, "profiles"),
-    "06_composite_emotions": None,
-    "07_per_contrast_forecast": (FULL_YAML, "forecasts"),
-    "08_leaf_mapping_of_contrasts": (LEAF_YAML, "mapping"),
+    "03_bias_shift_family_level": (FULL_YAML, "scoring"),
+    "04_per_contrast_forecast": (FULL_YAML, "forecasts"),
+    "05_bias_mapping_of_contrasts": (LEAF_YAML, "mapping"),
 }
 
 SECTION_NOTE = {
@@ -214,8 +202,7 @@ def settings_section() -> str:
            ("Generated from the settings files in `src/reliability/settings/`. Every call goes through one pinned "
             "OpenRouter endpoint per model and task, without fallback routing. Readout: *probability-weighted* is the "
             "stated sign times the probability-weighted magnitude of the value token (top-20 log-probabilities, one "
-            "call); *mean of k samples* averages k independent calls (sign-conditioned for bias shift scores and "
-            "sensitivity weights); *stated value* is the value in the JSON answer of one call.\n")]
+            "call); *mean of k samples* averages k independent calls (sign-conditioned for bias shift scores); *stated value* is the value in the JSON answer of one call.\n")]
     for key, title, *_ in INSTRUMENTS:
         spec = SETTINGS.get(key)
         out.append(f"### {title}\n")

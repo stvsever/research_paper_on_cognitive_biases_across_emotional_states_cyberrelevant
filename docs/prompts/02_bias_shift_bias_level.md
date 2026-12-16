@@ -1,6 +1,6 @@
 # Emotion-conditioned bias shift scores, bias level
 
-Scores how one emotional state shifts susceptibility to each bias of a randomised batch (at most 19 per call).
+Scores how one emotional state shifts susceptibility to each bias of a randomised batch (at most 20 per call).
 
 | | |
 | --- | --- |
