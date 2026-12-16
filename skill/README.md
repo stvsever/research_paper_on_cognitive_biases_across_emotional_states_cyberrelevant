@@ -21,6 +21,12 @@ M = pd.read_csv("ecbss_matrix.csv", index_col="emotion")   # 239 x 258, rubric p
 (M.loc["stressed"] / 156.5).nlargest(5)                     # biases this state raises most, in SD units
 ```
 
+## Research partnerships
+
+Collaborations that test this patching skill in real-world cyber environments are warmly welcome. Organisations that build or run security-relevant interfaces are invited to get in touch to measure its effect in a randomised controlled trial, comparing designs patched with the skill against unpatched ones.
+
+The skill is part of the ongoing VIGILIA project ("VIrtual GuardIan AngeLs for the post-truth Information Age"; ERC Advanced Grant 101142229) at Ghent University, which develops AI assistants that help people recognise and resist the triggers of cognitive biases online. Contact: Stijn Van Severen, [stijn.vanseveren@ugent.be](mailto:stijn.vanseveren@ugent.be).
+
 ## Citation
 
 Van Severen, S., Lo Bue, S., and De Bie, T. (in preparation). *Cognitive Bias Vulnerability Across Emotional States in Cyber-Relevant Decision Contexts*. Code, data and BibTeX entry: [repository README](../README.md#citation).

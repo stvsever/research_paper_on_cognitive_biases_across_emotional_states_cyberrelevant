@@ -10,6 +10,7 @@
 [![Paper](https://img.shields.io/badge/Paper-PDF-8A2BE2)](paper/report/main.pdf)
 [![Registration](https://img.shields.io/badge/Registration-OSF%2036q5c-0F766E)](https://osf.io/36q5c)
 [![Prompts](https://img.shields.io/badge/Prompts-docs%2Fprompts-2563EB)](docs/prompts/README.md)
+[![Public guide](https://img.shields.io/badge/Public%20guide-EN%20%C2%B7%20NL%20%C2%B7%20FR%20%C2%B7%20DE-0F766E)](docs/public_guide/README.md)
 [![Agent skill](https://img.shields.io/badge/Agent%20skill-cognitive%20vulnerability%20patching-B45309)](skill/COGNITIVE_VULNERABILITY_PATCH.md)
 [![MIT License](https://img.shields.io/badge/License-MIT-16A34A)](LICENSE)
 
@@ -48,6 +49,7 @@ The manuscript is [`paper/report/main.pdf`](paper/report/main.pdf) (source: [`ma
 | [`paper/assets/figures/`](paper/assets/figures/) | The five main figures and every supplementary figure that `main.tex` includes, as PDF and PNG; generated, never edited by hand | Figures 1 to 5; Supplementary Figures |
 | [`paper/assets/tables/`](paper/assets/tables/) | LaTeX tables included by `main.tex`; generated | Tables; Supplementary Tables |
 | [`docs/prompts/`](docs/prompts/README.md) | Every prompt and response instruction given to a language model, one file per instrument, and the model settings of every instrument (model id, developer, provider, readout, calls per cell, temperature, reasoning); generated from the code by `src/analysis/export_prompts.py` | Methods; Code and Data Availability |
+| [`docs/public_guide/`](docs/public_guide/README.md) | Illustrated guide for a wider audience, one poster per bias family, in English, Dutch, French and German, in two layouts (`normal/`, `to_scale/`) | Applies the map |
 | [`src/ontologies/`](src/ontologies/) | The bias taxonomy (`taxonomy/taxonomy_cognitive_biases_cyberrelevant.json`), leaf definitions, and the emotion lexicon (`emotions/emotional_states.txt`) | Methods: Construction of the Cognitive Bias Taxonomy; Emotion Lexicon and Affective Component Scoring |
 | [`src/taxonomy_review/`](src/taxonomy_review/README.md) | The systematic review behind the taxonomy: query grid, database harvests, deduplication, screening, construct extraction, consolidation, and the combined PRISMA flow (`review_flow.py`) | Methods: Construction of the Cognitive Bias Taxonomy; Supplementary Figure (PRISMA flow of the review) |
 | [`src/cbias/`](src/cbias/) | Python package: command-line interface, OpenRouter client, affective component scoring, probability-weighted readout (`scoring/probability_weighted.py`) | Methods: Emotion Lexicon and Affective Component Scoring; Probability-weighted readout |
