@@ -11,8 +11,7 @@ The folder works on its own; the rest of the repository is not needed.
 
 ## Use
 
-- **Claude Code:** copy the folder to `.claude/skills/cognitive-vulnerability-patch/` in a project (or `~/.claude/skills/` for all projects) and rename the playbook to `SKILL.md`.
-- **Other agents:** copy the folder into the project and point the agent to the playbook.
+- **With an agent:** copy the folder into the project, or into the folder from which the agent loads skills, and point the agent to the playbook. If the agent expects a fixed file name for skills, such as `SKILL.md`, rename the playbook accordingly.
 - **Directly:** read the playbook; its query helper needs Python with pandas and numpy.
 
 ```python
