@@ -21,8 +21,8 @@ Corresponding author: stijn.vanseveren@ugent.be
 | Registration target | OSF Registries, as a registration of the associated OSF project (https://osf.io/46tnm), with this file frozen at a named repository commit. Registration precedes every Phase 2 step that generates or inspects data. |
 | Study type | Computational elicitation study with five large language models, with a systematic search and meta-analysis of published human experiments as the benchmark. No new human participants and no personal data. |
 | Data status | Phase 1: family-level development rounds (April to December 2026), taxonomy review and benchmark complete, the five models' forecasts of the benchmark and its blinded mapping onto the instrument's units complete (16 December 2026). No bias-level score had been generated at registration apart from the pipeline checks and the batching check (Sections 5.3 and 9.1). Phase 2: no data exist. |
-| Repository | https://github.com/stvsever/research_paper_on_cognitive_biases_across_emotional_states_cyberrelevant (MIT licence) |
-| Funding and competing interests | Funded by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation programme, Advanced Grant VIGILIA (grant agreement No. 101142229). The authors declare no competing interests. |
+| Repository | https://github.com/stvsever/research_paper_on_cognitive_biases_across_emotional_states_cyberrelevant (CC BY 4.0 licence) |
+| Funding and competing interests | The research leading to these results was funded by the European Union (ERC, VIGILIA, 101142229), and the Flemish Government under the “Onderzoeksprogramma Artificiële Intelligentie (AI) Vlaanderen” programme. Views and opinions expressed are however those of the authors only and do not necessarily reflect those of the European Union or the European Research Council Executive Agency. Neither the European Union nor the granting authority can be held responsible for them. The authors declare no competing interests. |
 
 **Changes after registration.** This file is the source of record. Any departure made after registration is entered in [`methodological_deviations.md`](methodological_deviations.md) in the commit that makes it, with the date, the reason, and whether it was decided before or after the affected result was inspected. Analyses downstream of a change decided after inspection are reported as exploratory. Design changes made before registration are entered in the same log from version 0.4.0 on.
 
@@ -558,7 +558,7 @@ Because every prospective report, and every earlier version of it recorded in th
 
 ## 10. Data, code and reproducibility
 
-The repository releases, under the MIT licence:
+The repository releases, under the CC BY 4.0 licence:
 
 - all scripts, prompts and extraction protocols (`docs/prompts/`);
 - the taxonomy, with the review evidence for every bias, and the lexicon;

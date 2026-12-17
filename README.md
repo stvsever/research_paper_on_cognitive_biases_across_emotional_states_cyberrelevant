@@ -10,7 +10,7 @@
 [![Paper](https://img.shields.io/badge/Paper-PDF-8A2BE2)](paper/report/main.pdf)
 [![Registration](https://img.shields.io/badge/Registration-OSF%2036q5c-0F766E)](https://osf.io/36q5c)
 [![Agent skill](https://img.shields.io/badge/Agent%20skill-cognitive%20vulnerability%20patching-B45309)](skill/cognitive-vulnerability-patch/SKILL.md)
-[![MIT License](https://img.shields.io/badge/License-MIT-16A34A)](LICENSE)
+[![CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-16A34A)](LICENSE)
 
 </div>
 
@@ -121,10 +121,10 @@ The folder [`skill/`](skill/README.md) holds an agent skill in the open Agent Sk
 
 ## Licence
 
-Released under the MIT License. See [LICENSE](LICENSE).
+Released under the Creative Commons Attribution 4.0 International licence (CC BY 4.0). See [LICENSE](LICENSE).
 
 ## Funding
 
 <a href="https://cordis.europa.eu/project/id/101142229"><img src="docs/assets/erc-eu-funded.png" alt="Funded by the European Union (ERC, VIGILIA, 101142229)" height="90"></a>
 
-This work was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation programme (Advanced Grant VIGILIA, grant agreement No. 101142229). Views and opinions expressed are those of the authors only and do not necessarily reflect those of the European Union or the European Research Council Executive Agency; neither the European Union nor the granting authority can be held responsible for them.
+The research leading to these results was funded by the European Union (ERC, VIGILIA, 101142229), and the Flemish Government under the “Onderzoeksprogramma Artificiële Intelligentie (AI) Vlaanderen” programme. Views and opinions expressed are however those of the authors only and do not necessarily reflect those of the European Union or the European Research Council Executive Agency. Neither the European Union nor the granting authority can be held responsible for them.
