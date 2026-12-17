@@ -9,8 +9,7 @@
 
 [![Paper](https://img.shields.io/badge/Paper-PDF-8A2BE2)](paper/report/main.pdf)
 [![Registration](https://img.shields.io/badge/Registration-OSF%2036q5c-0F766E)](https://osf.io/36q5c)
-[![Prompts](https://img.shields.io/badge/Prompts-docs%2Fprompts-2563EB)](docs/prompts/README.md)
-[![Agent skill](https://img.shields.io/badge/Agent%20skill-cognitive%20vulnerability%20patching-B45309)](skill/COGNITIVE_VULNERABILITY_PATCH.md)
+[![Agent skill](https://img.shields.io/badge/Agent%20skill-cognitive%20vulnerability%20patching-B45309)](skill/cognitive-vulnerability-patch/SKILL.md)
 [![MIT License](https://img.shields.io/badge/License-MIT-16A34A)](LICENSE)
 
 </div>
@@ -106,7 +105,7 @@ Pooled Hedges' *g* per bias family with every independent effect (A); the per-co
 
 ## Agent skill
 
-The folder [`skill/`](skill/) applies the map to design work and is usable on its own, without the rest of this repository. [`COGNITIVE_VULNERABILITY_PATCH.md`](skill/COGNITIVE_VULNERABILITY_PATCH.md) is a playbook for coding and design agents: from the decision points of an interface, flow, warning, prompt or AI output and the emotional states likely at each, it rates the cognitive vulnerabilities and turns them into design patches and user tests. [`ecbss_matrix.csv`](skill/ecbss_matrix.csv) is the complete bias-level map (239 states x 258 biases, five-model mean). To use it, copy the folder into a project or into an agent's skills folder (where the agent expects `SKILL.md`, rename the playbook); [`skill/README.md`](skill/README.md) gives the steps. Defensive use only.
+The folder [`skill/`](skill/README.md) holds an agent skill in the open Agent Skills format, usable on its own without the rest of this repository. [`cognitive-vulnerability-patch/SKILL.md`](skill/cognitive-vulnerability-patch/SKILL.md) guides coding, design and review agents to find the decision points where an emotional state makes a security, privacy or trust decision go wrong, rate the risk on OWASP-style likelihood and impact scales with CAPEC and ATT&CK tags, and patch it in proportion, from removing the dependence on the judgment to in-the-moment support, with an optional evaluation plan. It ships with the complete bias-level map ([`ecbss_matrix.csv`](skill/cognitive-vulnerability-patch/assets/ecbss_matrix.csv), 239 states x 258 biases), a query and rating script and focused references. To use it, copy the folder into the folder from which an agent loads skills; [`skill/README.md`](skill/README.md) gives the steps. Defensive use only.
 
 ## Citation
 
